@@ -7,8 +7,10 @@ import '../crew/crew_group.dart';
 import '../crew/crew_roster.dart';
 import 'manage_controller.dart';
 import 'manage_header.dart';
+import 'manage_leave_row.dart';
 import 'manage_member_row.dart';
 import 'manage_mute_row.dart';
+import 'manage_nudges_row.dart';
 import 'manage_off_row.dart';
 import 'manage_working.dart';
 
@@ -16,9 +18,12 @@ import 'manage_working.dart';
 /// whose mark opens the photo's action sheet; Group name, which opens the
 /// rename sheet; Group photo with Add, or Change once there is one;
 /// Transfer ownership; Mute this group (`ManageMuteRow`, V2ManageMute);
-/// and Leave group turned off with "Transfer ownership
-/// first.". Then "Members", `space-5` under them: you first with the Owner
-/// tag, then everyone by name, each with Remove.
+/// Nudges (`ManageNudgesRow`, V2NudgeDown);
+/// Leave group turned off with "Transfer ownership first."; and Delete
+/// group (Caleb, Dec 10), turned off with "Settle up first." while anything
+/// in the group is still owed on ([owed]). Then "Members", `space-5` under
+/// them: you first with the Owner tag, then everyone by name, each with
+/// Remove.
 ///
 /// Alone in the group there is nobody to hand it to, so Transfer ownership
 /// is turned off too.
@@ -36,6 +41,8 @@ class ManageOwnerBody extends StatelessWidget {
     required this.onPhoto,
     required this.onTransfer,
     required this.onRemove,
+    required this.onDelete,
+    this.owed = false,
   });
 
   final CrewGroup group;
@@ -47,6 +54,11 @@ class ManageOwnerBody extends StatelessWidget {
   final VoidCallback onPhoto;
   final VoidCallback onTransfer;
   final void Function(CrewMember member) onRemove;
+  final VoidCallback onDelete;
+
+  /// Whether a cost in the group is still owed on, so it can't be deleted
+  /// yet. False until known: the server refuses a delete it is owed on.
+  final bool owed;
 
   @override
   Widget build(BuildContext context) {
@@ -109,11 +121,25 @@ class ManageOwnerBody extends StatelessWidget {
                           inPlaceOfChevron: working(ManageJob.transfer),
                         ),
                       ManageMuteRow(groupId: group.id, groupName: group.name),
+                      ManageNudgesRow(groupId: group.id),
                       ManageOffRow(
                         title: strings.manageLeave,
                         detail: strings.manageLeaveOwnerDetail,
                         icon: AppIcons.leave,
                       ),
+                      if (owed)
+                        ManageOffRow(
+                          title: strings.manageDelete,
+                          detail: strings.manageDeleteOwedDetail,
+                          icon: AppIcons.trash,
+                        )
+                      else
+                        ManageLeaveRow(
+                          label: strings.manageDelete,
+                          icon: AppIcons.trash,
+                          leaving: work?.job == ManageJob.delete,
+                          onTap: onDelete,
+                        ),
                     ],
                   ),
                   Padding(

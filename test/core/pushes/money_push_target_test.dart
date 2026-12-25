@@ -19,14 +19,21 @@ void main() {
     expect(PushKind.balanceNudge.aboutEvent, isFalse);
   });
 
-  test('only a chat message, a balance marked paid and a thing taken off '
-      'the bring list don\'t need you: every other kind rings the bell', () {
+  test('only a chat message, a crew chat\'s message (chat piece 2), a '
+      'balance marked paid, a thing taken off the bring list, a birthday '
+      'card and a friend\'s birthday today (bday-1) don\'t need you: every '
+      'other kind rings the bell', () {
     for (final kind in PushKind.values) {
       expect(
         kind.needsYou,
         kind != PushKind.chatMessage &&
+            kind != PushKind.crewMessage &&
             kind != PushKind.balancePaid &&
-            kind != PushKind.slotRemoved,
+            kind != PushKind.slotRemoved &&
+            // A birthday card waiting, and a friend's birthday today,
+            // only tell (bday-1).
+            kind != PushKind.birthdayCard &&
+            kind != PushKind.birthdayToday,
         reason: '$kind',
       );
     }

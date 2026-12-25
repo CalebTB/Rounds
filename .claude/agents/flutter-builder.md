@@ -27,7 +27,7 @@ Rules you don't bend:
 - The board's 390, 844, 54 and 34 pixel values are the artboard and its safe areas. Use the real screen size and safe areas.
 - Use a shared component before making a new one. A new shared component goes in the shared widgets folder, never inside a feature.
 - Words on screen come from the strings file. The app name comes from the app config.
-- Date, time, photo, camera, file and share use the phone's own screens. So do permission prompts and the chat message menu.
+- Date, time, photo, camera, file and share use the phone's own screens. So do permission prompts. The chat's hold menu is Rounds' own (build rule 5).
 - Build the states with the screen: first-time empty, loading, couldn't load, offline, long content.
 - Motion uses the theme's curve and duration tokens only. Text never changes size in a motion. With Reduce Motion on, anything that moves or scales becomes a fast crossfade.
 - One job per file, well under the line limit. Screen, state and data access live in separate files.

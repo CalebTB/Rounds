@@ -13,6 +13,21 @@ import '../events/event_draft.dart';
 import '../events/event_repeat.dart';
 import '../events/events_failure.dart';
 import '../events/events_repository.dart';
+import 'whos_it_for.dart';
+
+/// Makes a new event from the form in place of `create_event`, with the
+/// same fields, returning its id, and failing with an `EventsFailure` as
+/// `EventsRepository.create` does: Make it an event's `headcount_to_event`
+/// (Chat piece 2).
+typedef EventMaker =
+    Future<String> Function(
+      EventDraft draft, {
+      required PhoneTimeZone zone,
+      String? zoneName,
+      required String eventId,
+      String? circleId,
+      required bool guestsOn,
+    });
 
 /// What the form saves: a new event in a group, or changes to one.
 sealed class EventFormTarget {
@@ -60,8 +75,8 @@ final class EventSaveSkipped extends EventSaveOutcome {
 }
 
 /// Create event's and Edit event's form: the name, the day, the time, how
-/// often it repeats, where, the note and the Secret Santa switch, and the
-/// save.
+/// often it repeats, the cost per person (money-1), where, the note and
+/// the Secret Santa switch, and the save.
 ///
 /// It needs a name and a day to send ([complete]); nothing else is
 /// checked here, since the fields stop at their limits as they are typed
@@ -72,7 +87,8 @@ final class EventSaveSkipped extends EventSaveOutcome {
 ///
 /// Create also says who the event is for (Sprint 16.5): the group, or one
 /// of the person's circles in it ([circleId]), which New event for a
-/// circle opens on.
+/// circle opens on; and, from Sprint 17, the group plus guests or just a
+/// guest list ([whoFor]), which makes a one-off with no group.
 class EventForm extends ChangeNotifier {
   EventForm({
     required EventFormTarget target,
@@ -83,7 +99,12 @@ class EventForm extends ChangeNotifier {
     EventDraft? from,
     EventCopy? copyOf,
     String? circleId,
+    CalendarDay? day,
+    ClockTime? time,
+    EventMaker? maker,
   }) : assert(from == null || copyOf == null, 'Edit or Do it again'),
+       assert(day == null || from == null, 'Edit keeps its day'),
+       assert(time == null || from == null, 'Edit keeps its time'),
        assert(circleId == null || from == null, 'Edit keeps its audience'),
        _target = target,
        _events = events,
@@ -95,9 +116,13 @@ class EventForm extends ChangeNotifier {
        _circleId = circleId,
        _openedCircleId = circleId,
        _newEventId = target is NewEventIn ? ids.newId() : null,
-       _day = from?.day,
-       _time = from?.time,
+       _day = from?.day ?? day,
+       _openedDay = day,
+       _maker = maker,
+       _time = from?.time ?? time,
+       _openedTime = time,
        _repeat = from?.repeat,
+       _costPerHeadCents = from?.costPerHeadCents,
        _secretSanta = from?.secretSanta ?? false,
        _bringList = from?.bringList ?? false {
     title.text = from?.title ?? copyOf?.title ?? '';
@@ -152,11 +177,25 @@ class EventForm extends ChangeNotifier {
   CalendarDay? _day;
   ClockTime? _time;
 
+  /// The day a new event opened on, from a headcount (Chat piece 2): not
+  /// something typed or changed.
+  final CalendarDay? _openedDay;
+
+  /// The time a new event opened on, from a chat message (Chat piece 4):
+  /// not something typed or changed either.
+  final ClockTime? _openedTime;
+
+  /// Makes the new event in place of `create_event`, as Make it an event
+  /// does with `headcount_to_event` (Chat piece 2); null for the usual.
+  final EventMaker? _maker;
+
   /// The circle it is for, or null for the whole group; and the one the
   /// form opened on, which Cancel doesn't ask about.
   String? _circleId;
   String? _openedCircleId;
+  WhoFor _whoFor = WhoFor.group;
   EventRepeat? _repeat;
+  int? _costPerHeadCents;
   bool _secretSanta;
   bool _bringList;
   bool _saving = false;
@@ -165,6 +204,13 @@ class EventForm extends ChangeNotifier {
   /// The circle the new event is for, or null for the whole group. Edit
   /// can't change who an event is for.
   String? get circleId => _circleId;
+
+  /// Who it is for when it isn't for a circle: the group, the group plus
+  /// guests, or just a guest list. Edit can't change it.
+  WhoFor get whoFor => _circleId == null ? _whoFor : WhoFor.group;
+
+  /// Whether Send makes a one-off: just a guest list, with no group.
+  bool get makesOneOff => whoFor == WhoFor.guestList;
 
   /// The day, as the phone's calendar reads it, or null until one is
   /// picked.
@@ -175,6 +221,10 @@ class EventForm extends ChangeNotifier {
 
   /// How often it repeats, or null for Never.
   EventRepeat? get repeat => _repeat;
+
+  /// The host's estimate per person in whole cents (money-1), or null for
+  /// none.
+  int? get costPerHeadCents => _costPerHeadCents;
   bool get secretSanta => _secretSanta;
 
   /// Whether the Bring list switch is on. Off on Edit only hides the list:
@@ -207,6 +257,7 @@ class EventForm extends ChangeNotifier {
       address: address.text,
       secretSanta: _secretSanta,
       bringList: _bringList,
+      costPerHeadCents: _costPerHeadCents,
     );
   }
 
@@ -229,12 +280,14 @@ class EventForm extends ChangeNotifier {
           (placeName, copy?.placeName),
           (address, copy?.address),
         ].any((typed) => typed.$1.text.trim() != (typed.$2?.trim() ?? '')) ||
-        _day != null ||
-        _time != null ||
+        _day != _openedDay ||
+        _time != _openedTime ||
         _repeat != null ||
+        _costPerHeadCents != null ||
         _secretSanta ||
         _bringList ||
-        _circleId != _openedCircleId;
+        _circleId != _openedCircleId ||
+        whoFor != WhoFor.group;
   }
 
   /// Makes the new event for the circle with [id], or for the whole group
@@ -242,6 +295,16 @@ class EventForm extends ChangeNotifier {
   void pickCircle(String? id) {
     if (id == _circleId) return;
     _circleId = id;
+    notifyListeners();
+  }
+
+  /// Makes the new event for what the Who's it for sheet closed with.
+  void pickWho(WhoPicked picked) {
+    final circleId = picked.circleId;
+    if (circleId != null) return pickCircle(circleId);
+    if (_circleId == null && picked.whoFor == _whoFor) return;
+    _circleId = null;
+    _whoFor = picked.whoFor;
     notifyListeners();
   }
 
@@ -278,6 +341,14 @@ class EventForm extends ChangeNotifier {
   void pickRepeat(EventRepeat? picked) {
     if (picked == _repeat) return;
     _repeat = picked;
+    notifyListeners();
+  }
+
+  /// Sets the cost per person in whole cents; null or 0 takes it away.
+  void pickCostPerHead(int? cents) {
+    final picked = cents == 0 ? null : cents;
+    if (picked == _costPerHeadCents) return;
+    _costPerHeadCents = picked;
     notifyListeners();
   }
 
@@ -322,17 +393,29 @@ class EventForm extends ChangeNotifier {
     final zoneName = await _zoneName();
     switch (_target) {
       case NewEventIn(:final groupId):
-        if (groupId == null) {
+        final oneOff = makesOneOff;
+        if (groupId == null && !oneOff) {
           throw const EventsFailure(EventsProblem.notAMember);
         }
-        Future<String> create() => _events.create(
-          groupId,
-          sending,
-          zone: zone,
-          zoneName: zoneName,
-          eventId: _newEventId!,
-          circleId: _circleId,
-        );
+        final maker = _maker;
+        Future<String> create() => maker != null
+            ? maker(
+                sending,
+                zone: zone,
+                zoneName: zoneName,
+                eventId: _newEventId!,
+                circleId: _circleId,
+                guestsOn: whoFor != WhoFor.group,
+              )
+            : _events.create(
+                oneOff ? null : groupId,
+                sending,
+                zone: zone,
+                zoneName: zoneName,
+                eventId: _newEventId!,
+                circleId: _circleId,
+                guestsOn: whoFor != WhoFor.group,
+              );
         try {
           return await create();
         } on EventsFailure catch (failure) {

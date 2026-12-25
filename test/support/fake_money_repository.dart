@@ -4,6 +4,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/features/money/balance.dart';
 import 'package:rounds/features/money/expense.dart';
 import 'package:rounds/features/money/money_repository.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/features/money/balance_side.dart';
 import 'package:rounds/features/money/paid_mark.dart';
 import 'package:rounds/features/money/pay_links.dart';
@@ -172,8 +173,19 @@ class FakeMoneyRepository implements MoneyRepository {
   bool _inGroup(Expense expense, String groupId) =>
       (eventGroups[expense.eventId] ?? groupId) == groupId;
 
-  List<Expense> _mine(String me, String groupId) => _newestFirst
-      .where((e) => _inGroup(e, groupId))
+  /// A one-off's scope holds its own event's costs alone (Sprint 17).
+  bool _inScope(Expense expense, MoneyScope scope) => scope.eventId != null
+      ? expense.eventId == scope.eventId
+      : _inGroup(expense, scope.groupId!);
+
+  /// What [groupsAsked] notes for [scope]: the group, or the one-off.
+  static String _asked(MoneyScope scope) => scope.groupId ?? scope.eventId!;
+
+  /// The pay links of someone on a one-off asked for, by event.
+  final payLinksOnEvent = <String>[];
+
+  List<Expense> _mine(String me, MoneyScope scope) => _newestFirst
+      .where((e) => _inScope(e, scope))
       .where((e) => e.payerId == me || e.shareOf(me) != null)
       .toList();
 
@@ -192,12 +204,12 @@ class FakeMoneyRepository implements MoneyRepository {
       };
 
   @override
-  Future<MoneyOverview> overview(String groupId) async {
+  Future<MoneyOverview> overview(MoneyScope scope) async {
     overviewReads++;
-    groupsAsked.add(groupId);
+    groupsAsked.add(_asked(scope));
     await _ready();
     final me = _me;
-    final mine = _mine(me, groupId);
+    final mine = _mine(me, scope);
     final youOwe = <String, int>{};
     final owedToYou = <String, int>{};
     for (final expense in mine) {
@@ -260,13 +272,13 @@ class FakeMoneyRepository implements MoneyRepository {
   @override
   Future<List<BalanceItem>> balanceItems(
     String personId,
-    String groupId,
+    MoneyScope scope,
   ) async {
-    groupsAsked.add(groupId);
+    groupsAsked.add(_asked(scope));
     await _ready();
     final me = _me;
     return [
-      for (final expense in _mine(me, groupId))
+      for (final expense in _mine(me, scope))
         for (final share in expense.shares)
           for (final side in BalanceSide.values)
             if (_owed(expense, share, me, personId, side))
@@ -381,9 +393,9 @@ class FakeMoneyRepository implements MoneyRepository {
   Future<PaidMark> markPaid(
     String personId,
     BalanceSide side,
-    String groupId,
+    MoneyScope scope,
   ) async {
-    groupsAsked.add(groupId);
+    groupsAsked.add(_asked(scope));
     await _ready();
     final me = _me;
     final at = _now().toUtc();
@@ -391,7 +403,7 @@ class FakeMoneyRepository implements MoneyRepository {
     var total = 0;
     var count = 0;
     for (final expense in _newestFirst) {
-      if (!_inGroup(expense, groupId)) continue;
+      if (!_inScope(expense, scope)) continue;
       var changed = false;
       final shares = <ExpenseShare>[];
       for (final share in expense.shares) {
@@ -417,7 +429,7 @@ class FakeMoneyRepository implements MoneyRepository {
     }
     if (count == 0) throw const MoneyFailure(MoneyFailureKind.nothingToMark);
     final mark = PaidMark(
-      groupId: groupId,
+      scope: scope,
       personId: personId,
       side: side,
       paidAt: at,
@@ -431,12 +443,12 @@ class FakeMoneyRepository implements MoneyRepository {
 
   @override
   Future<void> undoPaid(PaidMark mark) async {
-    groupsAsked.add(mark.groupId);
+    groupsAsked.add(_asked(mark.scope));
     await _ready();
     final me = _me;
     var count = 0;
     for (final expense in _expenses.values.toList()) {
-      if (!_inGroup(expense, mark.groupId)) continue;
+      if (!_inScope(expense, mark.scope)) continue;
       final shares = <ExpenseShare>[];
       for (final share in expense.shares) {
         final marked =
@@ -478,23 +490,24 @@ class FakeMoneyRepository implements MoneyRepository {
   );
 
   @override
-  Future<void> nudge(String personId, String groupId) async {
+  Future<void> nudge(String personId, MoneyScope scope) async {
     await _ready();
     final last = nudgedAt[personId];
     if (last != null && _now().toUtc().difference(last).inHours < 24) {
       throw const MoneyFailure(MoneyFailureKind.nudgeTooSoon);
     }
-    final overview = await this.overview(groupId);
+    final overview = await this.overview(scope);
     if ((overview.balanceWith(personId)?.owedToYouCents ?? 0) == 0) {
       throw const MoneyFailure(MoneyFailureKind.nothingToNudge);
     }
     nudged.add(personId);
-    nudgedIn.add(groupId);
+    nudgedIn.add(_asked(scope));
     nudgedAt[personId] = _now().toUtc();
   }
 
   @override
-  Future<PayLinks> payLinks(String personId) async {
+  Future<PayLinks> payLinks(String personId, {String? eventId}) async {
+    if (eventId != null) payLinksOnEvent.add(eventId);
     await _ready();
     return _payLinks[personId] ?? const PayLinks.none();
   }

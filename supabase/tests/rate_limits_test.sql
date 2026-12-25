@@ -50,10 +50,15 @@ reset role;
 select results_eq(
   $$ select key, value from public.app_config
       where key like 'rate\_%' order by key $$,
-  $$ values ('rate_devices_max_count', '10'::jsonb),
+  $$ values ('rate_answers_max_count', '300'::jsonb),
+            ('rate_devices_max_count', '10'::jsonb),
+            ('rate_event_edits_max_count', '30'::jsonb),
             ('rate_events_max_count', '20'::jsonb),
             ('rate_expenses_max_count', '30'::jsonb),
+            ('rate_groups_max_count', '10'::jsonb),
+            ('rate_links_max_count', '20'::jsonb),
             ('rate_messages_max_count', '300'::jsonb),
+            ('rate_reactions_max_count', '300'::jsonb),
             ('rate_reports_max_count', '10'::jsonb),
             ('rate_window_minutes', '60'::jsonb) $$,
   'the limits per person per hour are in app_config'

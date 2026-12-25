@@ -17,6 +17,7 @@ import '../events/event_draft.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import 'close_event_form.dart';
+import 'cost_per_person_sheet.dart';
 import 'discard_sheet.dart';
 import 'event_form.dart';
 import 'event_form_action.dart';
@@ -71,7 +72,14 @@ class EventFormPage extends ConsumerStatefulWidget {
     this.whosItFor,
     this.circleId,
     this.onCircleGone,
+    this.onOneOffSaved,
     this.closeTo = AppRoutes.home,
+    this.day,
+    this.maker,
+    this.banner,
+    this.onCantMake,
+    this.time,
+    this.contentTop = AppSpacing.space3,
   });
 
   final EventFormTarget target;
@@ -114,9 +122,38 @@ class EventFormPage extends ConsumerStatefulWidget {
   /// Create only: the circle picked was gone when it sent.
   final VoidCallback? onCircleGone;
 
+  /// Create only: just a guest list was sent, making the one-off with
+  /// [eventId] and the title given (Sprint 17). Without it, [onSaved].
+  final void Function(String eventId, String title)? onOneOffSaved;
+
   /// Where Cancel goes when the form was opened straight, with nothing
   /// under it.
   final String closeTo;
+
+  /// Create only: the day it opens on, as Make it an event gives the
+  /// headcount's (Chat piece 2). Not counted as a change. Read once.
+  final CalendarDay? day;
+
+  /// Create only: makes the event in place of `create_event`
+  /// (`headcount_to_event`). Read once.
+  final EventMaker? maker;
+
+  /// Create only: over the fields, as V2CreateFromHeadcount's "4 people
+  /// said In" banner.
+  final Widget? banner;
+
+  /// Create only, with [maker]: the event can't be made any more (it is
+  /// already an event, closed, or nobody is In), with why.
+  final ValueChanged<EventsProblem>? onCantMake;
+
+  /// Create only: the time it opens on, as a chat message's Make an event
+  /// gives the one it read (Chat piece 4). Not counted as a change. Read
+  /// once.
+  final ClockTime? time;
+
+  /// Above the fields, under the top bar: `space-2` over a chat message's
+  /// banner, as V2CreateFromChat has it.
+  final double contentTop;
 
   @override
   ConsumerState<EventFormPage> createState() => EventFormPageState();
@@ -152,6 +189,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       from: widget.from,
       copyOf: widget.copyOf,
       circleId: widget.circleId,
+      day: widget.day,
+      time: widget.time,
+      maker: widget.maker,
     );
     _forgetGoneCircle();
   }
@@ -186,6 +226,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     super.dispose();
   }
 
+  /// The name as it was sent, trimmed.
+  String get title => _form.title.text.trim();
+
   /// The form's own toasts, above its button.
   ToastController? get toasts => _toasts;
 
@@ -203,13 +246,17 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       context,
       choices: choices,
       pickedCircleId: _form.circleId,
+      pickedWhoFor: _form.whoFor,
     );
-    if (picked != null && mounted) _form.pickCircle(picked.circleId);
+    if (picked != null && mounted) _form.pickWho(picked);
   }
 
-  /// The main button's label: "Send to" the circle picked; a plain Send
-  /// while the circle's name isn't known yet; else the screen's own.
+  /// The main button's label: "Create and share the link" for just a
+  /// guest list (V2CreateOneOff); "Send to" the circle picked; a plain
+  /// Send while the circle's name isn't known yet; else the screen's own,
+  /// "Send to" the group, for the group plus guests too.
   String _label(AppLocalizations strings) {
+    if (_form.makesOneOff) return strings.eventFormCreateAndShare;
     final circleId = _form.circleId;
     if (circleId == null) return widget.label;
     final circle = widget.whosItFor?.circle(circleId);
@@ -276,6 +323,12 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     );
   }
 
+  /// The Cost per person sheet (money-1).
+  Future<void> _openCost() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await showCostPerPersonSheet(context, _form);
+  }
+
   /// Cancel: closes the form, asking first when that would throw away
   /// something typed or changed. Keep editing leaves it as it was.
   Future<void> cancel() async {
@@ -297,6 +350,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     final outcome = await _form.save();
     if (!mounted) return;
     switch (outcome) {
+      case EventSaved(:final eventId)
+          when _form.makesOneOff && widget.onOneOffSaved != null:
+        widget.onOneOffSaved!(eventId, _form.title.text.trim());
       case EventSaved(:final eventId):
         widget.onSaved(eventId);
       case EventNotSaved(problem: EventsProblem.notFound)
@@ -314,6 +370,14 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
             onRetry: _openWho,
           ),
         );
+      case EventNotSaved(
+            problem: final problem &&
+                (EventsProblem.alreadyAnEvent ||
+                    EventsProblem.headcountClosed ||
+                    EventsProblem.nobodyIn),
+          )
+          when widget.onCantMake != null:
+        widget.onCantMake!(problem);
       case EventNotSaved(problem: EventsProblem.cancelled)
           when widget.onCancelledMeanwhile != null:
         widget.onCancelledMeanwhile!();
@@ -352,6 +416,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       child: PinnedActionBody(
         margin: AppSpacing.space4,
         actionGap: AppSpacing.space3,
+        contentTop: widget.contentTop,
         // Inside the body's toast host, so toasts rise above the button.
         content: ListenableBuilder(
           listenable: _form,
@@ -371,11 +436,15 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               noteFocus: _noteFocus,
               // Do it again's name is filled in: the day is what's left.
               nameKeyboardFirst: _form.isNew && widget.copyOf == null,
+              banner: widget.banner,
               onNameNext: _openDay,
               onOpenDay: _openDay,
               onOpenTime: _openTime,
               onOpenWhere: _openWhere,
               onOpenRepeats: _openRepeats,
+              // Make it an event's server function takes no estimate: the
+              // host adds one on Edit event.
+              onOpenCost: widget.maker == null ? _openCost : null,
               onCancelEvent: widget.onCancelEvent,
               who: switch (widget.whosItFor) {
                 final choices? when _form.isNew && choices.offersChoice =>
@@ -384,6 +453,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
                     builder: (context, _) => WhosItForField(
                       choices: choices,
                       circleId: _form.circleId,
+                      whoFor: _form.whoFor,
                       onTap: _openWho,
                     ),
                   ),

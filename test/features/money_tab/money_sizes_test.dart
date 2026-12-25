@@ -66,7 +66,7 @@ void seedLong(HeldMoney money) {
 /// [finder] can be scrolled into view, inside the screen's sides, and
 /// [target] in it tapped: for a row with long content, whose note and
 /// events end in "…" by design, which `expectReachable` would count as cut
-/// short. A balance row isn't tappable itself; its button is the target.
+/// short. A balance row's button is its own target.
 Future<void> expectShown(
   WidgetTester tester,
   Finder finder, {

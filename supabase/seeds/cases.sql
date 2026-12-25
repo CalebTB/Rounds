@@ -15,6 +15,24 @@
 --           events, RSVPs, costs and a date poll), and is in Work Friends
 --           and Roommates
 --
+-- Guests (Sprint 17): Sam hosts Game night at mine, a one-off with two web
+-- guests (Pat, Kim) and one claimed guest, Jordan.
+--
+-- Birthday plans (bday-1): Priya's birthday is six days off and her plan in
+-- The Usuals is open, three of seven signed (Jordan and Alex not yet); it's
+-- Jordan's birthday today, and his card from The Usuals is waiting. Both
+-- birthdays move to fit the day the seed runs.
+--
+-- Wishlists (bday-2): Priya has five wishes; on her plan in The Usuals Sam
+-- has claimed the Film camera and Marcus the Cookbook. Sam keeps three of
+-- his own.
+--
+-- Gift chip-in (bday-3): Sam is organising a stand mixer for Priya in her
+-- plan, $140 of $220 in from five (Sam, Marcus, Dana, Leo, Nina); Jordan and
+-- Alex haven't chipped in. Sam has pay links (Venmo, Cash App, Zelle), so
+-- Chip in shows them. Its link is Priya's Stand mixer wish's, so that wish
+-- reads "The group's chip-in" on her wishlist (Part C).
+--
 -- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
 -- The Usuals, is in no circle and doesn't see Climbing gym.
@@ -196,11 +214,17 @@ select current_setting(x.setting)::uuid, pg_temp.person(x.host), x.title, x.plac
     ('cases.roommates', 205, 'Move-in pizza',  'Home',          230, time '19:00')
   ) x(setting, host, title, place, days_ago, at);
 
--- Each member who had joined a week before an event answered it.
+-- Each member who had joined a week before an event answered it. The host
+-- was Going from the moment they made it (events_host_going); that reply is
+-- taken back here and given again with the rest, dated like theirs.
+delete from public.rsvps r
+ using public.events e
+ where r.event_id = e.id and r.user_id = e.creator_id and e.starts_at < now();
 insert into public.rsvps (event_id, user_id, response, updated_at)
 select e.id, m.user_id,
-       case abs(hashtext(e.id::text || m.user_id::text)) % 7
-         when 0 then 'no' when 1 then 'maybe' else 'going' end,
+       case when m.user_id = e.creator_id then 'going'
+            else case abs(hashtext(e.id::text || m.user_id::text)) % 7
+                   when 0 then 'no' when 1 then 'maybe' else 'going' end end,
        e.created_at + interval '1 day'
   from public.events e
   join public.memberships m
@@ -300,6 +324,24 @@ begin
     event_starts_at => ((current_date + 9)::timestamp + time '19:00') at time zone 'America/Chicago',
     event_place_name => 'Taylor''s place', event_time_zone => 'America/Chicago', bring_list_on => false);
 
+  -- Guests (Sprint 17): Sam hosts Game night at mine, a one-off in 12 days.
+  -- Two web guests answered from the link (Pat going with one more, Kim
+  -- maybe), and Jordan answered on the web and then claimed the row from
+  -- the app, so it is a one-off in Jordan's selector too.
+  perform pg_temp.act_as(1);
+  perform set_config('cases.game_night', public.create_event(null, 'Game night at mine',
+    event_starts_at => ((current_date + 12)::timestamp + time '19:00') at time zone 'America/Chicago',
+    event_place_name => 'Sam''s place', event_time_zone => 'America/Chicago',
+    bring_list_on => true)::text, true);
+  perform set_config('cases.game_link',
+    public.event_link(current_setting('cases.game_night')::uuid), true);
+  perform public.guest_answer(current_setting('cases.game_link'), null, 'Pat', 'going', 1, '127.0.0.1');
+  perform public.guest_answer(current_setting('cases.game_link'), null, 'Kim', 'maybe', 0, '127.0.0.1');
+  perform pg_temp.act_as(2);
+  perform public.claim_guest(current_setting('cases.game_link'),
+    public.guest_answer(current_setting('cases.game_link'), null, 'Jordan', 'going', 0,
+                        '127.0.0.1') ->> 'token');
+
   -- Morgan's invite: the live code of The Usuals, which Morgan hasn't used.
   perform pg_temp.act_as(1);
   perform set_config('cases.morgan_code',
@@ -307,6 +349,120 @@ begin
 end $$;
 
 do $$ begin perform set_config('request.jwt.claims', '', true); end $$;
+
+-- Birthday plans (bday-1), in Central time, written straight to the tables
+-- as history is. Priya's birthday is moved to six days from the day the
+-- seed runs, so her plan in The Usuals is open: Sam, Marcus and Dana have
+-- signed; Jordan, Alex, Leo and Nina haven't. Jordan's is moved to today:
+-- his card from The Usuals went out at midnight with four notes, and he
+-- hasn't opened it. pg_cron's queue_birthday_plans then writes the day's
+-- pushes and the crew chat's birthday line from 9 AM.
+do $$
+declare
+  usuals constant uuid := current_setting('cases.usuals')::uuid;
+  zone constant text := 'America/Chicago';
+  today constant date := (now() at time zone 'America/Chicago')::date;
+  priya_day constant date := today + 6;
+  priya_plan uuid;
+  jordan_plan uuid;
+begin
+  update public.profiles
+     set birth_month = extract(month from priya_day), birth_day = extract(day from priya_day)
+   where id = pg_temp.person(201);
+  update public.profiles
+     set birth_month = extract(month from today), birth_day = extract(day from today)
+   where id = pg_temp.person(2);
+
+  insert into public.birthday_plans
+    (group_id, person_id, birthday, time_zone, opens_at, sends_at, closes_at, created_at)
+  values (usuals, pg_temp.person(201), priya_day, zone,
+          (priya_day - 14)::timestamp at time zone zone,
+          priya_day::timestamp at time zone zone,
+          (priya_day + 7)::timestamp at time zone zone,
+          (priya_day - 14)::timestamp at time zone zone)
+  returning id into priya_plan;
+  insert into public.birthday_card_notes (plan_id, user_id, body, created_at, updated_at)
+  select priya_plan, pg_temp.person(x.n), x.body, x.at, x.at
+    from (values (1,   'Another lap around the sun! Dinner’s on me.', now() - interval '6 days'),
+                 (202, 'To the best trivia partner.',                 now() - interval '4 days'),
+                 (203, 'Have the best day, P.',                       now() - interval '1 day'))
+         as x(n, body, at);
+
+  insert into public.birthday_plans
+    (group_id, person_id, birthday, time_zone, opens_at, sends_at, closes_at, sent_at,
+     group_name, created_at)
+  values (usuals, pg_temp.person(2), today, zone,
+          (today - 14)::timestamp at time zone zone,
+          today::timestamp at time zone zone,
+          (today + 7)::timestamp at time zone zone,
+          today::timestamp at time zone zone,
+          'The Usuals',
+          (today - 14)::timestamp at time zone zone)
+  returning id into jordan_plan;
+  insert into public.birthday_card_notes (plan_id, user_id, body, created_at, updated_at)
+  select jordan_plan, pg_temp.person(x.n), x.body, x.at, x.at
+    from (values (1,   'Happy birthday, J! Cake’s on us.', now() - interval '12 days'),
+                 (3,   'HBD! See you Saturday.',           now() - interval '9 days'),
+                 (201, 'So glad you’re in this crew.',     now() - interval '5 days'),
+                 (202, 'Next round’s on me.',              now() - interval '2 days'))
+         as x(n, body, at);
+end $$;
+
+-- Wishlists (bday-2), written straight to the tables: the server puts each
+-- at the end of its owner's list. Priya's five, two claimed on her plan in
+-- The Usuals (Sam the Film camera, Marcus the Cookbook), and Sam's three.
+do $$
+declare
+  priya_plan constant uuid := (select p.id from public.birthday_plans p
+                                where p.person_id = pg_temp.person(201));
+begin
+  insert into public.wishlist_items (user_id, name, url)
+  select pg_temp.person(x.n), x.name, x.url
+    from (values (1, 201, 'Stand mixer', 'https://example.com/stand-mixer'),
+                 (2, 201, 'Trail shoes', 'https://example.com/trail-shoes'),
+                 (3, 201, 'Cookbook',    'https://example.com/cookbook'),
+                 (4, 201, 'Film camera', 'https://example.com/film-camera'),
+                 (5, 201, 'Plant pot',   'https://example.com/plant-pot'),
+                 (6, 1,   'Wool socks',  'https://example.com/wool-socks'),
+                 (7, 1,   'Card game',   'https://example.com/card-game'),
+                 (8, 1,   'Grill set',   'https://example.com/grill-set'))
+         as x(ord, n, name, url)
+   order by x.ord;
+  insert into public.wishlist_claims (plan_id, item_id, user_id)
+  select priya_plan, i.id, pg_temp.person(x.n)
+    from (values ('Film camera', 1), ('Cookbook', 202)) as x(name, n)
+    join public.wishlist_items i
+      on i.user_id = pg_temp.person(201) and i.name = x.name;
+end $$;
+
+-- Gift chip-in (bday-3), written straight to the tables: Sam organises a
+-- stand mixer in Priya's plan, $220, with five in for $140, first marked
+-- over the past week. Sam's pay links are set so Chip in has them.
+do $$
+declare
+  chip uuid;
+begin
+  update public.profiles
+     set venmo = 'sam-rounds', cashapp = 'samrounds', zelle = 'sam@example.com'
+   where id = pg_temp.person(1);
+
+  insert into public.birthday_chip_ins (plan_id, organiser_id, gift, link, target_cents, created_at, updated_at)
+  select p.id, pg_temp.person(1), 'Stand mixer', 'https://example.com/stand-mixer', 22000,
+         now() - interval '7 days', now() - interval '7 days'
+    from public.birthday_plans p
+   where p.person_id = pg_temp.person(201)
+     and p.group_id = current_setting('cases.usuals')::uuid
+  returning id into chip;
+
+  insert into public.birthday_chip_in_shares (chip_in_id, user_id, amount_cents, paid_at, updated_at)
+  select chip, pg_temp.person(x.n), x.cents, x.at, x.at
+    from (values (1,   4000, now() - interval '7 days'),
+                 (202, 3000, now() - interval '5 days'),
+                 (203, 3000, now() - interval '3 days'),
+                 (204, 2000, now() - interval '2 days'),
+                 (205, 2000, now() - interval '1 day'))
+         as x(n, cents, at);
+end $$;
 
 -- No pushes for seeded rows, and none for nights long past.
 delete from public.notifications n

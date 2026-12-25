@@ -6,7 +6,6 @@ import '../../../core/config/limits_providers.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../crew/crew_providers.dart';
 import '../../event/event_tab.dart';
 import '../../events/events_providers.dart';
 import '../data/bring_failure.dart';
@@ -16,6 +15,8 @@ import '../widgets/bring_faces.dart';
 import 'bring_actions.dart';
 import 'bring_page.dart';
 import 'bring_skeleton.dart';
+import '../../one_offs/event_crew.dart';
+import '../../../core/setup/setup_gate.dart';
 
 /// An event's bring list, pushed inside the tab its event page is in,
 /// keeping the tab bar; back names the event (MvpBring). What it shows is
@@ -25,12 +26,19 @@ import 'bring_skeleton.dart';
 /// one, or one still running after 10 seconds, the error state with Try
 /// again (`LoadView`). A list switched off, or for an event that was
 /// cancelled or isn't there, says so and offers the way back instead.
+///
+/// Opened over its event's chat from a grey line, its back names the chat
+/// (`EventTab.overEventChat`) and [openedFor] glows once (Motion 52).
+///
 /// Pull down to read it again: what shows stays while it does, and when
 /// that fails a toast says so.
 class BringScreen extends ConsumerWidget {
-  const BringScreen({super.key, required this.eventId});
+  const BringScreen({super.key, required this.eventId, this.openedFor});
 
   final String eventId;
+
+  /// The id of the thing a grey line opened the list for.
+  final String? openedFor;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,8 +46,15 @@ class BringScreen extends ConsumerWidget {
     final tab = EventTab.of(context);
     final list = ref.watch(shownBringListProvider(eventId));
     final title = ref.watch(eventDetailProvider(eventId)).value?.event.title;
+    final backTitle = tab.isOverEventChat
+        ? tab.title(strings)
+        : title ?? tab.title(strings);
     final groupId = list.value?.groupId;
-    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    final oneOffId = ref.watch(currentOneOffIdProvider);
+    final crewOf = list.value == null
+        ? null
+        : eventCrewOf(eventId: eventId, groupId: groupId, oneOffId: oneOffId);
+    final crew = crewOf == null ? null : ref.watch(crewOf);
     final limits = ref.watch(bringLimitsProvider).value;
 
     final listFailed = list.hasError && !list.hasValue;
@@ -48,7 +63,7 @@ class BringScreen extends ConsumerWidget {
 
     return AppScreen(
       topBar: AppTopBar.pushed(
-        parentTitle: title ?? tab.title(strings),
+        parentTitle: backTitle,
         onBack: () => _back(context, tab),
       ),
       body: LoadView(
@@ -67,6 +82,7 @@ class BringScreen extends ConsumerWidget {
           actions: BringActions.of(context, eventId),
           labelMaxLength: limits?.labelMaxLength,
           maxPerEvent: limits?.maxPerEvent,
+          openedFor: openedFor,
         ),
         loading: (context) => const BringSkeleton(),
         failure: (context, {required onRetry, required retrying}) {
@@ -82,9 +98,7 @@ class BringScreen extends ConsumerWidget {
                 : ErrorState.wayBack(
                     title: gone.title,
                     message: gone.message,
-                    backLabel: strings.eventNotFoundBack(
-                      title ?? tab.title(strings),
-                    ),
+                    backLabel: strings.eventNotFoundBack(backTitle),
                     onBack: () => _back(context, tab),
                   ),
           );
@@ -92,8 +106,13 @@ class BringScreen extends ConsumerWidget {
         // Whatever isn't here yet: what failed, or what ran too long.
         onRetry: () {
           if (!list.hasValue) ref.invalidate(bringListProvider(eventId));
-          if (groupId != null && !(crew?.hasValue ?? false)) {
-            ref.invalidate(crewGroupProvider(groupId));
+          if (crewOf != null && !(crew?.hasValue ?? false)) {
+            retryEventCrew(
+              ref,
+              eventId: eventId,
+              groupId: groupId,
+              oneOffId: oneOffId,
+            );
           }
         },
       ),
@@ -125,14 +144,16 @@ class BringScreen extends ConsumerWidget {
     };
   }
 
-  /// Back to the event page under this one, or to it when nothing is
-  /// under it.
+  /// Back to the event page or the chat under this one, or to it when
+  /// nothing is under it.
   void _back(BuildContext context, EventTab tab) {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
       navigator.pop();
     } else {
-      context.go(AppRoutes.eventOn(tab.root, eventId));
+      context.go(
+        tab.isOverEventChat ? tab.root : AppRoutes.eventOn(tab.root, eventId),
+      );
     }
   }
 }

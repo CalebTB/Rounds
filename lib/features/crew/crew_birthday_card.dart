@@ -4,6 +4,7 @@ import '../../core/clock/calendar_day.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../birthday/birthday_models.dart';
 import 'crew_birthday_ground.dart';
 import 'next_birthday.dart';
 
@@ -17,9 +18,16 @@ import 'next_birthday.dart';
 /// `sunny-ink`; the others sit on `surface` with the `outline` edge, the
 /// date in `text-muted` (`CrewBirthdayGround`). Never the year.
 ///
-/// With [onOpen] the tile opens the member's profile; your own tile has
-/// none. A screen reader hears the tile as one line: "Priya's birthday,
-/// Dec 15, in 19 days".
+/// With [onOpen] the tile opens the member's profile, or their birthday
+/// plan; your own tile has none. A screen reader hears the tile as one
+/// line: "Priya's birthday, Dec 15, in 19 days".
+///
+/// With an open birthday [plan] (V2BdayCrew, bday-1), the gift mark
+/// follows the date in its colour, `crewGiftMark` points, and until you
+/// have signed the last line reads "Sign the card" in `label` and
+/// `coral-ink`; once you have, the countdown again (Decided 8). The screen
+/// reader hears "… Birthday plan open. You haven't signed the card."
+/// Your own tile never has one.
 class CrewBirthdayCard extends StatelessWidget {
   const CrewBirthdayCard({
     super.key,
@@ -28,6 +36,7 @@ class CrewBirthdayCard extends StatelessWidget {
     required this.isYou,
     required this.soonest,
     this.onOpen,
+    this.plan,
   });
 
   final UpcomingBirthday birthday;
@@ -42,6 +51,9 @@ class CrewBirthdayCard extends StatelessWidget {
   final bool soonest;
   final VoidCallback? onOpen;
 
+  /// Their open birthday plan, or null.
+  final BirthdayPlan? plan;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -51,9 +63,17 @@ class CrewBirthdayCard extends StatelessWidget {
     final name = isYou ? strings.crewYou : member.firstName;
     final countdown = strings.birthdayCountdown(next.daysAway);
     final date = next.day.toDateTime();
-    final label = isYou
+    final plan = this.plan;
+    final toSign = plan != null && !plan.youSigned;
+    final tileLabel = isYou
         ? strings.crewBirthdayYoursLabel(date, countdown)
         : strings.crewBirthdayCountdownLabel(name, date, countdown);
+    final label = plan == null
+        ? tileLabel
+        : toSign
+        ? strings.birthdayCrewPlanUnsignedLabel(tileLabel)
+        : strings.birthdayCrewPlanLabel(tileLabel);
+    final dateInk = soonest ? c.sunnyInk : c.textMuted;
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -64,11 +84,24 @@ class CrewBirthdayCard extends StatelessWidget {
             spacing: AppSpacing.space1,
             children: [
               Expanded(
-                child: OneLineText(
-                  strings.crewBirthdayDate(date),
-                  style: AppTextStyles.captionStrong.copyWith(
-                    color: soonest ? c.sunnyInk : c.textMuted,
-                  ),
+                child: Row(
+                  spacing: AppSpacing.space1,
+                  children: [
+                    Flexible(
+                      child: OneLineText(
+                        strings.crewBirthdayDate(date),
+                        style: AppTextStyles.captionStrong.copyWith(
+                          color: dateInk,
+                        ),
+                      ),
+                    ),
+                    if (plan != null)
+                      AppIcon(
+                        AppIcons.gift,
+                        size: BirthdayPlanAmounts.crewGiftMark,
+                        color: dateInk,
+                      ),
+                  ],
                 ),
               ),
               AppAvatar(
@@ -95,10 +128,16 @@ class CrewBirthdayCard extends StatelessWidget {
                 style: AppTextStyles.footnote,
               ),
             ),
-            Text(
-              countdown,
-              style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-            ),
+            if (toSign)
+              Text(
+                strings.birthdaySignCard,
+                style: AppTextStyles.label.copyWith(color: c.coralInk),
+              )
+            else
+              Text(
+                countdown,
+                style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+              ),
           ],
         ),
       ],

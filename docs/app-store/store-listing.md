@@ -40,6 +40,29 @@ The app's own name stays `AppConfig.appName` ("Rounds"). The store name can be l
 
 The description says plainly that anyone can start a group. App Review can push back on apps that look built for one closed group, which Guideline 3.2 sends to private distribution. The terms page's first line used to read that way, and now says "an app for friend groups" and that anyone can start a group (Sprint 15).
 
+### For 1.6.0
+
+Drafted at 1.6.0's release prep (Dec 23), for Caleb to change before pasting. The other fields stay as they are.
+
+Promotional text (170):
+
+> Plans for your friend group in one place: events and RSVPs, a crew chat, secret birthday cards, a bring list, Secret Santa, and who owes whom.
+
+Keywords (100):
+
+> friends,group,plans,rsvp,events,birthday,card,wishlist,split,costs,secret santa,potluck,chat,poll
+
+Description, the list only (the lines around it stay):
+
+> • Make an event, or let everyone vote on a day first. See who's going, who's a maybe and who can't make it.
+> • Chat with your whole crew, or inside each event. React, reply, mention a friend, and turn a message into a plan.
+> • Never miss a birthday. Everyone else signs a secret card, looks at the wishlist or chips in on a gift, and the card opens on the day.
+> • Plan a one-off with people outside your group. Share one link, and they can answer without the app.
+> • Keep a bring list, so you end up with one cake, not three.
+> • Run Secret Santa. Rounds draws the names, and nobody sees anyone else's match.
+> • Split costs. Rounds keeps track of who owes whom, and you pay each other back in Venmo, Cash App, Zelle or cash.
+> • Subscribe to your plans from your phone's calendar.
+
 ## Screenshots
 
 - **iPhone, 6.9 inch display (1320 × 2868 or 1290 × 2796).** Required. Smaller iPhone sizes are scaled from these.

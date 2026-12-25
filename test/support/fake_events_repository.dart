@@ -111,8 +111,15 @@ class FakeEventsRepository implements EventsRepository {
   final eventsAsked = <String>[];
   final created =
       <
-        ({String groupId, EventDraft draft, String eventId, String? zoneName})
+        ({String? groupId, EventDraft draft, String eventId, String? zoneName})
       >[];
+
+  /// Whether each create in [created] took guests (Sprint 17), in order.
+  final createdGuestsOn = <bool>[];
+
+  /// The claimed guests on each one-off, by event id: they reach it as its
+  /// host does (Sprint 17).
+  final oneOffGuests = <String, Set<String>>{};
 
   /// The circle each create in [created] was for, in the same order.
   final createdCircleIds = <String?>[];
@@ -136,7 +143,7 @@ class FakeEventsRepository implements EventsRepository {
   /// the next `event-<n>`. Returns its id.
   String addEvent({
     String? id,
-    required String groupId,
+    required String? groupId,
     required String creatorId,
     required String title,
     required EventStart start,
@@ -151,6 +158,8 @@ class FakeEventsRepository implements EventsRepository {
     String? timeZone,
     PhoneTimeZone? dayZone,
     String? circleId,
+    bool guestsOn = false,
+    int? costPerHeadCents,
   }) {
     id ??= 'event-${++_made}';
     final madeIn = dayZone ?? zone;
@@ -174,6 +183,8 @@ class FakeEventsRepository implements EventsRepository {
         timeZone: timeZone,
         status: cancelled ? EventStatus.cancelled : EventStatus.scheduled,
         cancelledAt: cancelled ? clock.now().toUtc() : null,
+        guestsOn: guestsOn || groupId == null,
+        costPerHeadCents: costPerHeadCents,
       ),
     );
     return id;
@@ -433,6 +444,7 @@ class FakeEventsRepository implements EventsRepository {
       bringListOn: was.bringListOn,
       createdAt: was.createdAt,
       timeZone: was.timeZone,
+      costPerHeadCents: was.costPerHeadCents,
     );
     final can = stored.votes[optionId] ?? const {};
     for (final person in {
@@ -440,7 +452,7 @@ class FakeEventsRepository implements EventsRepository {
       for (final vote in can.entries)
         if (vote.value) vote.key,
     }) {
-      if (isMember(person, was.groupId)) {
+      if (reaches(person, was)) {
         putAnswer(eventId, person, RsvpResponse.going);
       }
     }
@@ -459,6 +471,10 @@ class FakeEventsRepository implements EventsRepository {
 
   /// The event with [id] as stored now, whoever asks, or null.
   Event? eventWith(String id) => _events[id]?.event;
+
+  /// The event with [id] with its answers and poll as stored now, whoever
+  /// asks, or null, without counting as a read (Chat piece 5's card fake).
+  EventDetail? detailOf(String id) => _events[id]?.detail;
 
   /// Every answer to the event with [id] as stored now, in the order they
   /// were last given.
@@ -527,14 +543,16 @@ class FakeEventsRepository implements EventsRepository {
 
   @override
   Future<String> create(
-    String groupId,
+    String? groupId,
     EventDraft draft, {
     required PhoneTimeZone zone,
     String? zoneName,
     required String eventId,
     String? circleId,
+    bool guestsOn = false,
   }) async {
     createdCircleIds.add(circleId);
+    createdGuestsOn.add(guestsOn);
     created.add((
       groupId: groupId,
       draft: draft,
@@ -545,7 +563,7 @@ class FakeEventsRepository implements EventsRepository {
     final failure = createFailure ?? createFailureFor?.call(eventId);
     if (failure != null) throw failure;
     final me = _me();
-    if (!isMember(me, groupId)) {
+    if (groupId != null && !isMember(me, groupId)) {
       throw const EventsFailure(EventsProblem.notAMember);
     }
     // The same id again, the caller's event in that group: that event,
@@ -557,7 +575,7 @@ class FakeEventsRepository implements EventsRepository {
       throw const EventsFailure(EventsProblem.idTaken);
     }
     _check(draft);
-    return addEvent(
+    final id = addEvent(
       id: eventId,
       groupId: groupId,
       creatorId: me,
@@ -572,7 +590,13 @@ class FakeEventsRepository implements EventsRepository {
       timeZone: zoneName ?? 'UTC',
       dayZone: zone,
       circleId: circleId,
+      guestsOn: guestsOn,
+      costPerHeadCents: draft.costPerHeadCents,
     );
+    // The host is Going on the event they make, as the server's
+    // events_host_going trigger sets it.
+    putAnswer(id, me, RsvpResponse.going);
+    return id;
   }
 
   @override
@@ -614,6 +638,8 @@ class FakeEventsRepository implements EventsRepository {
       repeat: draft.repeat,
       timeZone: zoneName ?? was.timeZone,
       seriesId: was.seriesId,
+      guestsOn: was.guestsOn,
+      costPerHeadCents: draft.costPerHeadCents,
     );
   }
 
@@ -652,6 +678,7 @@ class FakeEventsRepository implements EventsRepository {
       seriesId: was.seriesId,
       status: EventStatus.cancelled,
       cancelledAt: clock.now().toUtc(),
+      costPerHeadCents: was.costPerHeadCents,
     );
   }
 
@@ -688,10 +715,19 @@ class FakeEventsRepository implements EventsRepository {
   /// can't see it at all.
   _FakeEvent _visible(String eventId, String me) {
     final stored = _events[eventId];
-    if (stored == null || !isMember(me, stored.event.groupId)) {
+    if (stored == null || !reaches(me, stored.event)) {
       throw const EventsFailure(EventsProblem.notFound);
     }
     return stored;
+  }
+
+  /// Whether [person] reaches [event]: a member of its group, or, for a
+  /// one-off, its host or a claimed guest on it (Sprint 17).
+  bool reaches(String person, Event event) {
+    final groupId = event.groupId;
+    if (groupId != null) return isMember(person, groupId);
+    return event.creatorId == person ||
+        (oneOffGuests[event.id]?.contains(person) ?? false);
   }
 
   /// The server's checks on what is saved (23514).

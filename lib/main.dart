@@ -17,6 +17,7 @@ import 'core/launch/package_info_installed_version.dart';
 import 'core/launch/version_providers.dart';
 import 'core/launch/prefs_launch_seen_store.dart';
 import 'core/links/app_links_incoming_links.dart';
+import 'core/links/event_links.dart';
 import 'core/links/link_providers.dart';
 import 'core/pushes/firebase_push_messages.dart';
 import 'core/pushes/push_messages.dart';
@@ -30,8 +31,16 @@ import 'features/home/saved/shared_preferences_saved_plans_store.dart';
 import 'features/home/saved/saved_plans_providers.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
+import 'features/one_offs/claim/pending_guest_claim.dart';
+import 'features/one_offs/claim/prefs_pending_guest_claim_store.dart';
+import 'features/whats_new/release_cards.dart';
+import 'features/whats_new/seen/prefs_whats_new_seen_store.dart';
+import 'features/whats_new/seen/whats_new_seen.dart';
+import 'features/whats_new/whats_new_providers.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
 import 'features/invite/seen_invite.dart';
+import 'features/tour/memory/prefs_tour_memory.dart';
+import 'features/tour/tour_providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,9 +59,19 @@ Future<void> main() async {
   );
   final pushes = await _startPushes();
   final pendingInvite = await _pendingInvite();
+  final pendingGuestClaim = await _pendingGuestClaim();
   final seenInvite = await _seenInvite();
   // Motion 1 plays on the first open only: read before the first frame.
   final firstOpen = await const PrefsLaunchSeenStore().takeFirstOpen();
+  // What's new (whats-new-1): the last release shown and the version on
+  // the phone, read before the first frame; a new install remembers its
+  // own version at once.
+  final whatsNew = await readWhatsNewAtStart(
+    firstOpen: firstOpen,
+    installed: const PackageInfoInstalledVersion(),
+    store: const PrefsWhatsNewSeenStore(),
+    cardsVersion: currentRelease()?.version,
+  );
   // Settings' Appearance choice: read before the first frame, so the app
   // opens in it.
   final themeChoice = await const PrefsThemeChoiceStore().read();
@@ -71,8 +90,16 @@ Future<void> main() async {
         if (pushes != null) pushMessagesProvider.overrideWithValue(pushes),
         incomingLinksProvider.overrideWithValue(AppLinksIncomingLinks()),
         pendingInviteAtStartProvider.overrideWithValue(pendingInvite),
+        pendingGuestClaimAtStartProvider.overrideWithValue(pendingGuestClaim),
         seenInviteAtStartProvider.overrideWithValue(seenInvite),
         firstOpenProvider.overrideWithValue(firstOpen),
+        // What's new shows once Home has arrived, when due.
+        whatsNewOnProvider.overrideWithValue(true),
+        whatsNewSeenProvider.overrideWithValue(whatsNew),
+        // The tour's offer shows once Home has arrived, when owed; where
+        // it stands for each person lives in the phone's preferences.
+        tourOfferOnProvider.overrideWithValue(true),
+        tourMemoryProvider.overrideWithValue(const PrefsTourMemory()),
         // A real start plays Motion 25 when someone is signed in.
         startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),
@@ -134,6 +161,18 @@ Future<String?> _pendingInvite() async {
     return await const PrefsPendingInviteStore().read();
   } catch (error) {
     debugPrint('No pending invite: it could not be read ($error).');
+    return null;
+  }
+}
+
+/// The guest link someone opened before the app last closed and hasn't
+/// claimed yet, if any (Sprint 17), read before the first frame as the
+/// pending invite is. Null when the phone can't say.
+Future<EventLinkTap?> _pendingGuestClaim() async {
+  try {
+    return await const PrefsPendingGuestClaimStore().read();
+  } catch (error) {
+    debugPrint('No pending guest claim: it could not be read ($error).');
     return null;
   }
 }

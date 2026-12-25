@@ -42,3 +42,15 @@ Future<void> _loadRobotoAs(String family) async {
   }
   await loader.load();
 }
+
+/// Loads the app's own display font, Bricolage Grotesque, from the font
+/// file the app bundles (`design/system/fonts/`): the wordmark and the
+/// birthday greeting are drawn in it. Tests don't load the app's fonts by
+/// themselves, so without this those words are drawn in squares.
+Future<void> loadDisplayFont() async {
+  final file = File('design/system/fonts/BricolageGrotesque-Variable.ttf');
+  if (!file.existsSync()) fail('The display font is missing at ${file.path}.');
+  final loader = FontLoader('Bricolage Grotesque')
+    ..addFont(Future.value(ByteData.view(file.readAsBytesSync().buffer)));
+  await loader.load();
+}

@@ -10,6 +10,15 @@ abstract final class ToastTiming {
   static const int actionSeconds = 5;
 }
 
+/// How long after Home's content first shows, on the first Home after a
+/// first group, the tour's offer rises (tour-1, Motion 47), while "You're
+/// in" is still up; the toast slides away under the offer's blur. Caleb,
+/// Dec 18, 2026, after trying it on the simulator: 1.5 seconds after Home
+/// shows, rather than once the whole toast and a beat had gone.
+abstract final class TourOfferTiming {
+  static const Duration afterHomeShows = Duration(milliseconds: 1500);
+}
+
 /// How long a screen waits before it shows that it is loading (Loading
 /// README, "Under 300ms, show nothing. A flash of loader is worse than a
 /// short wait.").
@@ -59,6 +68,18 @@ abstract final class SignInTiming {
   static const Duration countdownTick = Duration(seconds: 1);
 }
 
+/// How long a sign-in waits for its CAPTCHA token, and how many challenges
+/// it may open for one (Android fix, Dec 16, 2026). Turnstile's invisible
+/// check usually answers in 3 to 5 seconds, but on a slow Android phone it
+/// took 18 to 19 seconds, past the 10 a load gets, and once in a while
+/// Cloudflare fails a first challenge outright (600010). Either way the
+/// sign-in went without a token and Auth refused it. The wait covers every
+/// try together.
+abstract final class CaptchaTiming {
+  static const Duration giveUpAfter = Duration(seconds: 30);
+  static const int tries = 2;
+}
+
 /// How long the in-app push banner stays before it lifts away (Motion 9,
 /// "Banner drops in, leaves at 3 s"), counted from when it starts to drop
 /// in, and paused while touched, as a toast's is.
@@ -86,4 +107,19 @@ abstract final class NudgeTiming {
 /// while the screen refreshes, then leaves").
 abstract final class OfflineBannerTiming {
   static const Duration backOnlineFor = Duration(seconds: 2);
+}
+
+/// When the phone tries again to write the grey line for a thing just made
+/// from a chat message, after the server couldn't be reached (Chat piece
+/// 4, Decided: "the phone retries it"). About 8 minutes in all, inside the
+/// 10 minutes `mark_made_from_message` allows after the thing was made.
+abstract final class MadeLineTiming {
+  static const List<Duration> retryAfter = [
+    Duration(seconds: 3),
+    Duration(seconds: 10),
+    Duration(seconds: 30),
+    Duration(minutes: 1),
+    Duration(minutes: 2),
+    Duration(minutes: 4),
+  ];
 }

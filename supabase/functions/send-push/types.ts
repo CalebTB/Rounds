@@ -20,6 +20,11 @@ export type Device = {
   user_id: string;
   platform: string;
   time_zone: string;
+  /**
+   * The app's version, major.minor.patch (chat-2); null or missing for a
+   * build before 1.6.0, which doesn't send it.
+   */
+  app_version?: string | null;
 };
 
 /** The switches of public.notification_prefs that gate a push. */
@@ -44,7 +49,13 @@ export type PushMessage = {
    * The push data's keys, the same as the app's PushTarget reads: a new
    * cost adds its expense_id, a balance nudge who nudged (actor_id), so a
    * tap opens the cost, or Settle up with them (Sprint 10). Every row's
-   * group_id, so the tap opens that group (Sprint 16).
+   * group_id, so the tap opens that group (Sprint 16). A reaction's or a
+   * mention's message_id, so the tap opens at that message (chat-1). A crew
+   * chat's push (crew_message, and a reaction or mention with no event_id)
+   * carries group_id and no event_id: the tap opens that group's crew chat
+   * (chat-2). A birthday plan's push (bday-1) carries its plan_id and
+   * group_id, and no event_id: the tap opens the plan, or for the card
+   * Home with the envelope up.
    */
   data: {
     kind: string;
@@ -53,5 +64,7 @@ export type PushMessage = {
     expense_id?: string;
     actor_id?: string;
     group_id?: string;
+    message_id?: string;
+    plan_id?: string;
   };
 };

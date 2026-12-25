@@ -5,22 +5,16 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
-import '../../core/auth/auth_providers.dart';
-import '../../core/config/app_config.dart';
-import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
-import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
-import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../crew/crew_providers.dart';
 import '../groups/selector/group_selector.dart';
-import '../money/money_providers.dart';
+import '../money/money_scope.dart';
 import 'live_money_overview.dart';
 import 'money_skeleton.dart';
-import 'money_view.dart';
+import 'money_body.dart';
 
 /// The Money tab (MvpMoney, MvpMoneyEmpty, MvpMoneySquare): "Money" pinned
 /// in the top bar with the "+" that opens Add expense and your avatar,
@@ -37,7 +31,7 @@ import 'money_view.dart';
 /// payment shows without a pull down. Offline, Pay and Nudge are off.
 ///
 /// Faces take their colours from the group (`crewGroupProvider`), so the
-/// tab waits for both reads before it shows.
+/// tab waits for both reads before it shows (`MoneyBody`).
 class MoneyScreen extends ConsumerWidget {
   const MoneyScreen({super.key});
 
@@ -63,98 +57,13 @@ class MoneyScreen extends ConsumerWidget {
           ? const MoneySkeleton()
           : WhileShown(
               listen: liveMoneyOverviewProvider,
-              child: _MoneyBody(
+              child: MoneyBody(
                 key: ValueKey(groupId),
-                groupId: groupId,
+                scope: MoneyScope.group(groupId),
+                tabRoot: AppRoutes.money,
                 onAddExpense: addExpense,
               ),
             ),
-    );
-  }
-}
-
-class _MoneyBody extends ConsumerWidget {
-  const _MoneyBody({
-    super.key,
-    required this.groupId,
-    required this.onAddExpense,
-  });
-
-  final String groupId;
-  final VoidCallback onAddExpense;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final strings = AppLocalizations.of(context);
-    final overview = ref.watch(moneyOverviewProvider);
-    final crew = ref.watch(crewGroupProvider(groupId));
-    final me = ref.watch(currentPersonProvider)?.id;
-    final online = ref.watch(isOnlineProvider).value ?? true;
-    final scroll = ref.watch(tabScrollProvider(AppRoutes.money));
-    final overviewFailed = overview.hasError && !overview.hasValue;
-    final crewFailed = crew.hasError && !crew.hasValue;
-    final failed = overviewFailed || crewFailed;
-    final fade = ReduceMotion.plan(
-      context,
-      duration: AppDurations.durationFast,
-      curve: AppEasing.easeSettle,
-    );
-    return LoadView(
-      hasContent: overview.hasValue && crew.hasValue && me != null,
-      failed: failed,
-      // Once something failed, only its own retry counts as working.
-      working: failed
-          ? (overviewFailed && overview.isLoading) ||
-                (crewFailed && crew.isLoading)
-          : overview.isLoading || crew.isLoading,
-      onRefresh: () => Future.wait([
-        ref.refresh(moneyOverviewProvider.future),
-        ref.refresh(crewGroupProvider(groupId).future),
-      ]),
-      content: (context) {
-        final shown = overview.requireValue;
-        return KeptSwitcher(
-          duration: fade.duration,
-          switchInCurve: fade.curve,
-          switchOutCurve: fade.curve,
-          layoutBuilder: (current, previous) =>
-              Stack(fit: StackFit.expand, children: [...previous, ?current]),
-          child: shown.noCosts
-              ? AppCenteredBody(
-                  key: const ValueKey(#noCosts),
-                  child: EmptyState(
-                    title: strings.moneyTabEmptyTitle,
-                    message: strings.moneyTabEmptyMessage(AppConfig.appName),
-                    actionLabel: strings.moneyTabEmptyAction,
-                    actionIcon: AppIcons.plus,
-                    onAction: onAddExpense,
-                  ),
-                )
-              : MoneyView(
-                  key: const ValueKey(#costs),
-                  overview: shown,
-                  crew: crew.requireValue,
-                  me: me!,
-                  online: online,
-                  controller: scroll,
-                ),
-        );
-      },
-      loading: (context) => const MoneySkeleton(),
-      failure: (context, {required onRetry, required retrying}) =>
-          AppCenteredBody(
-            child: ErrorState(
-              title: strings.moneyTabLoadFailedTitle,
-              message: strings.moneyTabLoadFailedMessage,
-              retrying: retrying,
-              onRetry: onRetry,
-            ),
-          ),
-      // Whatever isn't here yet: what failed, or what ran too long.
-      onRetry: () {
-        if (!overview.hasValue) ref.invalidate(moneyOverviewProvider);
-        if (!crew.hasValue) ref.invalidate(crewGroupProvider(groupId));
-      },
     );
   }
 }

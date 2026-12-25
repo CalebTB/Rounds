@@ -15,5 +15,8 @@ String pollSendProblemWords(AppLocalizations strings, EventsProblem problem) =>
       EventsProblem.alreadyDrawn ||
       EventsProblem.polling ||
       EventsProblem.pollClosed ||
+      EventsProblem.alreadyAnEvent ||
+      EventsProblem.headcountClosed ||
+      EventsProblem.nobodyIn ||
       EventsProblem.unreachable => strings.pollFormSendFailed,
     };

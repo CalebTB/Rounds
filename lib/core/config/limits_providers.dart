@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../state/no_retry.dart';
 import 'bring_limits.dart';
+import 'chat_poll_limits.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'money_limits.dart';
@@ -31,7 +32,8 @@ final eventLimitsProvider = FutureProvider<EventLimits>(
 );
 
 /// Secret Santa's limits, for its screen, read once: the fewest people a
-/// draw takes, the largest gift limit and the wish list's. While they load,
+/// draw takes, the largest gift limit and the wish list's, which birthday
+/// wishlists and a chip-in's gift link share. While they load,
 /// or if they couldn't be read, a field has no maximum and the server
 /// still has the last word.
 final santaLimitsProvider = FutureProvider<SantaLimits>(
@@ -44,6 +46,15 @@ final santaLimitsProvider = FutureProvider<SantaLimits>(
 /// them; the server still has the last word.
 final pollLimitsProvider = FutureProvider<PollLimits>(
   (ref) => ref.watch(limitsRepositoryProvider).pollLimits(),
+  retry: noAutomaticRetry,
+);
+
+/// A chat poll's limits, for New poll, read once (Chat piece 2): the most
+/// choices and a choice's longest label. While they load, or if they
+/// couldn't be read, New poll offers Add a choice with no maximum and the
+/// server still has the last word.
+final chatPollLimitsProvider = FutureProvider<ChatPollLimits>(
+  (ref) => ref.watch(limitsRepositoryProvider).chatPollLimits(),
   retry: noAutomaticRetry,
 );
 

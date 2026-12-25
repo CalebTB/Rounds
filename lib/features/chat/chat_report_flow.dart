@@ -7,6 +7,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'chat_confirm_sheet.dart';
 import 'chat_providers.dart';
 import 'chat_repository.dart';
+import 'chat_room.dart';
 
 /// Report, from the menu on a friend's message (MvpChatMenu): asks first,
 /// naming its sender, [senderName] (MvpChatReport), then reports it
@@ -21,6 +22,7 @@ import 'chat_repository.dart';
 /// again too, as there is nothing left to report.
 Future<void> askAndReportChatMessage(
   BuildContext context, {
+  required ChatRoom room,
   required String messageId,
   required String senderName,
   required VoidCallback onReported,
@@ -43,6 +45,7 @@ Future<void> askAndReportChatMessage(
     container,
     strings,
     toasts,
+    room,
     messageId,
     onReported: onReported,
     onGone: onGone,
@@ -53,12 +56,13 @@ Future<void> _report(
   ProviderContainer container,
   AppLocalizations strings,
   ToastController? toasts,
+  ChatRoom room,
   String messageId, {
   required VoidCallback onReported,
   required VoidCallback onGone,
 }) async {
   try {
-    await container.read(chatRepositoryProvider).report(messageId);
+    await container.read(chatRepositoryProvider).report(room, messageId);
   } on ChatFailure catch (failure) {
     if (failure.kind == ChatFailureKind.notFound) {
       onGone();
@@ -74,6 +78,7 @@ Future<void> _report(
           container,
           strings,
           toasts,
+          room,
           messageId,
           onReported: onReported,
           onGone: onGone,

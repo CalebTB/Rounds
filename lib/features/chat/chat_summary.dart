@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'chat_message.dart';
 
-/// One event's chat as the signed-in person sees it from outside: what the
+/// One chat as the signed-in person sees it from outside: what the
 /// event page's Chat card shows (MvpEvent: "Priya: anyone doing green
 /// beans?" and 3 new), and the mute bell and New line's starting values
 /// for the chat screen. From `chat_summary`.
@@ -36,7 +36,7 @@ class ChatSummary {
   /// When they last read the chat, in UTC; null if never.
   final DateTime? readAt;
 
-  /// Reads `chat_summary`'s one row for the event with [eventId]:
+  /// Reads `chat_summary`'s one row for the chat in [room]:
   /// `last_message_id`, `last_message_kind`, `last_message_user_id`,
   /// `last_message_body`, `last_message_data`, `last_message_at` (all null
   /// with no message), `unread_count`, `chat_muted` and `chat_read_at`.
@@ -44,7 +44,7 @@ class ChatSummary {
   /// Throws a [FormatException] or a [TypeError] for a row it can't read.
   factory ChatSummary.fromRow(
     Map<String, dynamic> row, {
-    required String eventId,
+    required ChatRoom room,
   }) {
     final lastId = row['last_message_id'] as String?;
     final readAt = row['chat_read_at'] as String?;
@@ -53,7 +53,7 @@ class ChatSummary {
           ? null
           : ChatMessage.fromRow({
               'id': lastId,
-              'event_id': eventId,
+              ...room.toRow(),
               'user_id': row['last_message_user_id'],
               'kind': row['last_message_kind'],
               'body': row['last_message_body'],

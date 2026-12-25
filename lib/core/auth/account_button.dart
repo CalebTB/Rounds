@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/crew/crew_providers.dart';
+import '../../features/you/you_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../navigation/app_routes.dart';
 import '../navigation/tab_of_page.dart';
@@ -19,7 +20,8 @@ import 'auth_providers.dart';
 /// While the group's first read is out it waits unseen in its place for
 /// the quiet wait (`QuietStart`), so a quick read never shows a colour that
 /// then changes. If the group can't be read it shows the first colour with
-/// no initial, still opening Your profile.
+/// no initial, still opening Your profile. With no group, only one-offs
+/// (Sprint 17), the initial comes from your own profile.
 class AccountButton extends ConsumerWidget {
   const AccountButton({super.key});
 
@@ -36,7 +38,11 @@ class AccountButton extends ConsumerWidget {
     final avatar = Semantics(
       hint: AppLocalizations.of(context).accountButtonHint,
       child: AppAvatar(
-        name: member?.firstName ?? '',
+        name:
+            member?.firstName ??
+            (groupId == null
+                ? ref.watch(youProfileProvider).value?.firstName ?? ''
+                : ''),
         color: AvatarColor.forPerson(id),
         personId: id,
         size: AvatarSize.topBar,

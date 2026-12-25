@@ -27,7 +27,9 @@ extension InboxWords on AppLocalizations {
   /// A date poll's: "Sam wants to find a date for Game night." (MvpInbox),
   /// and once picked, the day on this phone. A chat's: "Priya and 2 others
   /// wrote in the Friendsgiving chat." (MvpInbox), the others counted from
-  /// everyone who wrote, less the latest sender. The money rows' amounts
+  /// everyone who wrote, less the latest sender; a crew chat's the same,
+  /// "Jordan and 2 others wrote in the crew chat." (V2CrewChatBell). The
+  /// money rows' amounts
   /// read as the money screens write them (`MoneyWords.amount`): "Jordan
   /// nudged you about $18." (MvpInbox).
   InboxSentence inboxSentence(
@@ -62,6 +64,14 @@ extension InboxWords on AppLocalizations {
         (n) => inboxEventCancelled(n, title, day()),
       ),
       PushKind.rsvpNudge => about((n) => inboxRsvpNudge(n, title, day())),
+      // Read only with what it asks (`InboxRowReader`).
+      PushKind.eventNudge => switch (item.nudge!) {
+        InboxNudge.answer => about((n) => inboxRsvpNudge(n, title, day())),
+        InboxNudge.answerAndMore ||
+        InboxNudge.other => about((n) => inboxEventNudge(n, title, day())),
+        InboxNudge.autoAnswer ||
+        InboxNudge.autoOther => inboxEventNudgeAuto(title, day()),
+      },
       PushKind.santaNudge => about((n) => inboxSantaNudge(n, title)),
       PushKind.santaDrawn => about((n) => inboxSantaDrawn(n, title)),
       PushKind.reminder => switch (item.lead) {
@@ -83,6 +93,12 @@ extension InboxWords on AppLocalizations {
           item.senderCount > 1 ? item.senderCount - 1 : 0,
           n,
           title,
+        ),
+      ),
+      PushKind.crewMessage => about(
+        (n) => inboxCrewMessage(
+          item.senderCount > 1 ? item.senderCount - 1 : 0,
+          n,
         ),
       ),
       PushKind.expenseNew => about(
@@ -111,6 +127,13 @@ extension InboxWords on AppLocalizations {
       PushKind.slotRemoved => about(
         (n) => inboxSlotRemoved(n, item.label!, title),
       ),
+      // A friend's birthday plan (bday-1): its push's words, the friend in
+      // bold.
+      PushKind.birthdayHeadsUp => about(inboxBirthdayHeadsUp),
+      PushKind.birthdayLastCall => about(inboxBirthdayLastCall),
+      PushKind.birthdayToday => about(inboxBirthdayToday),
+      // Never read (`InboxRowReader`): the card's push leaves no row.
+      PushKind.birthdayCard => throw StateError(item.kind.serverName),
     };
     final at = marked.indexOf(_nameMark);
     if (at < 0) return (before: marked, name: null, after: '');

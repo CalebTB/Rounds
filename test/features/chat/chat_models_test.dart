@@ -119,9 +119,9 @@ void main() {
       'unread_count': 3,
       'chat_muted': true,
       'chat_read_at': '2026-11-28T18:00:00+00:00',
-    }, eventId: 'e1');
+    }, room: ChatRoom.event('e1'));
     expect(summary.last?.id, 'm9');
-    expect(summary.last?.eventId, 'e1');
+    expect(summary.last?.room, const ChatRoom.event('e1'));
     expect(summary.last?.body, 'anyone doing green beans?');
     expect(summary.last?.clientId, isNull);
     expect(summary.unreadCount, 3);
@@ -133,7 +133,7 @@ void main() {
       'unread_count': 0,
       'chat_muted': false,
       'chat_read_at': null,
-    }, eventId: 'e1');
+    }, room: ChatRoom.event('e1'));
     expect(empty, const ChatSummary.empty());
   });
 
@@ -202,7 +202,7 @@ void main() {
   test('an outbox entry keeps every field through its stored form', () {
     final entry = ChatOutboxEntry(
       clientId: 'c1',
-      eventId: 'e1',
+      room: ChatRoom.event('e1'),
       authorId: 'p1',
       body: 'Waiting',
       createdAt: DateTime.utc(2026, 11, 28, 18),
@@ -218,7 +218,7 @@ void main() {
   test('an outbox entry stored without who typed it can\'t be read', () {
     final json = ChatOutboxEntry(
       clientId: 'c1',
-      eventId: 'e1',
+      room: ChatRoom.event('e1'),
       authorId: 'p1',
       body: 'Waiting',
       createdAt: DateTime.utc(2026, 11, 28, 18),

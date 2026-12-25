@@ -6,7 +6,9 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../circles/circle.dart';
 import '../circles/crew_circles.dart';
+import '../tour/tour_anchor.dart';
 import 'crew_birthdays.dart';
+import 'crew_chat_card.dart';
 import 'crew_group.dart';
 import 'crew_invite_button.dart';
 import 'crew_member_row.dart';
@@ -15,13 +17,15 @@ import 'group_mark.dart';
 
 /// The Crew tab once the group has loaded (MvpCrew, MvpCrewSolo): the
 /// group card, led by the group's photo or letter tile (`GroupMark`), with
-/// Invite; then "Birthdays", the next three (`CrewBirthdays`); then
+/// Invite; then the crew chat's card (`CrewChatCard`, V2CrewChatCard,
+/// Chat piece 2); then "Birthdays", the next three (`CrewBirthdays`); then
 /// "Circles", the circles you're in and New circle (`CrewCircles`,
 /// V2CircleCrew, Sprint 16.5); then
 /// "Members" and everyone in it, you first, the owner tagged. A friend's
 /// card or row opens their profile; your own row opens Your profile.
 /// When it's just you, there are no birthdays to count down to but your
-/// own: the strip and the circles, which need someone else, are left out,
+/// own: the crew chat, the strip and the circles, which need someone else,
+/// are left out,
 /// as MvpCrewSolo draws it, and the empty
 /// state fills the rest with Invite friends.
 ///
@@ -99,6 +103,7 @@ class CrewList extends StatelessWidget {
                       groupId: group.id,
                     ),
                   ),
+                  if (!justYou) CrewChatCard(group: group),
                   if (!justYou)
                     CrewBirthdays(
                       group: group,
@@ -107,12 +112,13 @@ class CrewList extends StatelessWidget {
                       onOpenMember: onOpenMember,
                     ),
                   if (!justYou)
-                    CrewCircles(
-                      circles: circles,
-                      group: group,
-                      personId: personId,
-                      onOpen: onOpenCircle,
-                      onNew: onNewCircle,
+                    TourAnchor(
+                      id: TourAnchorId.crewCircles,
+                      child: CrewCircles(
+                        circles: circles,
+                        onOpen: onOpenCircle,
+                        onNew: onNewCircle,
+                      ),
                     ),
                   AppSectionHeading(strings.crewMembersHeading),
                   AppListGroup(

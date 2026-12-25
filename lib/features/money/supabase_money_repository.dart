@@ -7,6 +7,7 @@ import 'balance_side.dart';
 import 'expense.dart';
 import 'money_repository.dart';
 import 'money_rows.dart';
+import 'money_scope.dart';
 import 'paid_mark.dart';
 import 'pay_links.dart';
 import 'supabase_money_changes.dart';
@@ -38,8 +39,8 @@ class SupabaseMoneyRepository implements MoneyRepository {
   static const _shareColumns = 'user_id, amount_cents, paid_at, marked_by';
 
   @override
-  Future<MoneyOverview> overview(String groupId) => _call(() async {
-    final group = {'target_group_id': groupId};
+  Future<MoneyOverview> overview(MoneyScope scope) => _call(() async {
+    final group = _scope(scope);
     final (balances, activity) = await _both(
       _client.rpc<List<dynamic>>('money_balances', params: group),
       _client.rpc<List<dynamic>>('money_activity', params: group),
@@ -53,11 +54,11 @@ class SupabaseMoneyRepository implements MoneyRepository {
   });
 
   @override
-  Future<List<BalanceItem>> balanceItems(String personId, String groupId) =>
+  Future<List<BalanceItem>> balanceItems(String personId, MoneyScope scope) =>
       _call(() async {
         final rows = await _client.rpc<List<dynamic>>(
           'balance_items',
-          params: {'person_id': personId, 'target_group_id': groupId},
+          params: {'person_id': personId, ..._scope(scope)},
         );
         return [for (final row in rows) balanceItemFromRow(_map(row))]
           ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -155,17 +156,13 @@ class SupabaseMoneyRepository implements MoneyRepository {
   Future<PaidMark> markPaid(
     String personId,
     BalanceSide side,
-    String groupId,
+    MoneyScope scope,
   ) => _call(() async {
     final answer = await _client.rpc<Map<String, dynamic>>(
       'mark_paid',
-      params: {
-        'person_id': personId,
-        'direction': side.wire,
-        'target_group_id': groupId,
-      },
+      params: {'person_id': personId, 'direction': side.wire, ..._scope(scope)},
     );
-    return PaidMark.fromJson(answer, groupId);
+    return PaidMark.fromJson(answer, scope);
   });
 
   @override
@@ -176,21 +173,48 @@ class SupabaseMoneyRepository implements MoneyRepository {
         'person_id': mark.personId,
         'direction': mark.side.wire,
         'paid_at': mark.paidAt.toIso8601String(),
-        'target_group_id': mark.groupId,
+        ..._scope(mark.scope),
       },
     ),
   );
 
   @override
-  Future<void> nudge(String personId, String groupId) => _call(
+  Future<void> nudge(String personId, MoneyScope scope) => _call(
     () => _client.rpc<void>(
       'send_balance_nudge',
-      params: {'person_id': personId, 'target_group_id': groupId},
+      params: {'person_id': personId, ..._scope(scope)},
     ),
   );
 
   @override
-  Future<PayLinks> payLinks(String personId) => _call(() async {
+  Future<PayLinks> payLinks(String personId, {String? eventId}) =>
+      _call(() async {
+        if (eventId != null) return _payLinksOnEvent(personId, eventId);
+        return _payLinksOf(personId);
+      });
+
+  /// Someone on a one-off, through `event_people`, which gives the pay
+  /// links of its accounts to anyone on it (Sprint 17).
+  Future<PayLinks> _payLinksOnEvent(String personId, String eventId) async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'event_people',
+      params: {'event_id': eventId},
+    );
+    for (final row in rows) {
+      final person = _map(row);
+      if (person['user_id'] == personId) return payLinksFromJson(person);
+    }
+    throw const MoneyFailure(MoneyFailureKind.notFound);
+  }
+
+  /// The money functions' scope: a group, or a one-off's event with no
+  /// group (Sprint 17).
+  static Map<String, Object?> _scope(MoneyScope scope) => {
+    'target_group_id': scope.groupId,
+    if (scope.eventId != null) 'target_event_id': scope.eventId,
+  };
+
+  Future<PayLinks> _payLinksOf(String personId) async {
     final rows = await _client
         .from('profiles')
         .select('venmo, cashapp, zelle')
@@ -198,7 +222,7 @@ class SupabaseMoneyRepository implements MoneyRepository {
         .limit(1);
     if (rows.isEmpty) throw const MoneyFailure(MoneyFailureKind.notFound);
     return payLinksFromJson(rows.single);
-  });
+  }
 
   @override
   Future<PayLinks> setPayLinks(PayLinks links) => _call(() async {

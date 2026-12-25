@@ -178,10 +178,13 @@ begin
     (new_years, alex, 'going'), (new_years, casey, 'going'), (new_years, morgan, 'going'),
     (new_years, taylor, 'going'),
     (movie_night, casey, 'going'), (movie_night, sam, 'going'), (movie_night, riley, 'going'),
-    (movie_night, morgan, 'going');
+    (movie_night, morgan, 'going')
+  -- 1.6.0's database marks the host Going as an event is made.
+  on conflict (event_id, user_id) do update set response = excluded.response;
 
   insert into public.rsvps (event_id, user_id, response)
-  select game_night, person, 'going' from unnest(everyone) as person;
+  select game_night, person, 'going' from unnest(everyone) as person
+  on conflict (event_id, user_id) do update set response = excluded.response;
 
   -- Friendsgiving's bring list ----------------------------------------------
 

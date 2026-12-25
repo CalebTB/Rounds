@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(36);
 
 \ir cases.sql
 
@@ -110,6 +110,87 @@ set local request.jwt.claims to
 select is(
   (select count(*)::int from public.events where title = 'Climbing gym'), 0,
   'Jordan, in The Usuals, doesn''t');
+select results_eq(
+  $$ select title, is_host from public.my_one_offs() $$,
+  $$ values ('Game night at mine'::text, false) $$,
+  'Jordan is a claimed guest on Sam''s one-off, in his selector');
+select results_eq(
+  $$ select kind, display_name, answer, answered_by_link
+       from public.event_people(current_setting('cases.game_night')::uuid) where not is_host $$,
+  $$ values ('guest'::text, 'Jordan'::text, 'going'::text, false),
+            ('guest', 'Kim', 'maybe', true), ('guest', 'Pat', 'going', true) $$,
+  'Game night at mine has two web guests and Jordan, claimed');
+reset role;
+
+-- Birthday plans (bday-1): Priya's is open to her friends, Jordan's card is
+-- waiting for him.
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select results_eq(
+  $$ select person_name, stage, signed_count, group_size, you_signed
+       from public.seen_birthday_plans(current_setting('cases.usuals')::uuid) $$,
+  $$ values ('Priya'::text, 'open'::text, 3, 7, false) $$,
+  'Jordan sees Priya''s plan open, three of seven signed, not by him');
+select results_eq(
+  $$ select group_name, today, jsonb_array_length(notes), opened_at is null from public.birthday_cards() $$,
+  $$ values ('The Usuals'::text, true, 4, true) $$,
+  'and his own card from The Usuals is today''s, four notes, not opened');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+select results_eq(
+  $$ select person_name, you_signed from public.seen_birthday_plans() order by person_name $$,
+  $$ values ('Jordan'::text, true), ('Priya', true) $$,
+  'Sam has signed both, Jordan''s card and Priya''s');
+select is((select count(*)::int from public.birthday_cards()), 0, 'Sam has no card of his own');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
+select is((select count(*)::int from public.seen_birthday_plans() where person_name = 'Priya'), 0,
+  'Priya never sees her own plan');
+
+-- Gift chip-in (bday-3): Sam's stand mixer in Priya's plan, five in.
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select results_eq(
+  $$ select c.organiser_name, c.gift, c.target_cents, jsonb_array_length(c.shares),
+            (select sum((s ->> 'amount_cents')::int)::int from jsonb_array_elements(c.shares) s),
+            c.venmo is not null, c.your_cents
+       from public.seen_birthday_plans(current_setting('cases.usuals')::uuid) p,
+            public.plan_chip_in(p.id) c $$,
+  $$ values ('Sam'::text, 'Stand mixer'::text, 22000, 5, 14000, true, null::integer) $$,
+  'Jordan sees Sam''s chip-in for Priya: $140 of $220 from five, with pay links, not him yet');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
+select is((select count(*)::int from public.birthday_chip_ins), 0,
+  'Priya never sees the chip-in for her gift');
+select is((select count(*)::int from public.birthday_chip_in_shares), 0,
+  'or who is in');
+reset role;
+
+-- Wishlists (bday-2): Priya's on her plan, two taken; Sam keeps his own.
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select is(
+  (select string_agg(w.name || ':' || w.state, ', ')
+     from public.plan_wishlist((select id from public.seen_birthday_plans()
+                                 where person_name = 'Priya')) w),
+  'Stand mixer:chip_in, Trail shoes:open, Cookbook:taken, Film camera:taken, Plant pot:open',
+  'Jordan sees Priya''s five wishes on her plan, two taken and the Stand mixer as Sam''s chip-in (bday-3 Part C)');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+select is(
+  (select string_agg(w.name || ':' || w.state, ', ')
+     from public.plan_wishlist((select id from public.seen_birthday_plans()
+                                 where person_name = 'Priya')) w),
+  'Stand mixer:chip_in, Trail shoes:open, Cookbook:taken, Film camera:yours, Plant pot:open',
+  'Sam sees the Film camera as his');
+select is((select string_agg(name, ', ' order by position) from public.wishlist_items),
+  'Wool socks, Card game, Grill set', 'and reads his own three wishes');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
+select is((select count(*)::int from public.wishlist_items), 5,
+  'Priya reads her own five, and never who claimed what');
 reset role;
 
 -- The crew: five fillers, nobody can sign in as them.

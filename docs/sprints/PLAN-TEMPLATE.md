@@ -18,6 +18,9 @@ The plan is committed as docs/sprints/sprint-N-plan.md, unchanged, by the first 
 request. After that nobody edits it: a change goes in a part note as a decision, and a change to what
 the sprint builds goes back to Caleb.
 
+A feature built in pieces (Chat, from Dec 12, 2026) uses the same shape with the piece's name in
+place of sprint-N: docs/sprints/chat-1-plan.md, branches chat-1/<topic>, `/sprint chat-1 <part>`.
+
 Delete this comment in the real plan.
 -->
 
@@ -43,6 +46,8 @@ Numbered, so a part can name the lines it takes.
 **Tables:** new or changed, with their names as they will go into `docs/names.json`.
 
 **Motions:** by number and name.
+
+**Tour:** the stops of the onboarding tour this sprint adds, moves or removes, by the pick's rules in `docs/tour-pick.md`, each with its anchor and the part that changes it; or "no change". A sprint that moves, renames or removes a control a stop points at says so here, and the part that changes the control moves its `TourAnchor` with it.
 
 **Not yet:** what stays out, even when a board shows it.
 

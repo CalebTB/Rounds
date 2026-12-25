@@ -21,11 +21,24 @@ import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../chat_plan/start_in_crew_chat.dart';
+import '../chat_poll/chat_poll_sheet.dart';
+import '../headcount/ask_headcount_sheet.dart';
+import 'chat_add_button.dart';
+import 'chat_add_items.dart';
+import 'chat_card_view.dart';
 import 'chat_composer.dart';
-import 'chat_message_menu.dart';
+import 'chat_draft_offers.dart';
+import 'chat_held_message.dart';
+import 'chat_jump.dart';
+import 'chat_jump_glow.dart';
+import 'chat_message.dart';
 import 'chat_notice_row.dart';
 import 'chat_outbox_controller.dart';
+import 'chat_people.dart';
 import 'chat_providers.dart';
+import 'chat_quote.dart';
+import 'chat_reply_bar.dart';
 import 'chat_rows.dart';
 import 'chat_scroll_controller.dart';
 import 'chat_send_words.dart';
@@ -35,6 +48,7 @@ import 'chat_thread_controller.dart';
 import 'chat_thread_view.dart';
 import 'chat_top_bar.dart';
 import 'chat_words.dart';
+import 'crew_chat_empty.dart';
 import 'live_chat.dart';
 
 /// Event chat's screen under its toasts (MvpChat and its states): the top
@@ -52,10 +66,24 @@ import 'live_chat.dart';
 /// A cancelled event's chat can still be read, but nothing can be posted
 /// (Caleb, Dec 2): it has no message box. No board draws it, so nothing
 /// stands in the box's place.
+///
+/// Chat piece 1: a swipe right on a message, or Reply in its hold menu,
+/// raises the reply bar over the message box, and the message sent then
+/// answers it; a reply's quote takes the thread to its original
+/// (`ChatJump`). Typing @ offers the chat's people (`chatPeopleProvider`).
+///
+/// Chat piece 2: it shows the chat in [room]. What only an event's chat
+/// has (its event, its notice, the way back to its event page) is read
+/// from the room's event. A group's crew chat (V2CrewChat) has its own:
+/// "Crew chat" over the group's name, back to "Crew", "Messages clear
+/// after a year", and with nothing yet the group's drifting faces
+/// (V2CrewChatEmpty). Either is the chat on screen while it shows, so a
+/// push about it shows no banner.
 class ChatBody extends ConsumerStatefulWidget {
-  const ChatBody({super.key, required this.eventId});
+  const ChatBody({super.key, required this.room});
 
-  final String eventId;
+  /// The chat it shows.
+  final ChatRoom room;
 
   @override
   ConsumerState<ChatBody> createState() => _ChatBodyState();
@@ -63,15 +91,27 @@ class ChatBody extends ConsumerStatefulWidget {
 
 class _ChatBodyState extends ConsumerState<ChatBody> {
   final _scroll = ChatScrollController();
+  late final _jump = ChatJump(_scroll);
+
+  /// The message the next one sent answers, while the reply bar shows.
+  ChatMessage? _replyTo;
 
   /// Set when a send was refused because the event is cancelled, before
   /// the event reads as cancelled.
   bool _refusedAsCancelled = false;
 
-  String get _eventId => widget.eventId;
+  ChatRoom get _room => widget.room;
+
+  /// Words left for this chat's box from outside it, taken once as it
+  /// opens (`ChatDraftOffers`).
+  late final String? _offered = ref.read(chatDraftOffersProvider).take(_room);
+
+  /// The event whose chat this is; null for a crew chat.
+  String? get _eventId => _room.eventId;
 
   @override
   void dispose() {
+    _jump.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -80,32 +120,41 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   Widget build(BuildContext context) {
     ref.watch(freshnessProvider);
     final words = AppLocalizations.of(context);
-    final state = ref.watch(chatThreadProvider(_eventId));
-    final detail = ref.watch(eventDetailProvider(_eventId));
-    final groupId = ref.watch(currentGroupIdProvider);
+    final state = ref.watch(chatThreadProvider(_room));
+    final eventId = _eventId;
+    final detail = eventId == null
+        ? null
+        : ref.watch(eventDetailProvider(eventId));
+    // A crew chat is its own group's; an event's chat is the selected one's.
+    final groupId = _room.groupId ?? ref.watch(currentGroupIdProvider);
+    // When the phone's copy of a crew chat clears (`ChatThreadController`).
+    if (_room is GroupChatRoom) ref.watch(crewChatKeepDaysProvider);
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final limits = ref.watch(chatLimitsProvider).value;
     final online = ref.watch(isOnlineProvider).value ?? true;
     final zone = ref.watch(phoneTimeZoneProvider);
     final now = ref.watch(clockProvider).now();
-    final event = detail.value?.event;
+    final event = detail?.value?.event;
     final thread = state.thread;
     final readOnly = _refusedAsCancelled || (event?.isCancelled ?? false);
-    final detailFailed = detail.hasError && !detail.hasValue;
+    final detailFailed = detail != null && detail.hasError && !detail.hasValue;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final hasContent =
-        thread != null && event != null && (crew?.hasValue ?? false);
+        thread != null &&
+        (eventId == null || event != null) &&
+        (crew?.hasValue ?? false);
 
     return WhileShown(
-      listen: liveChatProvider(_eventId),
-      child: WhileShown(
-        listen: showingChatProvider(_eventId),
+      listen: liveChatProvider(_room),
+      child: _onScreen(
         child: LayoutBuilder(
           builder: (context, room) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ChatTopBar(
-                eventTitle: event?.title,
+                eventTitle: eventId == null ? words.tabCrew : event?.title,
+                title: eventId == null ? words.crewChatTitle : null,
+                subtitle: eventId == null ? crew?.value?.name : null,
                 muted: thread?.muted ?? false,
                 onBack: _back,
                 onMute: thread == null ? null : () => _mute(!thread.muted),
@@ -135,7 +184,16 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                           ),
                         ),
                       ),
-                      if (event != null && (thread != null || limits != null))
+                      if (eventId == null)
+                        ChatNoticeRow(
+                          notice: (
+                            words: words.crewChatNotice,
+                            countingDown: false,
+                          ),
+                          muted: thread?.muted ?? false,
+                        )
+                      else if (event != null &&
+                          (thread != null || limits != null))
                         ChatNoticeRow(
                           notice: limits == null || event.isCancelled
                               ? null
@@ -157,7 +215,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                   failed: state.failed || detailFailed || crewFailed,
                   working:
                       state.working ||
-                      detail.isLoading ||
+                      (detail?.isLoading ?? false) ||
                       (crew?.isLoading ?? false),
                   content: (context) => _thread(
                     context,
@@ -165,11 +223,12 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                     crew: crew!.requireValue,
                     zone: zone,
                     now: now,
+                    readOnly: readOnly,
                   ),
                   loading: (context) => const ChatSkeleton(),
                   failure: (context, {required onRetry, required retrying}) =>
                       AppCenteredBody(
-                        child: _isNotFound(detail.error)
+                        child: _isNotFound(detail?.error)
                             ? ErrorState.wayBack(
                                 title: words.chatNotFoundTitle,
                                 message: words.eventNotFoundMessage,
@@ -189,11 +248,22 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                 ),
               ),
               if (hasContent && !readOnly)
-                ChatComposer(
-                  maxLength: limits?.messageMaxLength,
-                  maxBoxHeight:
-                      room.maxHeight * ComponentAmounts.chatBoxMaxShare,
-                  onSend: _send,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight:
+                        room.maxHeight * ChatReplyAmounts.composerMaxShare,
+                  ),
+                  child: ChatComposer(
+                    maxLength: limits?.messageMaxLength,
+                    maxBoxHeight:
+                        room.maxHeight * ComponentAmounts.chatBoxMaxShare,
+                    onSend: _send,
+                    replyTo: _replyTarget(words, crew?.value),
+                    onStopReply: () => setState(() => _replyTo = null),
+                    people: ref.watch(chatPeopleProvider(_room)),
+                    leading: _addButton(words, online: online),
+                    startWith: _offered,
+                  ),
                 ),
             ],
           ),
@@ -202,12 +272,23 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     );
   }
 
+  /// [child] as the chat on screen, so a push about it shows no banner
+  /// (`showingChatProvider`, `showingCrewChatProvider`).
+  Widget _onScreen({required Widget child}) => WhileShown(
+    listen: switch (_room) {
+      EventChatRoom(:final eventId) => showingChatProvider(eventId),
+      GroupChatRoom(:final groupId) => showingCrewChatProvider(groupId),
+    },
+    child: child,
+  );
+
   Widget _thread(
     BuildContext context, {
     required ChatThread thread,
     required CrewGroup crew,
     required PhoneTimeZone zone,
     required DateTime now,
+    required bool readOnly,
   }) {
     final words = AppLocalizations.of(context);
     final viewerId = ref.watch(currentPersonProvider)?.id;
@@ -216,7 +297,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       messages: thread.messages,
       reported: thread.reported,
       firstUnreadId: thread.firstUnreadId,
-      waiting: outbox.inChat(_eventId, viewerId),
+      waiting: outbox.inChat(_room, viewerId),
       sending: outbox.sending,
       viewerId: viewerId,
       zone: zone,
@@ -236,37 +317,121 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       zone: zone,
       today: zone.dayOf(now),
       empty: AppCenteredBody(
-        child: EmptyState(
-          title: words.chatEmptyTitle,
-          message: words.chatEmptyMessage(crew.name),
-        ),
+        child: _eventId == null
+            ? CrewChatEmpty(
+                groupName: crew.name,
+                faces: [
+                  for (final member in crew.members)
+                    if (member.id != viewerId)
+                      (
+                        name: member.firstName,
+                        color: AvatarColor.forPerson(member.id),
+                        photo: null,
+                        id: member.id,
+                      ),
+                ],
+                onAskWhosFree: askWhosFree,
+              )
+            : EmptyState(
+                title: words.chatEmptyTitle,
+                message: words.chatEmptyMessage(crew.name),
+              ),
       ),
       wrap: (row, bubble) {
         final message = row.message;
         if (message == null) return bubble;
-        final thread = ref.read(chatThreadProvider(_eventId).notifier);
-        return ChatMessageMenu(
+        final thread = ref.read(chatThreadProvider(_room).notifier);
+        return ChatHeldMessage(
+          room: _room,
           message: message,
           own: row.own,
-          senderName: senderOf(row.authorId).name,
+          tail: row.endsRun,
+          viewerId: viewerId,
+          senderOf: senderOf,
           onDeleted: () => unawaited(thread.refresh()),
           onReported: () => unawaited(thread.refresh()),
-          child: bubble,
+          onReply: onReply,
+          child: ChatJumpGlow(
+            jump: _jump,
+            messageId: message.id,
+            own: row.own,
+            tail: row.endsRun,
+            child: bubble,
+          ),
         );
       },
+      card: (row) => ChatCardView(
+        row: row,
+        crew: crew,
+        viewerId: viewerId,
+        zone: zone,
+        today: zone.dayOf(now),
+        senderOf: senderOf,
+        onReply: onReply,
+        onChanged: () =>
+            unawaited(ref.read(chatThreadProvider(_room).notifier).refresh()),
+        toNewest: () => unawaited(_scroll.toNewest(context)),
+      ),
       onRetry: _retry,
       onNearOldest: () =>
-          ref.read(chatThreadProvider(_eventId).notifier).loadOlder(),
+          ref.read(chatThreadProvider(_room).notifier).loadOlder(),
+      jump: _jump,
+      // A chat nothing can be posted to has nothing to reply with.
+      onReply: readOnly ? null : onReply,
+      onJump: _jumpTo,
     );
   }
 
-  /// Sends what was typed: it shows at once, and the thread goes back to
-  /// the newest message to show it.
-  Future<void> _send(String body) async {
+  /// Reply on [message], from a swipe or the hold menu: the reply bar
+  /// rises over the message box, and the keyboard comes up.
+  void onReply(ChatMessage message) {
+    if (!mounted) return;
+    setState(() => _replyTo = message);
+  }
+
+  /// The reply bar's message, named as the thread names its sender.
+  ChatReplyTarget? _replyTarget(AppLocalizations words, CrewGroup? crew) {
+    final message = _replyTo;
+    if (message == null) return null;
+    final authorId = message.authorId;
+    final yours =
+        authorId != null && authorId == ref.read(currentPersonProvider)?.id;
+    return ChatReplyTarget(
+      messageId: message.id,
+      name:
+          (authorId == null ? null : crew?.member(authorId)?.firstName) ??
+          words.santaSomeoneWhoLeft,
+      yours: yours,
+      firstLine: ChatQuoteShown(message).lineIn(words),
+    );
+  }
+
+  /// Takes the thread to a quote's original, reading back to it first
+  /// when it is older than what is loaded.
+  void _jumpTo(String messageId) {
+    final thread = ref.read(chatThreadProvider(_room).notifier);
+    List<ChatMessage> messages() =>
+        ref.read(chatThreadProvider(_room)).thread?.messages ?? const [];
+    unawaited(
+      _jump.go(
+        messageId,
+        loaded: (id) => messages().any((message) => message.id == id),
+        loadOlder: thread.loadOlder,
+        oldestId: () => messages().firstOrNull?.id,
+      ),
+    );
+  }
+
+  /// Sends what was typed, answering the reply bar's message and naming
+  /// whom it mentions: it shows at once, the bar folds away, and the
+  /// thread goes back to the newest message to show it.
+  Future<void> _send(String body, List<String> mentions) async {
+    final replyToId = _replyTo?.id;
+    setState(() => _replyTo = null);
     unawaited(_scroll.toNewest(context));
     final result = await ref
         .read(chatOutboxControllerProvider.notifier)
-        .write(_eventId, body);
+        .write(_room, body, replyToId: replyToId, mentions: mentions);
     _said(result, retry: null);
   }
 
@@ -288,7 +453,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       words: AppLocalizations.of(context),
       onCancelled: () {
         setState(() => _refusedAsCancelled = true);
-        ref.invalidate(eventDetailProvider(_eventId));
+        _readEventAgain();
       },
       reload: _reload,
       retry: retry ?? _reload,
@@ -296,15 +461,15 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   }
 
   void _reload() {
-    ref.invalidate(eventDetailProvider(_eventId));
-    unawaited(ref.read(chatThreadProvider(_eventId).notifier).refresh());
+    _readEventAgain();
+    unawaited(ref.read(chatThreadProvider(_room).notifier).refresh());
   }
 
   /// The bell: mutes or unmutes at once, and says so if the server
   /// didn't take it, the bell back as it was.
   Future<void> _mute(bool muted) async {
     final saved = await ref
-        .read(chatThreadProvider(_eventId).notifier)
+        .read(chatThreadProvider(_room).notifier)
         .setMuted(muted);
     if (saved || !mounted) return;
     final words = AppLocalizations.of(context);
@@ -318,25 +483,110 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
 
   /// Whatever isn't here yet: what failed, or what ran too long.
   void _retryLoad(String? groupId, AsyncValue<CrewGroup>? crew) {
-    if (ref.read(chatThreadProvider(_eventId)).thread == null) {
-      ref.read(chatThreadProvider(_eventId).notifier).retry();
+    if (ref.read(chatThreadProvider(_room)).thread == null) {
+      ref.read(chatThreadProvider(_room).notifier).retry();
     }
-    if (!ref.read(eventDetailProvider(_eventId)).hasValue) {
-      ref.invalidate(eventDetailProvider(_eventId));
+    if (_eventId case final eventId?
+        when !ref.read(eventDetailProvider(eventId)).hasValue) {
+      ref.invalidate(eventDetailProvider(eventId));
     }
     if (groupId != null && !(crew?.hasValue ?? false)) {
       ref.invalidate(crewGroupProvider(groupId));
     }
   }
 
-  /// Back to the event page under the chat, or, opened from a push with
-  /// nothing under it, to the event page in its tab.
+  /// Back to the page under the chat, or, opened from a push with nothing
+  /// under it, to the event page in its tab, or for a crew chat the Crew
+  /// tab.
   void _back() {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
       navigator.pop();
+    } else if (_eventId case final eventId?) {
+      context.go(AppRoutes.eventOn(_tabRoot(), eventId));
     } else {
-      context.go(AppRoutes.eventOn(_tabRoot(), _eventId));
+      context.go(AppRoutes.crew);
+    }
+  }
+
+  /// "Ask who's free", under an empty crew chat (V2CrewChatEmpty, With
+  /// headcount) and in the + menu (V2ChatAddMenu): opens the Ask who's
+  /// free sheet (V2HeadcountAsk). Null in an event chat, which has no
+  /// headcount (Not yet).
+  VoidCallback? get askWhosFree => switch (_room) {
+    GroupChatRoom(:final groupId) => () => unawaited(_askWhosFree(groupId)),
+    EventChatRoom() => null,
+  };
+
+  /// The Ask who's free sheet. Once the card is made the thread reads
+  /// again and goes to the newest, where the card unfolds out of the
+  /// message box (Motion 42).
+  Future<void> _askWhosFree(String groupId) async {
+    final crew = ref.read(crewGroupProvider(groupId)).value;
+    if (crew == null) return;
+    final card = await showAskHeadcountSheet(
+      context,
+      groupId: groupId,
+      groupName: crew.name,
+    );
+    if (card == null || !mounted) return;
+    unawaited(_scroll.toNewest(context));
+    await ref.read(chatThreadProvider(_room).notifier).heard();
+  }
+
+  /// Poll, in the + menu of either chat (V2ChatAddMenu): opens New poll
+  /// (V2PollAsk). Once the poll is made the thread reads again and goes to
+  /// the newest, where its card unfolds out of the message box (Motion
+  /// 42).
+  Future<void> _startPoll() async {
+    final pollId = await showChatPollSheet(context, room: _room);
+    if (pollId == null || !mounted) return;
+    unawaited(_scroll.toNewest(context));
+    await ref.read(chatThreadProvider(_room).notifier).heard();
+  }
+
+  /// Make an event or Start a date poll, in a crew chat's + (V2ChatAddMenu,
+  /// Crew chat; Caleb, Dec 16, 2026): opens its form for the crew. Once it
+  /// is made the thread reads again and goes to the newest, where its card
+  /// lands.
+  Future<void> _startInCrew(String groupId, ChatMade made) async {
+    final started = await startInCrewChat(
+      context,
+      groupId: groupId,
+      made: made,
+    );
+    if (!started || !mounted) return;
+    unawaited(_scroll.toNewest(context));
+    await ref.read(chatThreadProvider(_room).notifier).heard();
+  }
+
+  /// The + beside the message box (V2ChatAddMenu), dimmed offline; none
+  /// while the room offers nothing to add.
+  Widget? _addButton(AppLocalizations words, {required bool online}) {
+    final crew = switch (_room) {
+      GroupChatRoom(:final groupId) => groupId,
+      EventChatRoom() => null,
+    };
+    final items = chatAddItems(
+      words,
+      room: _room,
+      onPoll: () => unawaited(_startPoll()),
+      onAskWhosFree: askWhosFree,
+      onMakeEvent: crew == null
+          ? null
+          : () => unawaited(_startInCrew(crew, ChatMade.event)),
+      onStartDatePoll: crew == null
+          ? null
+          : () => unawaited(_startInCrew(crew, ChatMade.poll)),
+    );
+    if (items.isEmpty) return null;
+    return ChatAddButton(items: items, enabled: online);
+  }
+
+  /// Reads the chat's event again, when it has one.
+  void _readEventAgain() {
+    if (_eventId case final eventId?) {
+      ref.invalidate(eventDetailProvider(eventId));
     }
   }
 

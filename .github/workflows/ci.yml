@@ -230,7 +230,7 @@ jobs:
         if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
         run: supabase db advisors --type security --fail-on error
 
-  # The Edge Functions' own tests (ics, send-push, apple-revoke), type
+  # The Edge Functions' own tests (ics, send-push, apple-revoke, guest), type
   # checked, one folder at a time (Sprint 16.7). They need no database:
   # every call out is scripted in the test.
   functions:
@@ -251,3 +251,27 @@ jobs:
             (cd "$dir" && deno test)
             echo "::endgroup::"
           done
+
+  # The Android app builds (Sprint 17.5): a debug APK, so a change that
+  # breaks the Android build fails the pull request. It is not signed for
+  # Google Play and needs no keys or env files. Java 17, as
+  # android/app/build.gradle.kts sets; Gradle's downloads are cached.
+  android:
+    name: Android build
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug

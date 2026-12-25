@@ -27,10 +27,10 @@ class ChatOutboxState {
   /// The client ids of those on their way to the server now.
   final Set<String> sending;
 
-  /// [authorId]'s waiting messages in the event's chat, oldest first.
-  List<ChatOutboxEntry> inChat(String eventId, String? authorId) => [
+  /// [authorId]'s waiting messages in the room's chat, oldest first.
+  List<ChatOutboxEntry> inChat(ChatRoom room, String? authorId) => [
     for (final entry in entries)
-      if (entry.eventId == eventId && entry.authorId == authorId) entry,
+      if (entry.room == room && entry.authorId == authorId) entry,
   ];
 }
 
@@ -65,6 +65,9 @@ typedef ChatSendResult = ({ChatSendOutcome outcome, ChatFailureKind? failure});
 /// twice. It leaves the outbox once the server has taken it, or once it
 /// can never go.
 ///
+/// A waiting reply whose original was deleted before it went is sent as a
+/// plain message, without the reply, rather than failing for good.
+///
 /// Only the signed-in person's own entries are sent: on a phone where
 /// "Sign in as" changed who is signed in, another person's wait for them.
 final chatOutboxControllerProvider =
@@ -91,16 +94,24 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
   }
 
   /// Puts [body] in the outbox as the signed-in person's message in the
-  /// event's chat, then sends it. Null when nobody is signed in.
-  Future<ChatSendResult?> write(String eventId, String body) async {
+  /// room's chat, answering [replyToId] and naming [mentions] when given,
+  /// then sends it. Null when nobody is signed in.
+  Future<ChatSendResult?> write(
+    ChatRoom room,
+    String body, {
+    String? replyToId,
+    List<String> mentions = const [],
+  }) async {
     final authorId = ref.read(currentPersonProvider)?.id;
     if (authorId == null) return null;
     final entry = ChatOutboxEntry(
       clientId: ref.read(idMakerProvider).newId(),
-      eventId: eventId,
+      room: room,
       authorId: authorId,
       body: body,
       createdAt: ref.read(clockProvider).now().toUtc(),
+      replyToId: replyToId,
+      mentions: List.unmodifiable(mentions),
     );
     await _keep(entry);
     return attempt(entry.clientId);
@@ -166,11 +177,24 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
     try {
       final message = await ref
           .read(chatRepositoryProvider)
-          .send(eventId: entry.eventId, clientId: clientId, body: entry.body);
+          .send(
+            room: entry.room,
+            clientId: clientId,
+            body: entry.body,
+            replyToId: entry.replyToId,
+            mentions: entry.mentions,
+          );
       if (ref.mounted) _sent.add(message);
       await _forget(clientId);
       return (outcome: ChatSendOutcome.sent, failure: null);
     } on ChatFailure catch (failure) {
+      // The message it answers was deleted while it waited: it goes as a
+      // plain message instead, with its same client id (chat piece 1).
+      if (failure.kind == ChatFailureKind.replyGone &&
+          entry.replyToId != null) {
+        await _keep(entry.withoutReply());
+        return _attempt(clientId);
+      }
       return _failed(entry, failure.kind);
     } on Exception {
       return _failed(entry, ChatFailureKind.offline);

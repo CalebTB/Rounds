@@ -12,6 +12,9 @@ class FakeLastGroupStore implements LastGroupStore {
   final Map<String, String> groups;
   final written = <String>[];
 
+  /// The one-off each person is inside, by person (Sprint 17).
+  final oneOffs = <String, String>{};
+
   Object? failure;
   Completer<void>? hold;
 
@@ -32,6 +35,25 @@ class FakeLastGroupStore implements LastGroupStore {
   Future<void> clear(String personId) async {
     await _check();
     groups.remove(personId);
+  }
+
+  @override
+  Future<String?> readOneOff(String personId) async {
+    await _check();
+    return oneOffs[personId];
+  }
+
+  @override
+  Future<void> writeOneOff(String personId, String eventId) async {
+    await _check();
+    written.add(eventId);
+    oneOffs[personId] = eventId;
+  }
+
+  @override
+  Future<void> clearOneOff(String personId) async {
+    await _check();
+    oneOffs.remove(personId);
   }
 
   Future<void> _check() async {

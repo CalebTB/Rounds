@@ -8,6 +8,7 @@ Usage: python3 scripts/selftest.py
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -16,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 COPY = ["CLAUDE.md", "README.md", ".claude", "docs", "scripts", "design/index.json", "design/README.md",
-        "design/INDEX.md", "design/tokens.json", "design/system", ".github"]
+        "design/INDEX.md", "design/tokens.json", "design/system", ".github", "test/board_shots", "test/goldens"]
 
 GOOD_DART = """import 'package:flutter/material.dart';
 
@@ -225,6 +226,195 @@ def release_guards(tmp):
         shutil.rmtree(folder, ignore_errors=True)
 
 
+RELEASE_NOTES = """# Rounds {version}
+
+## What's new
+
+Plan things right from the chat.
+
+## Preview cards
+{cards}
+## Before submitting
+
+- [ ] Build uploaded
+"""
+A_CARD = "\n### Crew chat\n\n- **Line:** One chat for the whole group.\n"
+ALSO_NEW = "\n### Also new\n\n- @ Mention a friend\n"
+TEMPLATE_CARD = "\n### <Card title>\n\n- **Line:** <one line>\n"
+
+
+def release_check(tmp):
+    """scripts/release.py: a release needs its notes and its preview cards (docs/RELEASES.md)."""
+    repo = tmp / "release-repo"
+    (repo / "lib/features/whats_new").mkdir(parents=True)
+    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_ACTIONS", "GITHUB_OUTPUT")}
+    env["ROUNDS_ROOT"] = str(repo)
+
+    def check():
+        r = subprocess.run([sys.executable, str(tmp / "scripts/release.py"), "check"], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        return r.returncode
+
+    def commit(message):
+        git_in(repo, "add", "-A")
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", message)
+
+    def write(path, text):
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text, encoding="utf-8")
+
+    def cards_for(version):
+        write("lib/features/whats_new/release_cards.dart", f"const whatsNewVersion = '{version}';\n")
+
+    def notes(version, cards):
+        write(f"docs/releases/v{version}.md", RELEASE_NOTES.format(version=version, cards=cards))
+
+    git_in(repo, "init", "-q", "-b", "main")
+    write("pubspec.yaml", "name: rounds\nversion: 1.5.1+2\n")
+    write("lib/main.dart", "void main() {}\n")
+    commit("1.5.1")
+    git_in(repo, "tag", "v1.5.1")  # a tag in this throwaway repo only
+
+    git_in(repo, "switch", "-q", "-c", "docs-only")
+    write("docs/guide.md", "A change to the docs.\n")
+    commit("docs")
+    expect("a change that isn't the app needs no preview cards", check(), 0)
+    git_in(repo, "switch", "-q", "main")
+
+    write("pubspec.yaml", "name: rounds\nversion: 1.6.0+3\n")
+    write("lib/main.dart", "void main() { runApp(); }\n")
+    commit("1.6.0")
+    cards_for("1.6.0")
+    notes("1.6.0", A_CARD + ALSO_NEW)
+    expect("a release with its notes and its cards passes", check(), 0)
+    notes("1.6.0", "")
+    expect("a release whose notes' Preview cards has no card is rejected", check(), 1)
+    notes("1.6.0", ALSO_NEW)
+    expect("a release with only Also new is rejected", check(), 1)
+    notes("1.6.0", TEMPLATE_CARD + ALSO_NEW)
+    expect("a release with the template's card left as it was is rejected", check(), 1)
+    write("docs/releases/v1.6.0.md", "# Rounds 1.6.0\n\n## What's new\n\nPlan things in the chat.\n")
+    expect("a release whose notes have no Preview cards is rejected", check(), 1)
+    notes("1.6.0", A_CARD + ALSO_NEW)
+    cards_for("1.5.1")
+    expect("a release whose app cards are for another version is rejected", check(), 1)
+    write("lib/features/whats_new/release_cards.dart", "// no version line\n")
+    expect("app cards that don't say their version are rejected", check(), 1)
+    (repo / "lib/features/whats_new/release_cards.dart").unlink()
+    expect("a release with no app cards is rejected", check(), 1)
+
+    write("pubspec.yaml", "name: rounds\nversion: 1.6.1+4\n")
+    write("lib/main.dart", "void main() { runApp(fixed: true); }\n")
+    commit("1.6.1, a hotfix")
+    cards_for("1.6.0")
+    notes("1.6.1", "\n### Steadier everywhere\n\n- **Line:** Fixes all over the app.\n")
+    expect("a hotfix still showing the last release's cards is rejected", check(), 1)
+    cards_for("1.6.1")
+    notes("1.6.1", "")
+    expect("a hotfix with no card in its notes is rejected", check(), 1)
+    notes("1.6.1", "\n### Steadier everywhere\n\n- **Line:** Fixes all over the app.\n")
+    expect("a hotfix with one card for its own version passes", check(), 0)
+    shutil.rmtree(repo)
+
+
+FAKE_GH = """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+here = Path(__file__).parent
+args = sys.argv[1:]
+if "PUT" in args:
+    with open(here / "updated", "a") as f:
+        f.write(" ".join([os.environ.get("GH_TOKEN", ""), *args[3:]]) + "\\n")
+    problem = (here / "problem").read_text() if (here / "problem").exists() else ""
+    sys.stderr.write(problem)
+    sys.exit(1 if problem else 0)
+print((here / "pulls").read_text())
+"""
+
+
+def pull_updates(tmp):
+    """scripts/update_pull_requests.py: which pull requests it updates, against a stand-in for GitHub."""
+    room = tmp / "pull-updates"
+    repo, bin_dir = room / "repo", room / "bin"
+    repo.mkdir(parents=True)
+    bin_dir.mkdir()
+    (bin_dir / "gh").write_text(FAKE_GH)
+    (bin_dir / "gh").chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "UPDATE_BRANCHES_TOKEN")}
+    env.update(ROUNDS_ROOT=str(repo), GITHUB_REPOSITORY="someone/app", GH_TOKEN="reads",
+               PATH=f"{bin_dir}{os.pathsep}{env['PATH']}")
+
+    def commit(branch, name, text="x"):
+        git_in(repo, "switch", "-q", branch)
+        (repo / name).write_text(text)
+        git_in(repo, "add", "-A")
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", name)
+
+    def branch(name, start):
+        git_in(repo, "switch", "-q", "-c", name, start)
+
+    def merge(into, other):
+        git_in(repo, "switch", "-q", into)
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "merge", "-q", "--no-edit", other)
+
+    def pull(ref, base="dev", owner="someone/app", draft=False):
+        sha = subprocess.run(["git", "-C", str(repo), "rev-parse", ref], capture_output=True, text=True).stdout.strip()
+        return {"number": 1, "draft": draft, "base": {"ref": base},
+                "head": {"ref": ref, "sha": sha, "repo": {"full_name": owner} if owner else None}}
+
+    def updated(*pulls, token="writes", problem=""):
+        """The update calls made for these open pull requests, and the exit code."""
+        (bin_dir / "updated").unlink(missing_ok=True)
+        (bin_dir / "pulls").write_text(json.dumps([list(pulls)]))
+        (bin_dir / "problem").write_text(problem)
+        r = subprocess.run([sys.executable, str(tmp / "scripts/update_pull_requests.py")], cwd=repo,
+                           env=dict(env, UPDATE_BRANCHES_TOKEN=token), capture_output=True, text=True)
+        calls = (bin_dir / "updated").read_text().splitlines() if (bin_dir / "updated").exists() else []
+        return calls, r.returncode
+
+    git_in(repo, "init", "-q", "-b", "main")
+    git_in(repo, "remote", "add", "origin", str(repo))  # its own origin: a fetch reads the same branches
+    (repo / "app").write_text("1")
+    git_in(repo, "add", "-A")
+    git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", "first")
+    branch("dev", "main")
+    for name in ("fix/behind", "fix/clash", "hotfix/both"):
+        branch(name, "dev")
+        commit(name, name.replace("/", "-"))
+    commit("fix/clash", "app", "theirs")
+    commit("dev", "app", "ours")
+    branch("fix/current", "dev")
+    commit("fix/current", "current")
+
+    behind = pull("fix/behind")
+    calls, code = updated(behind)
+    expect("a pull request behind dev is updated, at the commit that was read, with the update token",
+           (calls, code), ([f"writes repos/someone/app/pulls/1/update-branch -f expected_head_sha={behind['head']['sha']}"], 0))
+    expect("without the secret nothing is updated, and the run passes", updated(behind, token=""), ([], 0))
+    expect("one that is up to date is left alone", updated(pull("fix/current")), ([], 0))
+    expect("one that conflicts with dev is left alone", updated(pull("fix/clash")), ([], 0))
+    expect("a draft is left alone", updated(pull("fix/behind", draft=True)), ([], 0))
+    expect("one from a fork is left alone", updated(pull("fix/behind", owner="else/app")), ([], 0))
+    expect("one from a deleted fork is left alone", updated(pull("fix/behind", owner=None)), ([], 0))
+    expect("one into main is left alone", updated(pull("fix/behind", base="main")), ([], 0))
+    expect("a branch that is also going into main is left alone",
+           updated(behind, pull("fix/behind", base="main")), ([], 0))
+    expect("a hotfix branch is left alone", updated(pull("hotfix/both")), ([], 0))
+    expect("main into dev is left alone, even with nothing new on main", updated(pull("main")), ([], 0))
+    expect("GitHub refusing the token fails the run", updated(behind, problem="gh: Bad credentials (HTTP 401)")[1], 1)
+    expect("one GitHub can't update doesn't fail the run", updated(behind, problem="gh: Head moved (HTTP 422)")[1], 0)
+
+    commit("main", "hotfix")
+    branch("release/prep", "fix/behind")
+    commit("main", "later")
+    merge("release/prep", "main~1")
+    expect("a branch that brings main back into dev is left alone", updated(pull("release/prep")), ([], 0))
+    expect("and the others still go through", len(updated(pull("release/prep"), behind)[0]), 1)
+    merge("dev", "main~1")
+    expect("once dev has those commits of main, that branch is updated too", len(updated(pull("release/prep"))[0]), 1)
+    shutil.rmtree(room)
+
+
 PUSH_ARB = {
     "@@locale": "en",
     "homeSeeAll": "See all",
@@ -262,6 +452,183 @@ def push_words(tmp):
     expect("a word that isn't a push word changes nothing", run(tmp, "check_push_words.py")[0], 0)
     shutil.rmtree(tmp / "lib/l10n")
     shutil.rmtree(tmp / "supabase/functions")
+
+
+def board_shots(tmp):
+    """The built boards, their goldens and their shot list (docs/board-shots.md)."""
+    listed = tmp / "docs/built-boards.json"
+    good = listed.read_text()
+    expect("the built boards pass on the real files", run(tmp, "check_board_shots.py")[0], 0)
+    first = json.loads(good)["boards"][0]
+    golden = tmp / "test/goldens/light" / (first["board"] + ".png")
+    golden.rename(golden.with_suffix(".bak"))
+    expect("a built board with no golden is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    expect("the CI entry point rejects it too", run(tmp, "check_all.py")[0], 1)
+    golden.with_suffix(".bak").rename(golden)
+    (tmp / "test/goldens/dark/DarkStray.png").write_bytes(b"")
+    expect("a golden for a board not listed is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    (tmp / "test/goldens/dark/DarkStray.png").unlink()
+    data = json.loads(good)
+    data["boards"][0]["shipped"] = None
+    data["boards"][0]["canvas"] = "Rounds · Crew"
+    listed.write_text(json.dumps(data))
+    expect("a screenshot on the canvas before the board shipped is rejected",
+           run(tmp, "check_board_shots.py")[0], 1)
+    data["boards"][0]["shipped"] = "v9.9.9"
+    listed.write_text(json.dumps(data))
+    expect("a release with no notes is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    listed.write_text(good)
+    shots = tmp / "test/board_shots/stray_shots.dart"
+    shots.write_text("final x = BoardShot(board: 'MvpStray', dark: null, open: open);\n")
+    expect("a shot for a board not listed is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    shots.unlink()
+    expect("and the built boards pass again", run(tmp, "check_board_shots.py")[0], 0)
+
+
+# The tour's own files, copied from the real lib/ (tour-1), and a scratch
+# list, strings and wrappers of the check's own over them.
+TOUR_REAL = ["lib/features/tour/tour_stop.dart", "lib/features/tour/tour_anchor.dart",
+             "lib/core/navigation/app_tabs.dart"]
+TOUR_ARB = {
+    "@@locale": "en",
+    "stopBellTitle": "Notifications",
+    "stopBellLine": "New invites, replies and reminders land here.",
+    "stopEventsTitle": "Events",
+    "stopEventsLine": "Every plan in the group.",
+}
+TOUR_STOP = """  TourStop(
+    id: '{id}',
+    feature: 'Demo',
+    tab: AppRoutes.{tab},
+    anchor: TourAnchorId.{anchor},
+    title: {title},
+    line: (s) => s.{line},
+    showsWhen: (_) => true,
+    since: '{since}',
+  ),
+"""
+TOUR_WRAP = """import 'package:flutter/widgets.dart';
+
+import '../tour/tour_anchor.dart';
+
+class {name} extends StatelessWidget {{
+  const {name}({{super.key}});
+
+  @override
+  Widget build(BuildContext context) =>
+      const TourAnchor(id: TourAnchorId.{anchor}, child: SizedBox.shrink());
+}}
+"""
+# The tab bar's way: one map entry per tab, and one TourAnchor that reads it.
+TOUR_TAB_MAP = """import 'package:flutter/widgets.dart';
+
+import '../../core/navigation/app_routes.dart';
+import '../tour/tour_anchor.dart';
+
+const tabAnchors = {AppRoutes.events: TourAnchorId.tabEvents};
+
+Widget item(String path, Widget child) =>
+    TourAnchor(id: tabAnchors[path]!, child: child);
+"""
+
+
+def tour_stop(id, tab, anchor, line, title=None, since="1.6.0"):
+    title = title or f"(s) => s.{line.replace('Line', 'Title')}"
+    return TOUR_STOP.format(id=id, tab=tab, anchor=anchor, title=title, line=line, since=since)
+
+
+GOOD_STOPS = [("bell", "home", "bell", "stopBellLine"), ("events", "events", "tabEvents", "stopEventsLine")]
+
+
+def tour_check(tmp):
+    """scripts/check_tour.py: the tour's stops point at real things (tour-1, Done when 16)."""
+    if not all((HERE / path).exists() for path in TOUR_REAL):
+        print("  skip  lib/ has no tour to check")
+        return
+    expect("a repo with no tour list passes", run(tmp, "check_tour.py")[0], 0)
+    for path in TOUR_REAL:
+        (tmp / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(HERE / path, tmp / path)
+    # The real tab bar's wrappers belong to the real list; the scratch list
+    # brings wrappers of its own, so the copy keeps the tabs and drops them.
+    tabs = tmp / "lib/core/navigation/app_tabs.dart"
+    tabs.write_text(re.sub(r"TourAnchor\(id: TourAnchorId\.\w+, child: (\w+)\)", r"\1", tabs.read_text()))
+    stops = tmp / "lib/features/tour/tour_stops.dart"
+    arb = tmp / "lib/l10n/app_en.arb"
+    arb.parent.mkdir(parents=True, exist_ok=True)
+    demo = tmp / "lib/features/tour_demo"
+    demo.mkdir(parents=True)
+    bell = demo / "bell.dart"
+
+    def write_stops(entries):
+        head = "import '../../core/navigation/app_routes.dart';\nimport 'tour_anchor.dart';\nimport 'tour_stop.dart';\n\n"
+        stops.write_text(head + "const List<TourStop> tourStops = [\n" + "".join(entries) + "];\n")
+
+    def write_arb(strings):
+        arb.write_text(json.dumps(strings, indent=2) + "\n")
+
+    def fails(label, fragment):
+        code, out = run(tmp, "check_tour.py")
+        ok = code == 1 and fragment in out
+        expect(label + ("" if ok else "\n" + out), ok, True)
+
+    def good():
+        write_stops([tour_stop(*s) for s in GOOD_STOPS])
+        write_arb(TOUR_ARB)
+        bell.write_text(TOUR_WRAP.format(name="Bell", anchor="bell"))
+        (demo / "tab_bar.dart").write_text(TOUR_TAB_MAP)
+
+    write_stops([])
+    write_arb(TOUR_ARB)
+    expect("an empty list passes", run(tmp, "check_tour.py")[0], 0)
+    good()
+    code, out = run(tmp, "check_tour.py")
+    expect("a good list, wrapped straight and through a map, passes" + ("" if code == 0 else "\n" + out), code, 0)
+
+    bell.unlink()
+    fails("a stop whose anchor isn't wrapped is rejected", "wrapped 0 times")
+    good()
+    (demo / "bell_again.dart").write_text(TOUR_WRAP.format(name="BellAgain", anchor="bell"))
+    fails("a stop whose anchor is wrapped twice is rejected", "wrapped 2 times")
+    code, out = run(tmp, "check_all.py")
+    expect("the CI entry point rejects it too", code == 1 and "tour problem" in out, True)
+    (demo / "bell_again.dart").unlink()
+    (demo / "chat.dart").write_text(TOUR_WRAP.format(name="Chat", anchor="crewChat"))
+    fails("a wrapper no stop names is rejected", "which no stop")
+    (demo / "chat.dart").unlink()
+    write_stops([tour_stop(*GOOD_STOPS[0]), tour_stop("gone", "events", "nowhere", "stopEventsLine")])
+    fails("a stop naming an anchor that isn't in TourAnchorId is rejected", "isn't in the enum")
+    write_stops([tour_stop("bell", "notify", "bell", "stopBellLine"), tour_stop(*GOOD_STOPS[1])])
+    fails("a stop on a tab that isn't in app_tabs.dart is rejected", "isn't one of appTabs' paths")
+    write_stops([tour_stop("bell", "home", "bell", "stopBellMissing", title="(s) => s.stopBellTitle"),
+                 tour_stop(*GOOD_STOPS[1])])
+    fails("a stop whose line isn't in the strings file is rejected", "isn't a key")
+    write_stops([tour_stop(*s) for s in GOOD_STOPS])
+    write_arb(dict(TOUR_ARB, stopBellTitle="N" * 31))
+    fails("a title over 30 characters is rejected", "over 30")
+    write_arb(dict(TOUR_ARB, stopBellLine="L" * 91))
+    fails("a line over 90 characters is rejected", "over 90")
+    write_arb(TOUR_ARB)
+    write_stops([tour_stop(f"s{n}", "home", "bell", "stopBellLine") for n in range(10)])
+    fails("ten stops are rejected", "more than 9")
+    write_stops([tour_stop(*GOOD_STOPS[0]), tour_stop("bell", "events", "tabEvents", "stopEventsLine")])
+    fails("two stops with one id are rejected", "two stops have this id")
+    write_stops([tour_stop(*GOOD_STOPS[0], title="(s) {\n      return s.stopBellTitle;\n    }"),
+                 tour_stop(*GOOD_STOPS[1])])
+    fails("a stop the check can't read is rejected", "can't read its title")
+    write_stops([tour_stop(*GOOD_STOPS[0], since="soon"), tour_stop(*GOOD_STOPS[1])])
+    fails("a stop with no version it arrived in is rejected", "not a version")
+    good()
+    limits = tmp / "lib/features/tour/tour_stop.dart"
+    real = limits.read_text()
+    limits.write_text(real.replace("static const stops = 9;", "static const stops = 10;"))
+    fails("raising the cap in TourLimits alone is rejected", "TourLimits.stops is 10")
+    limits.write_text(real)
+    expect("and the tour passes again", run(tmp, "check_tour.py")[0], 0)
+    shutil.rmtree(demo)
+    shutil.rmtree(tmp / "lib/features/tour")
+    shutil.rmtree(tmp / "lib/core/navigation")
+    shutil.rmtree(tmp / "lib/l10n")
 
 
 def main():
@@ -317,8 +684,21 @@ def main():
         git_in(tmp, "init", "-q")
         git_in(tmp, "add", "-f", str(plan))
         expect("the before-edit hook blocks a committed sprint plan", hook(tmp, "pre_edit.py", payload)[0], 2)
+        piece = tmp / "docs/sprints/demo-9-plan.md"
+        piece.write_text("# Demo piece 9 · the plan\n")
+        payload = {"tool_name": "Edit", "tool_input": {"file_path": str(piece)}, "cwd": str(tmp)}
+        expect("the before-edit hook allows a piece's plan git doesn't have yet", hook(tmp, "pre_edit.py", payload)[0], 0)
+        git_in(tmp, "add", "-f", str(piece))
+        expect("the before-edit hook blocks a committed piece's plan", hook(tmp, "pre_edit.py", payload)[0], 2)
+        note = tmp / "docs/sprints/demo-9-part-a.md"
+        note.write_text("# Demo piece 9 · Part A\n")
+        git_in(tmp, "add", "-f", str(note))
+        payload = {"tool_name": "Edit", "tool_input": {"file_path": str(note)}, "cwd": str(tmp)}
+        expect("the before-edit hook allows a committed part note", hook(tmp, "pre_edit.py", payload)[0], 0)
         shutil.rmtree(tmp / ".git")
         plan.unlink()
+        piece.unlink()
+        note.unlink()
         expect("the end-of-turn hook passes on a clean repo", hook(tmp, "stop_check.py", {"cwd": str(tmp)})[0], 0)
 
         print("Nothing reaches main or dev")
@@ -379,8 +759,20 @@ def main():
         print("Release guards")
         release_guards(tmp)
 
+        print("Release check")
+        release_check(tmp)
+
+        print("Pull request updates")
+        pull_updates(tmp)
+
         print("Push words")
         push_words(tmp)
+
+        print("Built boards")
+        board_shots(tmp)
+
+        print("Tour")
+        tour_check(tmp)
 
         print("Rename")
         (lib / "rounds_title.dart").write_text("class RoundsTitle {}\nconst roundsKey = 'rounds_key';\nconst bg = 'backgrounds';\n")

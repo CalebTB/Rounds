@@ -2,9 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../crew/crew_group.dart';
 import 'circle.dart';
-import 'circle_people.dart';
 import 'circle_tile.dart';
 
 /// "Circles" on the Crew tab (V2CircleCrew), between Birthdays and
@@ -16,15 +14,11 @@ class CrewCircles extends StatelessWidget {
   const CrewCircles({
     super.key,
     required this.circles,
-    required this.group,
-    required this.personId,
     required this.onOpen,
     required this.onNew,
   });
 
   final List<Circle> circles;
-  final CrewGroup group;
-  final String? personId;
 
   /// Opens a circle, by its id.
   final ValueChanged<String> onOpen;
@@ -45,7 +39,6 @@ class CrewCircles extends StatelessWidget {
               CircleTile(
                 name: circle.name,
                 count: circle.memberCount,
-                people: circlePeople(circle, group, personId),
                 onTap: () => onOpen(circle.id),
               ),
             AppAddTile(label: strings.circleNew, onTap: onNew),

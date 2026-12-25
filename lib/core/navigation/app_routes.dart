@@ -10,6 +10,40 @@ abstract final class AppRoutes {
   /// The Money tab (MvpMoney, Sprint 10).
   static const money = '/money';
 
+  /// Inside a one-off (Sprint 17): its own four tabs, Event, Guests, Money
+  /// and Settings, under this root, shown while one is picked in the group
+  /// selector (`currentOneOffIdProvider`). The one-off isn't in the path:
+  /// it is the one picked.
+  static const oneOff = '/one-off';
+
+  /// A one-off's Event tab: its event page (V2OneOffInside).
+  static const oneOffEvent = '$oneOff/event';
+
+  /// A one-off's Guests tab (V2OneOffGuests).
+  static const oneOffGuests = '$oneOff/guests';
+
+  /// A one-off's Money tab (V2OneOffMoney).
+  static const oneOffMoney = '$oneOff/money';
+
+  /// A one-off's Settings tab (V2OneOffSettings).
+
+  /// Notifications pushed by the bell inside a one-off, over its Event
+  /// tab.
+  static const oneOffNotifications = '$oneOffEvent/$notificationsSegment';
+
+  /// Whether [location] is inside a one-off's tabs.
+  static bool isOneOff(String location) =>
+      location == oneOff || location.startsWith('$oneOff/');
+
+  /// Whether [location] is inside a group's tabs: Home, Events, Crew or
+  /// Money, or a page pushed in one.
+  static bool isGroupTabs(String location) => [
+    home,
+    events,
+    crew,
+    money,
+  ].any((root) => location == root || location.startsWith('$root/'));
+
   /// Welcome (MvpWelcome): where a signed-out person lands. Every place
   /// before sign-in is under it, so the back arrow and the back swipe
   /// return to it.
@@ -76,6 +110,34 @@ abstract final class AppRoutes {
   /// group.
   static const groupAdd = '/group-add';
 
+  /// Make it a round's New group (V2RoundGroup, Sprint 17), risen over a
+  /// finished one-off's tabs from its sheet, for the one-off with
+  /// [eventId]. Start the group lands in the new group.
+  static String makeRound(String eventId) => '$makeRoundRoot/$eventId';
+
+  /// The part of [makeRound] before the event's id.
+  static const makeRoundRoot = '/round';
+
+  /// [makeRound]'s path, for the router.
+  static const makeRoundPattern = '$makeRoundRoot/:$eventIdParameter';
+
+  /// Where a guest link opened in the app with its guest token is used
+  /// (Sprint 17): the claim, then "You're in" (V2GuestApp). The setup gate
+  /// sends a signed-in person here while a claim waits
+  /// (`PendingGuestClaim`).
+  static const guestClaiming = '/guest-claiming';
+
+  /// "Answered an invite on the web?" (Sprint 18), pushed over Your
+  /// profile with no tab bar, as Sign in is: its email step, then its code
+  /// step ([webAnswersCode]) with the address in [emailQuery].
+  static const webAnswers = '/web-answers';
+
+  /// [webAnswers]' code step.
+  static const webAnswersCode = '$webAnswers/$codeSegment';
+
+  /// The address a code went to, on [webAnswersCode].
+  static const emailQuery = 'email';
+
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';
@@ -104,6 +166,9 @@ abstract final class AppRoutes {
   /// The name of the circle's id in [circlePattern] and
   /// [editCirclePattern].
   static const circleIdParameter = 'circleId';
+
+  /// The group's id in [crewChatPattern].
+  static const groupIdParameter = 'groupId';
 
   /// [crewCircle] for the router, inside the Crew tab.
   static const circlePattern = '$circleSegment/:$circleIdParameter';
@@ -222,6 +287,19 @@ abstract final class AppRoutes {
   static String guestsOn(String tabRoot, String eventId) =>
       '$tabRoot/$guestsSegment/$eventId';
 
+  /// An event's Who hasn't (V2NudgeWho, nudges-1), pushed inside the tab its
+  /// event page is in, keeping the tab bar, from the host's "Waiting on 4"
+  /// in Who's coming. Its back button reads the event's title.
+  static String waitingOn(String tabRoot, String eventId) =>
+      '$tabRoot/$waitingSegment/$eventId';
+
+  /// An event's Who hasn't over the chat at [chatLocation] ([chatOn] or
+  /// [crewChatOn]'s path), from the host's row on that event's card in the
+  /// chat (Chat piece 6). Like the chat, it covers the tab bar, and Back
+  /// returns to the chat.
+  static String waitingOverChat(String chatLocation, String eventId) =>
+      '$chatLocation/$waitingSegment/$eventId';
+
   /// A date poll's Everyone's answers (MvpPollGrid), pushed inside the tab
   /// its event page is in, [home] or [events], keeping the tab bar ("the
   /// vote, answers and host screens keep it"), from See everyone's
@@ -237,11 +315,39 @@ abstract final class AppRoutes {
   static String chatOn(String tabRoot, String eventId) =>
       '$tabRoot/$chatSegment/$eventId';
 
+  /// A group's crew chat (V2CrewChat, Chat piece 2), opened from the Crew
+  /// tab's crew chat card in [crew], or from a crew chat's push or bell
+  /// row over [home]. Like [chatOn], its path is under that tab but it
+  /// covers the tab bar, sitting over the tabs. Its back button reads
+  /// "Crew".
+  static String crewChatOn(String tabRoot, String groupId) =>
+      '$tabRoot/$crewChatSegment/$groupId';
+
   /// An event's bring list (MvpBring), pushed inside the tab its event page
   /// is in, [home] or [events], keeping the tab bar, from the Bring list
   /// card on the event page or a `slot_removed` push.
   static String bringOn(String tabRoot, String eventId) =>
       '$tabRoot/$bringSegment/$eventId';
+
+  /// The bring list of an event over its own chat at [chat] ([chatOn]'s
+  /// path), from a grey line that names something on it (Motion 52). Like
+  /// the chat, it covers the tab bar, and Back returns to the chat.
+  /// [slotId], the thing the line names, comes in the query
+  /// ([bringSlotQuery]) and glows once.
+  static String bringOverChat(String chat, {required String slotId}) => Uri(
+    path: '$chat/$bringSegment',
+    queryParameters: {bringSlotQuery: slotId},
+  ).toString();
+
+  /// The query name of the thing [bringOverChat] was opened for.
+  static const bringSlotQuery = 'slot';
+
+  /// A cost over its event's chat at [chat] ([chatOn]'s path), from the
+  /// grey line that names it (Motion 52): [expenseOn] under the chat's
+  /// path, so a cost deleted from it closes it as it does in a tab. Its
+  /// back reads "Chat".
+  static String expenseOverChat(String chat, String expenseId) =>
+      expenseOn(chat, expenseId, back: ExpenseBack.chat);
 
   /// Your wish list after the draw, pushed over the Secret Santa from its
   /// Your wish list row (MvpSantaMatch).
@@ -293,6 +399,21 @@ abstract final class AppRoutes {
   /// [guestsOn]'s path under a tab, for the router.
   static const guestsPattern = '$guestsSegment/:$eventIdParameter';
 
+  /// The part of [waitingOn] after the tab, before the event's id.
+  static const waitingSegment = 'waiting';
+
+  /// [waitingOn]'s path under a tab, for the router.
+  static const waitingPattern = '$waitingSegment/:$eventIdParameter';
+
+  /// The name of a card's event's id in [waitingOverEventChatPattern]: not
+  /// [eventIdParameter], which the event's chat under it already uses for
+  /// its own event.
+  static const cardEventIdParameter = 'cardEventId';
+
+  /// [waitingOverChat]'s path under an event's chat, for the router.
+  static const waitingOverEventChatPattern =
+      '$waitingSegment/:$cardEventIdParameter';
+
   /// The part of [answersOn] after the tab, before the event's id.
   static const answersSegment = 'answers';
 
@@ -305,11 +426,60 @@ abstract final class AppRoutes {
   /// [bringOn]'s path under a tab, for the router.
   static const bringPattern = '$bringSegment/:$eventIdParameter';
 
+  /// A birthday plan (V2BdayPlan, bday-1), pushed inside the tab it was
+  /// opened from, keeping the tab bar (Motion 10): [crew] from a Birthdays
+  /// tile or a friend's profile, [home] from Home's card, a push or the
+  /// bell. Its back button reads that tab's or screen's name. Part B builds
+  /// the page.
+  static String birthdayPlan(String tabRoot, String planId) =>
+      '$tabRoot/$birthdayPlanSegment/$planId';
+
+  /// The part of [birthdayPlan] after the tab, before the plan's id.
+  static const birthdayPlanSegment = 'birthday-plan';
+
+  /// The name of the plan's id in [birthdayPlanPattern].
+  static const planIdParameter = 'planId';
+
+  /// [birthdayPlan]'s path under a tab, for the router.
+  static const birthdayPlanPattern = '$birthdayPlanSegment/:$planIdParameter';
+
+  /// Sign the group card (V2BdayCard, V2BdayCardSigned, bday-1), pushed
+  /// over the birthday plan in [tabRoot] from its Group card row, or from
+  /// Home's last-call card's Sign the card, keeping the tab bar (Motion
+  /// 10). Its back button reads "Birthday plan". Part C builds the page.
+  static String birthdaySign(String tabRoot, String planId) =>
+      '${birthdayPlan(tabRoot, planId)}/$birthdaySignSegment';
+
+  /// [birthdaySign]'s path under [birthdayPlanPattern], for the router.
+  static const birthdaySignSegment = 'sign';
+
   /// The part of [chatOn] after the tab, before the event's id.
   static const chatSegment = 'chat';
 
   /// [chatOn]'s path under a tab, for the router.
   static const chatPattern = '$chatSegment/:$eventIdParameter';
+
+  /// The event's chat, [chatOn]'s path, that the page at [location] is
+  /// over: [bringOverChat] or [expenseOverChat].
+  static String eventChatOf(String location) {
+    final id = location.indexOf('/$chatSegment/') + chatSegment.length + 2;
+    final end = location.indexOf('/', id);
+    return end < 0 ? location : location.substring(0, end);
+  }
+
+  /// The tab root that the crew chat in [location], [crewChatOn]'s path or
+  /// a page's over it, sits under: Crew or Home. Crew when [location] has
+  /// no crew chat.
+  static String crewChatTabOf(String location) {
+    final at = location.indexOf('/$crewChatSegment/');
+    return at < 0 ? crew : location.substring(0, at);
+  }
+
+  /// The part of [crewChatOn] after the tab, before the group's id.
+  static const crewChatSegment = 'crew-chat';
+
+  /// [crewChatOn]'s path under a tab, for the router.
+  static const crewChatPattern = '$crewChatSegment/:$groupIdParameter';
 
   /// The last part of [santaWishOn], for the router.
   static const santaWishSegment = 'wish';
@@ -350,6 +520,36 @@ abstract final class AppRoutes {
 
   /// [editExpense]'s path, for the router.
   static const editExpensePattern = '/edit-expense/:$expenseIdParameter';
+
+  /// Split the cost (V2CostSplit, money-1): full screen, outside the tabs,
+  /// with no tab bar, rising as Add expense does (Motion 10). [eventId] is
+  /// the event whose cost is split; [amountCents] and [note], when given,
+  /// fill in the total and what it was for, as a chat message's Split it
+  /// will (Chat piece 4). Who came goes with the push as its `extra` (a
+  /// `List<CamePerson>`); without it, it is read from the host's offers.
+  static String split(String eventId, {int? amountCents, String? note}) {
+    final query = {
+      if (amountCents != null) amountQuery: '$amountCents',
+      noteQuery: ?note,
+    };
+    return Uri(
+      path: '$splitRoot/$eventId',
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
+  /// The start of [split]'s path.
+  static const splitRoot = '/split';
+
+  /// [split]'s path, for the router.
+  static const splitPattern = '$splitRoot/:$eventIdParameter';
+
+  /// The query name of the total, in whole cents, Split the cost opens
+  /// with.
+  static const amountQuery = 'amount';
+
+  /// The query name of what it was for, Split the cost opens with.
+  static const noteQuery = 'note';
 
   /// A cost's Expense screen (MvpExpense), pushed inside the tab it was
   /// opened from: [money] (Activity), or [home] or [events] (the event

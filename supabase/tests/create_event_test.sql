@@ -189,9 +189,19 @@ select throws_ok(
   $$ select public.create_event(gen_random_uuid(), 'Nowhere', event_starts_on => '2026-12-31') $$,
   'RD006', 'not_a_member', 'no such group: the same error as not a member'
 );
-select throws_ok(
-  $$ select public.create_event(null, 'Nowhere', event_starts_on => '2026-12-31') $$,
-  'RD006', 'not_a_member', 'no group given: not_a_member'
+-- Since Sprint 17 no group makes a one-off the caller hosts, taking guests.
+do $$
+begin
+  perform set_config('test.one_off',
+    public.create_event(null, 'Nowhere', event_starts_on => '2026-12-31')::text, true);
+end
+$$;
+select is(
+  (select e.group_id is null and e.guests_on and e.creator_id = auth.uid()
+     from public.events e
+    where e.id = current_setting('test.one_off')::uuid),
+  true,
+  'no group given: a one-off the caller hosts, taking guests (Sprint 17)'
 );
 
 -- Not signed in: RD001, and signed out ------------------------------------------------------
@@ -452,9 +462,9 @@ select is(
 
 select results_eq(
   $$ select creator_id, count(*)::int from public.events group by creator_id order by creator_id $$,
-  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 5),
+  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 6),
             ('00000000-0000-4000-8000-000000000002'::uuid, 5) $$,
-  'only the accepted events were saved: five of Sam''s and five of Jordan''s'
+  'only the accepted events were saved: five of Sam''s and five of Jordan''s, and Sam''s one-off (Sprint 17)'
 );
 select results_eq(
   $$ select event_id from public.secret_santa $$,

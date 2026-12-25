@@ -31,9 +31,9 @@ List<(Balance, BalanceSide)> homeBalanceRowsOf(MoneyOverview overview) => [
 /// to the Money tab as tapping Money in the tab bar does (`TabSwitch`),
 /// then a list group of rows: "You owe Jordan · Cabin weekend · $18 ·
 /// Pay" and "Sam owes you · Pizza night · $12 · Nudge"
-/// (`PersonBalanceRow`). Pay opens Settle up in the Home tab, and Nudge
-/// Owed to you; the rows themselves aren't tappable. Offline, Pay and
-/// Nudge are off.
+/// (`PersonBalanceRow`). Pay, or a tap on its row, opens Settle up in the
+/// Home tab; Nudge sends, and its row opens Owed to you. Offline they are
+/// all off.
 ///
 /// With nothing owed either way the section isn't there. It shows once the
 /// money read lands, unfolding under Coming up, and folds away with its

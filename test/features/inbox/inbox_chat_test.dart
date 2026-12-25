@@ -9,6 +9,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/pushes/push_kind.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/inbox/inbox_item.dart';
@@ -117,8 +118,8 @@ void main() {
       AppRoutes.chatOn(AppRoutes.home, 'friendsgiving'),
     );
     expect(
-      tester.widget<ChatScreen>(find.byType(ChatScreen)).eventId,
-      'friendsgiving',
+      tester.widget<ChatScreen>(find.byType(ChatScreen)).room,
+      const ChatRoom.event('friendsgiving'),
     );
     expect(find.byType(EventScreen), findsNothing);
     expect(find.byType(AppTabBar).hitTestable(), findsNothing);

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../money/money_words.dart';
 import 'event_place.dart';
 import 'event_view.dart';
 
@@ -14,7 +15,10 @@ import 'event_view.dart';
 /// nor an address; an address opens the maps chooser, with Directions at
 /// the end (`EventPlace`). Hosting reads "You're
 /// hosting" for the host and "Hosted by Jordan" for everyone else, and is
-/// left out once the host has left the group.
+/// left out once the host has left the group. For the group plus guests
+/// (Sprint 17) it goes on "· The Usuals + guests" (V2EventGuests). With
+/// the host's estimate (money-1) it ends "· about $15 each" (V2CostEvent),
+/// so it is seen before answering; with no host line, it isn't shown here.
 ///
 /// The day line ticks when it changes (`TickIn`), as Motion 22 has it
 /// take the day once a poll's host picks; a poll cancelled before its pick
@@ -38,11 +42,24 @@ class EventDetails extends StatelessWidget {
     final host = view.host;
     final note = event.note;
     final callout = AppTextStyles.callout.copyWith(color: c.text);
-    final hosting = view.hosting
+    final hostLine = view.hosting
         ? strings.eventYoureHosting
         : host == null
         ? null
         : strings.eventHostedBy(host.firstName);
+    final guestsOf = view.withGuestsOf;
+    // The group plus guests says so after the host (V2EventGuests).
+    final withGuests = hostLine == null || guestsOf == null
+        ? hostLine
+        : strings.eventHostLineWithGuests(
+            hostLine,
+            strings.whosItForGroupAndGuests(guestsOf),
+          );
+    // The estimate ends it (V2CostEvent).
+    final cost = event.costPerHeadCents;
+    final hosting = withGuests == null || cost == null
+        ? withGuests
+        : strings.eventHostLineWithCost(withGuests, strings.amount(cost));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space1),
       child: Column(

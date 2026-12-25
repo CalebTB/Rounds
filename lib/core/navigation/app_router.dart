@@ -7,15 +7,25 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/circles/circle_form_screen.dart';
 import '../../features/event_form/edit_event_screen.dart';
+import '../../features/event_form/event_from_crew_chat.dart';
+import '../../features/event_form/event_from_message.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/expense_form/expense_form_screen.dart';
+import '../../features/headcount/event_from_headcount.dart';
 import '../../features/invite/invite_joining_screen.dart';
 import '../../features/invite/invite_link_screen.dart';
 import '../../features/join/group_add_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
+import '../../features/one_offs/claim/follow_event_link.dart';
+import '../../features/one_offs/claim/guest_claim_screen.dart';
+import '../../features/one_offs/claim/web_answers_code_screen.dart';
+import '../../features/one_offs/claim/web_answers_email_screen.dart';
+import '../../features/one_offs/round/make_round_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
+import '../../features/poll_form/poll_from_crew_chat.dart';
+import '../../features/poll_form/poll_from_message.dart';
 import '../../features/poll_form/start_poll_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
 import '../../features/sign_in/code_screen.dart';
@@ -25,6 +35,9 @@ import '../../features/sign_in/sign_in_kind.dart';
 import '../../features/sign_in/sign_in_link.dart';
 import '../../features/sign_in/signed_out_screen.dart';
 import '../../features/sign_in/welcome_screen.dart';
+import '../../features/split/came_person.dart';
+import '../../features/split/split_from_message.dart';
+import '../../features/split/split_screen.dart';
 import '../../features/system/no_connection_screen.dart';
 import '../../features/system/update_required_screen.dart';
 import '../../features/you/edit_profile_screen.dart';
@@ -32,6 +45,7 @@ import '../auth/auth_providers.dart';
 import '../auth/session_lapse.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
 import '../launch/brought_back.dart';
+import '../links/event_links.dart';
 import '../links/incoming_links.dart';
 import '../links/invite_links.dart';
 import '../links/link_providers.dart';
@@ -45,6 +59,8 @@ import 'app_tabs.dart';
 import 'auth_redirect.dart';
 import 'fade_page.dart';
 import 'launch_redirect.dart';
+import 'one_off_redirect.dart';
+import 'one_off_tabs.dart';
 import 'push_page.dart';
 import 'rise_page.dart';
 import 'route_gate.dart';
@@ -115,13 +131,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       );
       // Before sign-in, or while a sign-in lands, the setup gate waits.
       if (auth != null || AppRoutes.beforeSignIn(location)) return auth;
-      return setupRedirect(
+      final setup = setupRedirect(
         stage: now.stage,
         location: location,
         places: _setupPlaces,
         notify: now.notify,
         pendingInvite: now.pendingInvite,
+        claimPending: now.claimPending,
       );
+      if (now.stage != SetupStage.ready) return setup;
+      // A group's tabs or a one-off's, whichever is picked (Sprint 17).
+      return oneOffRedirect(
+            inOneOff: now.oneOffId != null,
+            location: setup ?? location,
+          ) ??
+          setup;
     },
     routes: [
       GoRoute(
@@ -225,6 +249,41 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             risePage(state, const GroupAddScreen()),
       ),
+      // A guest link with its token is claimed here (Sprint 17).
+      GoRoute(
+        path: AppRoutes.guestClaiming,
+        pageBuilder: (context, state) =>
+            fadePage(state, const GuestClaimScreen()),
+      ),
+      // "Answered an invite on the web?" is pushed over Your profile, with
+      // no tab bar, as Sign in's email and code are (Sprint 18).
+      GoRoute(
+        path: AppRoutes.webAnswers,
+        pageBuilder: (context, state) =>
+            pushPage(state, const WebAnswersEmailScreen()),
+        routes: [
+          GoRoute(
+            path: AppRoutes.codeSegment,
+            pageBuilder: (context, state) => pushPage(
+              state,
+              WebAnswersCodeScreen(
+                email: state.uri.queryParameters[AppRoutes.emailQuery] ?? '',
+              ),
+            ),
+          ),
+        ],
+      ),
+      // Make it a round's New group rises over a finished one-off
+      // (Sprint 17).
+      GoRoute(
+        path: AppRoutes.makeRoundPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          MakeRoundScreen(
+            eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+          ),
+        ),
+      ),
       // Allow notifications fades in after the last setup step, and the
       // tabs fade in over it once it is answered (Motion 23 plays then).
       GoRoute(
@@ -234,7 +293,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.
       // Do it again passes the past event's copy along (Sprint 5); New
-      // event for a circle names it in `?circle=` (Sprint 16.5).
+      // event for a circle names it in `?circle=` (Sprint 16.5); Make it
+      // an event passes its headcount (Chat piece 2), Make an event its
+      // chat message (Chat piece 4), and the crew chat's + its group.
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -245,6 +306,18 @@ final routerProvider = Provider<GoRouter>((ref) {
               _ => null,
             },
             circleId: state.uri.queryParameters['circle'],
+            fromHeadcount: switch (state.extra) {
+              final EventFromHeadcount headcount => headcount,
+              _ => null,
+            },
+            fromMessage: switch (state.extra) {
+              final EventFromMessage message => message,
+              _ => null,
+            },
+            fromCrewChat: switch (state.extra) {
+              final EventFromCrewChat crewChat => crewChat,
+              _ => null,
+            },
           ),
         ),
       ),
@@ -265,11 +338,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       // Start a poll rises as Create does, with no tab bar ("The poll form
-      // hides the tab bar", Sprint 7).
+      // hides the tab bar", Sprint 7). Start a date poll passes its chat
+      // message (Chat piece 4), or from the crew chat's + its group.
       GoRoute(
         path: AppRoutes.newPoll,
-        pageBuilder: (context, state) =>
-            risePage(state, const StartPollScreen()),
+        pageBuilder: (context, state) => risePage(
+          state,
+          StartPollScreen(
+            fromMessage: switch (state.extra) {
+              final PollFromMessage message => message,
+              _ => null,
+            },
+            fromCrewChat: switch (state.extra) {
+              final PollFromCrewChat crewChat => crewChat,
+              _ => null,
+            },
+          ),
+        ),
       ),
       // Edit profile rises over Your profile with no tab bar, as Create
       // does (Sprint 11).
@@ -308,24 +393,33 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
-      StatefulShellRoute(
-        pageBuilder: (context, state, shell) =>
-            fadePage(state, AppShell(shell: shell)),
-        navigatorContainerBuilder: (context, shell, children) =>
-            TabCrossfade(index: shell.currentIndex, children: children),
-        branches: [
-          for (final tab in appTabs)
-            StatefulShellBranch(
-              routes: [
-                GoRoute(
-                  path: tab.path,
-                  builder: (context, state) => tab.root(context),
-                  routes: [...tab.routes, ...tab.coveringRoutes(root)],
-                ),
-              ],
+      // Split the cost rises as Add expense does (money-1, Motion 10). Who
+      // came comes with the push; a total and a note may come in the query.
+      // Split it passes its chat message and its people (Chat piece 4).
+      GoRoute(
+        path: AppRoutes.splitPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          SplitScreen(
+            eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+            amountCents: int.tryParse(
+              state.uri.queryParameters[AppRoutes.amountQuery] ?? '',
             ),
-        ],
+            note: state.uri.queryParameters[AppRoutes.noteQuery],
+            came: switch (state.extra) {
+              final List<CamePerson> came => came,
+              _ => null,
+            },
+            fromMessage: switch (state.extra) {
+              final SplitFromMessage message => message,
+              _ => null,
+            },
+          ),
+        ),
       ),
+      _tabsShell(appTabs, root),
+      // Inside a one-off: its own tabs (Sprint 17).
+      _tabsShell(oneOffTabs, root, oneOff: true),
     ],
   );
 
@@ -335,6 +429,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     broughtBack: () => ref.read(broughtBackProvider).mark(),
     signIn: (tokenHash) =>
         unawaited(ref.read(signInLinkProvider.notifier).follow(tokenHash)),
+    eventLink: (tap) => unawaited(followEventLink(ref, router, tap)),
   );
   ref.onDispose(() {
     stopLinks();
@@ -344,26 +439,55 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
+/// The tabs' shell for [tabs]: a group's, or, with [oneOff], a one-off's,
+/// whose tabs go back to their roots when another one-off is picked.
+StatefulShellRoute _tabsShell(
+  List<AppTab> tabs,
+  GlobalKey<NavigatorState> root, {
+  bool oneOff = false,
+}) => StatefulShellRoute(
+  pageBuilder: (context, state, shell) =>
+      fadePage(state, AppShell(shell: shell, tabs: tabs, oneOff: oneOff)),
+  navigatorContainerBuilder: (context, shell, children) =>
+      TabCrossfade(index: shell.currentIndex, children: children),
+  branches: [
+    for (final tab in tabs)
+      StatefulShellBranch(
+        routes: [
+          GoRoute(
+            path: tab.path,
+            builder: (context, state) => tab.root(context),
+            routes: [...tab.routes, ...tab.coveringRoutes(root)],
+          ),
+        ],
+      ),
+  ],
+);
+
 /// The invite code in [state]'s path, upper case as `InviteLinks.codeIn`
 /// reads it.
 String _inviteCode(GoRouterState state) =>
     state.pathParameters[AppRoutes.inviteCodeParameter]!.toUpperCase();
 
 /// Follows each link that opens the app: the one that started it, once,
-/// and each after. An invite link goes to its invite; the sign-in email's
-/// link goes to [signIn] with its token hash. Any other is left alone. Call
-/// what it returns when the router goes.
+/// and each after. An invite link goes to its invite; a guest link to
+/// [eventLink] (Sprint 17); the sign-in email's link goes to [signIn] with
+/// its token hash. Any other is left alone. Call what it returns when the
+/// router goes.
 void Function() _followLinks(
   IncomingLinks links,
   GoRouter router, {
   required void Function(String tokenHash) signIn,
   required void Function() broughtBack,
+  required void Function(EventLinkTap tap) eventLink,
 }) {
   var open = true;
   void follow(Uri? link) {
     if (!open || link == null) return;
     final code = InviteLinks.codeIn(link);
     if (code != null) return router.go(AppRoutes.inviteLink(code));
+    final guest = EventLinks.read(link);
+    if (guest != null) return eventLink(guest);
     final tokenHash = SignInLinks.tokenHashIn(link);
     if (tokenHash != null) signIn(tokenHash);
   }

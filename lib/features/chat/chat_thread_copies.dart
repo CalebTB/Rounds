@@ -1,7 +1,8 @@
+import 'chat_room.dart';
 import 'chat_thread_copy.dart';
 
 /// The chats' last threads, kept on the phone, one for each person and
-/// event, so a chat opened with no connection still shows what it last
+/// chat, so a chat opened with no connection still shows what it last
 /// read. Only this knows where.
 ///
 /// Each read from the server replaces its chat's copy, so a clear, a
@@ -9,18 +10,18 @@ import 'chat_thread_copy.dart';
 /// next time the chat reads online. The chat opens from a copy only when
 /// it can't read the server.
 abstract interface class ChatThreadCopies {
-  /// [personId]'s copy of the event's chat, or null when there is none, or
+  /// [personId]'s copy of the room's chat, or null when there is none, or
   /// it can't be read.
   Future<ChatThreadCopy?> read({
     required String personId,
-    required String eventId,
+    required ChatRoom room,
   });
 
-  /// Keeps [copy] as [personId]'s copy of the event's chat, in place of
+  /// Keeps [copy] as [personId]'s copy of the room's chat, in place of
   /// the one before.
   Future<void> keep({
     required String personId,
-    required String eventId,
+    required ChatRoom room,
     required ChatThreadCopy copy,
   });
 

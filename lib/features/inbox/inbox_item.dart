@@ -12,6 +12,44 @@ enum InboxChange { time, place }
 /// back the person behind it (Sprint 10).
 enum InboxAsk { rsvp, santa, poll, pay }
 
+/// What an `event_nudge` row (nudges-1) asks, and who sent it: the host by
+/// hand, or Rounds by itself ([autoAnswer], [autoOther]). Its words and
+/// whether it asks your RSVP follow from it.
+enum InboxNudge {
+  /// The host asked you to answer, and nothing else.
+  answer,
+
+  /// The host asked you to answer, and to pay or bring something too.
+  answerAndMore,
+
+  /// The host asked you to pay or bring something.
+  other,
+
+  /// Rounds asked by itself, to answer among other things.
+  autoAnswer,
+
+  /// Rounds asked by itself, to pay or bring something.
+  autoOther;
+
+  /// Read from an `event_nudge` row's `data.asks` and `data.automatic`;
+  /// null when it asks nothing this build knows.
+  static InboxNudge? fromData(Object? asks, Object? automatic) {
+    if (asks is! List<dynamic>) return null;
+    final known = asks.where(
+      (ask) => const ['answer', 'pay', 'bring'].contains(ask),
+    );
+    if (known.isEmpty) return null;
+    final answering = known.contains('answer');
+    if (automatic == true) return answering ? autoAnswer : autoOther;
+    if (!answering) return other;
+    return known.length == 1 ? answer : answerAndMore;
+  }
+
+  /// Whether it asks you to answer the event.
+  bool get asksToAnswer =>
+      this == answer || this == answerAndMore || this == autoAnswer;
+}
+
 /// Who marked a balance paid, told to the other side: the person who owed
 /// ("Jordan marked the $18 they owed you as paid.") or the person owed
 /// ("Sam marked the $12 you owed them as paid."). `data.side` on the
@@ -25,7 +63,9 @@ enum InboxPaidBy { debtor, creditor }
 /// is the latest sender (Sprint 9). A new cost is about its event, its
 /// actor the payer; a balance marked paid or nudged is about no event, its
 /// actor who marked or nudged (Sprint 10). A thing taken off the bring
-/// list is about its event, its actor the host (Sprint 12).
+/// list is about its event, its actor the host (Sprint 12). A crew chat's
+/// row is about its group, not an event, and stands for every message
+/// since the crew chat was last read (Chat piece 2).
 ///
 /// Its words are snapshots taken when it was written (`notifications.data`),
 /// so it reads the same later: the event's [title] and [start] as they
@@ -54,13 +94,16 @@ class InboxItem {
     this.label,
     this.groupId,
     this.groupName,
+    this.nudge,
+    this.planId,
   });
 
   final String id;
   final PushKind kind;
 
   /// The event it is about. Tapping the row opens it, or its Secret Santa.
-  /// Null for a birthday, whose row opens the Crew tab.
+  /// Null for a birthday, whose row opens the Crew tab, and a crew chat's,
+  /// whose row opens the crew chat.
   final String? eventId;
 
   /// Who did it: the host for an event, a nudge or a draw, or the friend
@@ -87,7 +130,8 @@ class InboxItem {
   /// For [PushKind.reminder]: how far ahead it came.
   final ReminderLead? lead;
 
-  /// For [PushKind.chatMessage]: how many people wrote in the chat since
+  /// For [PushKind.chatMessage] and [PushKind.crewMessage]: how many
+  /// people wrote in the chat since
   /// it was last read, the latest sender ([actorName]) included
   /// (`data.sender_ids`). 0 for every other kind.
   final int senderCount;
@@ -113,6 +157,15 @@ class InboxItem {
   /// was written ("Cranberry sauce").
   final String? label;
 
+  /// For [PushKind.eventNudge]: what it asks, and whether Rounds sent it
+  /// by itself. Null for every other kind.
+  final InboxNudge? nudge;
+
+  /// For a friend's birthday plan's rows (`PushKind.isBirthdayPlan`,
+  /// bday-1): the plan, which the heads-up's and the last call's rows
+  /// open (`data.plan_id`). Null for every other kind.
+  final String? planId;
+
   /// The group the row is about (Sprint 16): tapping a row about another
   /// group switches to it first. Null on a row from before it was set.
   final String? groupId;
@@ -125,23 +178,26 @@ class InboxItem {
   /// is New.
   final DateTime createdAt;
 
-  /// Where tapping it goes: a new cost's Expense screen, and a balance
-  /// nudge's Settle up with whoever nudged.
+  /// Where tapping it goes: a new cost's Expense screen, a balance
+  /// nudge's Settle up with whoever nudged, and a birthday plan's row its
+  /// plan.
   PushTarget get target => PushTarget(
     kind: kind,
     eventId: eventId,
     expenseId: kind == PushKind.expenseNew ? expenseId : null,
     personId: kind == PushKind.balanceNudge ? actorId : null,
     groupId: groupId,
+    planId: kind.isBirthdayPlan ? planId : null,
   );
 
   /// What it asks of you until you answer: a new event or a nudge to reply
   /// asks your RSVP, a Secret Santa nudge your answer to it, a new date
   /// poll or a nudge to vote your vote, and a new cost you're in or a
-  /// balance nudge paying its actor back. Null for the rest, which only
-  /// tell.
+  /// balance nudge paying its actor back; an event nudge your RSVP when it
+  /// asks you to answer (nudges-1). Null for the rest, which only tell.
   InboxAsk? get asks => switch (kind) {
     PushKind.eventNew || PushKind.rsvpNudge => InboxAsk.rsvp,
+    PushKind.eventNudge when nudge?.asksToAnswer ?? false => InboxAsk.rsvp,
     PushKind.santaNudge => InboxAsk.santa,
     PushKind.pollNew || PushKind.pollNudge => InboxAsk.poll,
     PushKind.expenseNew || PushKind.balanceNudge => InboxAsk.pay,
@@ -151,17 +207,22 @@ class InboxItem {
   /// Whether its row has a day to say: every kind but a date poll's rows
   /// before its pick, a birthday, which is today, a chat row, whose event
   /// may be a poll with no day yet and which says none, and the money
-  /// rows, which say amounts instead, and a thing taken off the bring
-  /// list, which says the thing.
+  /// rows, which say amounts instead, a thing taken off the bring list,
+  /// which says the thing, and a birthday plan's rows (bday-1).
   static bool hasDay(PushKind kind) => switch (kind) {
     PushKind.pollNew ||
     PushKind.pollNudge ||
     PushKind.birthday ||
     PushKind.chatMessage ||
+    PushKind.crewMessage ||
     PushKind.expenseNew ||
     PushKind.balancePaid ||
     PushKind.balanceNudge ||
-    PushKind.slotRemoved => false,
+    PushKind.slotRemoved ||
+    PushKind.birthdayHeadsUp ||
+    PushKind.birthdayLastCall ||
+    PushKind.birthdayCard ||
+    PushKind.birthdayToday => false,
     _ => true,
   };
 
@@ -192,10 +253,12 @@ class InboxItem {
       other.label == label &&
       other.groupId == groupId &&
       other.groupName == groupName &&
+      other.nudge == nudge &&
+      other.planId == planId &&
       other.createdAt == createdAt;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     kind,
     eventId,
@@ -215,8 +278,10 @@ class InboxItem {
     label,
     groupId,
     groupName,
+    nudge,
+    planId,
     createdAt,
-  );
+  ]);
 
   @override
   String toString() => 'InboxItem(${kind.serverName}, $title, $createdAt)';

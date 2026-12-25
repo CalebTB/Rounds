@@ -11,6 +11,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/pushes/push_kind.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/events/events_screen.dart';
 import 'package:rounds/features/home/home_screen.dart';
@@ -39,7 +40,7 @@ void main() {
       unawaited(router.push(AppRoutes.chatOn(root, 'e1')));
       await tester.pumpAndSettle();
       final chat = tester.widget<ChatScreen>(find.byType(ChatScreen));
-      expect(chat.eventId, 'e1');
+      expect(chat.room, const ChatRoom.event('e1'));
       expect(find.byType(AppTabBar).hitTestable(), findsNothing);
 
       router.pop();

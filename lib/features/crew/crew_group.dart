@@ -17,13 +17,29 @@ class CrewMember {
     required this.joinOrder,
   });
 
+  /// Someone known only from an event they are on (Sprint 17): the host of
+  /// a one-off, or a guest with an account. Their birthday is never read,
+  /// so its month and day are 0, and
+  /// when they joined is unknown.
+  CrewMember.onEvent({
+    required this.id,
+    required this.firstName,
+    required this.joinOrder,
+    this.role = CrewRole.member,
+  }) : birthMonth = 0,
+       birthDay = 0,
+       joinedAt = DateTime.utc(0);
+
   /// Their account id, the same as `SignedInPerson.id`.
   final String id;
   final String firstName;
 
-  /// 1 to 12.
+  /// 1 to 12; 0 with [birthDay] when there is no birthday to show: for
+  /// someone known only from an event, or whose profile has none yet, made
+  /// on the website (Sprint 18).
   final int birthMonth;
   final int birthDay;
+
   final CrewRole role;
   final DateTime joinedAt;
 
@@ -33,6 +49,11 @@ class CrewMember {
   final int joinOrder;
 
   bool get isOwner => role == CrewRole.owner;
+
+  /// Whether they have a birthday to show. Without one they are left out
+  /// of every birthday list and tile (`upcomingBirthdays`), and their row
+  /// has no birthday line.
+  bool get hasBirthday => birthMonth != 0 && birthDay != 0;
 
   @override
   bool operator ==(Object other) =>

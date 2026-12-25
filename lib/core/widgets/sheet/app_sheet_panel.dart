@@ -21,6 +21,7 @@ class AppSheetPanel extends StatelessWidget {
     this.subtitle,
     this.onDragUpdate,
     this.onDragEnd,
+    this.onBg = false,
   });
 
   final String title;
@@ -33,6 +34,11 @@ class AppSheetPanel extends StatelessWidget {
 
   /// The downward speed of the finger as it let go, in points a second.
   final ValueChanged<double>? onDragEnd;
+
+  /// Draws the panel on `bg` instead of `surface`, for a sheet whose
+  /// boards set its fields and groups on `surface` boxes that must stand
+  /// out from it (V2PollAsk, V2HeadcountAsk).
+  final bool onBg;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +58,7 @@ class AppSheetPanel extends StatelessWidget {
             onDragEnd?.call(details.velocity.pixelsPerSecond.dy),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: c.surface,
+            color: onBg ? c.bg : c.surface,
             borderRadius: const BorderRadius.vertical(
               top: Radius.circular(AppRadii.radiusXl),
             ),

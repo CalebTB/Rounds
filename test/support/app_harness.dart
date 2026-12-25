@@ -26,10 +26,20 @@ import 'package:rounds/core/pushes/push_messages.dart';
 import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/birthday/birthday_providers.dart';
+import 'package:rounds/features/birthday/chip_in/data/chip_in_repository_provider.dart';
+import 'package:rounds/features/birthday/wishlist/data/wishlist_repository_provider.dart';
 import 'package:rounds/features/money/money_providers.dart';
+import 'package:rounds/features/split/split_providers.dart';
+import 'package:rounds/features/waiting/waiting_providers.dart';
+import 'package:rounds/features/waiting/auto/auto_nudges_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/chat_cards/chat_cards_providers.dart';
+import 'package:rounds/features/chat_cards/chat_cards_repository.dart';
+import 'package:rounds/features/chat_poll/chat_poll_providers.dart';
+import 'package:rounds/features/headcount/headcount_providers.dart';
 import 'package:rounds/features/circles/circles_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
@@ -37,6 +47,8 @@ import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
+import 'package:rounds/features/one_offs/claim/pending_guest_claim.dart';
+import 'package:rounds/features/one_offs/one_offs_providers.dart';
 import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
@@ -49,13 +61,21 @@ import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
+import 'fake_birthday_repository.dart';
+import 'fake_chip_in_repository.dart';
+import 'fake_wishlist_repository.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
+import 'fake_chat_poll_repository.dart';
+import 'fake_live_chat_cards.dart';
+import 'fake_headcount_repository.dart';
 import 'fake_clock.dart';
 import 'fake_circles_repository.dart';
 import 'fake_crew_repository.dart';
 import 'fake_groups_repository.dart';
+import 'fake_one_offs_repository.dart';
+import 'memory_guest_claim_store.dart';
 import 'fake_last_group_store.dart';
 import 'fake_apple_revoke.dart';
 import 'fake_apple_sign_in.dart';
@@ -74,6 +94,9 @@ import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
+import 'fake_split_repository.dart';
+import 'fake_waiting_repository.dart';
+import 'fake_auto_nudges_repository.dart';
 import 'fake_you_repository.dart';
 import 'fake_online_status.dart';
 import 'fake_profile_photos.dart';
@@ -151,7 +174,12 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
 /// empty one by default), and links open in [links]
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
-/// costs by default, for whoever [auth] signs in; Sprint 10). Calendar
+/// costs by default, for whoever [auth] signs in; Sprint 10), and the
+/// host's split offers are [splits] (`FakeSplitRepository`, none by
+/// default; money-1), Who hasn't is [waiting] (`FakeWaitingRepository`,
+/// nobody waiting by default; nudges-1), and an event's automatic nudges
+/// are [autoNudges] (`FakeAutoNudgesRepository`, off by default;
+/// nudges-1). Calendar
 /// feed reads [calendarFeed] (`FakeCalendarFeedRepository`, the board's
 /// link by default) and subscribes through [calendarSubscriber]
 /// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
@@ -223,16 +251,25 @@ Future<void> pumpApp(
   Map<String, String>? profilePhotos,
   ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
+  FakeHeadcountRepository? headcounts,
+  FakeChatPollRepository? chatPolls,
+  ChatCardsRepository? chatCards,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeSplitRepository? splits,
+  FakeBirthdayRepository? birthdays,
+  FakeWishlistRepository? wishlists,
+  FakeChipInRepository? chipIns,
+  FakeWaitingRepository? waiting,
+  FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
   FakeSettingsRepository? settings,
   FakeAccountRepository? account,
   FakeHelpMail? helpMail,
-  ({String helpEmail, Uri? termsPage})? settingsLinks,
+  SettingsLinks? settingsLinks,
   FakeYouRepository? you,
   IncomingLinks? incomingLinks,
   String? pendingInviteAtStart,
@@ -240,6 +277,7 @@ Future<void> pumpApp(
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
   FakeGroupsRepository? groups,
+  FakeOneOffsRepository? oneOffs,
   FakeLastGroupStore? lastGroup,
   FakeSavedGroupsStore? savedGroups,
   Phone phone = everydayPhone,
@@ -286,10 +324,19 @@ Future<void> pumpApp(
       profilePhotos: profilePhotos,
       profilePhotoStore: profilePhotoStore,
       chat: chat,
+      headcounts: headcounts,
+      chatPolls: chatPolls,
+      chatCards: chatCards,
       chatOutbox: chatOutbox,
       chatCopies: chatCopies,
       online: online,
       money: money,
+      splits: splits,
+      birthdays: birthdays,
+      wishlists: wishlists,
+      chipIns: chipIns,
+      waiting: waiting,
+      autoNudges: autoNudges,
       calendarFeed: calendarFeed,
       calendarSubscriber: calendarSubscriber,
       settings: settings,
@@ -303,6 +350,7 @@ Future<void> pumpApp(
       invitePreviews: invitePreviews,
       savedPlans: savedPlans,
       groups: groups,
+      oneOffs: oneOffs,
       lastGroup: lastGroup,
       savedGroups: savedGroups,
       textScale: textScale,
@@ -367,16 +415,25 @@ Widget appOnFakes({
   Map<String, String>? profilePhotos,
   ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
+  FakeHeadcountRepository? headcounts,
+  FakeChatPollRepository? chatPolls,
+  ChatCardsRepository? chatCards,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeSplitRepository? splits,
+  FakeBirthdayRepository? birthdays,
+  FakeWishlistRepository? wishlists,
+  FakeChipInRepository? chipIns,
+  FakeWaitingRepository? waiting,
+  FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
   FakeSettingsRepository? settings,
   FakeAccountRepository? account,
   FakeHelpMail? helpMail,
-  ({String helpEmail, Uri? termsPage})? settingsLinks,
+  SettingsLinks? settingsLinks,
   FakeYouRepository? you,
   IncomingLinks? incomingLinks,
   String? pendingInviteAtStart,
@@ -384,12 +441,19 @@ Widget appOnFakes({
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
   FakeGroupsRepository? groups,
+  FakeOneOffsRepository? oneOffs,
   FakeLastGroupStore? lastGroup,
   FakeSavedGroupsStore? savedGroups,
   double textScale = 1,
   List<Override> overrides = const [],
 }) {
   final now = clock ?? FakeClock(testToday);
+  final theChat =
+      chat ??
+      FakeChatRepository(
+        caller: () => auth.current?.id,
+        now: () => now.now().toUtc(),
+      );
   final theCrew =
       crew ??
       FakeCrewRepository.allInOneGroup(
@@ -472,11 +536,30 @@ Widget appOnFakes({
         (ref) async => {...?profilePhotos},
       ),
       photoImageMakerProvider.overrideWithValue(TestPhoto.new),
-      chatRepositoryProvider.overrideWithValue(
-        chat ??
-            FakeChatRepository(
+      chatRepositoryProvider.overrideWithValue(theChat),
+      headcountRepositoryProvider.overrideWithValue(
+        headcounts ??
+            FakeHeadcountRepository(
+              chat: theChat,
+              events: theEvents,
               caller: () => auth.current?.id,
               now: () => now.now().toUtc(),
+            ),
+      ),
+      chatPollRepositoryProvider.overrideWithValue(
+        chatPolls ??
+            FakeChatPollRepository(
+              chat: theChat,
+              caller: () => auth.current?.id,
+              now: () => now.now().toUtc(),
+            ),
+      ),
+      chatCardsRepositoryProvider.overrideWithValue(
+        chatCards ??
+            FakeLiveChatCards(
+              events: theEvents,
+              crew: theCrew,
+              caller: () => auth.current?.id,
             ),
       ),
       chatOutboxProvider.overrideWithValue(chatOutbox ?? FakeChatOutbox()),
@@ -490,6 +573,9 @@ Widget appOnFakes({
       circlesRepositoryProvider.overrideWithValue(
         circles ?? FakeCirclesRepository(caller: () => auth.current?.id),
       ),
+      oneOffsRepositoryProvider.overrideWithValue(
+        oneOffs ?? FakeOneOffsRepository(caller: () => auth.current?.id),
+      ),
       groupsRepositoryProvider.overrideWithValue(
         groups ?? FakeGroupsRepository(theCrew, caller: () => auth.current?.id),
       ),
@@ -502,6 +588,29 @@ Widget appOnFakes({
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(
         money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
+      ),
+      splitRepositoryProvider.overrideWithValue(
+        splits ?? FakeSplitRepository(),
+      ),
+      birthdayRepositoryProvider.overrideWithValue(
+        birthdays ??
+            FakeBirthdayRepository(
+              caller: () => auth.current?.id,
+              now: now.now,
+            ),
+      ),
+      wishlistRepositoryProvider.overrideWithValue(
+        wishlists ?? FakeWishlistRepository(caller: () => auth.current?.id),
+      ),
+      chipInRepositoryProvider.overrideWithValue(
+        chipIns ??
+            FakeChipInRepository(caller: () => auth.current?.id, now: now.now),
+      ),
+      waitingRepositoryProvider.overrideWithValue(
+        waiting ?? FakeWaitingRepository(now: now.now),
+      ),
+      autoNudgesRepositoryProvider.overrideWithValue(
+        autoNudges ?? FakeAutoNudgesRepository(),
       ),
       calendarFeedRepositoryProvider.overrideWithValue(
         calendarFeed ?? FakeCalendarFeedRepository(),
@@ -527,6 +636,8 @@ Widget appOnFakes({
       seenInviteAtStartProvider.overrideWithValue(seenInviteAtStart),
       // No phone preferences in a test: the seen invite stays in memory.
       seenInviteStoreProvider.overrideWithValue(MemoryInviteStore()),
+      // So does a guest link waiting to be claimed (Sprint 17).
+      pendingGuestClaimStoreProvider.overrideWithValue(MemoryGuestClaimStore()),
       if (invitePreviews != null)
         inviteRepositoryProvider.overrideWithValue(invitePreviews),
       // Anything else a test tells, as the launch's checks (Sprint 15).

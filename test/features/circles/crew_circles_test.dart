@@ -60,10 +60,31 @@ void main() {
     expect(onCrew(find.text(strings.circleNew)), findsOneWidget);
   });
 
+  testWidgets('a circle tile is as tall as New circle, its name over its '
+      'count, with no faces (Caleb, Dec 14)', (tester) async {
+    await CircleWorld().pump(tester);
+    await openCrew(tester);
+
+    final newCircle = tester.getSize(onCrew(find.byType(AppAddTile)));
+    for (final tile in tester.widgetList(onCrew(find.byType(CircleTile)))) {
+      expect(tester.getSize(find.byWidget(tile)).height, newCircle.height);
+    }
+    expect(
+      find.descendant(
+        of: onCrew(find.byType(CircleTile)),
+        matching: find.byType(AppAvatarStack),
+      ),
+      findsNothing,
+    );
+  });
+
   testWidgets('a tile opens its circle, inside the Crew tab', (tester) async {
     await CircleWorld().pump(tester);
     await openCrew(tester);
 
+    // The crew chat card (Chat piece 2) sits above the circles.
+    await tester.ensureVisible(onCrew(find.text('Climbers')));
+    await tester.pumpAndSettle();
     await tester.tap(onCrew(find.text('Climbers')));
     await tester.pumpAndSettle();
 

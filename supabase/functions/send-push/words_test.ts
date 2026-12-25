@@ -95,6 +95,59 @@ Deno.test("a chat message is titled with the event and says who wrote what", () 
   assertEquals(wordsFor(row("chat_message", { actor_name: "Priya" }), EASTERN), null);
 });
 
+Deno.test("a reaction says who reacted how to your message, and a mention who mentioned you", () => {
+  // chat-1: the message's words come from messagePushes, as for a chat message.
+  const love = row("chat_reaction", { actor_name: "Priya", reaction: "love", message: "Pie?" });
+  assertEquals(wordsFor(love, EASTERN), { title: "Holiday party", body: "Priya loved: Pie?" });
+  const haha = row("chat_reaction", { actor_name: "Priya", reaction: "haha", message: "Pie?" });
+  assertEquals(wordsFor(haha, EASTERN), { title: "Holiday party", body: "Priya laughed at: Pie?" });
+  assertEquals(wordsFor(row("chat_reaction", { actor_name: "Priya", reaction: "heart", message: "Pie?" }), EASTERN), null);
+  const mention = row("chat_mention", { actor_name: "Priya", message: "Jordan, plates?" });
+  assertEquals(wordsFor(mention, EASTERN), { title: "Holiday party", body: "Priya mentioned you: Jordan, plates?" });
+  assertEquals(wordsFor(row("chat_mention", { actor_name: "Priya" }), EASTERN), null);
+});
+
+Deno.test("a crew chat's push is titled with the group's name (chat-2)", () => {
+  const crew = (kind: string, extra: Record<string, unknown>): Notification => ({
+    id: "n1", user_id: "u1", kind, event_id: null, group_id: "g1",
+    data: { group_name: "The Usuals", actor_name: "Priya", ...extra },
+  });
+  assertEquals(wordsFor(crew("crew_message", { message: "Lake?" }), EASTERN), {
+    title: "The Usuals", body: "Priya: Lake?",
+  });
+  assertEquals(wordsFor(crew("crew_message", { card: "headcount", message: "Lake day Saturday?" }), EASTERN), {
+    title: "The Usuals", body: "Priya asked who’s free: Lake day Saturday?",
+  });
+  assertEquals(wordsFor(crew("crew_message", { card: "poll", message: "Which pie?" }), EASTERN), {
+    title: "The Usuals", body: "Priya started a poll: Which pie?",
+  });
+  assertEquals(wordsFor(crew("chat_reaction", { reaction: "love", message: "Lake?" }), EASTERN), {
+    title: "The Usuals", body: "Priya loved: Lake?",
+  });
+  assertEquals(wordsFor(crew("chat_mention", { message: "Jordan?" }), EASTERN), {
+    title: "The Usuals", body: "Priya mentioned you: Jordan?",
+  });
+  assertEquals(wordsFor(crew("crew_message", { card: "sticker", message: "?" }), EASTERN), null,
+    "a card this build doesn't know has no words");
+  assertEquals(wordsFor(crew("crew_message", { group_name: "", message: "Lake?" }), EASTERN), null);
+});
+
+Deno.test("a poll in an event chat is titled with the event (chat-2); a headcount there has no words", () => {
+  assertEquals(wordsFor(row("chat_message", { actor_name: "Priya", card: "poll", message: "Which pie?" }), EASTERN), {
+    title: "Holiday party", body: "Priya started a poll: Which pie?",
+  });
+  assertEquals(wordsKey(row("chat_message", { card: "headcount" })), null);
+  assertEquals(wordsFor(row("chat_message", { group_name: "The Usuals", title: undefined, actor_name: "Priya", message: "Hi" }), EASTERN),
+    null, "an event's row never takes a group's name for its title");
+});
+
+Deno.test("each of the six reactions has its words", () => {
+  for (const reaction of ["like", "love", "dislike", "haha", "wow", "question"]) {
+    const words = wordsFor(row("chat_reaction", { actor_name: "Priya", reaction, message: "Pie?" }), EASTERN);
+    assertEquals(words?.title, "Holiday party", reaction);
+  }
+});
+
 Deno.test("a new cost names the payer, the cost, what it was for and your share", () => {
   // Sprint 10: amounts arrive in cents, never written out.
   const cost = row("expense_new", {
@@ -184,6 +237,9 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushReminderWeek", "pushReminderDay", "pushReminderHours",
     "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday", "pushChatMessage",
     "pushExpenseNew", "pushBalancePaidByDebtor", "pushBalancePaidByCreditor", "pushBalanceNudge",
+    "pushCrewMessage", "pushCrewHeadcount", "pushChatPoll",
+    "pushBirthdayHeadsUp", "pushBirthdayLastCall", "pushBirthdayCard", "pushBirthdayCardUpdate",
+    "pushBirthdayToday", "pushBirthdayTodayCard", "pushBirthdayTodayCardOne",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {
@@ -205,4 +261,40 @@ Deno.test("a thing taken off the bring list names the host and the thing (Sprint
     body: "Jordan took Turkey off the bring list.",
   });
   assertEquals(wordsFor(row("slot_removed", { actor_name: "Jordan" }), EASTERN), null);
+});
+
+Deno.test("a web guest's answer names the guest and the event (Sprint 17)", () => {
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "going" }), EASTERN), {
+    title: "Holiday party",
+    body: "Pat is going.",
+  });
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "maybe" }), EASTERN)?.body,
+    "Pat might come.");
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "no" }), EASTERN)?.body,
+    "Pat can't make it.");
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "sure" }), EASTERN), null);
+});
+
+Deno.test("the birthday plan's pushes are written from their rows (bday-1)", () => {
+  const plan = (kind: string, data: Record<string, unknown>): Notification => ({
+    id: "p", user_id: "u1", kind, event_id: null, data: { actor_name: "Priya", plan_id: "p1", ...data },
+  });
+  assertEquals(wordsKey(plan("birthday_heads_up", {})), "pushBirthdayHeadsUp");
+  assertEquals(wordsKey(plan("birthday_last_call", {})), "pushBirthdayLastCall");
+  assertEquals(wordsKey(plan("birthday_card", {})), "pushBirthdayCard");
+  assertEquals(wordsKey(plan("birthday_today", {})), "pushBirthdayToday");
+  assertEquals(wordsKey(plan("birthday_today", { sent: true, note_count: 1 })), "pushBirthdayTodayCardOne");
+  assertEquals(wordsKey(plan("birthday_today", { sent: true, note_count: 3 })), "pushBirthdayTodayCard");
+  assertEquals(wordsKey(plan("birthday_today", { sent: true })), "pushBirthdayToday", "no readable count: no card sentence");
+  assertEquals(wordsFor(plan("birthday_last_call", { signed_count: 0, group_size: 4 }), EASTERN), {
+    title: "Priya’s card goes out tomorrow",
+    body: "0 of 4 have signed. Add yours before it goes.",
+  });
+  assertEquals(wordsFor(plan("birthday_last_call", { signed_count: "5", group_size: 7 }), EASTERN), null);
+  const card = { id: "c", user_id: "u1", kind: "birthday_card", event_id: null, data: { person_name: "Ana", group_name: "The Usuals" } };
+  assertEquals(wordsFor(card, EASTERN, undefined, "pushBirthdayCardUpdate"), {
+    title: "Happy birthday, Ana",
+    body: "The Usuals signed a card for you. Update Rounds to open it.",
+  });
+  assertEquals(wordsFor({ ...card, data: { person_name: "Ana" } }, EASTERN), null, "no group name: not written");
 });

@@ -2,7 +2,7 @@
 
 Built DATE on `branch`, pull request NN into `dev`. From `docs/sprints/sprint-N-plan.md`, Part X.
 
-The close folds this note into `docs/sprints/sprint-N.md`. Keep it short and factual.
+The close folds this note into `docs/sprints/sprint-N.md`. Keep it short and factual. A piece's note uses its name for `sprint-N`, such as `chat-1-part-a.md`.
 
 ## What was built
 

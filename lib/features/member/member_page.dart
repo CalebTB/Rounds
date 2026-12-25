@@ -3,16 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/clock/calendar_day.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../birthday/plan/member_birthday_plan.dart';
 import '../crew/crew_group.dart';
 import '../crew/next_birthday.dart';
-import 'member_birthday_card.dart';
 import 'member_blocked_banner.dart';
 import 'member_header.dart';
 
 /// A member's profile in one scroll (MvpMember): their header, `space-3`
 /// under the top bar and `space-1` in from the screen's margins; the
 /// Blocked banner while you have blocked them (MvpMemberBlocked); and
-/// their birthday, each `space-4` under what is above it; then, on someone
+/// their birthday, each `space-4` under what is above it, with Open the
+/// birthday plan in its card while one is open for them
+/// (`MemberBirthdayPlanCard`, V2BdayMember); then, on someone
 /// else's profile, their pay links and "Between you two" ([money],
 /// `MemberMoney`), blocked or not, as MvpMemberBlocked draws them.
 ///
@@ -33,7 +35,10 @@ class MemberPage extends StatelessWidget {
 
   final CrewMember member;
   final String groupName;
-  final NextBirthday next;
+
+  /// Their next birthday; null while they have none yet (Sprint 18), and
+  /// then no birthday card shows.
+  final NextBirthday? next;
   final CalendarDay today;
   final bool blocked;
   final bool unblocking;
@@ -71,10 +76,16 @@ class MemberPage extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.space4),
-                child: MemberBirthdayCard(next: next, today: today),
-              ),
+              if (next case final next?)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space4),
+                  child: MemberBirthdayPlanCard(
+                    personId: member.id,
+                    firstName: member.firstName,
+                    next: next,
+                    today: today,
+                  ),
+                ),
               ?money,
             ],
           ),

@@ -12,6 +12,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/pushes/push_permission.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/features/chat/chat_outbox.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_thread_copy.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/pay_links/prefs_pay_links_ask_store.dart';
@@ -35,7 +36,7 @@ import 'settings_test_kit.dart';
 void main() {
   ChatOutboxEntry waiting(String id, String author) => ChatOutboxEntry(
     clientId: id,
-    eventId: 'e1',
+    room: ChatRoom.event('e1'),
     authorId: author,
     body: 'On my way',
     createdAt: DateTime.utc(2026, 12, 2, 18),

@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -91,8 +92,8 @@ void main() {
     expect(find.byType(MoneyScreen).hitTestable(), findsOneWidget);
   });
 
-  testWidgets('Pay opens Settle up in Home and Nudge Owed to you in Home; '
-      'the rows themselves open nothing', (tester) async {
+  testWidgets('Pay opens Settle up in Home; a tap on a row opens Settle up '
+      'or Owed to you in Home', (tester) async {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
@@ -114,28 +115,20 @@ void main() {
       ).first,
       AppRoutes.settleOn(AppRoutes.home, jordan.id),
     );
+    // The row opens the balance (Caleb, Dec 24).
     await tapThenBack(
-      inRow(homeRow('Alex owes you'), find.byType(NudgeButton)),
+      inRow(homeRow('You owe Jordan'), find.text('Cabin weekend')),
+      AppRoutes.settleOn(AppRoutes.home, jordan.id),
+    );
+    await tapThenBack(
+      inRow(homeRow('Alex owes you'), find.text('Pizza night')),
       AppRoutes.owedOn(AppRoutes.home, alex.id),
     );
-    // A row with a button is not itself tappable (ListRow README).
-    for (final words in ['Cabin weekend', 'Pizza night']) {
-      final row = words == 'Pizza night' ? 'Alex owes you' : 'You owe Jordan';
-      await tester.ensureVisible(inRow(homeRow(row), find.text(words)));
-      await tester.tap(
-        inRow(homeRow(row), find.text(words)),
-        warnIfMissed: false,
-      );
-      await tester.pumpAndSettle();
-      expect(routerPath(tester), AppRoutes.home);
-    }
     // The tab bar stays.
     expect(find.byType(AppTabBar), findsOneWidget);
   });
 
-  testWidgets('Nudge opens Owed to you and sends nothing itself', (
-    tester,
-  ) async {
+  testWidgets('Nudge sends at once and stays on Home', (tester) async {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
@@ -145,8 +138,9 @@ void main() {
     await tester.ensureVisible(nudge);
     await tester.tap(nudge);
     await tester.pumpAndSettle();
-    expect(money.nudged, isEmpty);
-    expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.home, alex.id));
+    expect(money.nudged, [alex.id]);
+    expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.nudged);
+    expect(routerPath(tester), AppRoutes.home);
   });
 
   testWidgets('someone nudged in the last 24 hours reads Nudged, and it '
@@ -236,8 +230,16 @@ void main() {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
-    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
-    await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+    await money.markPaid(
+      jordan.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(seedGroup),
+    );
+    await money.markPaid(
+      alex.id,
+      BalanceSide.owedToYou,
+      MoneyScope.group(seedGroup),
+    );
     await pumpHome(tester, world, money);
 
     expect(find.byType(UpNextCard), findsOneWidget);
@@ -327,14 +329,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['You owe Jordan', 'Alex owes you']);
 
-    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+    await money.markPaid(
+      jordan.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(seedGroup),
+    );
     money.emitChange();
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['Alex owes you']);
 
     // The last balance cleared: Balances folds away with its last row
     // still in it, not empty.
-    await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+    await money.markPaid(
+      alex.id,
+      BalanceSide.owedToYou,
+      MoneyScope.group(seedGroup),
+    );
     money.emitChange();
     await tester.pump();
     await tester.pump();

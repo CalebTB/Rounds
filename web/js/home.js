@@ -1,5 +1,6 @@
 /* roundsapp.net: the home page's live demos (Sprint 17.6), from the Rounds Website preview's main.js.
-   The sample phone's holiday party, the bring list's Claim, and Pay and Nudge act as they do in the app.
+   The sample phone's holiday party, the bring list's Claim, and Pay and Nudge act as they do in the app,
+   and the One-offs band's sample invite (Sprint 18) shows a real date.
    Nothing is saved. How things move is in motion.css and motion.js. */
 (function (R) {
   'use strict';
@@ -68,8 +69,21 @@
     });
   }
 
+  // The One-offs band's sample invite: a Saturday about a week out, at 7 PM.
+  function sampleCard() {
+    var when = new Date();
+    when.setDate(when.getDate() + 6);
+    while (when.getDay() !== 6) { when.setDate(when.getDate() + 1); }
+    var month = $('band-month');
+    if (!month) { return; }
+    month.textContent = when.toLocaleDateString('en-US', { month: 'short' });
+    $('band-day').textContent = String(when.getDate());
+    $('band-when').textContent = when.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + ' · 7 PM';
+  }
+
   demoRsvp();
   demoClaim();
   demoMoney();
+  sampleCard();
   R.motion.init();
 })(window.Rounds);

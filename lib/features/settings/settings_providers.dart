@@ -23,9 +23,16 @@ final helpMailProvider = Provider<HelpMail>(
   (ref) => const UrlLauncherHelpMail(),
 );
 
-/// Where Help and contact and Terms and privacy go: the app config's
-/// address and page. Each row is hidden while its value is empty (Sprint
-/// 11, decisions 1 and 8). Tests put others in their place.
-final settingsLinksProvider = Provider<({String helpEmail, Uri? termsPage})>(
-  (ref) => (helpEmail: AppConfig.helpEmail, termsPage: AppConfig.termsPage),
+/// Where Help and contact, Privacy policy and Terms go.
+typedef SettingsLinks = ({String helpEmail, Uri? privacyPage, Uri? termsPage});
+
+/// Settings' links: the app config's address and pages. Each row is
+/// hidden while its value is empty (Sprint 11, decisions 1 and 8; Sprint
+/// 17.6 for Privacy policy). Tests put others in their place.
+final settingsLinksProvider = Provider<SettingsLinks>(
+  (ref) => (
+    helpEmail: AppConfig.helpEmail,
+    privacyPage: AppConfig.privacyPage,
+    termsPage: AppConfig.termsPage,
+  ),
 );

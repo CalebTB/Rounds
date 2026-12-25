@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/chat/chat_outbox_sending.dart';
 import '../../features/crew/live_membership.dart';
+import '../../features/one_offs/claim/web_answers_toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../launch/launch_providers.dart';
 import '../setup/first_arrival.dart';
+import '../setup/setup_gate.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
 import 'app_tabs.dart';
@@ -21,16 +23,33 @@ import 'tab_switch.dart';
 /// and the tab bar built from [appTabs]. While it shows, a removal on
 /// another phone is heard live (`LiveMembership`), and chat messages
 /// typed offline go out when the phone is back (`ChatOutboxSending`).
+/// Answers from the web that came over at sign-in are said in a toast
+/// (`WebAnswersToast`, Sprint 18).
 /// A screen inside the tabs that sends you to another tab, as Home's See
 /// all does, switches through the tab bar's own path (`TabSwitch`).
 ///
 /// On the first Home after starting or joining a group the tab bar slides
 /// up (Motion 23). The shell reads that before Home is built, because Home
 /// clears the signal when it plays its own part.
+///
+/// The same frame holds a one-off's tabs (Sprint 17, [oneOff]): [tabs] is
+/// [oneOffTabs] then, and picking another one-off sends each tab back to
+/// its root, as picking another group does.
 class AppShell extends ConsumerStatefulWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({
+    super.key,
+    required this.shell,
+    required this.tabs,
+    this.oneOff = false,
+  });
 
   final StatefulNavigationShell shell;
+
+  /// The tabs, in order: [appTabs], or a one-off's.
+  final List<AppTab> tabs;
+
+  /// Whether these are a one-off's tabs.
+  final bool oneOff;
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
@@ -66,13 +85,20 @@ class _AppShellState extends ConsumerState<AppShell> {
       body: LiveMembership(
         child: ChatOutboxSending(
           child: ToastHost(
-            child: TabSwitch(
-              select: _select,
-              child: GroupSwitchReset(
-                currentRoot: () => appTabs[widget.shell.currentIndex].path,
-                tabRoots: [for (final tab in appTabs) tab.path],
-                homeRoot: AppRoutes.home,
-                child: shell,
+            child: WebAnswersToast(
+              child: TabSwitch(
+                select: _select,
+                paths: [for (final tab in widget.tabs) tab.path],
+                child: GroupSwitchReset(
+                  currentRoot: () =>
+                      widget.tabs[widget.shell.currentIndex].path,
+                  tabRoots: [for (final tab in widget.tabs) tab.path],
+                  homeRoot: widget.tabs.first.path,
+                  selected: widget.oneOff
+                      ? currentOneOffIdProvider
+                      : currentGroupIdProvider,
+                  child: shell,
+                ),
               ),
             ),
           ),
@@ -83,11 +109,12 @@ class _AppShellState extends ConsumerState<AppShell> {
         cue: _startUp,
         child: AppTabBar(
           items: [
-            for (final tab in appTabs)
+            for (final tab in widget.tabs)
               AppTabItem(
                 label: tab.label(strings),
                 icon: tab.icon,
                 currentIcon: tab.currentIcon,
+                around: tab.around,
               ),
           ],
           currentIndex: shell.currentIndex,
@@ -133,7 +160,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     shell.goBranch(index, initialLocation: reset);
     if (!again) return;
     scrollTabToTop(
-      ref.read(tabScrollProvider(appTabs[index].path)),
+      ref.read(tabScrollProvider(widget.tabs[index].path)),
       reduceMotion: ReduceMotion.isOn(context),
     );
   }
@@ -142,7 +169,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   /// page over it (`AppRoutes.youOn`).
   bool _onYourProfile(int index) {
     final location = GoRouter.of(context).state.matchedLocation;
-    final you = AppRoutes.youOn(appTabs[index].path);
+    final you = AppRoutes.youOn(widget.tabs[index].path);
     return location == you || location.startsWith('$you/');
   }
 }

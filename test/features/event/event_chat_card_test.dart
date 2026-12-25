@@ -216,7 +216,10 @@ void main() {
       await tester.tap(onEvent(find.byType(EventChatCard)));
       await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.chatOn(root, id));
-      expect(tester.widget<ChatScreen>(find.byType(ChatScreen)).eventId, id);
+      expect(
+        tester.widget<ChatScreen>(find.byType(ChatScreen)).room,
+        ChatRoom.event(id),
+      );
       expect(find.byType(AppTabBar).hitTestable(), findsNothing);
 
       // Read in the chat.

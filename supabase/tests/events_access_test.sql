@@ -11,6 +11,7 @@
 --   Farewell      Morgan's, in The Usuals, made before Morgan left, with
 --                 Secret Santa on.
 --   Book swap     Riley's, in Book Club, with Secret Santa on.
+-- Each host is Going on their own event from the moment it is made.
 -- Each person then reads as a member, as someone outside the group, as a
 -- past member, with no profile, and signed out, and tries the writes the
 -- phone could send without the server functions.
@@ -77,7 +78,8 @@ do $$ begin
     event_note => 'Bring a wrapped gift', secret_santa_on => true)::text, true);
 end $$;
 insert into public.rsvps (event_id, user_id, response)
-values (current_setting('test.swap')::uuid, '00000000-0000-4000-8000-000000000001', 'going');
+values (current_setting('test.swap')::uuid, '00000000-0000-4000-8000-000000000001', 'going')
+on conflict (event_id, user_id) do update set response = excluded.response;
 
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
@@ -125,8 +127,8 @@ select results_eq(
   $$ select (select count(*)::int from public.events),
             (select count(*)::int from public.rsvps),
             (select count(*)::int from public.secret_santa) $$,
-  $$ values (4, 5, 3) $$,
-  'setup: four events, five replies and three Secret Santa rows'
+  $$ values (4, 8, 3) $$,
+  'setup: four events, eight replies (each host''s Going among them) and three Secret Santa rows'
 );
 
 -- Row-level security and policies -----------------------------------------------
@@ -171,9 +173,9 @@ select is(
 select is(
   (select count(*)::int from pg_policies
     where schemaname = 'public' and tablename in ('events', 'rsvps', 'secret_santa')
-      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) ~ 'is_group_member|can_see_event'),
+      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) ~ 'is_group_member|can_see_event|my_event_ids'),
   9,
-  'all nine policies on the three tables call is_group_member, or since Sprint 16.5 can_see_event, which is built on it'
+  'all nine policies on the three tables call is_group_member, or since Sprint 16.5 can_see_event, which is built on it, or since Sprint 17 my_event_ids, its once-per-query form'
 );
 
 -- Privileges ----------------------------------------------------------------------
@@ -234,11 +236,11 @@ select column_privs_are('public', 'secret_santa', 'drawn_at', 'authenticated',
 
 select function_privs_are('public', 'create_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean', 'uuid',
-        'text', 'text', 'integer', 'boolean', 'uuid'],
+        'text', 'text', 'integer', 'boolean', 'uuid', 'boolean', 'integer'],
   'anon', array[]::text[], 'signed out: cannot run create_event');
 select function_privs_are('public', 'update_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean',
-        'text', 'text', 'integer', 'boolean'],
+        'text', 'text', 'integer', 'boolean', 'integer'],
   'anon', array[]::text[], 'signed out: cannot run update_event');
 select function_privs_are('public', 'set_updated_at', array[]::text[], 'anon', array[]::text[],
   'signed out: cannot run set_updated_at');
@@ -246,11 +248,11 @@ select function_privs_are('public', 'refuse_key_change', array[]::text[], 'anon'
   'signed out: cannot run refuse_key_change');
 select function_privs_are('public', 'create_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean', 'uuid',
-        'text', 'text', 'integer', 'boolean', 'uuid'],
+        'text', 'text', 'integer', 'boolean', 'uuid', 'boolean', 'integer'],
   'authenticated', array['EXECUTE'], 'signed in: can run create_event');
 select function_privs_are('public', 'update_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean',
-        'text', 'text', 'integer', 'boolean'],
+        'text', 'text', 'integer', 'boolean', 'integer'],
   'authenticated', array['EXECUTE'], 'signed in: can run update_event');
 select function_privs_are('public', 'set_updated_at', array[]::text[], 'authenticated', array[]::text[],
   'signed in: cannot run set_updated_at; it only runs as a trigger');
@@ -290,7 +292,9 @@ select results_eq(
        from public.rsvps r join public.events e on e.id = r.event_id
       order by e.title, r.user_id $$,
   $$ values
+       ('Farewell', '00000000-0000-4000-8000-000000000006'::uuid, 'going'),
        ('Game night', '00000000-0000-4000-8000-000000000001'::uuid, 'no'),
+       ('Game night', '00000000-0000-4000-8000-000000000002'::uuid, 'going'),
        ('Holiday swap', '00000000-0000-4000-8000-000000000001'::uuid, 'going'),
        ('Holiday swap', '00000000-0000-4000-8000-000000000002'::uuid, 'maybe'),
        ('Holiday swap', '00000000-0000-4000-8000-000000000006'::uuid, 'going') $$,
@@ -359,8 +363,9 @@ select results_eq(
   'in another group: reads only their own group''s event'
 );
 select results_eq(
-  $$ select user_id, response from public.rsvps $$,
-  $$ values ('00000000-0000-4000-8000-000000000005'::uuid, 'going') $$,
+  $$ select user_id, response from public.rsvps order by user_id $$,
+  $$ values ('00000000-0000-4000-8000-000000000004'::uuid, 'going'),
+            ('00000000-0000-4000-8000-000000000005'::uuid, 'going') $$,
   'in another group: reads only the replies to their own group''s event'
 );
 select results_eq(
@@ -623,7 +628,7 @@ select results_eq(
   $$ select (select count(*)::int from public.events),
             (select count(*)::int from public.rsvps),
             (select count(*)::int from public.secret_santa) $$,
-  $$ values (4, 5, 3) $$,
+  $$ values (4, 8, 3) $$,
   'nothing the callers tried added or removed a row'
 );
 select results_eq(

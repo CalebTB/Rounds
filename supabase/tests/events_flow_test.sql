@@ -98,7 +98,8 @@ begin
       'sub', '00000000-0000-4000-8000-00000000000' || n, 'role', 'authenticated')::text, true);
     insert into public.rsvps (event_id, user_id, response)
     values (current_setting('test.swap')::uuid, auth.uid(),
-            case when n % 3 = 0 then 'maybe' else 'going' end);
+            case when n % 3 = 0 then 'maybe' else 'going' end)
+    on conflict (event_id, user_id) do update set response = excluded.response;
   end loop;
 end $$;
 select is(

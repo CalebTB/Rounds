@@ -8,6 +8,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../event_form/event_form_words.dart';
 import 'offered_days.dart';
 import 'poll_form.dart';
+import 'poll_from_message.dart';
 
 /// Start a poll's one form (MvpPollNew, MvpPollNewEmpty): the name, the
 /// days to offer, the Time row, where and the note to guests, spaced as
@@ -35,6 +36,7 @@ class PollFormView extends StatelessWidget {
     this.daysKey,
     this.addKey,
     this.timeRowKey,
+    this.fromMessage,
   });
 
   final PollForm form;
@@ -58,17 +60,31 @@ class PollFormView extends StatelessWidget {
   final Key? addKey;
   final Key? timeRowKey;
 
+  /// The chat message it was opened from (V2PollFromChat), or null: its
+  /// banner goes first, and a line goes under the days.
+  final PollFromMessage? fromMessage;
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (fromMessage case final message?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+            child: FromMessageBanner(
+              text: message.text,
+              authorName: message.authorName,
+            ),
+          ),
         AppTextField(
           label: strings.eventFormNameLabel,
           controller: form.title,
           focusNode: nameFocus,
-          autofocus: true,
+          // A name read from a message is filled in: the days are what's
+          // left.
+          autofocus: fromMessage?.name == null,
           textInputAction: TextInputAction.next,
           textCapitalization: TextCapitalization.sentences,
           maxLength: eventLimits?.title,
@@ -88,6 +104,23 @@ class PollFormView extends StatelessWidget {
             ),
           ),
         ),
+        if (fromMessage case final message?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space1,
+              AppSpacing.space2,
+              AppSpacing.space1,
+              0,
+            ),
+            child: Text(
+              message.days.isEmpty
+                  ? strings.pollFormNoDaysFromMessage(pollLimits.minDays)
+                  : strings.pollFormDaysFromMessage,
+              style: AppTextStyles.footnote.copyWith(
+                color: context.colors.textMuted,
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.space4),
           child: ListenableBuilder(

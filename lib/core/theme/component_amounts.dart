@@ -90,6 +90,17 @@ abstract final class ComponentAmounts {
   /// words, and half leaves the words at least as much room as it.
   static const double rowEndMaxShare = 0.5;
 
+  /// The same share on a balance's row (MvpMoney, MvpHome), whose end holds
+  /// two things, the amount and its button. A half was just too little for
+  /// "$12" beside "Nudged", so a nudge sent both under the name; two thirds
+  /// keeps them at the end on every phone from 360 wide, cents and all.
+  static const double balanceEndMaxShare = 2 / 3;
+
+  /// The largest text size before iPhone's accessibility sizes (xxxLarge,
+  /// 23pt body text for 17). Past it a row's control goes under its words
+  /// early, as iPhone's own rows do.
+  static const double ordinaryTextMaxScale = 23 / 17;
+
   /// A toast's action sits beside its message while it takes at most this
   /// share of the width it shares with the message, and goes under the
   /// message past it, as at large text sizes. A third of that width is
@@ -219,13 +230,6 @@ abstract final class ComponentAmounts {
   /// `Hairlines.ring`, 2.
   static const double cameraBadgeRing = 3;
 
-  /// The phone's own small menu over a chat message grows with the phone's
-  /// text size up to this much and no further, as iPhone's own edit menu
-  /// stops growing: the same limit as the wheels, xxxLarge (Sprint 9).
-  /// Past it, at about 3.1x, "Report" alone with the menu's page arrows
-  /// is wider than the smallest phone, and the phone's menu cuts it short.
-  static const double phoneMenuTextScaleMax = wheelTextScaleMax;
-
   /// The side padding of the event page's coral count of new chat
   /// messages (MvpEvent, `padding: 0 calc(var(--space-1) * 1.5)`), Sprint 9.
   static const double chatCountInset = AppSpacing.space1 * 1.5;
@@ -251,6 +255,10 @@ abstract final class ComponentAmounts {
   /// The arrow on chat's Send button, in points (MvpChat, `width="20"`),
   /// between `icon-sm` and `icon-md`.
   static const double chatSendIcon = 20;
+
+  /// The quote mark on the banner over a form filled in from a chat
+  /// message, in points (V2ExpenseFromChat, `width="20"`; Chat piece 4).
+  static const double fromMessageIcon = 20;
 
   /// Chat's message box grows with what is typed to this many lines, then
   /// scrolls ("a few lines"; no board draws a long draft)…

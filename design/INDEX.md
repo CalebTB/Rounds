@@ -386,24 +386,9 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 
 ## Sprint 23 · Birthday autopilot
 
-| Screen | Board | Note |
-| --- | --- | --- |
-| Home, a birthday two weeks out | `design/screens/light/V2BdayHome.dc.html` |  |
-| What the birthday pushes say | `design/screens/light/V2BdayPush.dc.html` |  |
-| Birthday plan | `design/screens/light/V2BdayPlan.dc.html` |  |
-| A friend’s wishlist | `design/screens/light/V2BdayWish.dc.html` |  |
-| Your profile, with a wishlist | `design/screens/light/V2BdayWishMine.dc.html` |  |
-| Start a chip-in | `design/screens/light/V2BdayChipInNew.dc.html` |  |
-| Gift chip-in | `design/screens/light/V2BdayChipIn.dc.html` |  |
-| Chip in | `design/screens/light/V2BdayChipInPay.dc.html` |  |
-| Sign the group card | `design/screens/light/V2BdayCard.dc.html` | Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23. |
-| The card, opened on the day | `design/screens/light/V2BdayCardOpen.dc.html` | Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23. |
-
 | Motion | Board | Note |
 | --- | --- | --- |
-| Motion 27 · The birthday card opens | `design/motion/V2BdayCardMotion.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
-| Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
-| Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
+| Motion 27 · The birthday card opens | `design/motion/V2BdayCardMotion.dc.html` | Replaced by Motion 49 (Caleb, Dec 16). Not built. |
 
 ## Sprint 24 · Supporting tools: carpools and circles
 
@@ -417,6 +402,203 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | New circle | `design/screens/light/V2CircleNew.dc.html` |  |
 | Who’s it for, with circles | `design/screens/light/V2CircleWho.dc.html` |  |
 | New event, for a circle | `design/screens/light/V2CircleCreate.dc.html` |  |
+
+## Chat piece 1 · Reactions and replies
+
+Chat ships as one feature in pieces, not numbered sprints (Caleb, Dec 12). Each piece ships with its light and dark boards together.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a friend’s message | `design/screens/light/V2ChatHold.dc.html` | Dark: `design/screens/dark/DarkV2ChatHold.dc.html` |
+| Hold your own message | `design/screens/light/V2ChatHoldOwn.dc.html` | Dark: `design/screens/dark/DarkV2ChatHoldOwn.dc.html` |
+| Reactions on messages | `design/screens/light/V2ChatReactions.dc.html` | Dark: `design/screens/dark/DarkV2ChatReactions.dc.html` |
+| Who reacted | `design/screens/light/V2ChatWhoReacted.dc.html` | Dark: `design/screens/dark/DarkV2ChatWhoReacted.dc.html` |
+| Replying to a message | `design/screens/light/V2ChatReplying.dc.html` | Dark: `design/screens/dark/DarkV2ChatReplying.dc.html` |
+| Replies in the chat | `design/screens/light/V2ChatReply.dc.html` | Dark: `design/screens/dark/DarkV2ChatReply.dc.html` |
+| Reply to a message that’s gone | `design/screens/light/V2ChatReplyGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatReplyGone.dc.html` |
+| Mention someone | `design/screens/light/V2ChatMention.dc.html` | Dark: `design/screens/dark/DarkV2ChatMention.dc.html` |
+| New messages below | `design/screens/light/V2ChatNewBelow.dc.html` | Dark: `design/screens/dark/DarkV2ChatNewBelow.dc.html` |
+| Rounds reactions | `design/screens/light/V2ReactionPack.dc.html` | The six reactions’ art, not a screen. The same in light and dark. Sizes: 30 in the hold row, 24 in Who reacted, 16 on badges. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 38 · Hold a message (chat) | `design/motion/MotionChatHold.dc.html` | Approved Dec 12. The message lifts, the chat dims, the reaction row pops out and the menu rises under it. |
+| Motion 39 · React (chat) | `design/motion/MotionChatReact.dc.html` | Approved Dec 12. A reaction pops onto the bubble, yours turns lavender, and the count rolls. Double tap is thumbs up. |
+| Motion 40 · Swipe to reply (chat) | `design/motion/MotionChatSwipe.dc.html` | Approved Dec 12. The message follows your finger, the reply arrow pops in past the line, and the reply bar grows over the box. |
+| Motion 41 · Jump to the original (chat) | `design/motion/MotionChatJump.dc.html` | Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back. |
+
+## Chat piece 2 · Crew chat, headcount and polls
+
+Pieces 2 and 3 of the deep dive, with chat polls, planned and built together (Caleb, Dec 13).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Crew tab with the crew chat | `design/screens/light/V2CrewChatCard.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatCard.dc.html` |
+| Crew chat | `design/screens/light/V2CrewChat.dc.html` | Dark: `design/screens/dark/DarkV2CrewChat.dc.html` |
+| Crew chat, nothing yet | `design/screens/light/V2CrewChatEmpty.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatEmpty.dc.html` |
+| Notifications, crew chat | `design/screens/light/V2CrewChatBell.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatBell.dc.html` |
+| Ask who’s free | `design/screens/light/V2HeadcountAsk.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountAsk.dc.html` |
+| Headcount in the crew chat | `design/screens/light/V2HeadcountCard.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountCard.dc.html` |
+| Headcount, ready to make an event | `design/screens/light/V2HeadcountHost.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountHost.dc.html` |
+| New event from a headcount | `design/screens/light/V2CreateFromHeadcount.dc.html` | Dark: `design/screens/dark/DarkV2CreateFromHeadcount.dc.html` |
+| Headcount became an event | `design/screens/light/V2HeadcountDone.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountDone.dc.html` |
+| Add to the chat | `design/screens/light/V2ChatAddMenu.dc.html` | Dark: `design/screens/dark/DarkV2ChatAddMenu.dc.html` |
+| New poll | `design/screens/light/V2PollAsk.dc.html` | Dark: `design/screens/dark/DarkV2PollAsk.dc.html` |
+| Poll in the chat | `design/screens/light/V2PollCard.dc.html` | Dark: `design/screens/dark/DarkV2PollCard.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 42 · The headcount fills (chat) | `design/motion/MotionHeadcountFill.dc.html` | Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too. |
+| Motion 43 · Headcount becomes the event (chat) | `design/motion/MotionHeadcountEvent.dc.html` | Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22. |
+
+## Chat piece 4 · Messages that do things
+
+Hold a message and turn it into part of the plan: a bring list item, a cost split, an event or a date poll, from the usual form filled in from the message. What was made lands as a grey line under it. Drawn and approved with their dark twins on Dec 14 (Caleb).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a message, with plan actions | `design/screens/light/V2ChatHoldPlan.dc.html` | Dark: `design/screens/dark/DarkV2ChatHoldPlan.dc.html` |
+| Add to bring list, filled from a message | `design/screens/light/V2BringFromChat.dc.html` | Dark: `design/screens/dark/DarkV2BringFromChat.dc.html` |
+| Split the cost, filled from a message | `design/screens/light/V2ExpenseFromChat.dc.html` | Dark: `design/screens/dark/DarkV2ExpenseFromChat.dc.html` |
+| New event, filled from a message | `design/screens/light/V2CreateFromChat.dc.html` | Dark: `design/screens/dark/DarkV2CreateFromChat.dc.html` |
+| Find a date, filled from a message | `design/screens/light/V2PollFromChat.dc.html` | Dark: `design/screens/dark/DarkV2PollFromChat.dc.html` |
+| What was made, as grey lines | `design/screens/light/V2ChatMadeLines.dc.html` | Dark: `design/screens/dark/DarkV2ChatMadeLines.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 45 · A plan lands in the chat (chat) | `design/motion/MotionChatPlanLands.dc.html` | Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14). |
+
+## Chat piece 5 · Live cards
+
+An event or a date poll made in the chat shows as a live card where its grey line was. Cards only for things to answer: bring list items and costs stay grey lines (Caleb, Dec 14). No new motion: it reuses Motions 5, 14, 21, 42 and 45.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| RSVP card | `design/screens/light/V2ChatCardRsvp.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardRsvp.dc.html` |
+| Date poll card | `design/screens/light/V2ChatCardPoll.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardPoll.dc.html` |
+| A card whose plan is gone | `design/screens/light/V2ChatCardGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardGone.dc.html` |
+| A card on an older version | `design/screens/light/V2ChatCardOld.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardOld.dc.html` |
+
+## Chat piece 6 · Suggestions
+
+The last piece of the Chat feature. Pieces 4 to 6 are built side by side (Caleb, Dec 14).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| A suggestion under your message | `design/screens/light/V2ChatSuggest.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggest.dc.html` |
+| More than one suggestion | `design/screens/light/V2ChatSuggestMore.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggestMore.dc.html` |
+| A card with people waiting | `design/screens/light/V2ChatCardWaiting.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardWaiting.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 44 · A suggestion appears (chat) | `design/motion/MotionChatSuggest.dc.html` | Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10). |
+
+## Chat piece 7 · Smoother chat moments
+
+Cards and grey lines in a chat stop jumping. No new screens: the cards keep their piece 5 boards, and the bring list and cost pages keep theirs (Caleb, Dec 19).
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 51 · A card settles into the chat (chat) | `design/motion/MotionChatCardSettles.dc.html` | Approved Dec 19. No grey line first: a card is simply there when you open or scroll the chat, or its skeleton at the card’s full size. A new one opens its own room under the message and rises into it (Motion 21). |
+| Motion 52 · A grey line opens its page over the chat (chat) | `design/motion/MotionChatLineOpens.dc.html` | Approved Dec 19. The underlined bring item or cost slides its page in over the event chat (Motion 10), what you tapped glows once (Motion 41’s glow), and Back returns to the chat. |
+
+## What’s new piece 1 · The preview
+
+After every store update, Rounds shows a short deck of drawn cards once, over a blurred Home. A window floating over the app, not a sheet (Caleb, Dec 16), with the windows before and after peeking in. Every window is as tall as the release’s tallest card. The window is a design-system component: `design/system/components/Window/README.md`. The three options on the canvas’s “Window options” page are a record of the choice and are not copied.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The deck, first card | `design/screens/light/V2WhatsNew.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNew.dc.html` |
+| A card, with both neighbours peeking | `design/screens/light/V2WhatsNewCard.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewCard.dc.html` |
+| Also new, the last card, with Done | `design/screens/light/V2WhatsNewAlso.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewAlso.dc.html` |
+| A release with one card (no peeks, no dots) | `design/screens/light/V2WhatsNewOne.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewOne.dc.html` |
+| Largest text size (no peeks, the window fills, the card scrolls) | `design/screens/light/V2WhatsNewLarge.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewLarge.dc.html` |
+| Settings, the What’s new row | `design/screens/light/V2SettingsWhatsNew.dc.html` | Dark: `design/screens/dark/DarkV2SettingsWhatsNew.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 46 · What’s new, card to card | `design/motion/MotionWhatsNew.dc.html` | Approved Dec 16. A beat after Home’s arrival (Motion 25), Home blurs and frosts over, the heading fades in and the deck rises. Next slides the deck one window as the next grows from 94%; closing drops it and clears the blur. Reduce Motion fades only. |
+
+## Tour piece 1 · A first look around
+
+Someone who has just started or joined their first group is offered a short tour, once. The offer is the What’s new window alone, with a second, plain Not now button (`design/system/components/Window/README.md`). Each stop dims the real screen, leaves one real control clear with a coral ring, and points a tip at it: the `Tip` component, `design/system/components/Tip/README.md`. Nine stops at most (Caleb, Dec 16). The boards show a joiner’s full tour; a starter alone sees six of the nine. The Circles stop follows `dev`’s circle tiles where the board’s differ (Caleb, Dec 16).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The offer, over a starter’s blurred Home | `design/screens/light/V2TourOffer.dc.html` | Dark: `design/screens/dark/DarkV2TourOffer.dc.html` |
+| Stop 1, the group selector (top bar, tip below) | `design/screens/light/V2TourStopGroups.dc.html` | Dark: `design/screens/dark/DarkV2TourStopGroups.dc.html` |
+| Stop 2, the bell (top bar, tip below) | `design/screens/light/V2TourStopBell.dc.html` | Dark: `design/screens/dark/DarkV2TourStopBell.dc.html` |
+| Stop 3, New event (top bar, tip below) | `design/screens/light/V2TourStop.dc.html` | Dark: `design/screens/dark/DarkV2TourStop.dc.html` |
+| Stop 4, Reply on Coming up (low on the screen, tip above) | `design/screens/light/V2TourStopLow.dc.html` | Dark: `design/screens/dark/DarkV2TourStopLow.dc.html` |
+| Stop 5, the Events tab (tab bar) | `design/screens/light/V2TourStopEvents.dc.html` | Dark: `design/screens/dark/DarkV2TourStopEvents.dc.html` |
+| Stop 6, the Crew tab (tab bar) | `design/screens/light/V2TourStopTab.dc.html` | Dark: `design/screens/dark/DarkV2TourStopTab.dc.html` |
+| Stop 7, Crew chat, on the Crew tab | `design/screens/light/V2TourStopCrewChat.dc.html` | Dark: `design/screens/dark/DarkV2TourStopCrewChat.dc.html` |
+| Stop 8, Circles, on the Crew tab (tip above) | `design/screens/light/V2TourStopCircles.dc.html` | Dark: `design/screens/dark/DarkV2TourStopCircles.dc.html` |
+| Stop 9, the Money tab, the last stop with Done | `design/screens/light/V2TourStopLast.dc.html` | Dark: `design/screens/dark/DarkV2TourStopLast.dc.html` |
+| Largest text size on a small phone (375 × 667), stop 3 | `design/screens/light/V2TourLarge.dc.html` | Dark: `design/screens/dark/DarkV2TourLarge.dc.html` |
+| Settings, the Take the tour row under What’s new | `design/screens/light/V2SettingsTour.dc.html` | Dark: `design/screens/dark/DarkV2SettingsTour.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 47 · The tour’s offer | `design/motion/MotionTourOffer.dc.html` | Approved Dec 16. After setup, once the “You’re in” toast has gone and a beat has passed, Home blurs and frosts over and the window rises; at a cold start it is already there as the launch lifts, nothing rising. Show me drops the window as the dim comes in, then the first ring pops in and the tip rises. Not now, the X, a tap on the blur or a swipe down drop it. Reduce Motion fades only. |
+| Motion 48 · Stop to stop | `design/motion/MotionTourStops.dc.html` | Approved Dec 16. On one screen the spot glides to the next control as the tip fades out and rises back in beside it. To another tab the spot and tip fade, the tab crossfades (Motion 9), the control scrolls into view, then the spot pops in and the tip rises. Done or Skip fade everything out. Reduce Motion crossfades each stop in place. |
+
+## Birthday piece 1 · The card
+
+Two weeks before a friend’s birthday, Rounds opens a secret birthday plan for everyone in the group but them, and friends sign one group card. On the day the birthday person gets the card: an envelope over Home (What’s new’s window) that opens into the plum card with every note, a card that waits on Home all day, and a home for their cards on their profile. Approved by Caleb on Dec 16, 2026, with Motion 49 in place of Motion 27. The five Dec 6 boards this piece builds moved here from Sprint 23; the wishlist and the gift chip-in stay there for `bday-2` and `bday-3`.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Crew tab, a birthday plan open | `design/screens/light/V2BdayCrew.dc.html` | Dark: `design/screens/dark/DarkV2BdayCrew.dc.html` |
+| A friend’s profile, a birthday plan open | `design/screens/light/V2BdayMember.dc.html` | Dark: `design/screens/dark/DarkV2BdayMember.dc.html` |
+| Home, a birthday two weeks out (Dec 6) | `design/screens/light/V2BdayHome.dc.html` | Dark: `design/screens/dark/DarkV2BdayHome.dc.html` |
+| The pushes: heads-up, and the card push (Dec 6) | `design/screens/light/V2BdayPush.dc.html` | Dark: `design/screens/dark/DarkV2BdayPush.dc.html` |
+| Birthday plan (Dec 6) | `design/screens/light/V2BdayPlan.dc.html` | `bday-1` builds the Group card row only; the wishlist and chip-in rows are `bday-2` and `bday-3`. Dark: `design/screens/dark/DarkV2BdayPlan.dc.html` |
+| Sign the group card (Dec 6) | `design/screens/light/V2BdayCard.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). Dark: `design/screens/dark/DarkV2BdayCard.dc.html` |
+| Sign the group card, signed | `design/screens/light/V2BdayCardSigned.dc.html` | Dark: `design/screens/dark/DarkV2BdayCardSigned.dc.html` |
+| Home, the day before, not signed | `design/screens/light/V2BdayHomeLast.dc.html` | Dark: `design/screens/dark/DarkV2BdayHomeLast.dc.html` |
+| More pushes: last call, friends on the day, an older Rounds | `design/screens/light/V2BdayPushMore.dc.html` | Dark: `design/screens/dark/DarkV2BdayPushMore.dc.html` |
+| Your birthday, the card arrives | `design/screens/light/V2BdayEnvelope.dc.html` | Dark: `design/screens/dark/DarkV2BdayEnvelope.dc.html` |
+| Home on your birthday | `design/screens/light/V2BdayHomeDay.dc.html` | Dark: `design/screens/dark/DarkV2BdayHomeDay.dc.html` |
+| The card, opened on the day (Dec 6) | `design/screens/light/V2BdayCardOpen.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). Dark: `design/screens/dark/DarkV2BdayCardOpen.dc.html` |
+| The card, at the end | `design/screens/light/V2BdayCardThanks.dc.html` | Dark: `design/screens/dark/DarkV2BdayCardThanks.dc.html` |
+| Crew chat on your birthday | `design/screens/light/V2BdayCrewChatDay.dc.html` | Dark: `design/screens/dark/DarkV2BdayCrewChatDay.dc.html` |
+| Home on a friend’s birthday | `design/screens/light/V2BdayHomeToday.dc.html` | Dark: `design/screens/dark/DarkV2BdayHomeToday.dc.html` |
+| Your profile, the Birthday cards section | `design/screens/light/V2BdayYouCards.dc.html` | `bday-1` builds the Birthday cards section only; Your wishlist is `bday-2`. Dark: `design/screens/dark/DarkV2BdayYouCards.dc.html` |
+| Birthday plan, after the day | `design/screens/light/V2BdayPlanAfter.dc.html` | `bday-1` builds the Group card row only. Dark: `design/screens/dark/DarkV2BdayPlanAfter.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). |
+| Motion 49 · The card arrives and opens | `design/motion/MotionCardArrives.dc.html` | Approved Dec 16; replaces Motion 27 as the one card motion. On the first landing on Home that day it comes by itself: Home blurs, the envelope rises in the window and opens into the plum card. From Home’s card or a card on your profile a tap starts it at the window. It ends with the plum card, the greeting and confetti, the sheet, and the notes landing. Reduce Motion gets the fast crossfade. Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). |
+
+## Birthday piece 2 · The wishlist
+
+Everyone can keep a short wishlist of links on their own profile. During a friend’s birthday plan, friends open it from the plan and claim one so nobody doubles up; a claimed wish reads Taken to friends, with no name on it, and never changes for its owner. Approved by Caleb on Dec 17, 2026, with the `bday-2` plan. The two Dec 6 boards moved here from Sprint 23; the plan’s Wishlist row is drawn on `V2BdayPlan` and `V2BdayPlanAfter`, under “Birthday piece 1 · The card”, and the Your wishlist section on `V2BdayYouCards` there too.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Your profile, with a wishlist (Dec 6) | `design/screens/light/V2BdayWishMine.dc.html` | Dark: `design/screens/dark/DarkV2BdayWishMine.dc.html` |
+| A friend’s wishlist (Dec 6) | `design/screens/light/V2BdayWish.dc.html` | `bday-2` leaves out “The group’s chip-in” on a wish: that is `bday-3`. Dark: `design/screens/dark/DarkV2BdayWish.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 20 · Claim an item | `design/motion/MotionClaim.dc.html` | Built in Sprint 12 for the bring list; `bday-2` plays it when a friend claims a wish. |
+
+## Birthday piece 3 · The gift chip-in
+
+During a birthday plan one friend starts a chip-in for one gift with a target. Friends choose their own amount, pay the organiser through the organiser’s pay links and mark it paid; everyone in the plan sees who’s in and what’s left. Rounds never moves the money, and the birthday person never sees it. Approved by Caleb on Dec 17, 2026. The three Dec 6 chip-in boards and Motion 33 moved here from Sprint 23; Motion 6 was built in Sprint 10 and is listed here too, since Mark as paid plays it. The plan’s Gift chip-in row is on `V2BdayPlan` and `V2BdayPlanAfter` (Birthday piece 1), and a wish that is the chip-in’s gift on `V2BdayWish`.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Start a chip-in (Dec 6) | `design/screens/light/V2BdayChipInNew.dc.html` | Dark: `design/screens/dark/DarkV2BdayChipInNew.dc.html` |
+| Gift chip-in (Dec 6) | `design/screens/light/V2BdayChipIn.dc.html` | Dark: `design/screens/dark/DarkV2BdayChipIn.dc.html` |
+| Chip in (Dec 6) | `design/screens/light/V2BdayChipInPay.dc.html` | Dark: `design/screens/dark/DarkV2BdayChipInPay.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 6 · Mark as paid → All square | `design/motion/MotionPaid.dc.html` |  |
+| Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
 
 ## Dark
 

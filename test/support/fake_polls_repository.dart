@@ -113,9 +113,7 @@ class FakePollsRepository implements PollsRepository {
     if (failure != null) throw failure;
     final me = _me();
     final event = events.eventWith(eventId);
-    if (event == null ||
-        !events.isMember(me, event.groupId) ||
-        event.creatorId != me) {
+    if (event == null || !events.reaches(me, event) || event.creatorId != me) {
       throw const EventsFailure(EventsProblem.notFound);
     }
     if (event.isCancelled) throw const EventsFailure(EventsProblem.cancelled);
@@ -140,7 +138,7 @@ class FakePollsRepository implements PollsRepository {
   String _eventOf(String optionId, String me) {
     for (final eventId in events.eventIds) {
       final event = events.eventWith(eventId)!;
-      if (!events.isMember(me, event.groupId)) continue;
+      if (!events.reaches(me, event)) continue;
       if (events.optionsOf(eventId).any((each) => each.id == optionId)) {
         return eventId;
       }

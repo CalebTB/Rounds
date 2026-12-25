@@ -89,7 +89,9 @@ final central = DateTime.utc(2026, 11, 28, 18);
 
 Map<String, Object?> swapRow({
   Object? secretSanta = const {'event_id': swap},
+  int? costPerHeadCents,
 }) => {
+  'cost_per_head_cents': costPerHeadCents,
   'id': swap,
   'group_id': usuals,
   'creator_id': sam,
@@ -190,7 +192,8 @@ void main() {
       columns,
       'id,group_id,circle_id,creator_id,title,note,starts_at,starts_on,place_name,'
       'address,created_at,status,cancelled_at,ends_at,time_zone,'
-      'repeat_unit,repeat_every,series_id,bring_list_on,'
+      'repeat_unit,repeat_every,series_id,bring_list_on,guests_on,'
+      'cost_per_head_cents,'
       'rsvps(user_id,response,plus_ones,updated_at),'
       'secret_santa(event_id),'
       'date_poll_options(id,starts_at,starts_on,'
@@ -408,6 +411,21 @@ void main() {
     });
 
     test(
+      'reads a one-off: no group, and it takes guests (Sprint 17)',
+      () async {
+        server.answer = (_) => (
+          status: 200,
+          body: [
+            {...swapRow(), 'group_id': null, 'guests_on': true},
+          ],
+        );
+        final event = (await events.event(swap)).event;
+        expect(event.groupId, isNull);
+        expect(event.guestsOn, isTrue);
+      },
+    );
+
+    test(
       'reads a date poll: no day yet, its days earliest first, and '
       'everyone\'s votes with when each person last voted (Sprint 7)',
       () async {
@@ -459,6 +477,19 @@ void main() {
       );
     });
 
+    test('reads the host\'s cost per person, in cents, or none '
+        '(money-1)', () async {
+      server.answer = (_) =>
+          (status: 200, body: [swapRow(costPerHeadCents: 1500)]);
+      expect((await events.event(swap)).event.costPerHeadCents, 1500);
+      expect(
+        server.seen.single.query['select'],
+        contains('cost_per_head_cents'),
+      );
+      server.answer = (_) => (status: 200, body: [swapRow()]);
+      expect((await events.event(swap)).event.costPerHeadCents, isNull);
+    });
+
     test('an event that was never a poll has none', () async {
       server.answer = (_) => (status: 200, body: [swapRow()]);
       expect((await events.event(swap)).poll, isNull);
@@ -497,6 +528,20 @@ void main() {
   });
 
   group('create', () {
+    test('makes a one-off: no group, and guests on (Sprint 17)', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      await events.create(
+        null,
+        allDayDraft,
+        zone: FakeTimeZone.central,
+        eventId: swap,
+        guestsOn: true,
+      );
+      final body = server.seen.single.body as Map<String, Object?>;
+      expect(body, containsPair('event_group_id', null));
+      expect(body, containsPair('event_guests_on', true));
+    });
+
     test('calls create_event with the moment for a day and a time, and '
         'returns the id', () async {
       server.answer = (_) => (status: 200, body: swap);
@@ -530,7 +575,38 @@ void main() {
         'event_repeat_unit': 'month',
         'event_repeat_every': 1,
         'event_circle_id': null,
+        'event_guests_on': false,
+        // No estimate on this draft (money-1).
+        'event_cost_per_head_cents': null,
       });
+    });
+
+    test('sends the cost per person, or null for none (money-1)', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      await events.create(
+        usuals,
+        EventDraft(
+          title: 'Friendsgiving',
+          day: const CalendarDay(2026, 11, 28),
+          costPerHeadCents: 1500,
+        ),
+        zone: FakeTimeZone.central,
+        eventId: swap,
+      );
+      await events.create(
+        usuals,
+        allDayDraft,
+        zone: FakeTimeZone.central,
+        eventId: swap,
+      );
+      expect(
+        server.seen.first.body,
+        containsPair('event_cost_per_head_cents', 1500),
+      );
+      expect(
+        server.seen.last.body,
+        containsPair('event_cost_per_head_cents', null),
+      );
     });
 
     test('sends the circle an event is for (Sprint 16.5)', () async {
@@ -584,6 +660,9 @@ void main() {
           'event_repeat_every': null,
           // The whole group.
           'event_circle_id': null,
+          'event_guests_on': false,
+          // No estimate (money-1).
+          'event_cost_per_head_cents': null,
         });
       }
     });
@@ -673,7 +752,40 @@ void main() {
         'event_time_zone': null,
         'event_repeat_unit': null,
         'event_repeat_every': null,
+        // No estimate: 0 clears any (money-1).
+        'event_cost_per_head_cents': 0,
       });
+    });
+
+    test('sends the cost per person, and 0 once it was taken away, never '
+        'null, which would keep it (money-1)', () async {
+      server.answer = (_) => (status: 204, body: null);
+      await events.update(
+        swap,
+        EventDraft(
+          title: 'Friendsgiving',
+          day: const CalendarDay(2026, 11, 28),
+          costPerHeadCents: 1550,
+        ),
+        zone: FakeTimeZone.central,
+      );
+      await events.update(
+        swap,
+        EventDraft(
+          title: 'Friendsgiving',
+          day: const CalendarDay(2026, 11, 28),
+          costPerHeadCents: 0,
+        ),
+        zone: FakeTimeZone.central,
+      );
+      expect(
+        server.seen.first.body,
+        containsPair('event_cost_per_head_cents', 1550),
+      );
+      expect(
+        server.seen.last.body,
+        containsPair('event_cost_per_head_cents', 0),
+      );
     });
 
     test('always sends the repeat and the phone\'s zone', () async {

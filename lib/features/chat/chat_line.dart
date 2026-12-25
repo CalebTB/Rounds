@@ -10,7 +10,14 @@ import '../events/event_start.dart';
 ///
 /// A screen tells the kinds apart with a switch:
 /// `switch (line) { ChatLineEdited() => …, ChatLinePicked() => …,
-/// ChatLineCancelled() => … }`.
+/// ChatLineCancelled() => …, ChatLineMadeEvent() => …,
+/// ChatLineMade() => …, ChatLineBirthdayToday() => … }`.
+///
+/// From Chat piece 2 a crew chat has a line of its own: a headcount became
+/// an event ([ChatLineMadeEvent]). From Chat piece 4 either chat has a line
+/// for a plan made from a message ([ChatLineMade]), which the thread places
+/// under that message. From Birthday piece 1 a crew chat has a line on
+/// someone's birthday ([ChatLineBirthdayToday]).
 @immutable
 sealed class ChatLine {
   const ChatLine({required this.actorId, required this.actorName});
@@ -67,6 +74,22 @@ sealed class ChatLine {
         ..._startData(start),
       },
       ChatLineCancelled() => {'change': 'cancelled'},
+      ChatLineMadeEvent(:final title, :final eventId, :final headcountId) => {
+        'line': 'headcount_event',
+        'title': title,
+        'event_id': eventId,
+        'headcount_id': headcountId,
+      },
+      ChatLineMade(:final made, :final sourceId, :final madeId) => {
+        'line': made.lineName,
+        'source_id': ?sourceId,
+        'made_id': madeId,
+      },
+      ChatLineBirthdayToday(:final personId, :final personName) => {
+        'line': ChatLineBirthdayToday.lineName,
+        'person_id': personId,
+        'person_name': personName,
+      },
     },
   };
 
@@ -78,6 +101,33 @@ sealed class ChatLine {
   static ChatLine? _read(Map<String, dynamic> data) {
     final actorId = _text(data['actor_id']);
     final actorName = _text(data['actor_name']);
+    if (data['line'] == ChatLineBirthdayToday.lineName) {
+      final name = _text(data['person_name']);
+      if (name == null) throw const FormatException('A birthday with no name');
+      return ChatLineBirthdayToday(
+        personId: _text(data['person_id']),
+        personName: name,
+      );
+    }
+    final made = ChatMade.fromLine(data['line']);
+    if (made != null) {
+      return ChatLineMade(
+        actorId: actorId,
+        actorName: actorName,
+        made: made,
+        sourceId: _text(data['source_id']),
+        madeId: data['made_id'] as String,
+      );
+    }
+    if (data['line'] == 'headcount_event') {
+      return ChatLineMadeEvent(
+        actorId: actorId,
+        actorName: actorName,
+        title: data['title'] as String,
+        eventId: data['event_id'] as String,
+        headcountId: _text(data['headcount_id']),
+      );
+    }
     switch (data['change']) {
       case 'edited':
         final changed = data['changed'] as List<dynamic>;
@@ -194,4 +244,143 @@ final class ChatLineCancelled extends ChatLine {
 
   @override
   int get hashCode => Object.hash(actorId, actorName);
+}
+
+/// A headcount became an event, in a crew chat (Chat piece 2, Builds 14):
+/// "Priya made Lake day an event" (V2HeadcountDone). The server writes
+/// `data {line: 'headcount_event', actor_id, actor_name, title, event_id,
+/// headcount_id}` beside the event's card.
+final class ChatLineMadeEvent extends ChatLine {
+  const ChatLineMadeEvent({
+    required super.actorId,
+    required super.actorName,
+    required this.title,
+    required this.eventId,
+    this.headcountId,
+  });
+
+  /// The event's name when it was made.
+  final String title;
+  final String eventId;
+  final String? headcountId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineMadeEvent &&
+      other.actorId == actorId &&
+      other.actorName == actorName &&
+      other.title == title &&
+      other.eventId == eventId &&
+      other.headcountId == headcountId;
+
+  @override
+  int get hashCode =>
+      Object.hash(actorId, actorName, title, eventId, headcountId);
+}
+
+/// What a plan made from a message is (Chat piece 4): its line's
+/// `data.line`, and for all but [bring] the `made_kind` that
+/// `mark_made_from_message` takes.
+enum ChatMade {
+  /// An item on the event's bring list (`bring_from_message`).
+  bring('bring_added', null),
+
+  /// A cost split, money-1's (`expense_id` is its [ChatLineMade.madeId]).
+  cost('cost_split', 'cost'),
+
+  /// An event (`create_event`).
+  event('event_made', 'event'),
+
+  /// A date poll: the event `create_poll` made.
+  poll('poll_started', 'poll');
+
+  const ChatMade(this.lineName, this.madeKind);
+
+  /// Its line's `data.line`.
+  final String lineName;
+
+  /// Its `made_kind` in `mark_made_from_message`; null for [bring], which
+  /// `bring_from_message` writes the line for itself.
+  final String? madeKind;
+
+  /// The kind whose [lineName] is [line], or null for none.
+  static ChatMade? fromLine(Object? line) {
+    for (final made in values) {
+      if (made.lineName == line) return made;
+    }
+    return null;
+  }
+}
+
+/// A plan made from a message (Chat piece 4, Builds 7): "You added chips
+/// to the bring list", "Sam made Leftovers lunch". The server writes
+/// `data {line, actor_id, actor_name, source_id, made_id}`: ids only, so
+/// nothing about what was made reaches someone who can't see it. The phone
+/// reads its name from the thing itself (`made_line_text.dart`), and the
+/// thread places the line right under [sourceId]'s message. One made from
+/// the crew chat's + has no message, and sits at its own time.
+///
+/// An `event_made` or `poll_started` line becomes piece 5's card where the
+/// reader can see the event (`made_card.dart`).
+final class ChatLineMade extends ChatLine {
+  const ChatLineMade({
+    required super.actorId,
+    required super.actorName,
+    required this.made,
+    required this.sourceId,
+    required this.madeId,
+  });
+
+  final ChatMade made;
+
+  /// The message it was made from, or null for an event or a date poll
+  /// made from the crew chat's + (`mark_made_in_crew_chat`).
+  final String? sourceId;
+
+  /// What was made: the bring item's, the cost's or the event's id.
+  final String madeId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineMade &&
+      other.actorId == actorId &&
+      other.actorName == actorName &&
+      other.made == made &&
+      other.sourceId == sourceId &&
+      other.madeId == madeId;
+
+  @override
+  int get hashCode => Object.hash(actorId, actorName, made, sourceId, madeId);
+}
+
+/// Someone's birthday is today, in a crew chat (Birthday piece 1, Builds
+/// 17): "Priya’s birthday is today" (V2BdayCrewChatDay), for everyone in
+/// the group, the birthday person too, whether or not anyone signed the
+/// card. The server writes it at 9 AM in the birthday person's zone as
+/// `data {line: 'birthday_today', person_id, person_name}`, with no
+/// actor: nobody made it, so it counts as new for everyone. An older
+/// build that doesn't know it leaves it out.
+final class ChatLineBirthdayToday extends ChatLine {
+  const ChatLineBirthdayToday({
+    required this.personId,
+    required this.personName,
+  }) : super(actorId: null, actorName: null);
+
+  /// Its `data.line`.
+  static const lineName = 'birthday_today';
+
+  /// The birthday person, or null when their id wasn't kept.
+  final String? personId;
+
+  /// Their first name when the line was written.
+  final String personName;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineBirthdayToday &&
+      other.personId == personId &&
+      other.personName == personName;
+
+  @override
+  int get hashCode => Object.hash(personId, personName);
 }

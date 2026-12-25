@@ -2,7 +2,103 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From the write limits (Dec 24, after the 1.6.0 audit):
+
+- **Spec:** `app_config` gains `rate_event_edits_max_count` (30), `rate_groups_max_count` (10), `rate_links_max_count` (20), `web_guests_per_event_max` (200), `guest_answer_pushes_max_count` (10), `email_codes_target_max_count` (5) and `email_codes_all_max_count` (30); `rate_counts` gains the kinds `event_edits`, `groups`, `links`, `email_codes_target` and `email_codes_all`; RD080 `too_many_guests`. A poll now counts as an event and an RSVP as an answer. `known_time_zone` is new. Other people's photos open by name but don't list.
+
+From the Money nudge fix (Caleb, Dec 24):
+
+- **Build notes, sets 2, 4 and 7:** Nudge on a balance (Money, Home, a member's profile, an expense you paid) sends at once; it no longer opens Owed to you. A tap on the row opens it, or Settle up when you owe. Set 7's "Pay and Nudge on Home and on a member's profile open these screens" is now true of Pay alone.
+- **ListRow README:** a balance's row is tappable though it has a button, with no chevron.
+
+From Chat piece 7:
+
+- **The canvas** Rounds · Chat: Motion 52 (`MotionChatLineOpens`, and its copy in `design/motion/`) still draws the glow on a cost's page, which Caleb took out on Dec 22. Redraw it, or leave it until the boards become the app's screenshots.
+- **The committed plan** (`chat-7-plan.md`) says the same in Builds 13 and Done when 8. The change lives in `docs/sprints/chat-7.md` (B5).
+- **Chat has seven pieces now,** where the deep dive has six.
+
+From Birthday piece 3:
+
+- **Spec:** the rows for `birthday_chip_ins` and `birthday_chip_in_shares` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec. The chip-in's link now takes `wish_link_url_max_length` (2,000), not `pay_link_max_length` (Caleb, Dec 23): change it in the `birthday_chip_ins` row and in the "Updated Dec 18" line above the tables.
+- **Sprint plan, Sprint 23:** Birthday autopilot is built whole, in three pieces (`bday-1` to `bday-3`, PRs 124 to 130), and ships in 1.6.0.
+- **The canvas** Rounds · Birthdays: Motion 33 doesn't draw the pop at the target or the amount on one line (Caleb, Dec 18); `V2BdayChipInNew` is built as a full screen that slides in from the right (Caleb, Dec 24), which the plan's Builds 2 calls a sheet (B1). Redraw, or leave it until the boards become the app's screenshots.
+- **Notion:** done by this close. The Birthday autopilot deep dive moved to "9 Archive" on Dec 18, with its calls in 5 Decisions and the Features rows as built.
+
+From Birthday piece 2:
+
+- **Spec:** the rows for `wishlist_items` and `wishlist_claims` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec.
+- **Sprint plan, Sprint 23:** the release line can say Birthday autopilot ships in 1.6.0 (Caleb, Dec 18), not after it.
+
+From Birthday piece 1:
+
+- **Sprint plan, Sprint 23 · Birthday autopilot** (`docs/plan/sprint-plan.md`): the deep dive (Dec 16) ships it as three pieces, `bday-1` to `bday-3`, with twelve new boards, Motion 49 in place of Motion 27, the tables `birthday_plans` and `birthday_card_notes`, four push kinds and the version gate. The approved plans are `docs/sprints/bday-1-plan.md` and the two beside it.
+- **Spec:** the rows for `birthday_plans` and `birthday_card_notes`, the four push kinds and the four `app_config` keys are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec, with `group_name` and `created_at` on the plan (A9).
+- **The canvas** Rounds · Birthdays: the boards were copied into `design/` at `1797482077-6c8d` (G1). "1 OF 2" on a second envelope (Decided 11) isn't drawn; draw it there, or leave it until the boards become screenshots.
+
+From Sprint 18:
+
+- **Sprint plan, Sprint 18 · The website** (`docs/plan/sprint-plan.md`): the entry is still the Dec 6 one. The approved plan (`docs/sprints/sprint-18-plan.md`) adds "Keep this for the app", the app's claim, Android's link, Google Play behind a constant, the token out of URLs and profiles with no birthday, the tables `email_codes` and `event_guests.proven_email`, and Done when 5 to 9. Copy them in, with the link preview showing the event's name only.
+- **The committed plan** names Part A's second migration `20261213074800_profiles_birthday_optional.sql`; it merged as `20261216235100_profiles_birthday_optional.sql` (and the first as `20261216235000_…`).
+
+From Tour piece 1:
+
+- **The committed plan** (`tour-1-plan.md`) names the Reply stop's anchor as "the first Coming up row still showing Reply"; it is the first plan on Home still waiting on you, Up next included (D1). The change lives in `docs/sprints/tour-1.md`.
+- **The offer's timing** (PR 122, Caleb, Dec 18): Motion 47 (`MotionTourOffer`) and the plan's Builds 3 and A1 have the offer rise a beat after "You're in" has gone; it now rises 1.5 s after Home shows, over the toast, which slides away under the blur. Redraw Motion 47 on the Rounds · Onboarding tour canvas, or leave it until the boards become the app's screenshots.
+
+From What's new piece 1:
+
+- **The committed plan** (`whats-new-1-plan.md`) still has the beat and rise at a cold start (Builds 3 and 9, Decided 8, Done when 1 and 10); Caleb changed it on Dec 16. The change lives in `docs/sprints/whats-new-1.md`. The canvas Rounds · What's new has a note on its Motion page; the board waits for a redraw or the screenshots.
+- **Notion:** the What's new preview deep dive can say piece 1 is built and merged (PRs 110 and 112, Dec 16) and closed, waiting on phones; every release gets cards.
+
+From Notifications piece 1:
+
+- **Spec:** `app_config`'s `mention_breakthrough_minutes` is in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 16); copy it to the claude.ai spec.
+- **Notion:** the Notification settings deep dive can say piece A is `notify-1`, built and merged (PR 111, Dec 16), waiting on phones; B to D are `notify-2` to `notify-4`.
+
+From Chat pieces 4, 5 and 6:
+
+- **The committed plans** (`chat-4-plan.md`, `chat-5-plan.md`, `chat-6-plan.md`) predate Caleb's Dec 15 and 16 calls: event chats offer only Add to bring list and Split it; Make an event and Start a date poll are crew chat only, also from its +; a called-off poll's card says Cancelled. The project's copies of the plans have the Decided lines; the repo's committed plans stay as approved, so the changes live in the piece notes.
+- **The Chat canvas** has the redrawn boards (Dec 16); `design/` waits for a "Design:" commit (open questions).
+- **Spec:** the made line's `data` shape and `chat_card_events` belong in the chat section of `docs/spec/v1-feature-spec.md` and the claude.ai spec; `date_poll_votes` is in Realtime; `events_host_going` makes the host Going.
+- **Notion:** the Chat deep dive and the Features and Sprints rows can say pieces 4 to 6 are built and merged (PRs 100, 101, 102, 107, Dec 15), waiting on phones.
+
+From Nudges piece 1:
+
+- **Spec:** `events.auto_nudge_*`, `memberships.nudges_off`, `nudges.via` and the `bring` kind, and `app_config`'s `auto_nudge_max_count` and `auto_nudge_hour` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
+- **The nudges-1 plan's tables line** says `nudges` gains an `automatic` mark; it is `via` (`one`, `all`, `auto`, A1). And `nudge_all` takes `asks` (Caleb, Dec 14). The plan is committed, so both live here and in `docs/sprints/nudges-1.md`.
+- **Build notes, set 6 (`V2NudgeDown`):** the Nudges switch is on Group settings under Mute this group; the board draws the Settings tab retired on Dec 8. `V2NudgeSent`: No answer yet reads "Asked today" after a nudge.
+- **Notion:** the Nudges row and its Decisions row can say it's built and merged (PR 99, Dec 15), with these decisions.
+
+From Money piece 1:
+
+- **Spec:** `events.cost_per_head_cents` and `events.split_offer_closed_at` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
+- **The money-1 plan's motions line** says Not this time and a split take the card away with the fast crossfade; it is Motion 12 · Approve a request (Caleb, Dec 14). The plan is committed, so the change lives here and in `docs/sprints/money-1.md`.
+- **Build notes, the past event (`MvpEventPast`):** a cost you still owe reads "Sam paid $48 · you owe $12" and opens the pay sheet (Caleb, Dec 14). The board still draws "$8 each".
+- **Notion:** the Money in the event row and the Decisions row can say it's built and merged (PR 96, Dec 15), with these decisions.
+
+From Chat piece 2:
+
+- **Spec:** the crew chat, headcount and poll tables and `device_tokens.app_version` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 13); copy them to the claude.ai spec.
+- **The chat-2 plan's Done when 9** says "its asker as host"; whoever makes the event hosts it (Caleb, Dec 13). The plan is committed, so the fix lives here and in `docs/sprints/chat-2.md`.
+- **The Chat deep dive doc and Notion:** whoever makes the event hosts; no grey line on close; the headcount folds away once it's an event; the crew chat's event card opens the event in the Crew tab.
+- **Build notes, the Crew tab (`V2CircleCrew`):** circle tiles are New circle's height, the name over "3 people", with no faces (Caleb, Dec 14). The board still draws the faces.
+
+From Chat piece 1:
+
+- **Spec:** the `message_reactions` row and `event_messages.reply_to_id` are in `docs/spec/v1-feature-spec.md` (Caleb's yes, Dec 13); copy them to the claude.ai spec.
+- **The Chat deep dive doc and Notion:** the hold lifts the message in place (Caleb, Dec 13); a mentioned name is `coral-ink` and the reply bar's edge `outline`, as the boards draw them; piece 2 now also carries piece 3 and polls (`chat-2`).
+- **Build notes, set 5 (chat):** the phone's message menu is replaced by Rounds' hold menu.
+
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 18 · The website:** its home page was built in Sprint 17.6 (`docs/sprints/sprint-17.6-plan.md`); Sprint 18 keeps the create flow, the host's page, Your events, the One-offs band and confetti. Add a 17.6 row to the plan's table.
+- **Build notes, Settings (Sprint 17.6 Part C, decision C3):** "Terms and privacy are one row" now reads three rows: Help and contact, Privacy policy, Terms.
+- **Delete group (Caleb, Dec 10):** the spec's Admin basics gains "delete group (owner, once nothing is owed)", and set 6's build notes its row and sheet. No board draws them; a `MvpManage` redraw with the row is Caleb's call. The two server functions (`delete_group`, `group_has_unpaid_shares`) go in the spec's list.
+
+- **Sprint plan, Sprint 17:** name the tables (`event_guests`, `event_links`); "the guest's share of the cost" on the guest event page waits for Sprint 21; the Secret Santa question and compact tiles were built in 16.6. **Spec:** the data model rows were added here on Dec 9 (Caleb's edit); copy them to the claude.ai spec.
+- **Sprint plan, Sprint 13, and `MvpCrewInvite`:** Invite to group has no Link row and no Text it (Caleb, Dec 9); Share stands alone, plum and full width. The board still draws both.
+- **V2 build notes, set 2:** the guest token, web guests claiming from the bring list, Make it a round moving the one-off into the group, and the More button if Caleb keeps it.
+- **V2 build notes, "A guest gets the app":** a guest link with a token asks "Join Maya’s housewarming?" before "You’re in" (audit fixes for 1.6.0). It has no board: it follows the invite link’s "Join The Usuals?".
 
 - **Sprint plan (the V1.5 re-plan):**
   - paste the 16.5 and 16.6 entries and the v2 table rows from `docs/sprints/v1.5-entries-draft.md`;
@@ -282,3 +378,4 @@ Decisions to carry back, so the docs and the repo agree:
 - **Sprint plan, Sprint 2, and the build notes (decision 31):** on iPhone, dates are picked on one month, day and year wheel and times on an hour, minute and AM/PM wheel, for the event's day and time and, from Sprint 2, Your profile's birthday. The wheels' text stops growing at the larger sizes. Decisions 5 and 23, Month from a list and Day and Year typed, now hold on Android only.
 
 - **Screen build notes, the end of the file:** the open questions moved from `docs/HANDOFF.md` to `docs/handoff/open-questions.md` (Dec 9).
+- **TopBar README and the V2 tab boards (`V2TabEvents`, `V2TabCrew`, `V2TabMoney`):** the "+", Group settings and profile buttons sit beside the group selector, as on Home, and the title is alone under them; the boards draw them beside the title (Caleb, Dec 24).

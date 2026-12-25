@@ -2,6 +2,151 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From 1.6.0's release prep (Dec 23):
+
+- **Release prep merges `main` into its branch,** keeping `dev`'s side, when a website hotfix has gone into both as separate commits. Otherwise the release pull request conflicts. First check that `dev` has everything `main` does. Merge the prep with a merge commit, not a squash, or the conflicts come back.
+- **`AppConfig.versionName` drops a zero patch:** "1.6" for 1.6.0, "1.6.1" for 1.6.1. The server is told the installed version, not this.
+- **1.6's What's new cards** are React and reply, Crew chat, Plans from a message and A card for every birthday. Nudge became an Also new line, "Mute the crew chat on its own" went, and the @ line says mentions get past a mute (`notify-1`).
+
+From Chat piece 7 (Caleb, Dec 19 to 22, and the decisions in `docs/sprints/chat-7.md`):
+
+- **The open chat owns its cards** (`ChatRoomCards`, held by `ChatThreadController`): a page of messages is read together with its cards, and waits for new ones at most `LoadingTiming.quietFor`. Anything new that shows as a card in a chat is read there, not by its own widget, so nothing swaps in after the chat opens. The cards go when the chat closes.
+- **A grey line's page opens over the chat** (Motion 52; Caleb, Dec 19, in place of his Dec 15 call): the bring list and a cost sit under the event chat's own path, and Back returns to the chat. A later line that opens a page does the same (`overEventChat`).
+- **Only the bring list glows** when opened from a grey line; a cost doesn't (Caleb, Dec 22, in place of the plan's Builds 13).
+- **Opening a card into its event stays as built,** keyboard up included: Motion 50 was drawn and not taken (Caleb, Dec 19).
+
+From Birthday piece 3 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-3.md`):
+
+- **A chip-in is the server's secret from the birthday person,** like the plan it hangs off: `birthday_chip_ins` and `birthday_chip_in_shares` are read only through `sees_birthday_plan`, and written only through `start_chip_in`, `chip_in`, `undo_chip_in`, `change_chip_in` and `cancel_chip_in`. One per plan; whoever starts it is the organiser, and only they change it, or cancel it while nobody else has marked paid (`RD090` to `RD093`; the next free code is `RD094`).
+- **Rounds never moves the money and the chip-in never touches Money:** nothing is written to `expenses`, `expense_shares`, balances or the bell. Friends pay the organiser through the organiser's current pay links (money-1's pay way tiles); a share is only ever marked paid, and the total is the sum of the shares. Over the target the bar stays full.
+- **A wish is the chip-in's gift when their links match** (Decided 8, C2: trimmed, lower-cased, without `http://`, `https://`, a leading `www.` or trailing slashes): `plan_wishlist` gives it the state `chip_in`, ahead of a claim, and `claim_wish` refuses it with `RD089`.
+- **The chip-in fills and pops** (Caleb, Dec 18, on the simulator; PR 131): the amount and its line share one line, the bar grows to every new total, and reaching the target plays a pop with the card's confetti, once, only on the open chip-in and never with Reduce Motion. Motion 33 on the canvas doesn't draw the pop.
+
+From Birthday piece 2 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-2.md`):
+
+- **All of Birthday autopilot ships in 1.6.0, with 1.6.1 for Android** (Caleb, Dec 18): it is the last thing 1.6.0 takes; then work turns to Rounds+ for 2.0.
+- **A wishlist is one per person, for every group,** separate from Secret Santa's (Decided 2), up to `wish_links_max_count` links with Santa's link and name rules. Friends read it only through `plan_wishlist`, during a plan they see (`sees_birthday_plan`); it is not on a member's profile the rest of the year.
+- **Claims belong to a plan** (one group, one birthday), and are the server's secret from the owner: `plan_wishlist` gives each wish as `open`, `taken` or `yours`, never who. Nobody writes `wishlist_claims` from the phone; only `claim_wish` and `unclaim_wish`. A leaver's claims in that group go; removing a wish takes its claims, telling nobody.
+- **Golden-failure images are never committed:** `.gitignore` ignores `**/failures/` (the close).
+
+From Birthday piece 1 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-1.md`):
+
+- **A birthday plan is the server's secret** (Builds 2): the birthday person never reads `birthday_plans` or `birthday_card_notes`, before or after the day, only their sent cards through `birthday_cards()`, less notes by people they blocked. Friends read through `sees_birthday_plan` (and `seen_birthday_plans`, which names authors who have since left). Nobody writes either table from the phone. `bday-2` and `bday-3` hang their rows off the same plan and the same rule.
+- **The day is the server's:** `queue_birthday_plans` works out each plan's stage in the plan's zone, fixed when it opens (Decided 4, A6, A10); Home's cards follow `stage`, not the phone's clock.
+- **The birthday card ships in 1.6.0** (Caleb, Dec 18, after the close): `20261224040000_birthday_plan_in_1_6.sql` sets `birthday_plan_min_app_version` to "1.6.0".
+- **The birthday pushes have their own version gate,** `birthday_plan_min_app_version` ("1.7.0" in the committed migration, "1.6.0" from 1.6.0's release prep): phones at or above get the heads-up, last call and day's pushes and lose the week-ahead `birthday` push; phones below keep the week-ahead push, get none of the new ones, and the card push says "Update Rounds to open it". The screens don't check the version.
+- **The Birthdays switch is the birthday person's own** (A2, as Sprint 11): with it off their plan still opens and the card still goes, but friends get no birthday pushes and the crew chat no line. The card push is on the always list.
+- **The envelope is the after-Home gate's first show** (`order` 0, ahead of the tour's 10 and What's new's 20), remembered per person and plan on the phone (`birthday_envelopes.<personId>`); a return to the app or a push tap brings it up once Home is on top (`BirthdayEnvelopeWatch`).
+- **Motion 49 is the one card motion;** Motion 27 stays in `design/` marked replaced, not built.
+- **The plan page's rows are one list** (`lib/features/birthday/plan/plan_rows.dart`): `bday-2` and `bday-3` add a row each. A crew chat draft can be offered to a room through `ChatDraftOffers`.
+
+From Sprint 18 (the plan's Decided list, and the decisions in `docs/sprints/sprint-18.md`):
+
+- **A profile may have no birthday** (Caleb, Dec 13): month and day both set or both empty (`profiles_birthday_whole`). Anything new that reads a birthday must allow none: birthday lists, tiles, reminders and the calendar feed skip that person, and the app sends them to Your profile before they land. A crew member with none reads month and day 0 with `CrewMember.hasBirthday` false.
+- **A web guest keeps an answer by proving an email,** never by an account made on the web (Caleb, Dec 11). `event_guests.proven_email` is read only by server functions and the guest's own page; the host never sees it. The app claims proven rows after every sign-in (a confirmed email only) and through "Answered an invite on the web?".
+- **The website's pages pick their Supabase project by address** (`web/js/config.js`): roundsapp.net the live project, any other https address (Pages' preview of `dev`) staging, plain http the local stack. The guest page and the `/e/*` Pages Function follow the same rule. Every page key there is a publishable one.
+- **The guest token never rides in a URL a page requests:** the `guest` function reads it from `X-Guest-Token` or the POST body, and ignores `?token=` (the close).
+- **Edge Functions reach staging with the merge into `dev`** (`supabase/config.toml` declares each, with `verify_jwt`); only their secrets are set by hand, per branch.
+
+From Tour piece 1 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/tour-1.md`):
+
+- **The tour is one list,** `lib/features/tour/tour_stops.dart`, at most nine stops (Caleb, Dec 16), each an entry, two strings and one `TourAnchor` round a real control; `scripts/check_tour.py` holds it, and raising the cap is Caleb's call. Every plan has a "Tour:" line, and release prep runs the pick again (`docs/tour-pick.md`).
+- **The tour only points** at a tab's first screen, the top bar or the tab bar, never inside a pushed screen, a sheet or a chat. Adding a stop never brings the tour back to anyone.
+- **The memory is per person on the phone** (`tour_offer.<personId>`, `due` or `done`), owed only when a first group lands through `SetupGate.groupEntered`, done the moment the offer appears, forgotten on sign-out and delete account. No server table.
+- **The after-Home gate has two doors,** `AfterHomeDoor.coldStart` and `afterSetup` (Home's first arrival after setup, 1.5 s after Home shows, `TourOfferTiming.afterHomeShows`, over "You're in" (Caleb, Dec 18, PR 122), with nothing open over Home). One show per open; the tour's offer is `order` 10, What's new 20. A later show (bday-1's envelope, `order` 0) takes the door and decides whether to rise.
+- **`Tip`** is the 20th design-system component (`design/system/components/Tip/`, `lib/core/widgets/tip/`); the `Window` has an optional second, plain button (`WindowButtons`).
+- **A tab bar item's `around`** wraps its icon and label, not the whole cell (the close); a tab stop's spot reaches `space-3` past them.
+
+From What's new piece 1 (Caleb, Dec 16, and the decisions in `docs/sprints/whats-new-1.md`):
+
+- **Every store release, hotfixes included, gets preview cards, for good** (Caleb, Dec 16, 12:31 AM Central). The release check fails a release whose notes have no `###` card under "Preview cards" or whose `whatsNewVersion` in `lib/features/whats_new/release_cards.dart` isn't `pubspec.yaml`'s. Release prep removes the last release's card strings and pictures with the new set.
+- **At a cold start the deck is already in place as the launch lifts, with no beat and no rise** (Caleb, Dec 16, after the simulator walk); from Settings it rises. The plan's Decided 8, Done when 1 and Motion 46's launch half are replaced.
+- **The after-Home gate** (`lib/core/after_home/`) shows at most one thing per plain cold start, lowest `order` first; What's new is 20. `tour-1` joins ahead of it with one line in `afterHomeShowsProvider`.
+- **`whats_new_seen`** holds the last version shown, per phone, read before the first frame with `launch_seen`; a phone with `launch_seen` and nothing here counts as from before 1.6.
+- **`Window`** is a design-system component (`design/system/components/Window/`, `lib/core/widgets/window/`) for something to read over the blurred app; a task stays a Sheet.
+
+From Notifications piece 1 (the plan's Decided list, Caleb's yes on Dec 16):
+
+- **The always list** (`supabase/functions/send-push/always.ts`) is the one place a push gets past a Rounds mute or switch: a mention, and a change or cancel of a plan the person said Going or Maybe to, read as the push is sent. A later always item is one entry there; `notify-2` and `notify-3` call `isAlways` before their switches and levels. Leaving the group or circle, a block, the phone's settings and the crew chat's app version still win.
+- **A one-off's mute counts as a group mute** for its host and a claimed guest. Maybe counts as going.
+- **The build's defaults A1 to A7 stand** (Caleb, Dec 16, 5:22 PM Central, "approved"): the Mute lines say "going" though Maybe counts too, and the mention limit counts from the sender's last mention of you in that chat, pushed or held.
+- **The mention limit lives in `notify_people`,** because only the database knows a chat's mute: `mention_breakthrough_minutes` in `app_config`.
+
+From Chat pieces 4, 5 and 6 (Caleb, Dec 14 to 16, and the decisions in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md`):
+
+- **Event chats stay about their event** (Caleb, Dec 15): an event's chat offers only Add to bring list and Split it, in the hold menu and the chips; Make an event and Start a date poll are the crew chat's, by holding a message, a chip, or its + (Caleb, Dec 16). An event's chat + offers Poll alone. The committed plans still say otherwise; this wins.
+- **A plan made in a chat is a `system` row** with `data {line, actor_id, actor_name, source_id, made_id}`, `line` one of `bring_added`, `cost_split`, `event_made`, `poll_started`, ids only (no title, label or amount), one per thing made. The crew chat's + writes it with no `source_id` (`mark_made_in_crew_chat`). Only the server writes these lines.
+- **Cards only for things you answer:** an `event_made` or `poll_started` line becomes a live card where the reader can see the event (`chat_card_events`, at most 50 ids a call); bring list items and costs stay grey lines. No new message kind, so an older phone shows the line.
+- **A called-off date poll's card reads "Cancelled. Nothing to vote on any more."** (Caleb, Dec 15).
+- **The host is Going on every scheduled event they make,** however it's made, repeats included (Caleb, Dec 15; trigger `events_host_going`). A test that inserts the host's own reply after `create_event` must upsert. A date poll's host has no answer until the day is picked.
+- **Reduce Motion** reads both the iPhone's flag and Android's (`ReduceMotion.isOn`, PR 105).
+- **The Events list doesn't update live** when a friend makes something; it shows on the next load (Caleb, Dec 15: fine for now).
+- **Error codes:** RD072 to RD077 (piece 4) and RD080 (piece 5); RD078, RD079 and RD081 to RD084 are free but were set aside. The next free code is **RD085**.
+
+From Nudges piece 1 (Caleb, Dec 14 and 15, and decisions A1 to C9 in `docs/sprints/nudges-1.md`):
+
+- **`nudge_all(event_id, asks)`** takes an optional list of `answer`, `pay`, `bring` (Caleb, Dec 14); its once a day counts per host and event whatever was asked. Chat piece 6's card calls it with `array['answer']`.
+- **Waiting on shows from the moment the event is made** (Caleb, Dec 15), while anyone is on a list, host only, never on a cancelled event.
+- **`nudges.via`** (`one`, `all`, `auto`) records how a nudge was sent; a pay nudge is kind `balance` with the event set.
+- **Nudges off** (`memberships.nudges_off`, private like `muted`) keeps the `nudges` row but sends no bell row and no push, for every nudge kind; the host's screen never shows who turned them down.
+- **A later push kind a 1.5 phone can't open** goes behind `crew_pushes_min_app_version`, as `event_nudge` does; a 1.5 phone gets an answer-only nudge as `rsvp_nudge`.
+- **Automatic nudges** run hourly and send at `auto_nudge_hour` (9) in the event's zone, at most `auto_nudge_max_count` (3) per kind per person; `send_auto_nudges(at)` takes a moment so a test, or staging's SQL editor, can run it at any time.
+- **Error codes:** none new; the next free is still RD071.
+
+From Money piece 1 (Caleb, Dec 14, and decisions A1 to C10 in `docs/sprints/money-1.md`):
+
+- **The estimate is written only by `create_event` and `update_event`** (a guard trigger refuses any other write). `update_event` reads null as keep, 0 as clear; `headcount_to_event` and the repeats take no estimate, and `eventFields()` never carries it.
+- **The split offer is closed for good** by `events.split_offer_closed_at`: Not this time, a split, or any cost on the event. It lasts `split_offer_days` (3) in `app_config`.
+- **Unpaid shares stay in Money until paid, whatever the event's age** (Caleb, Dec 14). Only the split offer card has a time limit.
+- **A past event's cost you still owe** opens the pay sheet and reads "Sam paid $48 · you owe $12" (Caleb, Dec 14).
+- **The offer card leaves as a join request does** (Motion 12 · Approve a request; Caleb, Dec 14): Not this time slides off and folds, a split folds.
+- **An event's day on another phone** is its own day where it is (`splitOfferDay`), not the phone's.
+- **For Chat:** piece 4 opens Split the cost with `AppRoutes.split(...)`; piece 5 opens the pay sheet with `showEventPaySheet(context, eventId:)`. Even shares come from `lib/features/money/even_split.dart`, which Add expense now reads too.
+- **Error codes:** none new; the next free is still RD071.
+
+From Chat piece 2 (Caleb, Dec 13 and 14, and decisions A1 to E15 in `docs/sprints/chat-2.md`):
+
+- **The crew chat has its own tables** (`group_messages` and the rest), never `event_messages`, and the chat code takes a `ChatRoom` (an event's or a group's), so a later piece adds to both rooms at once.
+- **A new card in an event chat is a grey line** (`kind system`, `data.line`), as the poll is, so 1.5 phones leave it out; the crew chat's cards have kinds of their own.
+- **Pushes a 1.5 phone can't open are gated by version:** `device_tokens.app_version`, and `crew_pushes_min_app_version` (1.6.0) in `app_config`. A later kind that 1.5 can't open goes behind the same check.
+- **Whoever makes an event from a headcount hosts it** (Caleb, Dec 13), not whoever asked.
+- **Closing a headcount or poll writes no grey line** (Caleb, Dec 13).
+- **A blocked person's mention is dropped without an error** (A7), in both chats.
+- **The crew chat's event card opens the event in the Crew tab**, not over the chat: the event page's links are tab routes (Dec 14).
+- **The Crew tab's circle tiles are New circle's height**, name over count, faces only on the circle's page (Caleb, Dec 14).
+- **Error codes:** piece 2 used RD065 to RD070; the next free is RD071.
+
+From Chat piece 1 (Caleb, Dec 12 and 13, and decisions A1 to E6 in `docs/sprints/chat-1.md`):
+
+- **Chat is one feature, shipped in pieces** (`chat-<k>`), each with its own plan, part notes, note and phone steps, and no `sprint-<n>` tag. Each piece ships its light and dark boards together (rule 8).
+- **Rounds draws its own hold menu** (rule 5): six Rounds reactions (painted, never emoji), Reply, Copy, Report or Delete. The message lifts where it sits.
+- **Reactions:** `message_reactions`, one per person per text message, written only by `react_to_message` and `take_back_reaction`; a push to the writer only, the first time, never when muted or across a block, and no bell row.
+- **Replies and mentions** ride on `send_message` (`reply_to_id`, `mentions`), whose 1.5 call still works. `data.reply_to` keeps a quote's place after its original goes.
+- **A message kind the phone doesn't know** reads "Update Rounds to see this". Version 1.5 phones throw on an unknown kind in `event_messages`, so a later piece never adds one there; it uses a grey line (which 1.5 leaves out) or a table of its own.
+- **Testing** (Caleb, Dec 13): full suites on GitHub; locally only the tests for what changed, analyze, the checks and goldens.
+
+From Sprint 17.6 (Caleb, Dec 10):
+
+- **The website's pages:** the privacy policy has its own page, `roundsapp.net/privacy`; the minimum age is 18; no analytics and no Google Fonts, so no cookie banner; no governing law or mailing address in the terms.
+- **The home page went live in 17.6,** without the create flow, so Sprint 18 builds only what has data: Create an event, the host's page, Your events, the One-offs band and confetti.
+- **The site's store links are named once,** in `web/js/site.js`, which the invite page (`web/join/`) reads too. Each badge shows only once its link is public and its official file is in `web/badges/`.
+- **Every page shares one header and footer;** a new page takes `css/base.css`, `css/footer.css` and, for words, `css/doc.css`.
+- **A web-only change goes into `main` on a `hotfix/` branch** with no release, and the same commit comes back into `dev` in its own pull request.
+
+From Delete group (Caleb, Dec 10, `docs/sprints/sprint-17-delete-group.md`):
+
+- **An owner can delete their group** from Group settings, with members still in, but not while any cost in it has an unpaid share: the row says "Settle up first." It takes Leave group's row and sheet, as no board draws it. Nobody is pushed.
+
+From Sprint 17 (Caleb, Dec 9, and decisions 3 to 18 in `docs/sprints/sprint-17.md`):
+
+- **A guest on the web is known by a private guest token** kept in the browser; only its hash is stored. The tables are `event_guests` and `event_links`.
+- **No cost share on the guest page before Sprint 21,** and the guest pages go live with v2.
+- **A claimed guest on a group event** reaches that event alone, under One-offs in their selector. Pay links reach a guest only on a one-off.
+- **Web guests can claim from the bring list,** and nobody can answer after an event ends.
+- **Settling money works per event** for one-offs and for guests on a group event.
+- **Make it a round** moves the one-off into the new group, and its guests get no Do it again.
+- **Invite to group has no Link row and no Text it** (Caleb, Dec 9): the code with Copy, the QR, and Share alone, plum and full width.
+
 From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
 
 - **1.5.0 is the first release.** 1.0.0 is folded into it, and Sprints 16.5 and 16.6 come before Sprint 17.

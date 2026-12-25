@@ -6,8 +6,9 @@
 // checks the filter again and skips it. So two overlapping wakes never
 // both send a row, with no SQL function of our own.
 
-import type { CircleMember, Membership, PushStore } from "./store.ts";
+import type { Answer, CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
+import { BIRTHDAY_PLAN_MIN_VERSION_KEY, CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
 
 export class PostgrestStore implements PushStore {
   private readonly rest: string;
@@ -45,7 +46,7 @@ export class PostgrestStore implements PushStore {
   }
 
   devices(userIds: string[]): Promise<Device[]> {
-    return this.inList<Device>("device_tokens?select=token,user_id,platform,time_zone", "user_id", userIds);
+    return this.inList<Device>("device_tokens?select=token,user_id,platform,time_zone,app_version", "user_id", userIds);
   }
 
   prefs(userIds: string[]): Promise<Prefs[]> {
@@ -57,8 +58,12 @@ export class PostgrestStore implements PushStore {
   }
 
   async eventGroups(eventIds: string[]): Promise<Map<string, string>> {
-    const rows = await this.inList<{ id: string; group_id: string }>("events?select=id,group_id", "id", eventIds);
-    return new Map(rows.map((row) => [row.id, row.group_id]));
+    const rows = await this.inList<{ id: string; group_id: string | null }>(
+      "events?select=id,group_id&group_id=not.is.null",
+      "id",
+      eventIds,
+    );
+    return new Map(rows.map((row) => [row.id, row.group_id as string]));
   }
 
   async eventCircles(eventIds: string[]): Promise<Map<string, string>> {
@@ -74,17 +79,47 @@ export class PostgrestStore implements PushStore {
     return this.inList<CircleMember>("circle_members?select=circle_id,user_id", "circle_id", circleIds);
   }
 
-  memberships(userIds: string[]): Promise<Membership[]> {
-    return this.inList<Membership>("memberships?select=user_id,group_id,muted&left_at=is.null", "user_id", userIds);
+  guestReach(eventIds: string[]): Promise<GuestReach[]> {
+    if (eventIds.length === 0) return Promise.resolve([]);
+    return this.request<GuestReach[]>("POST", "rpc/event_guest_reach", { event_ids: [...new Set(eventIds)] });
   }
 
+  answers(eventIds: string[], userIds: string[]): Promise<Answer[]> {
+    if (eventIds.length === 0 || userIds.length === 0) return Promise.resolve([]);
+    return this.request<Answer[]>(
+      "GET",
+      `rsvps?select=event_id,user_id,response&event_id=in.(${list(eventIds)})&user_id=in.(${list(userIds)})`,
+    );
+  }
+
+  memberships(userIds: string[]): Promise<Membership[]> {
+    return this.inList<Membership>("memberships?select=user_id,group_id,muted,nudges_off&left_at=is.null", "user_id", userIds);
+  }
+
+  /** From the SQL function push_message_texts, which reads both chats and the cards (chat-2). */
   async messageBodies(messageIds: string[]): Promise<Map<string, string>> {
-    const rows = await this.inList<{ id: string; body: string }>(
-      "event_messages?select=id,body&kind=eq.text",
-      "id",
-      messageIds,
+    if (messageIds.length === 0) return new Map();
+    const rows = await this.request<{ id: string; body: string }[]>(
+      "POST",
+      "rpc/push_message_texts",
+      { message_ids: [...new Set(messageIds)] },
     );
     return new Map(rows.map((row) => [row.id, row.body]));
+  }
+
+  crewPushesMinVersion(): Promise<string | null> {
+    return this.configVersion(CREW_PUSHES_MIN_VERSION_KEY);
+  }
+
+  birthdayPlanMinVersion(): Promise<string | null> {
+    return this.configVersion(BIRTHDAY_PLAN_MIN_VERSION_KEY);
+  }
+
+  /** An app_config version: its value when it is a string, else null. */
+  private async configVersion(key: string): Promise<string | null> {
+    const rows = await this.request<{ value: unknown }[]>("GET", `app_config?select=value&key=eq.${key}`);
+    const value = rows[0]?.value;
+    return typeof value === "string" ? value : null;
   }
 
   async forgetToken(token: string): Promise<void> {

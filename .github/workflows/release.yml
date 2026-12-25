@@ -3,8 +3,10 @@ name: Release
 # How releases work, start to finish: docs/RELEASES.md.
 #
 # - A pull request into `main` runs "Release check": if it changes the app,
-#   it needs a new version in pubspec.yaml, a higher build number and its
-#   notes in docs/releases/v<version>.md. A pull request that only changes
+#   it needs a new version in pubspec.yaml, a higher build number, its
+#   notes in docs/releases/v<version>.md with at least one preview card, and
+#   the app's What's new cards for that version (whatsNewVersion in
+#   lib/features/whats_new/release_cards.dart). A pull request that only changes
 #   the website, docs, design, tests or tooling passes without them.
 # - A merge into `main` that changes the app tags the commit v<version> and
 #   publishes a GitHub Release with the notes and the pull requests in it.

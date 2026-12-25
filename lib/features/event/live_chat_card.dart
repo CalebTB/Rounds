@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../chat/chat_providers.dart';
+import '../chat/chat_room.dart';
 
 /// Hears one event's chat live, by the event's id, while something
 /// watches it (`WhileShown`): each change reads the chat's summary again
@@ -17,7 +18,9 @@ final liveChatCardProvider = Provider.autoDispose.family<void, String>((
 ) {
   final changes = ref
       .watch(chatRepositoryProvider)
-      .changes(eventId)
-      .listen((_) => ref.invalidate(chatSummaryProvider(eventId)));
+      .changes(ChatRoom.event(eventId))
+      .listen(
+        (_) => ref.invalidate(chatSummaryProvider(ChatRoom.event(eventId))),
+      );
   ref.onDispose(changes.cancel);
 });

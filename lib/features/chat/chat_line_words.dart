@@ -43,6 +43,19 @@ extension ChatLineWords on AppLocalizations {
       ChatLineEdited(:final start) => chatLineMovedTime(name, when(start)),
       ChatLinePicked(:final start) => chatLinePicked(name, when(start)),
       ChatLineCancelled() => chatLineCancelled(name),
+      ChatLineMadeEvent(:final title) => chatLineMadeEvent(name, title),
+      // Chat piece 4's line carries only ids, so here, as on the event
+      // page's Chat card, it says what kind of thing was made. The thread
+      // names it, read from the thing itself (`MadeLineText`).
+      ChatLineMade(:final made) => switch (made) {
+        ChatMade.bring => chatMadeBringNone(name),
+        ChatMade.cost => chatMadeCostNone(name),
+        ChatMade.event => chatMadeEventNone(name),
+        ChatMade.poll => chatMadePollNone(name),
+      },
+      ChatLineBirthdayToday(:final personName) => chatLineBirthdayToday(
+        personName,
+      ),
     };
   }
 

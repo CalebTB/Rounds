@@ -38,6 +38,10 @@ enum CrewProblem {
   /// or is the caller (RD023).
   memberGone,
 
+  /// The owner tried to delete the group while a cost in it still has an
+  /// unpaid share (RD038).
+  unpaidShares,
+
   /// Anything else, no connection included.
   unreachable,
 }
@@ -67,6 +71,7 @@ CrewProblem crewProblemForCode(String? code) => switch (code) {
   'RD021' => CrewProblem.notTheOwner,
   'RD022' => CrewProblem.ownerMustTransfer,
   'RD023' => CrewProblem.memberGone,
+  'RD038' => CrewProblem.unpaidShares,
   '23514' => CrewProblem.nameRefused,
   _ => CrewProblem.unreachable,
 };

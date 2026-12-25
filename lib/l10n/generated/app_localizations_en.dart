@@ -537,12 +537,154 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String costsPastYouOwe(String name, String amount, String owe) {
+    return '$name paid $amount · you owe $owe';
+  }
+
+  @override
   String costsPastYouPaid(String amount, String each) {
     return 'You paid $amount · $each each';
   }
 
   @override
   String get costsSomeone => 'Someone';
+
+  @override
+  String get eventFormCostLabel => 'Cost per person';
+
+  @override
+  String eventFormCostValue(String amount) {
+    return 'About $amount';
+  }
+
+  @override
+  String get eventFormCostNone => 'None';
+
+  @override
+  String get eventCostSheetNote =>
+      'About what each person will pay. Everyone sees it before they answer.';
+
+  @override
+  String get eventCostSheetAmountLabel => 'Each person';
+
+  @override
+  String get eventCostSheetDone => 'Done';
+
+  @override
+  String get eventCostSheetRemove => 'Remove';
+
+  @override
+  String eventHostLineWithCost(String hosting, String amount) {
+    return '$hosting · about $amount each';
+  }
+
+  @override
+  String costsEstimateLine(String amount, String name) {
+    return 'About $amount each · $name’s estimate';
+  }
+
+  @override
+  String costsEstimateYours(String amount) {
+    return 'About $amount each · your estimate';
+  }
+
+  @override
+  String costsEstimateNoHost(String amount) {
+    return 'About $amount each · the host’s estimate';
+  }
+
+  @override
+  String costsYouOweLine(
+    String note,
+    String amount,
+    String name,
+    String share,
+  ) {
+    return '$note $amount · you owe $name $share';
+  }
+
+  @override
+  String costsPaidRow(String note, String amount) {
+    return '$note $amount · Paid';
+  }
+
+  @override
+  String costsUnpaidLine(String note, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haven’t paid',
+      one: '1 hasn’t paid',
+    );
+    return '$note $amount · $_temp0';
+  }
+
+  @override
+  String costsEveryonePaid(String note, String amount) {
+    return '$note $amount · everyone’s paid';
+  }
+
+  @override
+  String costsYouOweTotal(String amount) {
+    return 'You owe $amount in all';
+  }
+
+  @override
+  String eventPayTitle(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String eventPayTitleTotal(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String eventPaySubtitle(String event, String note) {
+    return '$event · $note';
+  }
+
+  @override
+  String eventPayPersonHeading(String name, String amount) {
+    return '$name · $amount';
+  }
+
+  @override
+  String eventPayCostLine(String note, String share) {
+    return '$note · $share';
+  }
+
+  @override
+  String get eventPayWays => 'Ways to pay';
+
+  @override
+  String get eventPayVenmo => 'Pay with Venmo';
+
+  @override
+  String get eventPayCashApp => 'Pay with Cash App';
+
+  @override
+  String eventPayZelle(String name) {
+    return 'Copy $name’s Zelle';
+  }
+
+  @override
+  String eventPayOpensWith(String payApp, String amount) {
+    return 'Opens $payApp with $amount filled in';
+  }
+
+  @override
+  String get eventPayZelleNote =>
+      'Zelle has no pay link, so the handle is copied';
+
+  @override
+  String get eventPayVenmoMark => 'V';
+
+  @override
+  String get eventPayCashAppMark => 'C';
+
+  @override
+  String get eventPayZelleMark => 'Z';
 
   @override
   String get inboxPay => 'Pay';
@@ -1176,39 +1318,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t open the share sheet. Copy the code instead.';
 
   @override
-  String get crewInviteLinkLabel => 'Link';
-
-  @override
-  String crewInviteLinkShown(String segment, String code) {
-    return '…/$segment/$code';
-  }
-
-  @override
-  String get crewInviteLinkCopyLabel => 'Copy the link';
-
-  @override
   String crewInviteLinkQrLabel(String groupName) {
     return 'QR code to join $groupName';
   }
 
   @override
   String get crewInviteLinkQrHint => 'Scan with a phone camera';
-
-  @override
-  String get crewInviteLinkTextIt => 'Text it';
-
-  @override
-  String crewInviteLinkTextMessage(
-    String groupName,
-    String appName,
-    String link,
-  ) {
-    return 'Join $groupName on $appName: $link';
-  }
-
-  @override
-  String get crewInviteLinkTextFailed =>
-      'Couldn’t open Messages. Copy the link instead.';
 
   @override
   String get homeNewYourGroup => 'Your group';
@@ -2157,6 +2272,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String get santaLinkOpenFailed => 'Couldn’t open the link.';
 
   @override
+  String get wishlistYoursHeading => 'Your wishlist';
+
+  @override
+  String get wishlistYoursFootnote =>
+      'Friends can claim one before your birthday. You never see who claimed what.';
+
+  @override
+  String get wishlistAddTile => 'Add a link';
+
+  @override
+  String get wishlistAddTitle => 'Add a link';
+
+  @override
+  String get wishlistAddSubtitle =>
+      'Copy it from the store’s page. Friends tap the tile to open it.';
+
+  @override
+  String get wishlistAddButton => 'Add link';
+
+  @override
+  String get wishlistChangeTitle => 'Change this link';
+
+  @override
+  String get wishlistChangeButton => 'Save';
+
+  @override
+  String get wishlistSaveFailed => 'Couldn’t save your wishlist.';
+
+  @override
+  String get wishlistRefused => 'That link can’t go on your wishlist.';
+
+  @override
+  String get wishlistLoadFailedLine => 'Couldn’t load your wishlist.';
+
+  @override
+  String wishlistFriendTitle(String name) {
+    return '$name’s wishlist';
+  }
+
+  @override
+  String wishlistFriendNote(String name) {
+    return 'Claim one so nobody doubles up. $name never sees who claimed what.';
+  }
+
+  @override
+  String get wishlistClaim => 'Claim';
+
+  @override
+  String get wishlistTaken => 'Taken';
+
+  @override
+  String get wishlistYours => 'You’re getting this';
+
+  @override
+  String get wishlistUndo => 'Undo';
+
+  @override
+  String wishlistUndoLabel(String wish) {
+    return 'Undo your claim on $wish';
+  }
+
+  @override
+  String wishlistNoneYet(String name) {
+    return '$name hasn’t added any yet.';
+  }
+
+  @override
+  String get wishlistTakenFirst => 'Someone else claimed that one first.';
+
+  @override
+  String get wishlistWishGone => 'That one isn’t on the list any more.';
+
+  @override
+  String get wishlistClaimFailed => 'Couldn’t save your claim.';
+
+  @override
+  String get wishlistLoadingLabel => 'Loading the wishlist';
+
+  @override
+  String get wishlistLoadFailedTitle => 'Couldn’t load the wishlist';
+
+  @override
+  String get wishlistLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get wishlistGoneTitle => 'This plan has closed';
+
+  @override
+  String get wishlistGoneMessage =>
+      'A birthday plan’s wishlist stays open for a week after the day.';
+
+  @override
+  String wishlistGoneBack(String place) {
+    return 'Back to $place';
+  }
+
+  @override
+  String get wishlistRowTitle => 'Wishlist';
+
+  @override
+  String wishlistRowLine(int count, int taken) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things',
+      one: '1 thing',
+    );
+    return '$_temp0 · $taken taken';
+  }
+
+  @override
+  String get wishlistRowFailed => 'Couldn’t load it. Open it to try again.';
+
+  @override
   String get santaTheirWishList => 'Their wish list';
 
   @override
@@ -3015,6 +3245,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String nudgeOutOfDate(String name) {
     return 'Couldn’t nudge $name. Something changed since this loaded.';
   }
+
+  @override
+  String inboxEventNudge(String name, String title, String when) {
+    return '$name nudged you about $title, $when.';
+  }
+
+  @override
+  String inboxEventNudgeAuto(String title, String when) {
+    return 'A reminder about $title, $when.';
+  }
+
+  @override
+  String waitingButton(int count) {
+    return 'Waiting on $count';
+  }
+
+  @override
+  String get waitingTitle => 'Still waiting on';
+
+  @override
+  String waitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people. One push each, even for someone on two lists.',
+      one: '1 person. One push each, even for someone on two lists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingNobody =>
+      'Nobody right now. Everyone has answered, paid and claimed something.';
+
+  @override
+  String waitingAnswerSection(int count) {
+    return 'No answer yet · $count';
+  }
+
+  @override
+  String waitingPaySection(int count) {
+    return 'Haven’t paid · $count';
+  }
+
+  @override
+  String waitingBringSection(int count) {
+    return 'Bringing nothing yet · $count';
+  }
+
+  @override
+  String waitingAsked(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Asked $days days ago',
+      one: 'Asked yesterday',
+      zero: 'Asked today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingNothingClaimed => 'Nothing claimed';
+
+  @override
+  String waitingTileLabel(String name, String line) {
+    return '$name, $line';
+  }
+
+  @override
+  String get waitingLoadingLabel => 'Loading who hasn’t answered';
+
+  @override
+  String nudgeAllButton(int count) {
+    return 'Nudge all $count';
+  }
+
+  @override
+  String get nudgeAllSending => 'Nudging everyone';
+
+  @override
+  String get nudgeAllDone => 'Nudged today';
+
+  @override
+  String nudgeAllDoneLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people got one push each. You can nudge again tomorrow.',
+      one: '1 person got one push. You can nudge again tomorrow.',
+      zero: 'You can nudge again tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nudgeAllTooSoon =>
+      'You nudged everyone today. You can nudge again tomorrow.';
+
+  @override
+  String get nudgeAllNobody => 'Nobody to nudge now. Everyone’s caught up.';
+
+  @override
+  String get nudgeAllFailed =>
+      'Couldn’t nudge everyone. Check your connection and try again.';
+
+  @override
+  String get nudgeAllOutOfDate =>
+      'Couldn’t nudge everyone. Something changed since this loaded.';
 
   @override
   String get eventsViewLabel => 'Which events';
@@ -4064,6 +4403,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageLeaveOwnerDetail => 'Transfer ownership first.';
 
   @override
+  String get manageDelete => 'Delete group';
+
+  @override
+  String get manageDeleteOwedDetail => 'Settle up first.';
+
+  @override
+  String manageDeleteTitle(String groupName) {
+    return 'Delete $groupName?';
+  }
+
+  @override
+  String get manageDeleteMessage =>
+      'It’s gone for everyone, right away: its events, chats, bring lists and Secret Santa. This can’t be undone.';
+
+  @override
+  String manageDeleteFailed(String groupName) {
+    return 'Couldn’t delete $groupName. Check your connection and try again.';
+  }
+
+  @override
   String get manageOwnerHeading => 'Owner';
 
   @override
@@ -4251,6 +4610,106 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushChatReactionLikeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionLikeBody(String name, String message) {
+    return '$name liked: $message';
+  }
+
+  @override
+  String pushChatReactionLoveTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionLoveBody(String name, String message) {
+    return '$name loved: $message';
+  }
+
+  @override
+  String pushChatReactionDislikeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionDislikeBody(String name, String message) {
+    return '$name disliked: $message';
+  }
+
+  @override
+  String pushChatReactionHahaTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionHahaBody(String name, String message) {
+    return '$name laughed at: $message';
+  }
+
+  @override
+  String pushChatReactionWowTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionWowBody(String name, String message) {
+    return '$name was amazed by: $message';
+  }
+
+  @override
+  String pushChatReactionQuestionTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionQuestionBody(String name, String message) {
+    return '$name questioned: $message';
+  }
+
+  @override
+  String pushChatMentionTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatMentionBody(String name, String message) {
+    return '$name mentioned you: $message';
+  }
+
+  @override
+  String pushCrewMessageTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushCrewMessageBody(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String pushCrewHeadcountTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushCrewHeadcountBody(String name, String message) {
+    return '$name asked who’s free: $message';
+  }
+
+  @override
+  String pushChatPollTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatPollBody(String name, String message) {
+    return '$name started a poll: $message';
+  }
+
+  @override
   String inboxChatMessage(int others, String name, String title) {
     String _temp0 = intl.Intl.pluralLogic(
       others,
@@ -4260,6 +4719,41 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: '$name wrote in the $title chat.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String inboxCrewMessage(int others, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: '$name and $others others wrote in the crew chat.',
+      one: '$name and 1 other wrote in the crew chat.',
+      zero: '$name wrote in the crew chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crewChatTitle => 'Crew chat';
+
+  @override
+  String get crewChatNotice => 'Messages clear after a year';
+
+  @override
+  String crewChatSayHi(String groupName) {
+    return 'Say hi to $groupName';
+  }
+
+  @override
+  String get crewChatEmptyMessage =>
+      'Everyone in the group can read this chat. Messages clear after a year.';
+
+  @override
+  String get crewChatAskWhosFree => 'Ask who’s free';
+
+  @override
+  String crewChatCardSender(String name) {
+    return '$name:';
   }
 
   @override
@@ -4324,6 +4818,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatReportedMessage => 'You reported this message';
 
   @override
+  String chatUnknownKind(String appName) {
+    return 'Update $appName to see this';
+  }
+
+  @override
   String get chatComposerPlaceholder => 'Message';
 
   @override
@@ -4358,7 +4857,277 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatDelete => 'Delete';
 
   @override
+  String get chatPlanBring => 'Add to bring list';
+
+  @override
+  String get chatPlanSplit => 'Split it';
+
+  @override
+  String get chatPlanEvent => 'Make an event';
+
+  @override
+  String get chatPlanPoll => 'Start a date poll';
+
+  @override
+  String get chatBringTitle => 'Add to the bring list';
+
+  @override
+  String chatBringFromYours(String text) {
+    return 'From your message “$text”';
+  }
+
+  @override
+  String chatBringFromTheirs(String name, String text) {
+    return 'From $name’s message “$text”';
+  }
+
+  @override
+  String get chatBringNeeded => 'What’s needed';
+
+  @override
+  String get chatBringIt => 'I’m bringing it';
+
+  @override
+  String chatBringWillShow(String item) {
+    return 'You’ll show as bringing $item.';
+  }
+
+  @override
+  String chatBringSwapOn(String item, String mine) {
+    return 'You’ll bring $item instead of $mine.';
+  }
+
+  @override
+  String chatBringSwap(String mine) {
+    return 'You’re bringing $mine. Turn this on to swap.';
+  }
+
+  @override
+  String get chatBringLeaveOpen => 'It goes on the list as open.';
+
+  @override
+  String get chatBringOpenNote =>
+      'It goes on the list as open, so anyone can claim it in one tap.';
+
+  @override
+  String chatBringAdd(String item) {
+    return 'Add $item';
+  }
+
+  @override
+  String get chatBringAdding => 'Adding…';
+
+  @override
+  String chatBringFoot(String event) {
+    return 'It goes on $event’s list, and the chat shows a line.';
+  }
+
+  @override
+  String get chatPlanGone => 'That message is gone, so nothing was added.';
+
+  @override
+  String chatMadeBring(String name, String item) {
+    return '$name added $item to the bring list';
+  }
+
+  @override
+  String chatMadeBringNone(String name) {
+    return '$name added something to the bring list';
+  }
+
+  @override
+  String chatMadeCost(String name, String cost, int count) {
+    return '$name split $cost among $count';
+  }
+
+  @override
+  String chatMadeCostWhat(String amount, String note) {
+    return '$amount for $note';
+  }
+
+  @override
+  String chatMadeCostNone(String name) {
+    return '$name split a cost';
+  }
+
+  @override
+  String chatMadeEvent(String name, String title, String when) {
+    return '$name made $title, $when';
+  }
+
+  @override
+  String chatMadeEventNoDay(String name, String title) {
+    return '$name made $title';
+  }
+
+  @override
+  String chatMadeEventNone(String name) {
+    return '$name made an event';
+  }
+
+  @override
+  String chatMadeWhenSoon(DateTime day, String time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString at $time';
+  }
+
+  @override
+  String chatMadeDaySoon(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String chatMadePoll(String name, String title) {
+    return '$name started a date poll for $title';
+  }
+
+  @override
+  String chatMadePollNone(String name) {
+    return '$name started a date poll';
+  }
+
+  @override
+  String get chatSuggestEvent => 'Make it an event';
+
+  @override
+  String get chatSuggestNotNow => 'Not now';
+
+  @override
+  String get chatSuggestOnlyYou => 'Suggestions, only you see these';
+
+  @override
   String get chatCopied => 'Message copied';
+
+  @override
+  String get chatReply => 'Reply';
+
+  @override
+  String chatReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get chatReplyingToYourself => 'Replying to yourself';
+
+  @override
+  String get chatStopReplying => 'Stop replying';
+
+  @override
+  String chatQuoteGoTo(String name) {
+    return 'Go to $name’s message';
+  }
+
+  @override
+  String get chatQuoteGoToYours => 'Go to your message';
+
+  @override
+  String get chatQuoteDeleted => 'Message deleted';
+
+  @override
+  String get chatQuoteHidden => 'Message hidden';
+
+  @override
+  String get chatMentionListLabel => 'People in this chat';
+
+  @override
+  String get chatMentionGoing => 'Going';
+
+  @override
+  String get chatMentionMaybe => 'Maybe';
+
+  @override
+  String get chatMentionCantGo => 'Can’t go';
+
+  @override
+  String get chatMentionNoReply => 'No reply yet';
+
+  @override
+  String chatNewBelow(int count) {
+    return '$count new';
+  }
+
+  @override
+  String get chatBackToNewest => 'Back to newest';
+
+  @override
+  String get chatReactLabel => 'React';
+
+  @override
+  String get chatReactionLike => 'Like';
+
+  @override
+  String get chatReactionLove => 'Love';
+
+  @override
+  String get chatReactionDislike => 'Dislike';
+
+  @override
+  String get chatReactionHaha => 'Ha ha';
+
+  @override
+  String get chatReactionWow => 'Wow';
+
+  @override
+  String get chatReactionQuestion => 'Question';
+
+  @override
+  String get chatReactOffline =>
+      'You’re offline. Reactions come back when you are.';
+
+  @override
+  String get chatReactFailed =>
+      'Couldn’t save your reaction. Check your connection and try again.';
+
+  @override
+  String chatReactionCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String chatReactionCountMore(int max) {
+    return '$max+';
+  }
+
+  @override
+  String chatReactionBadgeLabel(String reaction, int count) {
+    return '$reaction, $count';
+  }
+
+  @override
+  String chatReactionBadgeLabelYours(String reaction, int count) {
+    return '$reaction, $count, including you';
+  }
+
+  @override
+  String get chatWhoReactedTitle => 'Reactions';
+
+  @override
+  String chatWhoReactedOn(String name, String message) {
+    return 'On $name’s “$message”';
+  }
+
+  @override
+  String chatWhoReactedOnYours(String message) {
+    return 'On your “$message”';
+  }
+
+  @override
+  String chatWhoReactedAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String chatWhoReactedAllLabel(int count) {
+    return 'All, $count';
+  }
+
+  @override
+  String get chatWhoReactedTakeBack => 'Tap to take back';
 
   @override
   String get chatDeleteTitle => 'Delete this message?';
@@ -4518,6 +5287,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushGuestGoingTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushGuestGoingBody(String name) {
+    return '$name is going.';
+  }
+
+  @override
+  String pushGuestMaybeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushGuestMaybeBody(String name) {
+    return '$name might come.';
+  }
+
+  @override
+  String pushGuestCantGoTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushGuestCantGoBody(String name) {
+    return '$name can\'t make it.';
+  }
+
+  @override
   String pushSlotRemovedTitle(String title) {
     return '$title';
   }
@@ -4526,6 +5325,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String pushSlotRemovedBody(String name, String label) {
     return '$name took $label off the bring list.';
   }
+
+  @override
+  String pushNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushNudgeSoonTitle(String title, String days) {
+    return '$title is in $days days';
+  }
+
+  @override
+  String pushNudgeTomorrowTitle(String title) {
+    return '$title is tomorrow';
+  }
+
+  @override
+  String pushNudgeTodayTitle(String title) {
+    return '$title is today';
+  }
+
+  @override
+  String pushNudgeAnswerBody(String name) {
+    return '$name is checking who’s in. Are you going?';
+  }
+
+  @override
+  String pushNudgePayNoteBody(String name, String note) {
+    return '$name sent a reminder about $note. Open Rounds to see your share.';
+  }
+
+  @override
+  String pushNudgePayBody(String name) {
+    return '$name sent a reminder about your share. Open Rounds to see it.';
+  }
+
+  @override
+  String pushNudgeAnswerAndPayBody(String name) {
+    return '$name is checking who’s in and about your share. Are you going?';
+  }
+
+  @override
+  String pushNudgePayAndBringBody(String name) {
+    return '$name is checking in about your share and the bring list.';
+  }
+
+  @override
+  String pushNudgeBringOneBody(String label) {
+    return '$label still needs someone. Can you bring it?';
+  }
+
+  @override
+  String pushNudgeBringTwoBody(String label, String label2) {
+    return '$label and $label2 still need someone. Can you bring one?';
+  }
+
+  @override
+  String pushNudgeBringMoreBody(String label, String label2) {
+    return '$label, $label2 and more still need someone. Can you bring one?';
+  }
+
+  @override
+  String get pushNudgeAutoAnswerBody =>
+      'You haven’t answered yet. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayBody =>
+      'Your share is still open. Open Rounds to see it.';
+
+  @override
+  String get pushNudgeAutoAnswerAndPayBody =>
+      'You haven’t answered yet, and your share is still open. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayAndBringBody =>
+      'Your share and the bring list are waiting on you. Open Rounds to see them.';
 
   @override
   String inboxExpenseNew(
@@ -4728,7 +5603,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsTerms => 'Terms and privacy';
+  String get settingsPrivacy => 'Privacy policy';
+
+  @override
+  String get settingsTerms => 'Terms';
 
   @override
   String get settingsOpenFailed => 'Couldn’t open that.';
@@ -5238,12 +6116,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String manageMuteDetail(String groupName) {
-    return 'No pushes from $groupName. It still shows in the bell.';
+    return 'From $groupName, only mentions and changes to plans you’re going to. It all shows in the bell.';
   }
 
   @override
   String get manageMuteFailed =>
       'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get manageNudgesTitle => 'Nudges';
+
+  @override
+  String get manageNudgesDetail =>
+      'Asks to answer, pay or bring something. Event reminders still come.';
+
+  @override
+  String get manageNudgesFailed =>
+      'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get autoNudgesTitle => 'Automatic nudges';
+
+  @override
+  String autoNudgesOff(String appName) {
+    return 'Off. $appName can ask for you.';
+  }
+
+  @override
+  String autoNudgesOn(String what, String pace) {
+    return 'On. $what, $pace at most.';
+  }
+
+  @override
+  String autoNudgesWhat(String asks) {
+    String _temp0 = intl.Intl.selectLogic(asks, {
+      'a': 'Answers',
+      'p': 'Payments',
+      'b': 'The bring list',
+      'ap': 'Answers and payments',
+      'ab': 'Answers and the bring list',
+      'pb': 'Payments and the bring list',
+      'other': 'Answers, payments and the bring list',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String autoNudgesPaceWords(String days) {
+    String _temp0 = intl.Intl.selectLogic(days, {
+      '1': 'once a day',
+      '7': 'once a week',
+      'other': 'every 2 days',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get autoNudgesLoadFailed => 'Couldn’t load this. Tap to try again.';
+
+  @override
+  String autoNudgesSheetNote(String appName, String title) {
+    return '$appName asks for you, for $title only.';
+  }
+
+  @override
+  String autoNudgesAsksLabel(String appName) {
+    return 'What $appName asks about';
+  }
+
+  @override
+  String get autoNudgesAnswers => 'Answers';
+
+  @override
+  String get autoNudgesAnswersNote =>
+      'People who haven’t said if they’re coming';
+
+  @override
+  String get autoNudgesPayments => 'Payments';
+
+  @override
+  String get autoNudgesPaymentsNote => 'People who still owe for this event';
+
+  @override
+  String get autoNudgesBring => 'The bring list';
+
+  @override
+  String get autoNudgesBringNote => 'While things still need someone';
+
+  @override
+  String get autoNudgesPaceHeading => 'How often at most';
+
+  @override
+  String get autoNudgesDaily => 'Once a day';
+
+  @override
+  String autoNudgesDailyNote(String appName) {
+    return 'The most $appName will ask';
+  }
+
+  @override
+  String get autoNudgesEveryTwoDays => 'Every 2 days';
+
+  @override
+  String get autoNudgesEveryTwoDaysNote => 'A gentler pace';
+
+  @override
+  String get autoNudgesWeekly => 'Once a week';
+
+  @override
+  String get autoNudgesWeeklyNote => 'For plans that are far off';
+
+  @override
+  String get autoNudgesPicked => 'Picked';
+
+  @override
+  String get autoNudgesLimits =>
+      'Three asks at most for each thing. Answers and the bring list stop when the event starts.';
+
+  @override
+  String get autoNudgesFailed =>
+      'Couldn’t change automatic nudges. Check your connection and try again.';
 
   @override
   String get yourGroupsTitle => 'Your groups';
@@ -5441,4 +6433,2014 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get circleProblemDeleteUnreachable =>
       'Couldn’t delete the circle. Check your connection and try again.';
+
+  @override
+  String whosItForGroupAndGuests(String groupName) {
+    return '$groupName + guests';
+  }
+
+  @override
+  String get whosItForGroupAndGuestsLine =>
+      'The group, plus anyone you send the link to. Guests see this event and nothing else.';
+
+  @override
+  String get whosItForGuestList => 'Just a guest list';
+
+  @override
+  String get whosItForGuestListLine =>
+      'A one-off with no group. Only people with the link are invited.';
+
+  @override
+  String get eventFormCreateAndShare => 'Create and share the link';
+
+  @override
+  String get oneOffShareFailed =>
+      'Couldn’t open sharing. Your link is on the Guests tab.';
+
+  @override
+  String oneOffShareMessage(String title, String link) {
+    return 'You’re invited to $title. Answer here: $link';
+  }
+
+  @override
+  String eventHostLineWithGuests(String hosting, String guests) {
+    return '$hosting · $guests';
+  }
+
+  @override
+  String get groupSelectorOneOffs => 'One-offs';
+
+  @override
+  String groupSelectorOneOffHosting(String day) {
+    return '$day · You’re hosting';
+  }
+
+  @override
+  String get groupSelectorOneOffHostingNoDay => 'You’re hosting';
+
+  @override
+  String groupSelectorOneOffOver(String day) {
+    return 'Over · $day';
+  }
+
+  @override
+  String get groupSelectorOneOffOverNoDay => 'Over';
+
+  @override
+  String get groupSelectorOneOffNoDay => 'Day not set yet';
+
+  @override
+  String get oneOffTabEvent => 'Event';
+
+  @override
+  String get oneOffTabGuests => 'Guests';
+
+  @override
+  String get oneOffGuestsTitle => 'Guests';
+
+  @override
+  String get oneOffGuestsLoadFailedTitle => 'Couldn’t load the guests';
+
+  @override
+  String get oneOffGuestsLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get oneOffCostsNone => 'Nothing to split yet';
+
+  @override
+  String get oneOffMoneyTitle => 'Money';
+
+  @override
+  String get oneOffSettingsThis => 'This one-off';
+
+  @override
+  String oneOffSettingsLine(String hosting, String day) {
+    return '$hosting · $day';
+  }
+
+  @override
+  String get oneOffMuteTitle => 'Mute this one-off';
+
+  @override
+  String get oneOffMuteDetail =>
+      'Only mentions, and changes if you’re going. It all shows in the bell.';
+
+  @override
+  String get oneOffMuteFailed =>
+      'Couldn’t change Mute. Check your connection and try again.';
+
+  @override
+  String get oneOffLeave => 'Leave this one-off';
+
+  @override
+  String oneOffLeaveAskTitle(String title) {
+    return 'Leave $title?';
+  }
+
+  @override
+  String get oneOffLeaveAskGuest =>
+      'It leaves your list, and you won’t hear about it again.';
+
+  @override
+  String get oneOffLeaveAskHost =>
+      'It’s over, so it leaves your list for good.';
+
+  @override
+  String get oneOffLeaveConfirm => 'Leave';
+
+  @override
+  String get oneOffLeaveFailed =>
+      'Couldn’t leave. Check your connection and try again.';
+
+  @override
+  String guestsGoingFromSection(String group, int count) {
+    return 'Going from $group · $count';
+  }
+
+  @override
+  String guestsLinkSection(int count) {
+    return 'Guests · $count';
+  }
+
+  @override
+  String get guestsAnsweredByLink => 'Answered by link';
+
+  @override
+  String guestsOnlyThisEvent(String group) {
+    return 'Guests see this event and nothing else from $group.';
+  }
+
+  @override
+  String guestsOnCounts(int going, int guests, int maybe, int noReply) {
+    String _temp0 = intl.Intl.pluralLogic(
+      guests,
+      locale: localeName,
+      other: '$guests of them guests',
+      one: '1 of them a guest',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      maybe,
+      locale: localeName,
+      other: ' · $maybe maybe',
+      zero: '',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      noReply,
+      locale: localeName,
+      other: ' · $noReply no reply',
+      zero: '',
+    );
+    return '$going going, $_temp0$_temp1$_temp2';
+  }
+
+  @override
+  String get guestLinkLabel => 'Invite link';
+
+  @override
+  String get guestLinkCopy => 'Copy';
+
+  @override
+  String get guestLinkCopied => 'Link copied';
+
+  @override
+  String get guestLinkShare => 'Share the link';
+
+  @override
+  String get guestLinkRetry => 'Try again';
+
+  @override
+  String get guestLinkLoadFailed => 'Couldn’t load the link';
+
+  @override
+  String get guestLinkNewLink => 'make a new link';
+
+  @override
+  String guestLinkHint(String newLink) {
+    return 'Anyone with the link can answer. Tap a guest to remove them, or $newLink.';
+  }
+
+  @override
+  String get guestLinkNewTitle => 'Make a new link?';
+
+  @override
+  String get guestLinkNewMessage =>
+      'The old link stops working. Anyone who already answered stays on the list. Share the new one to invite more people.';
+
+  @override
+  String get guestLinkNewConfirm => 'Make a new link';
+
+  @override
+  String get guestLinkNewCancel => 'Cancel';
+
+  @override
+  String get guestLinkNewWorking => 'Making a new link';
+
+  @override
+  String get guestLinkNewMade => 'New link made. The old one no longer works';
+
+  @override
+  String get guestLinkNewFailed =>
+      'Couldn’t make a new link. Check your connection and try again.';
+
+  @override
+  String guestRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String guestRemoveMessage(String name, String event) {
+    return '$name comes off the guest list and can’t see $event any more. The invite link still works, so $name could answer again. Make a new link to end the old one.';
+  }
+
+  @override
+  String guestRemoveConfirm(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String guestRemoveFailed(String name) {
+    return 'Couldn’t remove $name. Check your connection and try again.';
+  }
+
+  @override
+  String guestRemoved(String name) {
+    return '$name is off the guest list';
+  }
+
+  @override
+  String get guestsOfflineDetail => 'Changes wait until you’re back';
+
+  @override
+  String oneOffMoneyEmptyMessage(String appName) {
+    return 'Paid for something for this event? Add it and $appName splits it evenly between everyone going.';
+  }
+
+  @override
+  String get pastEventMakeRound => 'Make it a round';
+
+  @override
+  String get roundSheetTitle => 'Make it a round';
+
+  @override
+  String roundSheetSubtitle(String title, int count) {
+    return '$title · $count came';
+  }
+
+  @override
+  String roundSheetGroup(int count) {
+    return 'Start a group with these $count';
+  }
+
+  @override
+  String get roundSheetGroupLine =>
+      'Everyone who came is invited. This night becomes the group’s first past event.';
+
+  @override
+  String get roundGroupTitle => 'New group';
+
+  @override
+  String roundGroupWhosIn(int count) {
+    return 'Who’s in · $count';
+  }
+
+  @override
+  String roundGroupMembers(int count) {
+    return 'Members · $count';
+  }
+
+  @override
+  String get roundGroupOwner => 'Owner';
+
+  @override
+  String get roundGroupHasRounds => 'Has Rounds';
+
+  @override
+  String get roundGroupGetsLink => 'Gets the link';
+
+  @override
+  String get roundGroupMember => 'Member';
+
+  @override
+  String get roundGroupInviteSent => 'Invite sent';
+
+  @override
+  String roundGroupNote(String title) {
+    return 'Friends with the app are added. The others get the group’s invite link. $title moves into the group’s past events.';
+  }
+
+  @override
+  String roundGroupLinkSent(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'don’t have Rounds yet. They got the group’s invite link.',
+      one: 'doesn’t have Rounds yet. They got the group’s invite link.',
+    );
+    return '$names $_temp0';
+  }
+
+  @override
+  String get roundGroupAllAdded => 'Everyone who came is in the group.';
+
+  @override
+  String get roundGroupStart => 'Start the group';
+
+  @override
+  String get roundGroupStarting => 'Starting the group';
+
+  @override
+  String roundGroupOpen(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get roundGroupLoadFailedTitle => 'Couldn’t load who came';
+
+  @override
+  String get roundGroupLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get roundStartFailed =>
+      'Couldn’t start the group. Check your connection and try again.';
+
+  @override
+  String get roundShareFailed => 'Couldn’t open sharing for the invite link.';
+
+  @override
+  String listNext(String start, String next) {
+    return '$start, $next';
+  }
+
+  @override
+  String listLast(String start, String last) {
+    return '$start and $last';
+  }
+
+  @override
+  String groupSelectorOneOffInvited(String day, String host) {
+    return '$day · $host invited you';
+  }
+
+  @override
+  String groupSelectorOneOffInvitedNoDay(String host) {
+    return '$host invited you';
+  }
+
+  @override
+  String guestJoinTitle(String title) {
+    return 'Join $title?';
+  }
+
+  @override
+  String get guestJoinTitleNoName => 'Join this event?';
+
+  @override
+  String guestJoinMessage(String host) {
+    return '$host is hosting. Everyone on the event will see your name, photo and pay links.';
+  }
+
+  @override
+  String get guestJoinMessageNoHost =>
+      'Everyone on the event will see your name, photo and pay links.';
+
+  @override
+  String get guestJoinConfirm => 'Join the event';
+
+  @override
+  String get guestJoinNotNow => 'Not now';
+
+  @override
+  String guestClaimTitle(String name) {
+    return 'You’re in, $name';
+  }
+
+  @override
+  String guestClaimAnswer(String answer, String title) {
+    return 'Your $answer for $title came with you from the web page.';
+  }
+
+  @override
+  String get guestClaimGoing => 'Going';
+
+  @override
+  String get guestClaimMaybe => 'Maybe';
+
+  @override
+  String get guestClaimCantGo => 'Can’t go';
+
+  @override
+  String guestClaimNoAnswer(String title) {
+    return 'You’re on the guest list for $title.';
+  }
+
+  @override
+  String get guestClaimOpen => 'Open the event';
+
+  @override
+  String get guestClaimFailedTitle => 'Couldn’t open the event';
+
+  @override
+  String get guestClaimFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get guestClaimBadLink =>
+      'That link didn’t work. Ask the host to send it again.';
+
+  @override
+  String webAnswersCameOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers from the web came over.',
+      one: 'Your answer from the web came over.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get webAnswersNoneFound => 'No answers from the web use that email.';
+
+  @override
+  String get webAnswersRow => 'Answered an invite on the web?';
+
+  @override
+  String get webAnswersRowDetail => 'Bring it over with the email you used';
+
+  @override
+  String get webAnswersEmailTitle => 'Answered on the web?';
+
+  @override
+  String get webAnswersEmailNote =>
+      'Type the email you kept your answer with on the invite page. We’ll send it a 6-digit code.';
+
+  @override
+  String get webAnswersSendCode => 'Send code';
+
+  @override
+  String get webAnswersSendingCode => 'Sending code';
+
+  @override
+  String get webAnswersSendFailed =>
+      'Couldn’t send the code. Check your connection and try again.';
+
+  @override
+  String get webAnswersTooManyCodes =>
+      'Too many codes for now. Wait a while, then try again.';
+
+  @override
+  String webAnswersCodeNote(String email) {
+    return 'We sent a 6-digit code to $email. Type it here to bring your answers over.';
+  }
+
+  @override
+  String get webAnswersCodeWrong =>
+      'That code didn’t match, or it has run out. Try again or send a new one.';
+
+  @override
+  String get webAnswersCodeAccepted =>
+      'That’s the one. Bringing your answers over.';
+
+  @override
+  String get eventLinkCantOpen => 'Couldn’t open that event.';
+
+  @override
+  String get chatAdd => 'Add';
+
+  @override
+  String get chatAddClose => 'Close';
+
+  @override
+  String get chatAddMenuLabel => 'Add to the chat';
+
+  @override
+  String get chatAddMakeEventLine => 'Lands in the chat for RSVPs';
+
+  @override
+  String get chatAddDatePollLine => 'Friends vote on the day';
+
+  @override
+  String get chatAddAskWhosFreeLine => 'In, Maybe or Out';
+
+  @override
+  String get chatHoldClose => 'Close';
+
+  @override
+  String get headcountQuestionLabel => 'Question';
+
+  @override
+  String get headcountDayLabel => 'Day';
+
+  @override
+  String get headcountDayOptional => 'Optional';
+
+  @override
+  String get headcountDayAdd => 'Add a day';
+
+  @override
+  String get headcountDayClear => 'Clear the day';
+
+  @override
+  String headcountAskNote(String groupName) {
+    return 'Everyone in $groupName can answer In, Maybe or Out.';
+  }
+
+  @override
+  String get headcountAsk => 'Ask';
+
+  @override
+  String get headcountAsking => 'Asking…';
+
+  @override
+  String get headcountAskFailed =>
+      'Couldn’t ask. Check your connection and try again.';
+
+  @override
+  String get headcountAskRefused =>
+      'That question can’t be asked. Try different words.';
+
+  @override
+  String headcountAsked(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get headcountIn => 'In';
+
+  @override
+  String get headcountMaybe => 'Maybe';
+
+  @override
+  String get headcountOut => 'Out';
+
+  @override
+  String headcountRow(String answer, int count) {
+    return '$answer, $count';
+  }
+
+  @override
+  String headcountRowYours(String answer, int count) {
+    return '$answer, $count, your answer';
+  }
+
+  @override
+  String headcountAnswered(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String get headcountClosed => 'Closed';
+
+  @override
+  String get headcountMakeEvent => 'Make it an event';
+
+  @override
+  String headcountMakeEventAnyone(String groupName) {
+    return 'Anyone in $groupName can do this.';
+  }
+
+  @override
+  String get headcountMakeEventNobody =>
+      'Once someone says In, anyone can make it an event.';
+
+  @override
+  String get headcountAnswerFailed => 'Couldn’t save your answer.';
+
+  @override
+  String get headcountCloseFailed => 'Couldn’t close the headcount.';
+
+  @override
+  String get headcountLoadFailed => 'Couldn’t load this.';
+
+  @override
+  String get headcountAlreadyEvent => 'It’s already an event.';
+
+  @override
+  String get headcountNowClosed => 'This headcount was closed.';
+
+  @override
+  String get headcountNobodyInNow => 'Nobody’s In anymore.';
+
+  @override
+  String headcountEventMade(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are Going.',
+      one: '1 person is Going.',
+    );
+    return '$title is made. $_temp0';
+  }
+
+  @override
+  String eventFromHeadcountSaidIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people said In.',
+      one: '1 person said In.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventFromHeadcountInvite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'They’ll be marked Going. The other $count get the invite.',
+      one: 'They’ll be marked Going. The other 1 gets the invite.',
+      zero: 'They’ll be marked Going.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLineMadeEvent(String name, String title) {
+    return '$name made $title an event';
+  }
+
+  @override
+  String chatCardAsked(String name) {
+    return '$name asked who’s free';
+  }
+
+  @override
+  String chatCardMadeEvent(String name) {
+    return '$name made an event';
+  }
+
+  @override
+  String get chatAddPoll => 'Poll';
+
+  @override
+  String get chatAddPollLine => 'Ask a question with choices';
+
+  @override
+  String chatCardStartedPoll(String name) {
+    return '$name started a poll';
+  }
+
+  @override
+  String chatPollAsked(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get chatPollPickOne => 'Pick one';
+
+  @override
+  String get chatPollPickAny => 'Pick any';
+
+  @override
+  String chatPollRow(String choice, int count) {
+    return '$choice, $count';
+  }
+
+  @override
+  String chatPollRowYours(String choice, int count) {
+    return '$choice, $count, your answer';
+  }
+
+  @override
+  String chatPollVoted(int voted, int total) {
+    return '$voted of $total voted';
+  }
+
+  @override
+  String chatPollClosedWon(String choice) {
+    return 'Closed. $choice won.';
+  }
+
+  @override
+  String chatPollClosedTied(String choices) {
+    return 'Closed. $choices tied.';
+  }
+
+  @override
+  String get chatPollClosedNoVotes => 'Closed. No votes.';
+
+  @override
+  String chatPollListAnd(String before, String last) {
+    return '$before and $last';
+  }
+
+  @override
+  String chatPollListComma(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get chatPollVoteFailed => 'Couldn’t save your vote.';
+
+  @override
+  String get chatPollCloseFailed => 'Couldn’t close the poll.';
+
+  @override
+  String get chatPollLoadFailed => 'Couldn’t load this.';
+
+  @override
+  String get chatPollNew => 'New poll';
+
+  @override
+  String get chatPollQuestionLabel => 'Question';
+
+  @override
+  String get chatPollChoices => 'Choices';
+
+  @override
+  String get chatPollChoiceHint => 'Choice';
+
+  @override
+  String chatPollRemove(String choice) {
+    return 'Remove $choice';
+  }
+
+  @override
+  String get chatPollRemoveEmpty => 'Remove this choice';
+
+  @override
+  String get chatPollAddChoice => 'Add a choice';
+
+  @override
+  String get chatPollMany => 'People can pick more than one';
+
+  @override
+  String get chatPollNote =>
+      'Everyone in this chat can vote, and change their vote until you close it.';
+
+  @override
+  String get chatPollSend => 'Send poll';
+
+  @override
+  String get chatPollSending => 'Sending…';
+
+  @override
+  String get chatPollFailed =>
+      'Couldn’t send the poll. Check your connection and try again.';
+
+  @override
+  String get chatPollRefused => 'That poll can’t be sent. Try different words.';
+
+  @override
+  String get chatPollBadChoices => 'Check the choices and try again.';
+
+  @override
+  String get chatPollCancelled =>
+      'This event was cancelled, so its chat takes no polls.';
+
+  @override
+  String get fromYourMessage => 'From your message';
+
+  @override
+  String fromTheirMessage(String name) {
+    return 'From $name’s message';
+  }
+
+  @override
+  String splitOfferWhen(String title, String when) {
+    return '$title · $when';
+  }
+
+  @override
+  String get splitOfferLastNight => 'last night';
+
+  @override
+  String get splitOfferToday => 'today';
+
+  @override
+  String splitOfferWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get splitOfferTitle => 'Split the cost?';
+
+  @override
+  String splitOfferMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people came.',
+      one: '1 person came.',
+    );
+    return '$_temp0 Add what you spent and it’s split evenly among them.';
+  }
+
+  @override
+  String get splitOfferSplit => 'Split it';
+
+  @override
+  String get splitOfferNotThisTime => 'Not this time';
+
+  @override
+  String get splitOfferCloseFailed => 'Couldn’t close the offer.';
+
+  @override
+  String get splitTitle => 'Split the cost';
+
+  @override
+  String get splitNoteLabel => 'What it was for';
+
+  @override
+  String get splitTotalLabel => 'Total';
+
+  @override
+  String splitWhoCame(int count) {
+    return 'Who came · $count';
+  }
+
+  @override
+  String splitWhoCameAmong(int count, int among) {
+    return 'Who came · $count, splitting among $among';
+  }
+
+  @override
+  String get splitPeopleLabel => 'Who came';
+
+  @override
+  String get splitYou => 'You';
+
+  @override
+  String splitPaid(String amount) {
+    return 'Paid · $amount';
+  }
+
+  @override
+  String get splitLeftOut => 'Left out';
+
+  @override
+  String splitNote(String appName) {
+    return 'Split evenly among the people who came. Tap someone to leave them out. $appName never moves the money.';
+  }
+
+  @override
+  String splitButton(String amount, int count) {
+    return 'Split $amount among $count';
+  }
+
+  @override
+  String splitButtonNoAmount(int count) {
+    return 'Split among $count';
+  }
+
+  @override
+  String get splitWorking => 'Splitting';
+
+  @override
+  String get splitFailed => 'Couldn’t split the cost.';
+
+  @override
+  String get splitEventClosed => 'This event can’t take costs now.';
+
+  @override
+  String get splitLoadFailedTitle => 'Couldn’t load who came';
+
+  @override
+  String get splitLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String splitGoing(int count) {
+    return 'Going · $count';
+  }
+
+  @override
+  String splitGoingAmong(int count, int among) {
+    return 'Going · $count, splitting among $among';
+  }
+
+  @override
+  String splitNoteGoing(String appName) {
+    return 'Split evenly among the people going. Tap someone to leave them out. $appName never moves the money.';
+  }
+
+  @override
+  String get pollFormDaysFromMessage =>
+      'The days in the message are filled in. Add more if you like.';
+
+  @override
+  String pollFormNoDaysFromMessage(int minDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minDays,
+      locale: localeName,
+      other: 'Add $minDays days or more to send it.',
+      two: 'Add two days or more to send it.',
+      one: 'Add a day or more to send it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatCardStartedDatePoll(String name) {
+    return '$name started a date poll';
+  }
+
+  @override
+  String chatCardGoingMaybe(int going, int maybe) {
+    return '$going going · $maybe maybe';
+  }
+
+  @override
+  String get chatCardNoAnswers => 'No answers yet';
+
+  @override
+  String chatCardPollAskAt(String time) {
+    return 'Which days work for you? · $time';
+  }
+
+  @override
+  String chatCardAnsweredHostPicks(int answered, int total, String name) {
+    return '$answered of $total answered · $name picks the day';
+  }
+
+  @override
+  String chatCardMoreDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more days',
+      one: 'and 1 more day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatCardOpen => 'Open';
+
+  @override
+  String chatCardOpenLabel(String title) {
+    return 'Open $title';
+  }
+
+  @override
+  String get chatCardCancelled => 'Cancelled. Nothing to answer any more.';
+
+  @override
+  String get chatCardPollGone => 'Cancelled. Nothing to vote on any more.';
+
+  @override
+  String get chatCardEventLabel => 'Event';
+
+  @override
+  String get chatCardPollLabel => 'Date poll';
+
+  @override
+  String hostRowWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haven’t answered',
+      one: '1 hasn’t answered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hostRowAsk => 'One push each. Rounds asks politely.';
+
+  @override
+  String hostRowNudge(int count) {
+    return 'Nudge $count';
+  }
+
+  @override
+  String get hostRowNudging => 'Nudging';
+
+  @override
+  String get hostRowNudgedToday => 'Nudged today';
+
+  @override
+  String get hostRowAgainTomorrow => 'You can nudge again tomorrow.';
+
+  @override
+  String hostRowAgainAt(String time) {
+    return 'You can nudge again at $time.';
+  }
+
+  @override
+  String get hostRowFailed =>
+      'Couldn’t send the nudges. Check your connection and try again.';
+
+  @override
+  String get hostRowAllAnswered =>
+      'Everyone has answered, so there’s no need to nudge';
+
+  @override
+  String get hostRowOutOfDate =>
+      'Couldn’t nudge. Something changed since this loaded.';
+
+  @override
+  String get whatsNewTitle => 'What’s new';
+
+  @override
+  String whatsNewOverline(String version) {
+    return 'What’s new in $version';
+  }
+
+  @override
+  String get whatsNewClose => 'Close';
+
+  @override
+  String get whatsNewNext => 'Next';
+
+  @override
+  String get whatsNewDone => 'Done';
+
+  @override
+  String whatsNewCardOf(int n, int count) {
+    return 'Card $n of $count';
+  }
+
+  @override
+  String get whatsNewAlsoTitle => 'Also new';
+
+  @override
+  String get whatsNewAlsoLine => 'Smaller things in this update.';
+
+  @override
+  String get settingsWhatsNew => 'What’s new';
+
+  @override
+  String settingsWhatsNewDetail(String appName, String version) {
+    return 'See what came in $appName $version.';
+  }
+
+  @override
+  String get whatsNewReactReplyTitle => 'React and reply';
+
+  @override
+  String get whatsNewReactReplyLine =>
+      'Answer any message with a reaction, or reply right under it.';
+
+  @override
+  String get whatsNewReactReplyWhere => 'In every chat';
+
+  @override
+  String get whatsNewReactReplyPictureLabel =>
+      'A message in a chat with the reaction row open above it';
+
+  @override
+  String get whatsNewReactReplyPictureMessage =>
+      'Turkey’s handled. Who’s doing snacks?';
+
+  @override
+  String get whatsNewCrewChatTitle => 'Crew chat';
+
+  @override
+  String get whatsNewCrewChatLine =>
+      'Talk with your whole group, not just about one event.';
+
+  @override
+  String get whatsNewCrewChatWhere => 'Crew tab, under your group';
+
+  @override
+  String get whatsNewCrewChatPictureLabel =>
+      'The Crew tab with the crew chat card';
+
+  @override
+  String whatsNewCrewChatPictureLast(String name) {
+    return '$name: Anyone up for bowling Friday?';
+  }
+
+  @override
+  String whatsNewCrewChatPictureFaces(int count, String groupName) {
+    return '$count in $groupName';
+  }
+
+  @override
+  String get whatsNewPlansTitle => 'Plans from a message';
+
+  @override
+  String get whatsNewPlansLine =>
+      'Turn a message into a bring list item or a cost. In the crew chat, an event or date poll.';
+
+  @override
+  String get whatsNewPlansWhere => 'In every chat, under your message';
+
+  @override
+  String get whatsNewPlansPictureLabel =>
+      'Your message I’ll bring chips, with a suggestion under it to add it to the bring list';
+
+  @override
+  String get whatsNewPlansPictureAsk => 'Who’s doing snacks?';
+
+  @override
+  String get whatsNewPlansPictureAnswer => 'I’ll bring chips';
+
+  @override
+  String get whatsNewBirthdayTitle => 'A card for every birthday';
+
+  @override
+  String get whatsNewBirthdayLine =>
+      'Friends sign a secret card, see a wishlist and chip in on a gift. It opens on the day.';
+
+  @override
+  String get whatsNewBirthdayWhere => 'Home, two weeks before';
+
+  @override
+  String get whatsNewBirthdayPictureLabel =>
+      'Priya’s birthday in two weeks, with a Sign the card button';
+
+  @override
+  String get whatsNewAlsoOneOffs =>
+      'One-off plans with people outside your group';
+
+  @override
+  String get whatsNewAlsoPolls => 'Date polls and headcounts in the crew chat';
+
+  @override
+  String get whatsNewAlsoMention => 'Mention a friend with @, even past a mute';
+
+  @override
+  String get whatsNewAlsoNudge => 'Hosts: nudge everyone who hasn’t answered';
+
+  @override
+  String get whatsNewAlsoCost => 'Add a cost inside an event and split it';
+
+  @override
+  String get whatsNewPictureJordan => 'Jordan';
+
+  @override
+  String get whatsNewPicturePriya => 'Priya';
+
+  @override
+  String get whatsNewPictureSam => 'Sam';
+
+  @override
+  String get whatsNewPictureGroup => 'The Usuals';
+
+  @override
+  String tourOfferOverline(String appName) {
+    return 'New to $appName';
+  }
+
+  @override
+  String get tourOfferTitle => 'Take the tour';
+
+  @override
+  String get tourOfferHeading => 'A quick look around';
+
+  @override
+  String tourOfferLine(String group) {
+    return 'A few short stops show where things are in $group. Skip any time, or take it later from Settings.';
+  }
+
+  @override
+  String get tourOfferShowMe => 'Show me';
+
+  @override
+  String get tourOfferNotNow => 'Not now';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourDone => 'Done';
+
+  @override
+  String tourTipOf(int n, int count) {
+    return 'Tip $n of $count';
+  }
+
+  @override
+  String get settingsTour => 'Take the tour';
+
+  @override
+  String settingsTourDetail(String appName) {
+    return 'A quick look around $appName.';
+  }
+
+  @override
+  String get tourOfferPictureLabel =>
+      'Home’s top bar with New ringed in coral and a tip under it';
+
+  @override
+  String get tourStopGroupsTitle => 'Switch group';
+
+  @override
+  String get tourStopGroupsLine =>
+      'Move between your groups and one-offs, or start or join another group.';
+
+  @override
+  String get tourStopBellTitle => 'Notifications';
+
+  @override
+  String get tourStopBellLine =>
+      'New invites, replies and reminders from all your groups land here.';
+
+  @override
+  String get tourStopNewEventTitle => 'New event';
+
+  @override
+  String get tourStopNewEventLine =>
+      'Plan something for the whole group, or just a few of you, from here.';
+
+  @override
+  String get tourStopReplyTitle => 'Reply';
+
+  @override
+  String get tourStopReplyLine =>
+      'Say Going, Maybe or Can’t right here, without opening the plan.';
+
+  @override
+  String get tourStopEventsTitle => 'Events';
+
+  @override
+  String get tourStopEventsLine =>
+      'Every plan in the group, and the ones that already happened.';
+
+  @override
+  String get tourStopCrewTitle => 'Crew';
+
+  @override
+  String get tourStopCrewLine =>
+      'Everyone in the group, their birthdays, and the crew chat.';
+
+  @override
+  String get tourStopCrewChatTitle => 'Crew chat';
+
+  @override
+  String get tourStopCrewChatLine =>
+      'Talk with the whole group, not just about one plan.';
+
+  @override
+  String get tourStopCirclesTitle => 'Circles';
+
+  @override
+  String get tourStopCirclesLine =>
+      'Smaller groups inside the crew. Only the people in a circle see it and its plans.';
+
+  @override
+  String get tourStopMoneyTitle => 'Money';
+
+  @override
+  String get tourStopMoneyLine =>
+      'See who owes who across every plan, and settle up.';
+
+  @override
+  String birthdayPlanTitle(String name) {
+    return '$name’s birthday';
+  }
+
+  @override
+  String get birthdayOpenPlan => 'Open the birthday plan';
+
+  @override
+  String get birthdaySignCard => 'Sign the card';
+
+  @override
+  String birthdayCantSeePlan(String name) {
+    return '$name can’t see the plan.';
+  }
+
+  @override
+  String birthdaySignedSoFar(int count, int total) {
+    return 'Signed so far · $count of $total';
+  }
+
+  @override
+  String birthdayNoteLabel(String name, String words) {
+    return '$name: $words';
+  }
+
+  @override
+  String pushBirthdayHeadsUpTitle(String name) {
+    return '$name’s birthday is in 2 weeks';
+  }
+
+  @override
+  String pushBirthdayHeadsUpBody(String name) {
+    return 'There’s a card to sign and a wishlist to look at. $name can’t see any of it.';
+  }
+
+  @override
+  String pushBirthdayLastCallTitle(String name) {
+    return '$name’s card goes out tomorrow';
+  }
+
+  @override
+  String pushBirthdayLastCallBody(String signed, String total) {
+    return '$signed of $total have signed. Add yours before it goes.';
+  }
+
+  @override
+  String pushBirthdayCardTitle(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String pushBirthdayCardBody(String group) {
+    return '$group signed a card for you. Open it.';
+  }
+
+  @override
+  String pushBirthdayCardUpdateTitle(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String pushBirthdayCardUpdateBody(String group) {
+    return '$group signed a card for you. Update Rounds to open it.';
+  }
+
+  @override
+  String pushBirthdayTodayTitle(String name) {
+    return 'It’s $name’s birthday';
+  }
+
+  @override
+  String get pushBirthdayTodayBody => 'Say happy birthday in crew chat.';
+
+  @override
+  String pushBirthdayTodayCardTitle(String name) {
+    return 'It’s $name’s birthday';
+  }
+
+  @override
+  String pushBirthdayTodayCardBody(String count) {
+    return 'The card went out with $count messages. Say happy birthday in crew chat.';
+  }
+
+  @override
+  String pushBirthdayTodayCardOneTitle(String name) {
+    return 'It’s $name’s birthday';
+  }
+
+  @override
+  String get pushBirthdayTodayCardOneBody =>
+      'The card went out with 1 message. Say happy birthday in crew chat.';
+
+  @override
+  String birthdayPlanCountdown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayPlanWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count weeks',
+      one: 'in a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayPlanAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayPlanDayLine(DateTime weekday, DateTime date, String when) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$weekdayString, $dateString · $when';
+  }
+
+  @override
+  String birthdayPlanWhoSees(String group, String name) {
+    return 'Everyone in $group can see this page except $name.';
+  }
+
+  @override
+  String birthdayPlanAfterSent(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The card went out on the day. This plan stays open from $name’s profile until $dateString.';
+  }
+
+  @override
+  String birthdayPlanAfterNone(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Nobody signed, so no card went out. This plan stays open from $name’s profile until $dateString.';
+  }
+
+  @override
+  String get birthdayGroupCardTitle => 'Group card';
+
+  @override
+  String birthdayGroupCardNotSigned(int count, int total) {
+    return '$count of $total have signed. You haven’t yet.';
+  }
+
+  @override
+  String birthdayGroupCardSigned(int count, int total) {
+    return '$count of $total have signed, you included.';
+  }
+
+  @override
+  String birthdayGroupCardSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'Sent with $_temp0';
+  }
+
+  @override
+  String birthdayGroupCardSentOpened(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'Sent with $_temp0 · $name opened it';
+  }
+
+  @override
+  String get birthdayGroupCardNone => 'Nobody signed, so no card went out.';
+
+  @override
+  String birthdayHomeHeadsUpEyebrow(DateTime date, String countdown) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString · $countdown';
+  }
+
+  @override
+  String birthdayHomeHeadsUpLine(String name) {
+    return 'Sign the card, look at the wishlist or chip in on a gift. $name can’t see any of it.';
+  }
+
+  @override
+  String birthdayHomeHeadsUpSignedLine(String name) {
+    return 'You signed the card. $name can’t see any of it.';
+  }
+
+  @override
+  String birthdayHomeLastEyebrow(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Tomorrow · $dateString';
+  }
+
+  @override
+  String birthdayHomeLastTitle(String name) {
+    return '$name’s card goes out tomorrow';
+  }
+
+  @override
+  String get birthdayHomeTodayEyebrow => 'Today';
+
+  @override
+  String birthdayHomeTodaySent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'The card went out with $_temp0.';
+  }
+
+  @override
+  String birthdayHomeTodayOpened(String sent, String name, String time) {
+    return '$sent $name opened it at $time.';
+  }
+
+  @override
+  String get birthdayHomeSayHappy => 'Say happy birthday';
+
+  @override
+  String birthdayCrewPlanLabel(String tile) {
+    return '$tile. Birthday plan open.';
+  }
+
+  @override
+  String birthdayCrewPlanUnsignedLabel(String tile) {
+    return '$tile. Birthday plan open. You haven’t signed the card.';
+  }
+
+  @override
+  String inboxBirthdayHeadsUp(String name) {
+    return '$name’s birthday is in 2 weeks. There’s a card to sign and a wishlist to look at.';
+  }
+
+  @override
+  String inboxBirthdayLastCall(String name) {
+    return '$name’s card goes out tomorrow. Add yours before it goes.';
+  }
+
+  @override
+  String inboxBirthdayToday(String name) {
+    return 'It’s $name’s birthday. Say happy birthday in crew chat.';
+  }
+
+  @override
+  String get birthdayPlanGoneTitle => 'This plan has closed';
+
+  @override
+  String get birthdayPlanGoneMessage =>
+      'A birthday plan stays open for a week after the day.';
+
+  @override
+  String birthdayPlanGoneBack(String place) {
+    return 'Back to $place';
+  }
+
+  @override
+  String get birthdayPlanLoadFailedTitle => 'Couldn’t load this plan';
+
+  @override
+  String get birthdayPlanLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get birthdayPlanLoadingLabel => 'Loading the birthday plan';
+
+  @override
+  String birthdaySignTitle(String name) {
+    return 'Sign $name’s card';
+  }
+
+  @override
+  String birthdaySignOpensOn(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$name opens it on the day, $dateString, and not before.';
+  }
+
+  @override
+  String get birthdaySignField => 'Your message';
+
+  @override
+  String birthdaySignSoFar(int count) {
+    return 'Signed so far · $count';
+  }
+
+  @override
+  String get birthdaySignYouSigned => 'You signed';
+
+  @override
+  String birthdaySignChangeUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'You can change it until the card goes out on $dateString.';
+  }
+
+  @override
+  String get birthdaySignWentOut => 'Your note went out with the card.';
+
+  @override
+  String get birthdaySignEdit => 'Edit';
+
+  @override
+  String get birthdaySignEditLabel => 'Edit your message';
+
+  @override
+  String get birthdaySignSigned => 'Signed';
+
+  @override
+  String get birthdaySignSigning => 'Signing';
+
+  @override
+  String get birthdaySignYou => 'You';
+
+  @override
+  String birthdaySignStillToSign(String names, String appName) {
+    return 'Still to sign: $names. $appName reminds them the day before.';
+  }
+
+  @override
+  String birthdaySignStillToSignNow(String names) {
+    return 'Still to sign: $names.';
+  }
+
+  @override
+  String birthdaySignNamesPair(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String birthdaySignNamesMore(String names, String next) {
+    return '$names, $next';
+  }
+
+  @override
+  String get birthdaySignFailed =>
+      'Your message didn’t go through. Check your connection and try again.';
+
+  @override
+  String get birthdaySignTooLate =>
+      'The card has gone out, so your message can’t change now.';
+
+  @override
+  String get birthdaySignLoading => 'Loading the card';
+
+  @override
+  String get birthdaySignLoadFailedTitle => 'Couldn’t load the card';
+
+  @override
+  String get birthdaySignNotFoundTitle => 'This plan isn’t open';
+
+  @override
+  String get birthdaySignNotFoundMessage =>
+      'It may have closed, or you’re no longer in the group.';
+
+  @override
+  String birthdayCardDay(DateTime weekday, DateTime date) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$weekdayString, $dateString';
+  }
+
+  @override
+  String birthdayCardPlace(int at, int count) {
+    return '$at of $count';
+  }
+
+  @override
+  String birthdayGreeting(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String get birthdayGreetingNoName => 'Happy birthday';
+
+  @override
+  String birthdayCardFrom(String group) {
+    return 'A card from $group';
+  }
+
+  @override
+  String birthdayCardSigners(String word, int count) {
+    String _temp0 = intl.Intl.selectLogic(word, {
+      'one': 'One friend signed it for you.',
+      'two': 'Two friends signed it for you.',
+      'three': 'Three friends signed it for you.',
+      'four': 'Four friends signed it for you.',
+      'five': 'Five friends signed it for you.',
+      'six': 'Six friends signed it for you.',
+      'seven': 'Seven friends signed it for you.',
+      'eight': 'Eight friends signed it for you.',
+      'nine': 'Nine friends signed it for you.',
+      'ten': 'Ten friends signed it for you.',
+      'other': '$count friends signed it for you.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayEnvelopePicture(String group, String name) {
+    return 'A sealed envelope from $group, addressed to $name';
+  }
+
+  @override
+  String birthdayEnvelopePictureNoName(String group) {
+    return 'A sealed envelope from $group';
+  }
+
+  @override
+  String get birthdayEnvelopeOpen => 'Open it';
+
+  @override
+  String get birthdayEnvelopeLater => 'Later';
+
+  @override
+  String birthdayCardSigned(String group) {
+    return '$group signed a card for you.';
+  }
+
+  @override
+  String get birthdayCardMessages => 'Messages';
+
+  @override
+  String get birthdayCardClose => 'Close';
+
+  @override
+  String get birthdayCardEnd =>
+      'That’s everyone. The card stays on your profile.';
+
+  @override
+  String get birthdayCardSayThanks => 'Say thanks in crew chat';
+
+  @override
+  String get birthdayCardThanksDraft =>
+      'Thank you, everyone! I loved the card.';
+
+  @override
+  String get birthdayYourDayOverline => 'Today · your birthday';
+
+  @override
+  String birthdayCardFromGroup(String group) {
+    return 'A card from $group';
+  }
+
+  @override
+  String birthdayMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdaySignersLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends signed it',
+      one: '1 friend signed it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get birthdayOpenYourCard => 'Open your card';
+
+  @override
+  String get youBirthdayCardsHeading => 'Birthday cards';
+
+  @override
+  String youBirthdayCardLine(DateTime day, int count) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$dayString · $_temp0';
+  }
+
+  @override
+  String get youBirthdayCardsOnlyYou => 'Only you see your cards.';
+
+  @override
+  String chatLineBirthdayToday(String name) {
+    return '$name’s birthday is today';
+  }
+
+  @override
+  String get chipInRowTitle => 'Gift chip-in';
+
+  @override
+  String get chipInRowStart => 'Start a chip-in';
+
+  @override
+  String chipInRowLine(String gift, String paid, String target, String name) {
+    return '$gift · $paid of $target · $name’s organizing';
+  }
+
+  @override
+  String chipInRowLineYours(String gift, String paid, String target) {
+    return '$gift · $paid of $target · You’re organizing';
+  }
+
+  @override
+  String get chipInRowFailed => 'Couldn’t load the chip-in. Tap to try again.';
+
+  @override
+  String chipInRowLabel(String line) {
+    return 'Gift chip-in. $line';
+  }
+
+  @override
+  String get chipInStartTitle => 'Start a chip-in';
+
+  @override
+  String get chipInChangeTitle => 'Change the chip-in';
+
+  @override
+  String get chipInGiftLabel => 'The gift';
+
+  @override
+  String get chipInLinkLabel => 'Link, if there is one';
+
+  @override
+  String get chipInTargetLabel => 'Target';
+
+  @override
+  String chipInStartNote(String appName, String name) {
+    return 'You’re the organizer. Friends pay you with your pay links, and you buy the gift. $appName never moves the money. $name can’t see this.';
+  }
+
+  @override
+  String get chipInStartButton => 'Start the chip-in';
+
+  @override
+  String get chipInStarting => 'Starting the chip-in';
+
+  @override
+  String get chipInSave => 'Save';
+
+  @override
+  String get chipInSaving => 'Saving';
+
+  @override
+  String get chipInCancelChipIn => 'Cancel the chip-in';
+
+  @override
+  String get chipInCancelling => 'Cancelling the chip-in';
+
+  @override
+  String get chipInCantCancel =>
+      'Friends have chipped in, so it can’t be cancelled now.';
+
+  @override
+  String get chipInCancelAskTitle => 'Cancel the chip-in?';
+
+  @override
+  String get chipInCancelAskMessage => 'The plan goes back to Start a chip-in.';
+
+  @override
+  String get chipInCancelKeep => 'Keep it';
+
+  @override
+  String get chipInCancelled => 'Chip-in cancelled';
+
+  @override
+  String get chipInChange => 'Change the chip-in';
+
+  @override
+  String chipInOrganising(String name) {
+    return '$name’s organizing';
+  }
+
+  @override
+  String get chipInYouOrganise => 'You’re organizing';
+
+  @override
+  String chipInOrganisingWithLink(String who, String site) {
+    return '$who · $site';
+  }
+
+  @override
+  String chipInOpenLink(String site) {
+    return 'Open $site';
+  }
+
+  @override
+  String chipInOf(String target, String left) {
+    return 'of $target · $left to go';
+  }
+
+  @override
+  String chipInOfReached(String target) {
+    return 'of $target';
+  }
+
+  @override
+  String chipInProgressLabel(String paid, String target) {
+    return '$paid of $target in';
+  }
+
+  @override
+  String chipInWhoIn(int count) {
+    return 'Who’s in · $count';
+  }
+
+  @override
+  String get chipInNobodyYet => 'Nobody has chipped in yet.';
+
+  @override
+  String get chipInYou => 'You';
+
+  @override
+  String chipInShareLabel(String name, String amount) {
+    return '$name, $amount';
+  }
+
+  @override
+  String chipInPrivate(String name, String appName) {
+    return '$name can’t see this. $appName never moves the money.';
+  }
+
+  @override
+  String get chipInAddPayLinks => 'Add your pay links so friends can pay you.';
+
+  @override
+  String get chipInButton => 'Chip in';
+
+  @override
+  String get chipInChangeYours => 'Change your part';
+
+  @override
+  String chipInPayTitle(String gift) {
+    return 'Chip in for the $gift';
+  }
+
+  @override
+  String chipInPaySubtitle(String name) {
+    return 'Pay $name, then mark it paid.';
+  }
+
+  @override
+  String get chipInPaySubtitleOrganiser =>
+      'You’re the organizer, so there’s nobody to pay. Mark your part paid.';
+
+  @override
+  String chipInPaySubtitleIn(String amount) {
+    return 'You’re in for $amount. Change it or take it back.';
+  }
+
+  @override
+  String get chipInYourAmount => 'Your amount';
+
+  @override
+  String chipInNoPayLinks(String name) {
+    return '$name hasn’t added a way to be paid yet.';
+  }
+
+  @override
+  String get chipInVenmoNote => 'Gift chip-in';
+
+  @override
+  String chipInPaidLine(String amount) {
+    return 'You’re in for $amount.';
+  }
+
+  @override
+  String chipInTakeBack(String amount) {
+    return 'Take back your $amount';
+  }
+
+  @override
+  String get chipInTakingBack => 'Taking it back';
+
+  @override
+  String get chipInLoading => 'Loading the chip-in';
+
+  @override
+  String get chipInLoadFailedTitle => 'Couldn’t load the chip-in';
+
+  @override
+  String get chipInGoneTitle => 'This chip-in isn’t open';
+
+  @override
+  String get chipInGoneMessage =>
+      'It may have been cancelled, or the plan has closed.';
+
+  @override
+  String get chipInProblemStarted =>
+      'Someone has just started one. Here it is.';
+
+  @override
+  String get chipInProblemNotOrganiser => 'Only the organizer can change this.';
+
+  @override
+  String get chipInProblemOthersPaid =>
+      'Friends have chipped in, so it can’t be cancelled now.';
+
+  @override
+  String get chipInProblemRefused =>
+      'That didn’t go through. Check the gift and amounts and try again.';
+
+  @override
+  String get chipInProblemNotFound => 'This chip-in isn’t open any more.';
+
+  @override
+  String chipInProblemUnreachable(String appName) {
+    return 'Couldn’t reach $appName. Check your connection and try again.';
+  }
+
+  @override
+  String get wishlistGroupChipIn => 'The group’s chip-in';
+
+  @override
+  String wishlistGroupChipInLabel(String wish) {
+    return 'The group’s chip-in for $wish. Opens the chip-in.';
+  }
 }

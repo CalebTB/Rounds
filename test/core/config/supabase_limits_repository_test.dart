@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/config/chat_limits.dart';
+import 'package:rounds/core/config/chat_poll_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/money_limits.dart';
 import 'package:rounds/core/config/name_limits.dart';
@@ -25,7 +26,10 @@ void main() {
 
     final limits = await SupabaseLimitsRepository(server.client).nameLimits();
 
-    expect(limits, const NameLimits(firstName: 40, groupName: 32, circleName: 24));
+    expect(
+      limits,
+      const NameLimits(firstName: 40, groupName: 32, circleName: 24),
+    );
     final request = server.seen.single;
     expect(request.target, 'app_config');
     expect(request.query['select'], 'key,value');
@@ -121,6 +125,66 @@ void main() {
       'in.("chat_message_max_length","chat_keep_days")',
     );
   });
+
+  test('reads how long a crew chat keeps a message from app_config (Chat '
+      'piece 2)', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'crew_chat_keep_days', 'value': 365},
+      ],
+    );
+
+    final days = await SupabaseLimitsRepository(
+      server.client,
+    ).crewChatKeepDays();
+
+    expect(days, 365);
+    expect(server.seen.single.query['key'], 'in.("crew_chat_keep_days")');
+  });
+
+  test('reads a birthday note\'s most characters from app_config '
+      '(bday-1)', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'birthday_note_max_length', 'value': 200},
+      ],
+    );
+
+    final most = await SupabaseLimitsRepository(
+      server.client,
+    ).birthdayNoteMaxLength();
+
+    expect(most, 200);
+    expect(server.seen.single.query['key'], 'in.("birthday_note_max_length")');
+  });
+
+  test(
+    'reads a chat poll\'s two limits from app_config (Chat piece 2)',
+    () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          {'key': 'poll_choices_max_count', 'value': 6},
+          {'key': 'poll_choice_max_length', 'value': 40},
+        ],
+      );
+
+      final limits = await SupabaseLimitsRepository(
+        server.client,
+      ).chatPollLimits();
+
+      expect(
+        limits,
+        const ChatPollLimits(choicesMaxCount: 6, choiceMaxLength: 40),
+      );
+      expect(
+        server.seen.single.query['key'],
+        'in.("poll_choices_max_count","poll_choice_max_length")',
+      );
+    },
+  );
 
   test('reads money\'s three limits from app_config (Sprint 10)', () async {
     server.answer = (_) => (

@@ -34,15 +34,16 @@ class AppTopBar extends StatelessWidget {
       step = null,
       total = null;
 
-  /// Events, Crew and Money: the large title on the left and one or two
-  /// icon buttons on the right. With a [selector], it sits in a row of its
-  /// own above the title (V2TabEvents, V2TabCrew, V2TabMoney).
+  /// Events, Crew and Money: the large title on the left and up to three
+  /// icon buttons on the right. With a [selector], it and the buttons share
+  /// the first row, as on Home, so they stay put from tab to tab, and the
+  /// title goes under them (Caleb, Dec 24).
   const AppTopBar.tabRoot({
     super.key,
     required String this.title,
     this.actions = const [],
     this.selector,
-  }) : assert(actions.length <= 2),
+  }) : assert(actions.length <= 3),
        _form = _Form.tabRoot,
        onBack = null,
        onCancel = null,
@@ -184,59 +185,32 @@ class AppTopBar extends StatelessWidget {
   Widget _row(BuildContext context, AppColors c) {
     switch (_form) {
       case _Form.home:
-        return _withActions(
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: AppSpacing.space1),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: selector ?? BrandLockup(ground: c.bg),
-            ),
-          ),
-        );
+        return _withActions(_barStart(selector ?? BrandLockup(ground: c.bg)));
       case _Form.tabRoot:
+        final title = _tabTitle(c);
         final above = selector;
-        final titleRow = _withActions(
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space1),
-            child: Semantics(
-              header: true,
-              // A tab's name, one word on one line. At the largest text on
-              // a small phone it is wider than the room beside the
-              // actions, so it shrinks to fit rather than break the word.
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  title!,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: AppTextStyles.largeTitle.copyWith(color: c.text),
-                ),
-              ),
-            ),
-          ),
-        );
-        if (above == null) return titleRow;
+        if (above == null) return _withActions(title);
+        const row = BoxConstraints(minHeight: AppSizes.topBar);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppSizes.topBar),
+              constraints: row,
+              child: _withActions(_barStart(above)),
+            ),
+            ConstrainedBox(
+              constraints: row,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.space1,
+                // The room under the buttons stays empty, so at the largest
+                // text the title shrinks as it does beside them, rather
+                // than grow taller and leave the tab too little to scroll.
+                padding: EdgeInsetsDirectional.only(
+                  end: AppSpacing.space3 + AppSizes.tapMin * actions.length,
                 ),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: above,
+                  child: title,
                 ),
-              ),
-            ),
-            ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppSizes.topBar),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: titleRow,
               ),
             ),
           ],
@@ -327,6 +301,32 @@ class AppTopBar extends StatelessWidget {
       ],
     );
   }
+
+  /// The wordmark or the group selector, where the bar starts.
+  Widget _barStart(Widget child) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: AppSpacing.space1),
+    child: Align(alignment: AlignmentDirectional.centerStart, child: child),
+  );
+
+  /// A tab's name, one word on one line. At the largest text on a small
+  /// phone it can be wider than its room, so it shrinks to fit rather than
+  /// break the word.
+  Widget _tabTitle(AppColors c) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space1),
+    child: Semantics(
+      header: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          title!,
+          maxLines: 1,
+          softWrap: false,
+          style: AppTextStyles.largeTitle.copyWith(color: c.text),
+        ),
+      ),
+    ),
+  );
 
   Widget _withActions(Widget lead) {
     return Row(

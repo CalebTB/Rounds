@@ -150,11 +150,13 @@ class MemberScreen extends ConsumerWidget {
               return MemberPage(
                 member: member,
                 groupName: group!.name,
-                next: NextBirthday.of(
-                  month: member.birthMonth,
-                  day: member.birthDay,
-                  today: today,
-                ),
+                next: member.hasBirthday
+                    ? NextBirthday.of(
+                        month: member.birthMonth,
+                        day: member.birthDay,
+                        today: today,
+                      )
+                    : null,
                 today: today,
                 money: pair == null
                     ? null

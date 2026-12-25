@@ -14,7 +14,7 @@ final at = DateTime.utc(2026, 11, 28, 18);
 
 ChatMessage text(int i, {String? author = 'jordan'}) => ChatMessage(
   id: 'm$i',
-  eventId: 'friendsgiving',
+  room: ChatRoom.event('friendsgiving'),
   authorId: author,
   kind: ChatMessageKind.text,
   body: 'Message $i',
@@ -24,7 +24,7 @@ ChatMessage text(int i, {String? author = 'jordan'}) => ChatMessage(
 
 ChatMessage line(String id, ChatLine line) => ChatMessage(
   id: id,
-  eventId: 'friendsgiving',
+  room: ChatRoom.event('friendsgiving'),
   kind: ChatMessageKind.system,
   body: '',
   clientId: 'line-$id',
@@ -107,26 +107,43 @@ void main() {
 
     test("each person's copy of each chat is its own, and a keep replaces "
         'the one before', () async {
-      await store.keep(personId: 'sam', eventId: 'friendsgiving', copy: copy);
+      await store.keep(
+        personId: 'sam',
+        room: ChatRoom.event('friendsgiving'),
+        copy: copy,
+      );
       final later = ChatThreadCopy.of(
         ChatThread(messages: const [], reported: const {}, muted: true),
       );
-      await store.keep(personId: 'sam', eventId: 'friendsgiving', copy: later);
+      await store.keep(
+        personId: 'sam',
+        room: ChatRoom.event('friendsgiving'),
+        copy: later,
+      );
 
-      final sams = await store.read(personId: 'sam', eventId: 'friendsgiving');
+      final sams = await store.read(
+        personId: 'sam',
+        room: ChatRoom.event('friendsgiving'),
+      );
       expect(sams!.messages, isEmpty);
       expect(sams.muted, isTrue);
       expect(
-        await store.read(personId: 'jordan', eventId: 'friendsgiving'),
+        await store.read(
+          personId: 'jordan',
+          room: ChatRoom.event('friendsgiving'),
+        ),
         isNull,
       );
-      expect(await store.read(personId: 'sam', eventId: 'game-night'), isNull);
+      expect(
+        await store.read(personId: 'sam', room: ChatRoom.event('game-night')),
+        isNull,
+      );
       final prefs = await SharedPreferences.getInstance();
       expect(
         prefs.getString(
           SharedPreferencesChatThreadCopies.keyFor(
             personId: 'sam',
-            eventId: 'friendsgiving',
+            room: ChatRoom.event('friendsgiving'),
           ),
         ),
         isNotNull,
@@ -137,11 +154,14 @@ void main() {
       SharedPreferences.setMockInitialValues({
         SharedPreferencesChatThreadCopies.keyFor(
           personId: 'sam',
-          eventId: 'friendsgiving',
+          room: ChatRoom.event('friendsgiving'),
         ): '{"messages": "not a list"}',
       });
       expect(
-        await store.read(personId: 'sam', eventId: 'friendsgiving'),
+        await store.read(
+          personId: 'sam',
+          room: ChatRoom.event('friendsgiving'),
+        ),
         isNull,
       );
     });

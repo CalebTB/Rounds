@@ -19,6 +19,7 @@ import 'package:rounds/core/widgets/new_dot.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/events/new_event_button.dart';
 import 'package:rounds/features/inbox/bell_button.dart';
+import 'package:rounds/features/tour/tour_anchor.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/router_path.dart';
@@ -92,7 +93,12 @@ void main() {
     final actions = tester
         .widget<AppTopBar>(find.byType(AppTopBar))
         .actions
-        .map((widget) => widget.runtimeType)
+        // Home's bell and "+" are wrapped for the tour (tour-1, Part D),
+        // which draws nothing of its own: the control is its child.
+        .map(
+          (widget) =>
+              (widget is TourAnchor ? widget.child : widget).runtimeType,
+        )
         .toList();
     expect(actions, [BellButton, NewEventButton, AccountButton]);
     expect(bellButton(tester).icon, AppIcons.bell);

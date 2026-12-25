@@ -39,7 +39,8 @@ do $$ begin
     event_repeat_unit => 'week', event_repeat_every => 1)::text, true);
 end $$;
 insert into public.rsvps (event_id, user_id, response)
-values (current_setting('test.game_night')::uuid, '00000000-0000-4000-8000-000000000001', 'maybe');
+values (current_setting('test.game_night')::uuid, '00000000-0000-4000-8000-000000000001', 'maybe')
+on conflict (event_id, user_id) do update set response = excluded.response;
 
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
@@ -196,8 +197,8 @@ select is(
                       'make_next_repeats', 'cancel_event', 'create_event', 'update_event',
                       'lock_secret_santa')
       and prosecdef),
-  array['cancel_event'],
-  'of Sprint 5''s new and replaced functions, only cancel_event runs as its owner'
+  array['cancel_event', 'set_ends_at'],
+  'of Sprint 5''s new and replaced functions, only cancel_event and, for its time zone check (Dec 24), set_ends_at run as their owner'
 );
 select is(
   (select count(*)::int from pg_proc
@@ -221,8 +222,9 @@ select is(
 select results_eq(
   $$ select tablename::text collate "default" from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' order by tablename $$,
-  $$ values ('event_messages'), ('expense_shares'), ('expenses'), ('memberships'), ('rsvps') $$,
-  'Done when: rsvps is published to Realtime, so counts update live; memberships joins it in Sprint 8, event_messages in Sprint 9, expenses and expense_shares in Sprint 10, and nothing else is'
+  $$ values ('chat_poll_votes'), ('chat_polls'), ('date_poll_votes'), ('event_messages'), ('expense_shares'), ('expenses'),
+            ('group_message_reactions'), ('group_messages'), ('headcount_answers'), ('headcounts'), ('memberships'), ('message_reactions'), ('rsvps') $$,
+  'Done when: rsvps is published to Realtime, so counts update live; memberships joins it in Sprint 8, event_messages in Sprint 9, expenses and expense_shares in Sprint 10, message_reactions in chat-1, the crew chat''s, headcounts'' and chat polls'' six tables in chat-2, date_poll_votes in chat-5, and nothing else is'
 );
 select is(
   (select relreplident::text from pg_class where oid = 'public.rsvps'::regclass),
@@ -349,9 +351,9 @@ select is(
   0, 'outside the group: no replies or plus_ones from another group'
 );
 select results_eq(
-  $$ select plus_ones from public.rsvps $$,
-  $$ values (1) $$,
-  'outside the group: Riley reads her own group''s plus_ones only'
+  $$ select plus_ones from public.rsvps order by plus_ones $$,
+  $$ values (0), (1) $$,
+  'outside the group: Riley reads her own group''s plus_ones only: her Going as host, and Casey''s'
 );
 select lives_ok(
   $$ update public.events set time_zone = 'UTC', repeat_unit = 'week', repeat_every = 1
@@ -442,6 +444,7 @@ select results_eq(
   $$ select user_id, response, plus_ones from public.rsvps order by user_id $$,
   $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'maybe'::text, 0),
             ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 1),
+            ('00000000-0000-4000-8000-000000000004'::uuid, 'going'::text, 0),
             ('00000000-0000-4000-8000-000000000005'::uuid, 'going'::text, 1) $$,
   'only Jordan''s own change to his guests landed'
 );

@@ -2,6 +2,109 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From 1.6.0's release prep (`docs/releases/v1.6.0.md`):
+
+- **The What's new cards** changed from the approved boards' four: birthdays took card 4, drawn from `V2BdayHome`, and Nudge moved to Also new. The tour isn't on the cards, only in the store's What's new. Keep them?
+- **New App Store screenshots** for 1.6.0, or keep 1.5.0's? They are still true, but show no crew chat or birthday card.
+
+From Chat piece 7 (each is in `docs/sprints/chat-7.md` and its part notes):
+
+- **The defaults A1 to A6 and B1 to B4** wait on Caleb. The ones a person sees: with no connection, a saved chat that has cards shows 300 ms later (A4); a card that comes in under a message in view, while you read further up, pushes down what is under it (A6); Nudge on a cost you paid, opened from the chat, still leaves for the Money tab (B4). Keep them?
+- **A bring list item far down the list** scrolls into view while the page is still sliding in, two movements at once (found on the simulator, Dec 22). Open the list already at the item?
+- **A headcount's row carries its event's id** to every group member (the close's access audit; from Chat piece 2). Someone outside the event's circle, reading the server directly, could learn that an event was made from it, never its name, day or people; the app shows them nothing. Hide the id in a later migration, or leave it?
+
+From Birthday piece 3 (each is in `docs/sprints/bday-3.md` and its part notes):
+
+- **The defaults A1 to A10, B1 to B13 and C1 to C5** wait on Caleb. The ones a person sees: a chip-in can be started in the 7 days after too (A2); a leaver keeps their share, counted and named (A5); a deleted organiser takes the chip-in and everyone's shares (A6); the seeded organiser is Sam with new pay links, which also show on Money (A8); Start a chip-in is a full screen, not a sheet (B1); "Add your pay links" opens Edit profile (B3); the Venmo note is "Gift chip-in" (B4); the organiser's pencil, and Cancel only until a friend has paid (B7); Done and Undo after Mark as paid, "Change your part" once in (B8, B9); the chip-in mark wins over an earlier claim, which comes back if the chip-in goes (C1); the link match also ignores case and `http://` (C2). Keep them?
+- **An organiser who leaves the group** can't change or cancel their chip-in any more, and nobody else can (the access audit's note); friends can still chip in, and it shows their name and pay links. Fine, or let any friend cancel one whose organiser has left?
+- **The plan's Gift chip-in row** shows the new total at once when you come back from the chip-in; only the chip-in screen grows its bar. Grow the row's bar too?
+
+From Birthday piece 2 (each is in `docs/sprints/bday-2.md` and its part notes):
+
+- **The defaults A1 to A11, B1 to B8 and the close's C1** wait on Caleb. The ones a person sees: a wish's name is optional, and a nameless one shows its site (A1); friends can claim in the 7 days after the birthday too (A3); a friend who leaves the group loses their claims there, quietly (A4); a tap on your own wish opens "Change this link", which no board draws (B1); no mint fill on a claimed wish, as the board draws (B2); "You're getting this" and Undo go on two lines when they don't fit (B3); the plan row counts your own claim as taken (B7). The close took the golden-failure images two joins had committed out of git and ignores `**/failures/` (C1). Keep them?
+- **Undo sits a few points right of "You're getting this"** when the two wrap (simulator, Dec 18). Its word is centred in a 44-point tap box (`friend/wish_tile_end.dart`). Left-align it in the box, keeping the tap area?
+- **Removing your own link** is at once, with no confirm and no Undo, and takes any claims on it with it, telling nobody (Builds 8). Add an Undo toast, or keep it?
+- **Home's heads-up line says "chip in on a gift":** settled by `bday-3` merging into `dev` (PR 130, Dec 18), so the line is true for 1.6.0.
+
+From Birthday piece 1 (each is in `docs/sprints/bday-1.md` and its part notes):
+
+- **The defaults G1 to G9, A1 to A14, B1 to B9, C1 to C10, D1 to D12, E1 to E10, J1 and J2** wait on Caleb. The ones a person sees: the Birthdays switch is the birthday person's own, and off it stops friends' pushes and the crew chat line but not the plan or the card (A2); the heads-up only for a plan that opened on time, to friends in the group then (A3); friends see notes from people they blocked (A4); "in 2 weeks" from 7 days out (B2); at most 5 faces on the last call card and 4 on your own Home card, where the boards draw 5 (B4, E4); a greyed "✓ Signed" after signing until you leave (C1); "Your note went out with the card." once sent, and no reminder line from the day before (C4, C5); the envelope's coral letter seal, not the group's photo (D1); Say thanks only on a card from today (D4); only the first seven notes land one by one (D8); no envelope on a plain tab switch (E1); Birthday cards rows in plum, mint, sunny, coral (E5); the crew chat line is the board's sunny pill and counts as new for everyone (E7); your own "Your birthday · today" leaves Coming up while your card shows (J1). G1: the canvas was copied at its live version `1797482077-6c8d`, not the plan's; say if anything but notes moved on it. Keep them?
+- **`NoBirthdayRepository`** (`lib/features/birthday/no_birthday_repository.dart`), the stand-in from before the server was wired, is used by nothing in `lib/`, only by its own check in `birthday_seams_test.dart`. Remove both through `/prune`?
+- **Lock-screen push boards** (`V2BdayPush`, `V2BdayPushMore`) keep their mocks because a test can't draw the lock screen. `docs/board-shots.md` covers them only as "the phone's own screens". Name push boards there, so later pieces don't argue it again?
+
+From Sprint 18 (each is in `docs/sprints/sprint-18.md` and its part notes):
+
+- **Staging setup before the phone steps** (`docs/sprints/sprint-18-phone-steps.md`, "Before you start"): the site's hostnames on the Turnstile widget (its site key is in `web/js/config.js` since Dec 18); `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` and `WEB_BASE` (with the `dev` preview's address) on staging's functions; Pages' Root directory and `dev` previews; `WEB_BASE` in `.env.android.json`. The functions themselves are already deployed on staging by the merges.
+- **The defaults A1, A3 to A10, B1 to B13, C1 to C5, C7, D1 to D5, D7, D8 and the close's Z1** wait on Caleb. The ones a person sees: the sign-in step on the website has no board (B3); "Hosted by" hides once the name is known (B5); Remove event says what guests see (B7); no sample invite link on the home page (B8); "Keep this for the app" sits in the answered card with quiet buttons (C1) and its words (C2); the claim also runs at each signed-in launch (D1); someone with no group lands inside the first one-off that came over (D3); "Answered an invite on the web?" between Your groups and Settings, for everyone (D4); Send a new code with no wait (D5). Keep them?
+- **Sign in with Apple on the website:** set up its Services ID now (steps in `docs/sprints/sprint-18-part-b.md`), or leave email only until v2?
+- **Your profile for a web-made account** asks for the name again, though the website already has it. Fill it in (one more read before the step)?
+
+From Tour piece 1 (each is in `docs/sprints/tour-1.md` and its part notes):
+
+- **The defaults G1 to G7, A1 to A6, B1 to B7, C1 to C5, D1 to D8, E1 to E6 and the close's** wait on Caleb. The ones a person sees: the Reply stop rings the first plan on Home still waiting on you, Up next included (D1, the one change from the plan); the after-setup wait is counted, since PR 122 a fixed 1.5 s after Home shows, over "You're in" (A1, Caleb's pick); a sheet opened before then puts the offer off to the next plain open (A2); Settings closes to its own tab's root before the tour (A3); the tip sits 18 points from every spot, 4 lower than the board at the group selector (B3); stops are announced rather than focused (B4); Not now spans the window's width (C5); a tab stop's spot hugs the tab's icon and label plus `space-3` each side (the close). Keep them?
+- **PR 118's web answers toast and the offer.** Both are in `dev` since Dec 18. A slow claim that lands within seconds of a first group's setup can put its toast up just as the offer rises, under the blur like "You're in" since PR 122. Waiting for toasts would undo that pick. Hold the claim's toast until Home has told the after-Home gate, or accept the rare overlap?
+- **Largest text on a small phone.** The Crew tab's Owner chip overflows by 22 points when a friend owns the group (from before the tour), and the crew chat card is taller than the room under the Crew title, so stop 7's ring can't be whole there. The tab bar's labels at that size shrink and read close together under the tip. Fix the chip in a small `fix/` branch, and leave the rest?
+
+From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part notes):
+
+- **The defaults G1 to G7, A2 to A6, B2 to B12, C1 to C7 and D1 to D5** wait on Caleb. The ones a person sees: the 1.6 words tuned to `dev` (C1: Plans' line says the crew chat makes events and date polls; Nudge's where line "Your event, Waiting on"); one-off plans as the first Also new line and "Tap a reply…" dropped (C2); leaving Home before the deck (a push's page, another tab) waits for the next plain open (A3); on the smallest phone at the largest text the heading, window and button scroll together, which no board draws (B3); a one-card release reads "What's new" with no count (B6). Keep them?
+- **The "Design:" commit for the cold start.** Motion 46 (`design/motion/MotionWhatsNew.dc.html`, the canvas board), its row in `design/INDEX.md` and the Window README's "It rises…" rule still draw a beat and a rise at a cold start; since Dec 16 the deck is in place under the launch. Redraw Motion 46's launch half and copy it in, or leave it until 1.6.0 ships and the boards become the app's screenshots?
+- **The picture's "Not now"** is a pill with words, as the What's new board draws it; the chat itself shows a small ×. Match the chat?
+
+From Notifications piece 1 (each is in `docs/sprints/notify-1.md` and its part note):
+
+- **Settings' Chat messages line** still reads "New messages in an event’s chat." With it off, a mention now still comes. It waits for `notify-2`, which rewords Settings, unless Caleb wants it sooner.
+
+From Chat pieces 4, 5 and 6 (each is in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md` and their part notes):
+
+- **The defaults** G1 to G9, A1 to A5, B and C1 to C7 (piece 4), 5A1 to 5A7 and 5B1 to 5B9 (piece 5), A1 to A9 and B1 to B11 (piece 6), and PR 107's and PR 106's, wait on Caleb. The ones a person sees: Split it's people are the group's members Going (C1); a message with several days makes an event on the earliest (C2); the "From your message" banner moves a form's fields down 4 points (C5); faces stop at 4 on a card (5B1); a poll that became an event keeps "started a date poll" (5B5); chips only for a message sent from this phone while the chat is open (A1); a Nudge that comes back later today names the time (B4); the crew chat's + lands its card with no glow. Keep them?
+- **A cancel isn't live on a card outside the event's own chat.** Since Caleb's Dec 15 call every card is in the crew chat, where a cancelled event's card dims only the next time it's read, and the `V2ChatCardGone` board draws a "Sam cancelled Leftovers lunch" line in the crew chat that the app doesn't post. Have the server post that line in the crew chat (it would dim the card live, and needs a small migration), or leave it?
+- **A message can make more than one thing** (found on the simulator, Dec 15; the review agrees). The server guards one line per thing made, not per message, so holding the same message again makes a second event or poll with its own line. Hide an action once its message has made one, or keep it?
+- **The "Design:" commit.** `V2ChatHoldPlan`, `V2ChatSuggest`, `V2ChatCardGone`, `V2ChatMadeLines` and `V2ChatAddMenu` (and their dark twins) were redrawn on the Chat canvas on Dec 16 after Caleb's calls, but `design/` still has the old ones. Copy them in now? With it, `V2ChatMadeLines`' golden is remade with no event or poll line in an event's chat (today it still draws both).
+- **Two icons drawn twice:** `plan_event` / `calendar_add` and `plan_poll` / `calendar_days` are the same calendars at stroke 2 (hold menu, chips) and 2.2 (card tiles), as their boards draw them. Fold each pair into one through `/prune`, or keep both?
+- **From the access audit, neither new in kind:** Realtime sends a deleted `date_poll_votes` row to any listener as its two ids (no answer), as `rsvps` and reactions already do; and a direct read of `date_poll_votes` or `rsvps` still shows a blocked person's answer, where the cards hide it. Fix both tables' way together in a later piece, or leave them?
+- **Sending on the simulator** once went out with half a message and sometimes needed two taps. These pieces didn't change sending; phone step 10.6 checks it on a real keyboard.
+
+From Nudges piece 1 (each is in `docs/sprints/nudges-1.md` and its part notes):
+
+- **The defaults A1 to A16, B1 to B7 and C1 to C9** wait on Caleb. The ones a person sees: after a nudge, No answer yet reads "Asked today" (B2); the pay push names the cost as typed, "about Groceries" (A8); Waiting on shows on past events too (B4); the going counts move under the faces (B5); the automatic nudges sheet saves as you go, with no Done (C4); the Nudges switch sits in Group settings under Mute, not the retired Settings tab the board draws (C1). Keep them?
+- **The Nudges switch quiets every nudge kind from the group,** Secret Santa and date poll nudges included (A5), while its line says "Asks to answer, pay or bring something". Keep it broad, or narrow it to the event nudges?
+- **Members can read an event's automatic-nudge choices** (A4, the access audit's note): the four `events.auto_nudge_*` columns come with the event row. They say only how often the host asks. Fine, or hide them from everyone but the host?
+- **A balance nudge to someone with nudges off** still writes their bell row; only its push is held back (A5). Hold the row back too?
+
+From Money piece 1 (each is in `docs/sprints/money-1.md` and its part notes):
+
+- **The defaults A1 to A7, B1 to B11 and C1 to C10** wait on Caleb. The ones a person sees: an edit from a phone on 1.5 keeps an estimate set on a newer phone (A1); who came is who is Going when the host opens the offer (A4); a repeat's next event and an event made from a headcount start with no estimate (A5, A6); a one-off's offer shows on every group's Home (C2); the split's card folds away without the mint an approved request turns (C10). Keep them?
+- **One amount field or two** (B10): the cost per person sheet has its own copy of the cost form's amount field, since the plan kept `lib/features/expense_form/` out of Part B. Make it one field with an optional heading?
+- **Found on the simulator, Dec 14:** pull to refresh on Home doesn't read the split offers again; a cost split $15.01 and $15.00 reads "$15 each" on its line; Home's Up next card doesn't show the estimate. Change any of them?
+- **`split_offer_closed_at` is readable with the event** (A3, the access audit's low): a member can tell the host split or said Not this time, and when, but not who or how much. Fine, or move it to a host-only table in a later piece?
+
+From Chat piece 2 (each is in `docs/sprints/chat-2.md` and its part notes):
+
+- **The defaults A1 to E15:** each part note lists its decisions as defaults waiting on Caleb. The ones that change what a person sees: Make it an event shows under every open card, dimmed until someone is In (D1); the headcount folds away once it's an event, as the motion board has it, where `V2HeadcountDone` keeps it Closed (D2); the event's card is the Events tab's, without the board's faces row (D3); the Ask and New poll sheets close with an X, not Cancel (D10, E5); a choice shows four faces at most (E14). Keep them?
+- **Spec rows** (A3): `group_message_reactions`, `headcount_answers` and `chat_poll_votes` have their own `id`, and copies of their chat's id for Realtime. The repo's spec has them; copy them to the claude.ai spec.
+- **A golden per board state** (E11): the event chat's `V2ChatAddMenu` state has none, because the check names one golden per board. Teach the check about states, or leave it to widget tests?
+- **The circle tile's faces** (Caleb, Dec 14): the faces left the Crew tab's circle tiles so they match New circle's height. If they should come back, the one-line form puts them right of the name.
+
+From Chat piece 1 (each is in `docs/sprints/chat-1.md` and its part notes):
+
+- **The old menu boards:** `MvpChatMenu`, `MvpChatMenuOwn` and their dark twins shipped in 1.5.0 and now draw the hold menu in their goldens. Keep their rows in `docs/built-boards.json`, or retire them now that `V2ChatHold` and `V2ChatHoldOwn` show the same screen?
+- **Where the build differs from a board** (Parts D and E): "9+" past 9, Who reacted as the app's shared sheet with "Like" and "Love", the hold lifting in place, no "No one by that name" state for @. Fine as built, or redraw the boards?
+- **Reaction deletes heard live** (`/rls-audit`): Realtime sends a deleted `message_reactions` row to anyone listening, without the read policy, as two ids. Nothing readable leaks. Fix in `chat-2` by hearing deletes as "read again" on a per-chat channel, or leave it?
+- **Should-fix from the review:** the reaction art's stroke and bar widths (`chat_reaction_art.dart`) are numbers in the painter rather than in `chat_reaction_amounts.dart`. Move them with the next chat piece?
+
+From Sprint 17.6 (each is in `docs/sprints/sprint-17.6.md`):
+
+- **The store badge files:** the cloud containers can't download Apple's or Google's badges. Add each from the Mac when its link goes public, or allow those two hosts in the cloud environment's network settings so a thread can?
+- **Part B's defaults B1 to B4** (the hero's button with no store link, the header's nav, where the demos live, the closing wordmark at large text): keep?
+
+From Sprint 17 (each is in `docs/sprints/sprint-17.md`):
+
+- **The More button on a one-off's Event tab** (decision 14): `V2OneOffInside` shows only the bell, but without More the host can't edit, cancel or add a cost. Keep it?
+- **A link with no token opens the event in the app only for its host** (decision 13). A member who taps it gets the web page in the in-app browser. Worth a server function so members land on the event?
+- **The Turnstile site key and secret** for the guest page and the `guest` function, before v2 ships.
+- **Rough edges:** a one-off can't start as a date poll (`create_poll` is group-only), and the bell's money rows stay group-scoped. Which sprint?
+
 From Sprint 16.7 (each is in `docs/sprints/sprint-16.7.md`):
 
 - **`NSContactsUsageDescription` stays** (decision 1): iPhone's add-to-calendar screen may reach Contacts for places, and iOS closes an app that does so without the line. Fine?
@@ -28,7 +131,6 @@ From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
 
 From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
 
-- **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
 - **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
 - **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
 - **`cases_test.sql` in CI:** add a step that resets, loads the cases and runs it?

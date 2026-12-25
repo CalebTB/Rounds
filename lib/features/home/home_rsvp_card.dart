@@ -7,8 +7,10 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/answer_chip.dart';
 import '../events/rsvp_response.dart';
+import '../tour/tour_anchor.dart';
 import 'home_answer_chip.dart';
 import 'home_answer_controller.dart';
+import 'home_reply_target.dart';
 import 'home_rsvp_choices.dart';
 
 /// An event's card on Home that can be answered in place (set 2's build
@@ -33,6 +35,9 @@ import 'home_rsvp_choices.dart';
 /// its words, with "Change your RSVP" as its custom action once you have
 /// answered; the choices are heard on their own. A cancelled event
 /// ([answerable] false) has no choices and its body keeps its own chip.
+///
+/// The first plan on Home still waiting on you (`homeReplyTargetProvider`)
+/// holds the tour's Reply stop round its choices (tour-1).
 class HomeRsvpCard extends ConsumerStatefulWidget {
   const HomeRsvpCard({
     super.key,
@@ -85,6 +90,23 @@ class _HomeRsvpCardState extends ConsumerState<HomeRsvpCard> {
         ),
       ),
     );
+    final choices = HomeRsvpChoices(
+      picked: answer,
+      onPicked: (response) {
+        setState(() => _reopened = false);
+        _answer(
+          widget.eventId,
+          // The app's own container, which outlives this card,
+          // so a Retry in a toast still works after it goes.
+          ProviderScope.containerOf(context, listen: false),
+          ToastHost.maybeOf(context),
+          strings,
+          response,
+          listed: widget.listed,
+        );
+      },
+    );
+    final replyTarget = ref.watch(homeReplyTargetProvider) == widget.eventId;
     return AppCard(
       kind: widget.kind,
       onTap: widget.onOpen,
@@ -113,22 +135,9 @@ class _HomeRsvpCardState extends ConsumerState<HomeRsvpCard> {
                 padding: EdgeInsets.only(
                   top: hero ? AppSpacing.space4 : AppSpacing.space3,
                 ),
-                child: HomeRsvpChoices(
-                  picked: answer,
-                  onPicked: (response) {
-                    setState(() => _reopened = false);
-                    _answer(
-                      widget.eventId,
-                      // The app's own container, which outlives this card,
-                      // so a Retry in a toast still works after it goes.
-                      ProviderScope.containerOf(context, listen: false),
-                      ToastHost.maybeOf(context),
-                      strings,
-                      response,
-                      listed: widget.listed,
-                    );
-                  },
-                ),
+                child: replyTarget
+                    ? TourAnchor(id: TourAnchorId.homeReply, child: choices)
+                    : choices,
               ),
             ),
         ],

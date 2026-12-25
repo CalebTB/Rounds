@@ -7,7 +7,7 @@ import '../../../core/navigation/app_routes.dart';
 import '../../../core/setup/setup_gate.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../crew/crew_providers.dart';
+import '../../one_offs/event_crew.dart';
 import '../../event/event_tab.dart';
 import '../../events/events_failure.dart';
 import '../../events/events_providers.dart';
@@ -90,9 +90,16 @@ class _SantaScreenState extends ConsumerState<SantaScreen> {
     final tab = EventTab.of(context);
     final eventId = widget.eventId;
     final groupId = ref.watch(currentGroupIdProvider);
+    // Inside a one-off, its people (Sprint 17).
+    final oneOffId = ref.watch(currentOneOffIdProvider);
+    final crewOf = eventCrewOf(
+      eventId: eventId,
+      groupId: groupId,
+      oneOffId: oneOffId,
+    );
     final santa = ref.watch(shownSantaProvider(eventId));
     final event = ref.watch(eventDetailProvider(eventId));
-    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    final crew = crewOf == null ? null : ref.watch(crewOf);
     final zone = ref.watch(phoneTimeZoneProvider);
     final drawPlaying = ref.watch(santaDrawPlayingProvider(eventId));
 
@@ -117,7 +124,7 @@ class _SantaScreenState extends ConsumerState<SantaScreen> {
                   (eventFailed && event.isLoading) ||
                   (crewFailed && crew.isLoading)
             : santa.isLoading || event.isLoading || (crew?.isLoading ?? false),
-        onRefresh: () => _refresh(groupId),
+        onRefresh: () => _refresh(groupId, oneOffId),
         content: (context) {
           final detail = santa.requireValue;
           if (SantaPage.opensFor(detail, drawPlaying: drawPlaying)) {
@@ -168,8 +175,13 @@ class _SantaScreenState extends ConsumerState<SantaScreen> {
         onRetry: () {
           if (!santa.hasValue) ref.invalidate(santaDetailProvider(eventId));
           if (!event.hasValue) ref.invalidate(eventDetailProvider(eventId));
-          if (groupId != null && !(crew?.hasValue ?? false)) {
-            ref.invalidate(crewGroupProvider(groupId));
+          if (!(crew?.hasValue ?? false)) {
+            retryEventCrew(
+              ref,
+              eventId: eventId,
+              groupId: groupId,
+              oneOffId: oneOffId,
+            );
           }
         },
       ),
@@ -202,12 +214,17 @@ class _SantaScreenState extends ConsumerState<SantaScreen> {
 
   /// A pull down: the Secret Santa, its event and the group again,
   /// throwing when any fails, so the toast says so and what shows stays.
-  Future<void> _refresh(String? groupId) async {
+  Future<void> _refresh(String? groupId, String? oneOffId) async {
     final eventId = widget.eventId;
     await Future.wait([
       ref.refresh(santaDetailProvider(eventId).future),
       ref.refresh(eventDetailProvider(eventId).future),
-      if (groupId != null) ref.refresh(crewGroupProvider(groupId).future),
+      ?refreshEventCrew(
+        ref,
+        eventId: eventId,
+        groupId: groupId,
+        oneOffId: oneOffId,
+      ),
     ]);
   }
 

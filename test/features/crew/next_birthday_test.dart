@@ -80,4 +80,17 @@ void main() {
     expect(names(next), ['Sam', 'Jordan', 'Alex']);
     expect(next.first.next.daysAway, 43);
   });
+
+  test('someone with no birthday yet is in no list (Sprint 18): a profile '
+      'made on the website', () {
+    final members = [
+      born('Soon', 12, 1, 0),
+      born('Web', 0, 0),
+      born('Later', 3, 9),
+    ];
+    expect(members[1].hasBirthday, isFalse);
+    expect(names(upcomingBirthdays(members, today: today)), ['Soon', 'Later']);
+    expect(names(birthdaysSoon(members, today: today)), ['Soon']);
+    expect(upcomingBirthdays([members[1]], today: today), isEmpty);
+  });
 }

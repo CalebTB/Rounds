@@ -6,6 +6,7 @@ import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
 import '../../core/clock/phone_today.dart';
 import '../../core/clock/time_zone_provider.dart';
+import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
@@ -17,6 +18,10 @@ import '../events/live_answers.dart';
 import '../events/rsvp_response.dart';
 import '../nudge/nudge_kind.dart';
 import '../nudge/nudge_providers.dart';
+import '../one_offs/guests/group_guest_list.dart';
+import '../one_offs/guests/guest_link_card.dart';
+import '../one_offs/guests/remove_guest_flow.dart';
+import '../one_offs/one_offs_providers.dart';
 import 'event_answer_controller.dart';
 import 'event_tab.dart';
 import 'guest_list.dart';
@@ -43,6 +48,11 @@ import 'guests_skeleton.dart';
 /// never on a cancelled or past one, and never for a member (screen build
 /// notes, set 3). Who they nudged in the last day is read with the list
 /// (`nudgedRecentlyProvider`), and read again with it on a pull down.
+///
+/// A group event with guests (Sprint 17, V2GuestList) reads its people
+/// too (`event_people`) and keeps its guests apart; its host gets the
+/// invite link card on top and taps a guest to remove them, as on a
+/// one-off's Guests tab. Until the people are read the members show.
 class GuestsScreen extends ConsumerWidget {
   const GuestsScreen({super.key, required this.eventId});
 
@@ -61,6 +71,9 @@ class GuestsScreen extends ConsumerWidget {
     final clock = ref.watch(clockProvider);
     final today = PhoneToday.of(clock, zone).day;
     final title = detail.value?.event.title;
+    final guestsOn = detail.value?.event.guestsOn ?? false;
+    final people = guestsOn ? ref.watch(eventPeopleProvider(eventId)) : null;
+    final online = ref.watch(isOnlineProvider).value ?? true;
     final detailFailed = detail.hasError && !detail.hasValue;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = detailFailed || crewFailed;
@@ -102,6 +115,7 @@ class GuestsScreen extends ConsumerWidget {
             if (nudges != null) ref.invalidate(nudgedRecentlyProvider(nudges));
             return Future.wait([
               ref.refresh(eventDetailProvider(eventId).future),
+              if (guestsOn) ref.refresh(eventPeopleProvider(eventId).future),
               if (groupId != null)
                 ref.refresh(crewGroupProvider(groupId).future),
             ]);
@@ -111,21 +125,50 @@ class GuestsScreen extends ConsumerWidget {
             final myAnswer = picked == null
                 ? shown.answerOf(personId)
                 : picked.response;
+            final group = crew!.requireValue;
+            final members = GuestList.of(
+              detail: shown,
+              crew: group,
+              personId: personId!,
+              myAnswer: myAnswer,
+              myGuests: myAnswer != RsvpResponse.going
+                  ? 0
+                  : picked?.guests ?? shown.guestsOf(personId),
+              today: today,
+              zone: zone,
+            );
+            final guests = people?.value;
+            final hosting = shown.event.isHostedBy(personId);
             return GuestsPage(
-              list: GuestList.of(
-                detail: shown,
-                crew: crew!.requireValue,
-                personId: personId!,
-                myAnswer: myAnswer,
-                myGuests: myAnswer != RsvpResponse.going
-                    ? 0
-                    : picked?.guests ?? shown.guestsOf(personId),
-                today: today,
-                zone: zone,
-              ),
+              list: guests == null
+                  ? members
+                  : withLinkGuests(
+                      members,
+                      people: guests,
+                      groupName: group.name,
+                      personId: personId,
+                      today: today,
+                      zone: zone,
+                    ),
+              top: guestsOn && hosting && !shown.event.isCancelled
+                  ? GuestLinkCard(
+                      eventId: eventId,
+                      title: shown.event.title,
+                      online: online,
+                    )
+                  : null,
+              onRemove: guestsOn && hosting && online
+                  ? (row) => removeGuest(
+                      context,
+                      eventId: eventId,
+                      eventTitle: shown.event.title,
+                      row: row,
+                    )
+                  : null,
               nudges: nudges,
               onStale: () {
                 ref.invalidate(eventDetailProvider(eventId));
+                if (guestsOn) ref.invalidate(eventPeopleProvider(eventId));
                 if (nudges != null) {
                   ref.invalidate(nudgedRecentlyProvider(nudges));
                 }

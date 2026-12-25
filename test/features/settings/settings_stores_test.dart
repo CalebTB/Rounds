@@ -2,6 +2,7 @@
 // the pay links sheet asked them, leaving everyone else's; and Help and
 // contact's email, written as a mailto: link to the phone's mail app.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_thread_copy.dart';
 import 'package:rounds/features/chat/shared_preferences_chat_thread_copies.dart';
 import 'package:rounds/features/pay_links/prefs_pay_links_ask_store.dart';
@@ -14,14 +15,23 @@ void main() {
   test("clearing one person's saved chats leaves the others'", () async {
     SharedPreferences.setMockInitialValues({});
     const copies = SharedPreferencesChatThreadCopies();
-    await copies.keep(personId: 'p1', eventId: 'e1', copy: copy);
-    await copies.keep(personId: 'p1', eventId: 'e2', copy: copy);
-    await copies.keep(personId: 'p2', eventId: 'e1', copy: copy);
+    await copies.keep(personId: 'p1', room: ChatRoom.event('e1'), copy: copy);
+    await copies.keep(personId: 'p1', room: ChatRoom.event('e2'), copy: copy);
+    await copies.keep(personId: 'p2', room: ChatRoom.event('e1'), copy: copy);
 
     await copies.clear('p1');
-    expect(await copies.read(personId: 'p1', eventId: 'e1'), isNull);
-    expect(await copies.read(personId: 'p1', eventId: 'e2'), isNull);
-    expect(await copies.read(personId: 'p2', eventId: 'e1'), isNotNull);
+    expect(
+      await copies.read(personId: 'p1', room: ChatRoom.event('e1')),
+      isNull,
+    );
+    expect(
+      await copies.read(personId: 'p1', room: ChatRoom.event('e2')),
+      isNull,
+    );
+    expect(
+      await copies.read(personId: 'p2', room: ChatRoom.event('e1')),
+      isNotNull,
+    );
   });
 
   test('forgetting the pay links ask asks that person afresh', () async {

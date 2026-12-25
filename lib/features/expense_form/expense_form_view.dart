@@ -32,7 +32,9 @@ class ExpenseFormView extends ConsumerWidget {
   });
 
   final ExpenseForm form;
-  final VoidCallback onPickEvent;
+
+  /// Opens Which event?; null inside a one-off, whose event stays.
+  final VoidCallback? onPickEvent;
   final VoidCallback? onDelete;
 
   @override

@@ -3,6 +3,7 @@
 // and one phone.
 
 import pushWords from "./push_words.json" with { type: "json" };
+import { nudgeKeys, nudgeValues } from "./nudge_words.ts";
 import type { Notification, Words } from "./types.ts";
 import { eventWhen } from "./when.ts";
 
@@ -38,8 +39,22 @@ export function wordsKey(row: Notification): string | null {
       return "pushPollPicked";
     case "birthday":
       return "pushBirthday";
+    case "birthday_heads_up":
+      return "pushBirthdayHeadsUp";
+    case "birthday_last_call":
+      return "pushBirthdayLastCall";
+    case "birthday_card":
+      return "pushBirthdayCard";
+    case "birthday_today":
+      return todayKey(row.data["sent"], row.data["note_count"]);
     case "chat_message":
-      return "pushChatMessage";
+      return cardKey(row.data["card"], "pushChatMessage");
+    case "crew_message":
+      return cardKey(row.data["card"], "pushCrewMessage");
+    case "chat_reaction":
+      return reactionKey(row.data["reaction"]);
+    case "chat_mention":
+      return "pushChatMention";
     case "expense_new":
       return "pushExpenseNew";
     case "balance_paid":
@@ -48,6 +63,75 @@ export function wordsKey(row: Notification): string | null {
       return "pushBalanceNudge";
     case "slot_removed":
       return "pushSlotRemoved";
+    case "guest_answered":
+      return guestKey(row.data["answer"]);
+    // An event_nudge picks its title and body apart (nudge_words.ts).
+    case "event_nudge":
+      return null;
+    default:
+      return null;
+  }
+}
+
+/**
+ * A chat push (chat-2): a message's own key, or a card's: a headcount
+ * (crew chat only) or a poll (either chat). An unknown card has none.
+ */
+function cardKey(card: unknown, message: string): string | null {
+  switch (card) {
+    case undefined:
+      return message;
+    case "headcount":
+      return message === "pushCrewMessage" ? "pushCrewHeadcount" : null;
+    case "poll":
+      return "pushChatPoll";
+    default:
+      return null;
+  }
+}
+
+/**
+ * A friend's birthday today (bday-1): with the card's sentence when the
+ * card went out, in its one-note form for one note, and without it when no
+ * card went (or the count is unreadable).
+ */
+function todayKey(sent: unknown, notes: unknown): string {
+  if (sent !== true) return "pushBirthdayToday";
+  if (notes === 1) return "pushBirthdayTodayCardOne";
+  return typeof notes === "number" && Number.isSafeInteger(notes) && notes > 1
+    ? "pushBirthdayTodayCard"
+    : "pushBirthdayToday";
+}
+
+/** A web guest's answer (Sprint 17): going, maybe or no. */
+function guestKey(answer: unknown): string | null {
+  switch (answer) {
+    case "going":
+      return "pushGuestGoing";
+    case "maybe":
+      return "pushGuestMaybe";
+    case "no":
+      return "pushGuestCantGo";
+    default:
+      return null;
+  }
+}
+
+/** A reaction to your message (chat-1): one of the six Rounds reactions. */
+function reactionKey(reaction: unknown): string | null {
+  switch (reaction) {
+    case "like":
+      return "pushChatReactionLike";
+    case "love":
+      return "pushChatReactionLove";
+    case "dislike":
+      return "pushChatReactionDislike";
+    case "haha":
+      return "pushChatReactionHaha";
+    case "wow":
+      return "pushChatReactionWow";
+    case "question":
+      return "pushChatReactionQuestion";
     default:
       return null;
   }
@@ -91,24 +175,46 @@ function reminderKey(lead: unknown): string | null {
 /**
  * The title and body of [row] for a phone in [timeZone], or null when the
  * row can't be written: an unknown kind, or a word it needs that it lacks.
- * A time is written in the phone's zone, then the event's.
+ * A time is written in the phone's zone, then the event's. [key], when
+ * given, is the key its words start with in place of its wordsKey: an older
+ * phone's (versions.ts olderWordsKey).
  */
-export function wordsFor(row: Notification, timeZone: string, words: WordList = WORDS): Words | null {
-  const key = wordsKey(row);
-  if (!key) return null;
+export function wordsFor(
+  row: Notification,
+  timeZone: string,
+  words: WordList = WORDS,
+  key?: string,
+): Words | null {
+  const keys = key === undefined ? keysFor(row) : { title: `${key}Title`, body: `${key}Body` };
+  if (!keys) return null;
   const values: Record<string, string | null> = {
-    title: text(row.data["title"]),
-    name: text(row.data["actor_name"]),
+    // A crew chat's row (chat-2) has no event: its title is the group's name.
+    title: text(row.data["title"]) ?? (row.event_id === null ? text(row.data["group_name"]) : null),
+    // A birthday card's push (bday-1) has no actor: its name is the
+    // birthday person's own, person_name.
+    name: text(row.data["actor_name"]) ?? text(row.data["person_name"]),
+    group: text(row.data["group_name"]),
+    signed: count(row.data["signed_count"]),
+    total: count(row.data["group_size"]),
+    count: count(row.data["note_count"]),
     message: text(row.data["message"]),
     note: text(row.data["note"]),
     label: text(row.data["label"]),
     amount: dollars(row.data["amount_cents"]),
     share: dollars(row.data["share_cents"]),
     when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),
+    ...(row.kind === "event_nudge" ? nudgeValues(row) : {}),
   };
-  const title = fill(words[`${key}Title`], values);
-  const body = fill(words[`${key}Body`], values);
+  const title = fill(words[keys.title], values);
+  const body = fill(words[keys.body], values);
   return title === null || body === null ? null : { title, body };
+}
+
+/** The keys of a row's title and body: its wordsKey's Title and Body, or an event_nudge's own. */
+function keysFor(row: Notification): { title: string; body: string } | null {
+  if (row.kind === "event_nudge") return nudgeKeys(row);
+  const key = wordsKey(row);
+  return key ? { title: `${key}Title`, body: `${key}Body` } : null;
 }
 
 /** [template] with each {placeholder} filled, or null when one has no value. */
@@ -137,6 +243,11 @@ export function dollars(cents: unknown): string | null {
   const whole = Math.floor(cents / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const part = cents % 100;
   return part === 0 ? `$${whole}` : `$${whole}.${part.toString().padStart(2, "0")}`;
+}
+
+/** A whole number, zero or more, as written; null for anything else. */
+function count(value: unknown): string | null {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? String(value) : null;
 }
 
 function text(value: unknown): string | null {

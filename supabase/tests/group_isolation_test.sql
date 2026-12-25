@@ -75,7 +75,8 @@ begin
     perform set_config('request.jwt.claims', format(
       '{"sub": "00000000-0000-4000-8000-%s", "role": "authenticated"}', lpad(person, 12, '0')), true);
     insert into public.rsvps (event_id, user_id, response)
-    values (current_setting('test.game')::uuid, auth.uid(), 'going');
+    values (current_setting('test.game')::uuid, auth.uid(), 'going')
+    on conflict (event_id, user_id) do update set response = excluded.response;
     insert into public.ss_participants (event_id, user_id, joined)
     values (current_setting('test.game')::uuid, auth.uid(), true);
     insert into public.ss_wishes (event_id, user_id, note)

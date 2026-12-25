@@ -15,9 +15,10 @@ class YouProfile {
 
   final String firstName;
 
-  /// 1 to 12.
-  final int birthMonth;
-  final int birthDay;
+  /// 1 to 12, or null with [birthDay] while the profile has no birthday:
+  /// one made on the website (Sprint 18), until Your profile asks for it.
+  final int? birthMonth;
+  final int? birthDay;
 
   /// Where your photo is in Storage, or null for none.
   final String? photoPath;

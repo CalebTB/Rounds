@@ -1,5 +1,6 @@
 // The Money tab (MvpMoney, MvpMoneyEmpty, MvpMoneySquare): the two
-// totals, You owe with Pay, Owed to you with Nudge, then Activity; no
+// totals, You owe with Pay, Owed to you with Nudge, which sends at once,
+// each row opening its balance, then Activity; no
 // costs yet, all square; loading, couldn't load, offline, live, and
 // Motions 6 and 16 as they land on the tab, with Reduce Motion (Sprint
 // 10).
@@ -7,6 +8,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -159,8 +161,8 @@ void main() {
       );
     });
 
-    testWidgets('Pay opens Settle up and Nudge Owed to you; the balance rows '
-        'themselves open nothing; a cost opens its Expense screen; "+" opens '
+    testWidgets('Pay opens Settle up; a tap on a balance row opens Settle up '
+        'or Owed to you; a cost opens its Expense screen; "+" opens '
         'Add expense', (tester) async {
       await pumpSam(tester);
 
@@ -173,23 +175,19 @@ void main() {
         AppRoutes.settleOn(AppRoutes.money, jordan.id),
       );
 
+      // The row opens the balance (Caleb, Dec 24).
       await goTo(tester, AppRoutes.money);
-      await tester.tap(inRow(balanceRow('Alex'), find.byType(NudgeButton)));
+      await tester.tap(inRow(balanceRow('Jordan'), find.text('Cabin weekend')));
+      await tester.pumpAndSettle();
+      expect(
+        routerPath(tester),
+        AppRoutes.settleOn(AppRoutes.money, jordan.id),
+      );
+
+      await goTo(tester, AppRoutes.money);
+      await tester.tap(inRow(balanceRow('Alex'), find.text('Pizza night')));
       await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, alex.id));
-
-      // A row with a button is not itself tappable (ListRow README).
-      await goTo(tester, AppRoutes.money);
-      await tester.tap(
-        inRow(balanceRow('Jordan'), find.text('Cabin weekend')),
-        warnIfMissed: false,
-      );
-      await tester.tap(
-        inRow(balanceRow('Alex'), find.text('Pizza night')),
-        warnIfMissed: false,
-      );
-      await tester.pumpAndSettle();
-      expect(routerPath(tester), AppRoutes.money);
 
       await goTo(tester, AppRoutes.money);
       await tester.tap(onMoney(find.text('Groceries')));
@@ -205,14 +203,60 @@ void main() {
       expect(routerPath(tester), AppRoutes.newExpense());
     });
 
-    testWidgets('Nudge opens Owed to you and sends nothing itself', (
+    testWidgets('Nudge sends at once, staying on the tab, and reads Nudged; '
+        'a double tap sends one and opens nothing', (tester) async {
+      final money = await pumpSam(tester);
+      final hold = money.hold = Completer<void>();
+      final nudge = inRow(balanceRow('Alex'), find.byType(NudgeButton));
+      await tester.tap(nudge);
+      await tester.pump();
+      expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.sending);
+      await tester.tap(nudge);
+      await tester.pump();
+      expect(routerPath(tester), AppRoutes.money);
+
+      money.hold = null;
+      hold.complete();
+      await tester.pumpAndSettle();
+      expect(money.nudged, [alex.id]);
+      expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.nudged);
+      expect(routerPath(tester), AppRoutes.money);
+
+      // Owed to you knows it too: one a day.
+      await tester.tap(inRow(balanceRow('Alex'), find.text('Pizza night')));
+      await tester.pumpAndSettle();
+      expect(find.text(strings.owedNudgedToday), findsWidgets);
+    });
+
+    testWidgets('a nudge the server refuses as a second one today reads '
+        'Nudged', (tester) async {
+      final money = await pumpSam(tester);
+      money.failure = MoneyFailureKind.nudgeTooSoon;
+      final nudge = inRow(balanceRow('Alex'), find.byType(NudgeButton));
+      await tester.tap(nudge);
+      await tester.pumpAndSettle();
+      expect(money.nudged, isEmpty);
+      expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.nudged);
+    });
+
+    testWidgets('a nudge that fails says so, and Retry sends it', (
       tester,
     ) async {
       final money = await pumpSam(tester);
-      await tester.tap(inRow(balanceRow('Alex'), find.byType(NudgeButton)));
+      money.failure = MoneyFailureKind.offline;
+      final nudge = inRow(balanceRow('Alex'), find.byType(NudgeButton));
+      await tester.tap(nudge);
+      await tester.pump();
+      await tester.pump(AppDurations.durationBase);
+      await tester.pump(AppDurations.durationBase);
+      expect(find.text(strings.nudgeFailed('Alex')), findsOneWidget);
+      expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.ready);
+
+      money.failure = null;
+      await tester.tap(find.text(strings.toastRetry).first);
       await tester.pumpAndSettle();
-      expect(money.nudged, isEmpty);
-      expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, alex.id));
+      expect(money.nudged, [alex.id]);
+      expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.nudged);
     });
 
     testWidgets('someone nudged in the last 24 hours reads Nudged, and it '
@@ -416,7 +460,11 @@ void main() {
     testWidgets('paying the last thing you owe, and being paid, ends on All '
         'square (Motion 6)', (tester) async {
       final money = await pumpSam(tester);
-      await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+      await money.markPaid(
+        jordan.id,
+        BalanceSide.youOwe,
+        MoneyScope.group(seedGroup),
+      );
       money.emitChange();
       await tester.pumpAndSettle();
       expect(balanceRow('Jordan'), findsNothing);
@@ -429,7 +477,11 @@ void main() {
       );
       expect(onMoney(find.text(strings.moneyTabSquareTitle)), findsNothing);
 
-      await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+      await money.markPaid(
+        alex.id,
+        BalanceSide.owedToYou,
+        MoneyScope.group(seedGroup),
+      );
       money.emitChange();
       await pumpUntil(tester, onMoney(find.byType(AllSquareCard)));
       // The tick waits for the totals to roll, then pops in.
