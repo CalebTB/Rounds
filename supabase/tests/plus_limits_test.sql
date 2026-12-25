@@ -11,7 +11,7 @@
 --   Riley: in Book Club too, later in The Usuals. Morgan: no group.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(201);
+select plan(209);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -403,6 +403,8 @@ begin
   returning id into card;
   insert into public.headcounts (id, message_id, group_id, asker_id, question)
   values (made, card, pg_temp.t('usuals'), pg_temp.person(2), 'Old headcount?');
+  insert into public.headcount_answers (headcount_id, group_id, user_id, answer)
+  values (made, pg_temp.t('usuals'), pg_temp.person(1), 'in');
   perform set_config('test.old_headcount', made::text, true);
 end;
 $$;
@@ -502,6 +504,22 @@ select is(pg_temp.try(3, format('select public.answer_headcount(%L, ''in'')', pg
   'RD066 card_not_found', 'or answers a locked headcount');
 select is(pg_temp.try(3, format('select public.vote_in_chat_poll(%L)', pg_temp.t('old_choice'))),
   'RD066 card_not_found', 'or votes in a locked poll');
+select is(pg_temp.try(3, format('select public.headcount_to_event(%L, ''Old plan'', now() + interval ''9 days'')',
+                                pg_temp.t('old_headcount'))),
+  'RD066 card_not_found', 'or makes an event from a locked headcount');
+select is((select count(*)::int from public.events where title = 'Old plan'), 0, 'and no event is left behind');
+select is(pg_temp.try(2, format('select public.close_headcount(%L)', pg_temp.t('old_headcount'))),
+  'RD066 card_not_found', 'its asker can''t close it');
+select is(pg_temp.try(2, format('select public.close_chat_poll(%L)', pg_temp.t('old_poll'))),
+  'RD066 card_not_found', 'nor their locked poll');
+insert into public.events (id, group_id, creator_id, title, starts_at, time_zone)
+values ('00000000-0000-4000-9000-000000000020', pg_temp.t('usuals'), pg_temp.person(3), 'From a message', now() + interval '6 days', 'UTC');
+select is(pg_temp.try(3, format('select public.mark_made_from_message(%L, ''event'', %L)',
+                                pg_temp.t('usuals_old'), '00000000-0000-4000-9000-000000000020')),
+  'RD072 message_not_found', 'nothing is marked as made from a locked message');
+select is(pg_temp.try(3, format('select public.mark_made_from_message(%L, ''event'', %L)',
+                                pg_temp.t('hello'), '00000000-0000-4000-9000-000000000020')),
+  'ok', 'as it is from a newer one');
 select is(pg_temp.try(3, format('select public.send_group_message(%L, gen_random_uuid(), ''Hey'', %L)',
                                 pg_temp.t('usuals'), pg_temp.t('hello'))),
   'ok', 'newer messages are answered as ever');
@@ -511,6 +529,10 @@ select is(pg_temp.seen(3, format('select 1 from public.group_messages where id =
   1, 'renewed: it opens again');
 select is(pg_temp.try(3, format('select public.vote_in_chat_poll(%L)', pg_temp.t('old_choice'))), 'ok',
   'the old poll too');
+select is(pg_temp.try(2, format('select public.close_chat_poll(%L)', pg_temp.t('old_poll'))), 'ok',
+  'and its asker closes it');
+select is(pg_temp.try(2, format('select public.close_headcount(%L)', pg_temp.t('old_headcount'))), 'ok',
+  'and the old headcount');
 
 
 -- The pass ends: warned, then cleared ---------------------------------------------------------------
