@@ -1,0 +1,2 @@
+// The app's version, so the extension's matches it (Apple refuses a mismatch).
+#include "../Flutter/Generated.xcconfig"
