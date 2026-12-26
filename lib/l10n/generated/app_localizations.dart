@@ -11266,6 +11266,261 @@ abstract class AppLocalizations {
   /// **'The card went out with 1 message. Say happy birthday in crew chat.'**
   String get pushBirthdayTodayCardOneBody;
 
+  /// Answering from a notification: the first answer to a plan, on iPhone and Android (V2ActPlanHold, V2ActDroidPlan). Every answerNote word is copied into the native parts by tool/generate_native.dart, so run it after a change: a key that goes on with Iphone is only for iPhone, with Android only for Android, any other is for both. Plain {placeholders} only. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get answerNoteGoing;
+
+  /// Answering from a notification: the second answer to a plan (V2ActPlanHold, V2ActDroidPlan). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get answerNoteMaybe;
+
+  /// Answering from a notification: the last answer to a plan and to a “who’s free” (V2ActPlanHold, V2ActFreeHold, V2ActDroidPlan, V2ActDroidFree). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t'**
+  String get answerNoteCant;
+
+  /// Answering from a notification: the first answer to a “who’s free” (V2ActFreeHold, V2ActDroidFree). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m in'**
+  String get answerNoteImIn;
+
+  /// Answering from a notification: under the title while the answer is on its way (V2ActSaving, V2ActDroidSaving). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your answer…'**
+  String get answerNoteSaving;
+
+  /// Answering from a notification: the title once Going is saved (V2ActGoing, V2ActDroidGoing). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re going to {title}'**
+  String answerNoteGoingTitle(String title);
+
+  /// Answering from a notification: the title once Maybe is saved (V2ActWords, V2ActDroidWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re a maybe for {title}'**
+  String answerNoteMaybeTitle(String title);
+
+  /// Answering from a notification: the title once Can’t is saved for a plan (V2ActWords, V2ActDroidWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You can’t make {title}'**
+  String answerNoteCantTitle(String title);
+
+  /// Answering from a notification: the title once I’m in is saved (V2ActWordsFree, V2ActDroidWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in'**
+  String get answerNoteInTitle;
+
+  /// Answering from a notification: the title once Can’t is saved for a “who’s free” (V2ActWordsFree, V2ActDroidWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re out this time'**
+  String get answerNoteOutTitle;
+
+  /// Answering from a notification: the title when the answer couldn’t be saved, in place and on the notification that comes later (V2ActFailed, V2ActFailedLater, V2ActDroidFailed). On Android also when signed out (V2ActDroidSignedOut). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t go through'**
+  String get answerNoteFailedTitle;
+
+  /// Answering from a notification: an answer to a plan couldn’t be saved, on Android and on the iPhone’s later notification (V2ActDroidFailed, V2ActFailedLater). {appName} is the app config’s name. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer to {title} wasn’t saved. Tap to answer in {appName}.'**
+  String answerNoteFailedPlanBody(String title, String appName);
+
+  /// Answering from a notification: the same for a “who’s free” (V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer to “{question}” wasn’t saved. Tap to answer in crew chat.'**
+  String answerNoteFailedHeadcountBody(String question);
+
+  /// Answering from a notification: under a plan that was cancelled or is over, and under a notification for another account (V2ActCancelled, V2ActPast, V2ActOtherAccount, and Android’s). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer wasn’t saved.'**
+  String get answerNoteNotSaved;
+
+  /// Answering from a notification: the plan was cancelled, so nothing was saved (V2ActCancelled, V2ActDroidCancelled). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was cancelled'**
+  String answerNoteCancelledTitle(String title);
+
+  /// Answering from a notification: the plan is over, so nothing was saved (V2ActPast, V2ActDroidPast). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is over'**
+  String answerNotePastTitle(String title);
+
+  /// Answering from a notification: the “who’s free” was closed (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'That one’s closed'**
+  String get answerNoteClosedTitle;
+
+  /// Answering from a notification: under That one’s closed (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'“{question}” isn’t taking answers anymore, so yours wasn’t saved.'**
+  String answerNoteClosedBody(String question);
+
+  /// Answering from a notification: the “who’s free” became an event (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'“{question}” is an event now'**
+  String answerNoteNowEventTitle(String question);
+
+  /// Answering from a notification: the person no longer reaches what it was about (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find that event'**
+  String get answerNoteGoneTitle;
+
+  /// Answering from a notification: under Couldn’t find that event (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be for a group you’re not in any more.'**
+  String get answerNoteGoneBody;
+
+  /// Answering from a notification: it was sent to another account on this phone, so nothing was saved (V2ActOtherAccount, V2ActDroidOtherAccount; act-plan.md, Decided 19). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'This was for another account'**
+  String get answerNoteOtherAccountTitle;
+
+  /// Answering from a notification, iPhone only: the top line’s time in the first minute (V2ActPlanHold). Older ones use the Notifications list’s words: inboxMinutesAgo, inboxHoursAgo, inboxYesterday, inboxLastWeek. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get answerNoteIphoneNow;
+
+  /// Answering from a notification, iPhone only: under a saved answer to a plan whose time the notification doesn’t know. No board draws it alone. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Press another to change it.'**
+  String get answerNoteIphoneChange;
+
+  /// Answering from a notification, iPhone only: under a saved answer to a plan (V2ActGoing, V2ActWords). {time} is the plan’s start, written by the server. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}. Press another to change it.'**
+  String answerNoteIphoneSavedPlanBody(String time);
+
+  /// Answering from a notification, iPhone only: under a saved answer to a “who’s free” (V2ActWordsFree). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'“{question}” Press another to change it.'**
+  String answerNoteIphoneSavedHeadcountBody(String question);
+
+  /// Answering from a notification, iPhone only: under That didn’t go through while the notification is open (V2ActFailed). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer wasn’t saved. Check your signal and press it again.'**
+  String get answerNoteIphoneFailedBody;
+
+  /// Answering from a notification, iPhone only: the title when nobody is signed in (V2ActSignedOut). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re signed out'**
+  String get answerNoteIphoneSignedOutTitle;
+
+  /// Answering from a notification, iPhone only: under You’re signed out, for a plan (V2ActSignedOut). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer wasn’t saved. Sign in to answer {title}.'**
+  String answerNoteIphoneSignedOutPlanBody(String title);
+
+  /// Answering from a notification, iPhone only: under You’re signed out, for a “who’s free”. No board draws it: the plan’s line with the question in quotes, as the others have it. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer wasn’t saved. Sign in to answer “{question}”.'**
+  String answerNoteIphoneSignedOutHeadcountBody(String question);
+
+  /// Answering from a notification, iPhone only: the button under You’re signed out (V2ActSignedOut). {appName} is the app config’s name. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {appName}'**
+  String answerNoteIphoneOpenApp(String appName);
+
+  /// Answering from a notification, iPhone only: under a “who’s free” that became an event (V2ActOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer wasn’t saved. You can answer the event instead.'**
+  String get answerNoteIphoneNowEventBody;
+
+  /// Answering from a notification, iPhone only: the button under a “who’s free” that became an event (V2ActOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'See the event'**
+  String get answerNoteIphoneSeeEvent;
+
+  /// Answering from a notification, iPhone only: what a screen reader calls the opened notification (V2ActPlanHold’s aria-label). {appName} is the app config’s name. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification from {appName}, open'**
+  String answerNoteIphoneOpenLabel(String appName);
+
+  /// Answering from a notification, iPhone only: what a screen reader calls the row of answers (V2ActPlanHold’s aria-label). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get answerNoteIphoneAnswersLabel;
+
+  /// Answering from a notification, Android only: under a saved answer to a plan whose time the notification doesn’t know. No board draws it alone. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change it.'**
+  String get answerNoteAndroidChange;
+
+  /// Answering from a notification, Android only: under a saved answer to a plan (V2ActDroidGoing, V2ActDroidWords). {time} is the plan’s start, written by the server. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}. Tap to change it.'**
+  String answerNoteAndroidSavedPlanBody(String time);
+
+  /// Answering from a notification, Android only: under You’re in (V2ActDroidWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'“{question}” Tap to see who else is.'**
+  String answerNoteAndroidInBody(String question);
+
+  /// Answering from a notification, Android only: under You’re out this time (V2ActDroidWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'“{question}” Tap to change it.'**
+  String answerNoteAndroidOutBody(String question);
+
+  /// Answering from a notification, Android only: under That didn’t go through when nobody is signed in, for a plan (V2ActDroidSignedOut). {appName} is the app config’s name. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re signed out of {appName}. Tap to sign in and answer {title}.'**
+  String answerNoteAndroidSignedOutPlanBody(String appName, String title);
+
+  /// Answering from a notification, Android only: the same for a “who’s free”. No board draws it: the plan’s line with the question in quotes, as the others have it. Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re signed out of {appName}. Tap to sign in and answer “{question}”.'**
+  String answerNoteAndroidSignedOutHeadcountBody(
+    String appName,
+    String question,
+  );
+
+  /// Answering from a notification, Android only: under a “who’s free” that became an event (V2ActDroidOldWords). Act piece 1 (act-1), Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer wasn’t saved. Tap to answer the event.'**
+  String get answerNoteAndroidNowEventBody;
+
   /// How long until a friend’s birthday on their plan page and Home’s heads-up card, when it isn’t a whole number of weeks (V2BdayMember: in 14 days reads birthdayPlanWeeks instead). Lower case: it follows the date. Birthday piece 1 (bday-1), Part B.
   ///
   /// In en, this message translates to:

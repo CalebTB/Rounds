@@ -12419,6 +12419,306 @@
   "@pushBirthdayTodayCardOneBody": {
     "description": "Push, a friend's birthday is today and the card went out with one note (birthday_today): its words, the one-note form (push words have no plurals). Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals."
   },
+  "answerNoteGoing": "Going",
+  "@answerNoteGoing": {
+    "description": "Answering from a notification: the first answer to a plan, on iPhone and Android (V2ActPlanHold, V2ActDroidPlan). Every answerNote word is copied into the native parts by tool/generate_native.dart, so run it after a change: a key that goes on with Iphone is only for iPhone, with Android only for Android, any other is for both. Plain {placeholders} only. Act piece 1 (act-1), Part G."
+  },
+  "answerNoteMaybe": "Maybe",
+  "@answerNoteMaybe": {
+    "description": "Answering from a notification: the second answer to a plan (V2ActPlanHold, V2ActDroidPlan). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteCant": "Can’t",
+  "@answerNoteCant": {
+    "description": "Answering from a notification: the last answer to a plan and to a “who’s free” (V2ActPlanHold, V2ActFreeHold, V2ActDroidPlan, V2ActDroidFree). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteImIn": "I’m in",
+  "@answerNoteImIn": {
+    "description": "Answering from a notification: the first answer to a “who’s free” (V2ActFreeHold, V2ActDroidFree). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteSaving": "Saving your answer…",
+  "@answerNoteSaving": {
+    "description": "Answering from a notification: under the title while the answer is on its way (V2ActSaving, V2ActDroidSaving). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteGoingTitle": "You’re going to {title}",
+  "@answerNoteGoingTitle": {
+    "description": "Answering from a notification: the title once Going is saved (V2ActGoing, V2ActDroidGoing). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNoteMaybeTitle": "You’re a maybe for {title}",
+  "@answerNoteMaybeTitle": {
+    "description": "Answering from a notification: the title once Maybe is saved (V2ActWords, V2ActDroidWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNoteCantTitle": "You can’t make {title}",
+  "@answerNoteCantTitle": {
+    "description": "Answering from a notification: the title once Can’t is saved for a plan (V2ActWords, V2ActDroidWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNoteInTitle": "You’re in",
+  "@answerNoteInTitle": {
+    "description": "Answering from a notification: the title once I’m in is saved (V2ActWordsFree, V2ActDroidWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteOutTitle": "You’re out this time",
+  "@answerNoteOutTitle": {
+    "description": "Answering from a notification: the title once Can’t is saved for a “who’s free” (V2ActWordsFree, V2ActDroidWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteFailedTitle": "That didn’t go through",
+  "@answerNoteFailedTitle": {
+    "description": "Answering from a notification: the title when the answer couldn’t be saved, in place and on the notification that comes later (V2ActFailed, V2ActFailedLater, V2ActDroidFailed). On Android also when signed out (V2ActDroidSignedOut). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteFailedPlanBody": "Your answer to {title} wasn’t saved. Tap to answer in {appName}.",
+  "@answerNoteFailedPlanBody": {
+    "description": "Answering from a notification: an answer to a plan couldn’t be saved, on Android and on the iPhone’s later notification (V2ActDroidFailed, V2ActFailedLater). {appName} is the app config’s name. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      },
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "answerNoteFailedHeadcountBody": "Your answer to “{question}” wasn’t saved. Tap to answer in crew chat.",
+  "@answerNoteFailedHeadcountBody": {
+    "description": "Answering from a notification: the same for a “who’s free” (V2ActDroidOldWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteNotSaved": "Your answer wasn’t saved.",
+  "@answerNoteNotSaved": {
+    "description": "Answering from a notification: under a plan that was cancelled or is over, and under a notification for another account (V2ActCancelled, V2ActPast, V2ActOtherAccount, and Android’s). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteCancelledTitle": "{title} was cancelled",
+  "@answerNoteCancelledTitle": {
+    "description": "Answering from a notification: the plan was cancelled, so nothing was saved (V2ActCancelled, V2ActDroidCancelled). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNotePastTitle": "{title} is over",
+  "@answerNotePastTitle": {
+    "description": "Answering from a notification: the plan is over, so nothing was saved (V2ActPast, V2ActDroidPast). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNoteClosedTitle": "That one’s closed",
+  "@answerNoteClosedTitle": {
+    "description": "Answering from a notification: the “who’s free” was closed (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteClosedBody": "“{question}” isn’t taking answers anymore, so yours wasn’t saved.",
+  "@answerNoteClosedBody": {
+    "description": "Answering from a notification: under That one’s closed (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteNowEventTitle": "“{question}” is an event now",
+  "@answerNoteNowEventTitle": {
+    "description": "Answering from a notification: the “who’s free” became an event (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteGoneTitle": "Couldn’t find that event",
+  "@answerNoteGoneTitle": {
+    "description": "Answering from a notification: the person no longer reaches what it was about (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteGoneBody": "It may be for a group you’re not in any more.",
+  "@answerNoteGoneBody": {
+    "description": "Answering from a notification: under Couldn’t find that event (V2ActOldWords, V2ActDroidOldWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteOtherAccountTitle": "This was for another account",
+  "@answerNoteOtherAccountTitle": {
+    "description": "Answering from a notification: it was sent to another account on this phone, so nothing was saved (V2ActOtherAccount, V2ActDroidOtherAccount; act-plan.md, Decided 19). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneNow": "now",
+  "@answerNoteIphoneNow": {
+    "description": "Answering from a notification, iPhone only: the top line’s time in the first minute (V2ActPlanHold). Older ones use the Notifications list’s words: inboxMinutesAgo, inboxHoursAgo, inboxYesterday, inboxLastWeek. Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneChange": "Press another to change it.",
+  "@answerNoteIphoneChange": {
+    "description": "Answering from a notification, iPhone only: under a saved answer to a plan whose time the notification doesn’t know. No board draws it alone. Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneSavedPlanBody": "{time}. Press another to change it.",
+  "@answerNoteIphoneSavedPlanBody": {
+    "description": "Answering from a notification, iPhone only: under a saved answer to a plan (V2ActGoing, V2ActWords). {time} is the plan’s start, written by the server. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Fri, Jan 8 · 7 PM"
+      }
+    }
+  },
+  "answerNoteIphoneSavedHeadcountBody": "“{question}” Press another to change it.",
+  "@answerNoteIphoneSavedHeadcountBody": {
+    "description": "Answering from a notification, iPhone only: under a saved answer to a “who’s free” (V2ActWordsFree). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteIphoneFailedBody": "Your answer wasn’t saved. Check your signal and press it again.",
+  "@answerNoteIphoneFailedBody": {
+    "description": "Answering from a notification, iPhone only: under That didn’t go through while the notification is open (V2ActFailed). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneSignedOutTitle": "You’re signed out",
+  "@answerNoteIphoneSignedOutTitle": {
+    "description": "Answering from a notification, iPhone only: the title when nobody is signed in (V2ActSignedOut). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneSignedOutPlanBody": "Your answer wasn’t saved. Sign in to answer {title}.",
+  "@answerNoteIphoneSignedOutPlanBody": {
+    "description": "Answering from a notification, iPhone only: under You’re signed out, for a plan (V2ActSignedOut). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNoteIphoneSignedOutHeadcountBody": "Your answer wasn’t saved. Sign in to answer “{question}”.",
+  "@answerNoteIphoneSignedOutHeadcountBody": {
+    "description": "Answering from a notification, iPhone only: under You’re signed out, for a “who’s free”. No board draws it: the plan’s line with the question in quotes, as the others have it. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteIphoneOpenApp": "Open {appName}",
+  "@answerNoteIphoneOpenApp": {
+    "description": "Answering from a notification, iPhone only: the button under You’re signed out (V2ActSignedOut). {appName} is the app config’s name. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "answerNoteIphoneNowEventBody": "Your answer wasn’t saved. You can answer the event instead.",
+  "@answerNoteIphoneNowEventBody": {
+    "description": "Answering from a notification, iPhone only: under a “who’s free” that became an event (V2ActOldWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneSeeEvent": "See the event",
+  "@answerNoteIphoneSeeEvent": {
+    "description": "Answering from a notification, iPhone only: the button under a “who’s free” that became an event (V2ActOldWords). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteIphoneOpenLabel": "Notification from {appName}, open",
+  "@answerNoteIphoneOpenLabel": {
+    "description": "Answering from a notification, iPhone only: what a screen reader calls the opened notification (V2ActPlanHold’s aria-label). {appName} is the app config’s name. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "answerNoteIphoneAnswersLabel": "Answers",
+  "@answerNoteIphoneAnswersLabel": {
+    "description": "Answering from a notification, iPhone only: what a screen reader calls the row of answers (V2ActPlanHold’s aria-label). Act piece 1 (act-1), Part G."
+  },
+  "answerNoteAndroidChange": "Tap to change it.",
+  "@answerNoteAndroidChange": {
+    "description": "Answering from a notification, Android only: under a saved answer to a plan whose time the notification doesn’t know. No board draws it alone. Act piece 1 (act-1), Part G."
+  },
+  "answerNoteAndroidSavedPlanBody": "{time}. Tap to change it.",
+  "@answerNoteAndroidSavedPlanBody": {
+    "description": "Answering from a notification, Android only: under a saved answer to a plan (V2ActDroidGoing, V2ActDroidWords). {time} is the plan’s start, written by the server. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Fri, Jan 8 · 7 PM"
+      }
+    }
+  },
+  "answerNoteAndroidInBody": "“{question}” Tap to see who else is.",
+  "@answerNoteAndroidInBody": {
+    "description": "Answering from a notification, Android only: under You’re in (V2ActDroidWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteAndroidOutBody": "“{question}” Tap to change it.",
+  "@answerNoteAndroidOutBody": {
+    "description": "Answering from a notification, Android only: under You’re out this time (V2ActDroidWords). Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteAndroidSignedOutPlanBody": "You’re signed out of {appName}. Tap to sign in and answer {title}.",
+  "@answerNoteAndroidSignedOutPlanBody": {
+    "description": "Answering from a notification, Android only: under That didn’t go through when nobody is signed in, for a plan (V2ActDroidSignedOut). {appName} is the app config’s name. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "answerNoteAndroidSignedOutHeadcountBody": "You’re signed out of {appName}. Tap to sign in and answer “{question}”.",
+  "@answerNoteAndroidSignedOutHeadcountBody": {
+    "description": "Answering from a notification, Android only: the same for a “who’s free”. No board draws it: the plan’s line with the question in quotes, as the others have it. Act piece 1 (act-1), Part G.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "question": {
+        "type": "String",
+        "example": "Tacos tonight?"
+      }
+    }
+  },
+  "answerNoteAndroidNowEventBody": "Your answer wasn’t saved. Tap to answer the event.",
+  "@answerNoteAndroidNowEventBody": {
+    "description": "Answering from a notification, Android only: under a “who’s free” that became an event (V2ActDroidOldWords). Act piece 1 (act-1), Part G."
+  },
   "birthdayPlanCountdown": "{count, plural, =0{today} =1{tomorrow} other{in {count} days}}",
   "@birthdayPlanCountdown": {
     "description": "How long until a friend’s birthday on their plan page and Home’s heads-up card, when it isn’t a whole number of weeks (V2BdayMember: in 14 days reads birthdayPlanWeeks instead). Lower case: it follows the date. Birthday piece 1 (bday-1), Part B.",

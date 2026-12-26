@@ -7847,6 +7847,179 @@ class AppLocalizationsEn extends AppLocalizations {
       'The card went out with 1 message. Say happy birthday in crew chat.';
 
   @override
+  String get answerNoteGoing => 'Going';
+
+  @override
+  String get answerNoteMaybe => 'Maybe';
+
+  @override
+  String get answerNoteCant => 'Can’t';
+
+  @override
+  String get answerNoteImIn => 'I’m in';
+
+  @override
+  String get answerNoteSaving => 'Saving your answer…';
+
+  @override
+  String answerNoteGoingTitle(String title) {
+    return 'You’re going to $title';
+  }
+
+  @override
+  String answerNoteMaybeTitle(String title) {
+    return 'You’re a maybe for $title';
+  }
+
+  @override
+  String answerNoteCantTitle(String title) {
+    return 'You can’t make $title';
+  }
+
+  @override
+  String get answerNoteInTitle => 'You’re in';
+
+  @override
+  String get answerNoteOutTitle => 'You’re out this time';
+
+  @override
+  String get answerNoteFailedTitle => 'That didn’t go through';
+
+  @override
+  String answerNoteFailedPlanBody(String title, String appName) {
+    return 'Your answer to $title wasn’t saved. Tap to answer in $appName.';
+  }
+
+  @override
+  String answerNoteFailedHeadcountBody(String question) {
+    return 'Your answer to “$question” wasn’t saved. Tap to answer in crew chat.';
+  }
+
+  @override
+  String get answerNoteNotSaved => 'Your answer wasn’t saved.';
+
+  @override
+  String answerNoteCancelledTitle(String title) {
+    return '$title was cancelled';
+  }
+
+  @override
+  String answerNotePastTitle(String title) {
+    return '$title is over';
+  }
+
+  @override
+  String get answerNoteClosedTitle => 'That one’s closed';
+
+  @override
+  String answerNoteClosedBody(String question) {
+    return '“$question” isn’t taking answers anymore, so yours wasn’t saved.';
+  }
+
+  @override
+  String answerNoteNowEventTitle(String question) {
+    return '“$question” is an event now';
+  }
+
+  @override
+  String get answerNoteGoneTitle => 'Couldn’t find that event';
+
+  @override
+  String get answerNoteGoneBody =>
+      'It may be for a group you’re not in any more.';
+
+  @override
+  String get answerNoteOtherAccountTitle => 'This was for another account';
+
+  @override
+  String get answerNoteIphoneNow => 'now';
+
+  @override
+  String get answerNoteIphoneChange => 'Press another to change it.';
+
+  @override
+  String answerNoteIphoneSavedPlanBody(String time) {
+    return '$time. Press another to change it.';
+  }
+
+  @override
+  String answerNoteIphoneSavedHeadcountBody(String question) {
+    return '“$question” Press another to change it.';
+  }
+
+  @override
+  String get answerNoteIphoneFailedBody =>
+      'Your answer wasn’t saved. Check your signal and press it again.';
+
+  @override
+  String get answerNoteIphoneSignedOutTitle => 'You’re signed out';
+
+  @override
+  String answerNoteIphoneSignedOutPlanBody(String title) {
+    return 'Your answer wasn’t saved. Sign in to answer $title.';
+  }
+
+  @override
+  String answerNoteIphoneSignedOutHeadcountBody(String question) {
+    return 'Your answer wasn’t saved. Sign in to answer “$question”.';
+  }
+
+  @override
+  String answerNoteIphoneOpenApp(String appName) {
+    return 'Open $appName';
+  }
+
+  @override
+  String get answerNoteIphoneNowEventBody =>
+      'Your answer wasn’t saved. You can answer the event instead.';
+
+  @override
+  String get answerNoteIphoneSeeEvent => 'See the event';
+
+  @override
+  String answerNoteIphoneOpenLabel(String appName) {
+    return 'Notification from $appName, open';
+  }
+
+  @override
+  String get answerNoteIphoneAnswersLabel => 'Answers';
+
+  @override
+  String get answerNoteAndroidChange => 'Tap to change it.';
+
+  @override
+  String answerNoteAndroidSavedPlanBody(String time) {
+    return '$time. Tap to change it.';
+  }
+
+  @override
+  String answerNoteAndroidInBody(String question) {
+    return '“$question” Tap to see who else is.';
+  }
+
+  @override
+  String answerNoteAndroidOutBody(String question) {
+    return '“$question” Tap to change it.';
+  }
+
+  @override
+  String answerNoteAndroidSignedOutPlanBody(String appName, String title) {
+    return 'You’re signed out of $appName. Tap to sign in and answer $title.';
+  }
+
+  @override
+  String answerNoteAndroidSignedOutHeadcountBody(
+    String appName,
+    String question,
+  ) {
+    return 'You’re signed out of $appName. Tap to sign in and answer “$question”.';
+  }
+
+  @override
+  String get answerNoteAndroidNowEventBody =>
+      'Your answer wasn’t saved. Tap to answer the event.';
+
+  @override
   String birthdayPlanCountdown(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
