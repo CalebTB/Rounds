@@ -5588,6 +5588,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearanceNote => 'Automatic matches your phone.';
 
   @override
+  String get settingsAppIcon => 'App icon';
+
+  @override
+  String get appIconBack => 'Settings';
+
+  @override
+  String get appIconTitle => 'App icon';
+
+  @override
+  String appIconIntro(String appName) {
+    return 'How $appName looks on your Home Screen. Only your phone changes.';
+  }
+
+  @override
+  String get appIconStandard => 'Standard';
+
+  @override
+  String get appIconStandardDetail => 'The one everyone has';
+
+  @override
+  String get appIconCoral => 'Coral';
+
+  @override
+  String get appIconMono => 'Mono';
+
+  @override
+  String get appIconParty => 'Party';
+
+  @override
+  String get appIconDaylight => 'Daylight';
+
+  @override
+  String get appIconMidnight => 'Midnight';
+
+  @override
+  String appIconOnNow(String name) {
+    return '$name, on now';
+  }
+
+  @override
+  String appIconLockedLabel(String name) {
+    return '$name, part of Rounds+';
+  }
+
+  @override
+  String appIconFoot(String group) {
+    return 'All but Standard come with Rounds+ in $group. If it ends, your icon goes back to Standard.';
+  }
+
+  @override
+  String get appIconPlusChip => 'Rounds+';
+
+  @override
+  String get appIconLockedBody =>
+      'With Rounds+, everyone in the group can pick their own icon.';
+
+  @override
+  String get appIconSeePlus => 'See Rounds+';
+
+  @override
+  String get appIconFailed => 'Couldn’t change your icon.';
+
+  @override
+  String get appIconLoadFailedTitle => 'Couldn’t load your icons';
+
+  @override
+  String get appIconLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
   String get settingsCalendarFeed => 'Calendar feed';
 
   @override

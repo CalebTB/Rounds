@@ -22,6 +22,7 @@ import 'nudges_1_auto_shots.dart';
 import 'photos_1_album_shots.dart';
 import 'photos_1_event_shots.dart';
 import 'photos_1_viewer_shots.dart';
+import 'plus_2_app_icons_shots.dart';
 import 'sprint_01_crew_shots.dart';
 import 'sprint_02_events_shots.dart';
 import 'sprint_02_home_shots.dart';
@@ -88,4 +89,5 @@ final List<BoardShot> boardShots = [
   ...photos1EventShots,
   ...photos1ViewerShots,
   ...photos1AlbumShots,
+  ...plus2AppIconsShots,
 ];

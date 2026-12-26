@@ -86,6 +86,8 @@ flutter:
   # (lib/core/widgets/icons/), never by path from a screen.
   assets:
     - assets/icons/
+    # The app icons' pictures in the picker (plus-2 Part B).
+    - assets/app_icons/
     # The example photos on a free group's Photos page (photos-1).
     - assets/photos/
 
