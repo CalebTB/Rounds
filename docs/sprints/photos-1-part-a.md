@@ -42,7 +42,7 @@ Every file this part touched outside its own new ones:
 | --- | --- |
 | `docs/names.json` | The new tables and functions |
 | `docs/spec/v1-feature-spec.md` | The two table rows, the two `reports` columns, the three `app_config` keys, the "Updated Dec 25" line |
-| `pubspec.yaml`, `pubspec.lock` | The `image` package (Caleb's yes, Dec 25, 4:30 PM Central), and `archive` and `posix`, which it brings; the `assets/photos/` folder |
+| `pubspec.yaml`, `pubspec.lock` | The `image` package (Caleb's yes, Dec 25, 4:30 PM Central), and `archive` and `posix`, which it brings; the `gal` package (Caleb's yes, Dec 25, 7:59 PM Central), which brings nothing else; the `assets/photos/` folder |
 | `lib/core/navigation/app_routes.dart`, `app_router.dart`, `app_tabs.dart` | The four photo screens' routes. `app_tabs.dart` isn't in the plan's list; the pages inside the tabs are listed there |
 | `lib/core/photos/photo_picker.dart`, `image_picker_photo_picker.dart` | Picking several, and taking one, at full size |
 | `lib/core/theme/photo_amounts.dart` (new), `theme.dart` | The amounts the photo boards draw that no token names |
@@ -58,7 +58,7 @@ Every file this part touched outside its own new ones:
 ## What was left out, and why
 
 - **Every screen.** They are Parts B to E; the routes open empty ones until then.
-- **The package that saves a photo to the phone.** `gal` is recommended and waits on Caleb's yes, so it isn't in `pubspec.yaml`. Part C needs it; B, D and E don't.
+- **Saving a photo to the phone.** The `gal` package is in `pubspec.yaml`, but nothing here calls it. Part C does, and adds the permission wording for iPhone and Android.
 - **Free covers** (Decided 10). They are `photos-2` Part C's. Until then `set_event_cover` and adding a photo both need Rounds+. A tested draft of the server side, which this branch doesn't have, is in the project's files under `sprints/v2/photos-2-cover-server/`; it still lacks deleting the picture when a free group clears its cover, and one-offs' covers (Decided 11).
 - **Keeping uploads when the app is closed.** The plan asks that they carry on when you leave the screen. A photo still on its way when the app is closed or killed is lost from the queue and has to be picked again.
 
