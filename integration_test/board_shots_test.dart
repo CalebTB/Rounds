@@ -18,15 +18,22 @@ class _BoardShotsBinding extends IntegrationTestWidgetsFlutterBinding {
   bool get registerTestTextInput => true;
 }
 
+/// The boards to draw, by name and comma-separated, for a retake of a few
+/// (`BOARD_SHOTS_ONLY=V2TourLarge,DarkV2TourLarge scripts/board_shots.sh`).
+/// Empty draws them all.
+const _only = String.fromEnvironment('BOARD_SHOTS_ONLY');
+
 void main() {
   _BoardShotsBinding();
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final only = _only.isEmpty ? const <String>{} : _only.split(',').toSet();
 
   for (final shot in boardShots) {
     for (final (theme, name, brightness) in [
       ('light', shot.board, Brightness.light),
       if (shot.dark case final dark?) ('dark', dark, Brightness.dark),
     ]) {
+      if (only.isNotEmpty && !only.contains(name)) continue;
       testWidgets(name, (tester) async {
         SharedPreferences.setMockInitialValues({});
         tester.platformDispatcher.platformBrightnessTestValue = brightness;
