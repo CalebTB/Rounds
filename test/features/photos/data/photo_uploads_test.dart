@@ -76,32 +76,144 @@ void main() {
     expect(phone.shown, isEmpty);
   });
 
-  test('photos go two at a time, in the order they were picked, and a '
-      'photo is only read when its turn comes', () async {
+  test('photos go two at a time, in the order they were picked', () async {
     final phone = _Phone(ids: ['k1', 'a', 'k2', 'b', 'k3', 'c']);
     await phone.settle();
-    var read = 0;
-    Future<Uint8List> counted() {
-      read++;
-      return photo();
-    }
-
     final hold = phone.store.holds['start a'] = Completer<void>();
     phone.store.holds['start b'] = hold;
-    phone.queue.add(event, [counted, counted, counted]);
+    phone.queue.add(event, [photo, photo, photo]);
     await phone.settle();
     expect(phone.steps, [
       PhotoUploadStep.uploading,
       PhotoUploadStep.uploading,
       PhotoUploadStep.waiting,
     ]);
-    expect(read, photoUploadsAtOnce);
+    expect(phone.store.steps, ['start a', 'start b']);
     expect(phone.shown.first.preview, [1], reason: 'the small copy');
 
     hold.complete();
     await phone.settle();
     expect(phone.landed, unorderedEquals(['a', 'b', 'c']));
     expect(phone.landed.last, 'c');
+  });
+
+  group('a photo that waits its turn', () {
+    test('is made smaller ahead of it, so its tile has its picture, and '
+        'isn\'t made smaller again when its turn comes', () async {
+      final phone = _Phone(ids: ['k1', 'a', 'k2', 'b', 'k3', 'c']);
+      await phone.settle();
+      var read = 0;
+      Future<Uint8List> counted() {
+        read++;
+        return photo();
+      }
+
+      final hold = phone.store.holds['start a'] = Completer<void>();
+      phone.store.holds['start b'] = hold;
+      phone.queue.add(event, [counted, counted, counted]);
+      await phone.settle();
+      expect(phone.steps.last, PhotoUploadStep.waiting);
+      expect(phone.shown.last.preview, [1], reason: 'the small copy');
+      expect(phone.store.steps, isNot(contains('start c')));
+
+      hold.complete();
+      await phone.settle();
+      expect(phone.landed, hasLength(3));
+      expect(read, 3);
+      expect(phone.shrinker.shrunk, 3);
+    });
+
+    test('one at a time, so the phone never holds more than one waiting '
+        'photo at its full size', () async {
+      final phone = _Phone(
+        ids: ['k1', 'a', 'k2', 'b', 'k3', 'c', 'k4', 'd', 'k5', 'e'],
+      );
+      await phone.settle();
+      final opened = <String>[];
+      final third = Completer<Uint8List>();
+      Future<Uint8List> Function() named(
+        String name, [
+        Completer<Uint8List>? held,
+      ]) => () {
+        opened.add(name);
+        return held?.future ?? photo();
+      };
+
+      final hold = phone.store.holds['start a'] = Completer<void>();
+      phone.store.holds['start b'] = hold;
+      phone.queue.add(event, [
+        named('a'),
+        named('b'),
+        named('c', third),
+        named('d'),
+        named('e'),
+      ]);
+      await phone.settle();
+      expect(opened, ['a', 'b', 'c']);
+      expect(phone.shown[2].preview, isNull);
+
+      third.complete(Uint8List.fromList([7, 8]));
+      await phone.settle();
+      expect(opened, ['a', 'b', 'c', 'd', 'e']);
+      expect(
+        [for (final one in phone.shown.skip(2)) one.preview],
+        [
+          [7],
+          [1],
+          [1],
+        ],
+      );
+      expect(phone.steps.skip(2), everyElement(PhotoUploadStep.waiting));
+
+      hold.complete();
+      await phone.settle();
+      expect(phone.landed, hasLength(5));
+      expect(phone.shrinker.shrunk, 5);
+    });
+
+    test('has its picture while the phone is offline too, and goes when it '
+        'is back', () async {
+      final phone = _Phone(online: false, ids: ['k1', 'a', 'k2', 'b']);
+      await phone.settle();
+      phone.queue.add(event, [photo, photo]);
+      await phone.settle();
+      expect(phone.steps, everyElement(PhotoUploadStep.waiting));
+      expect(
+        [for (final one in phone.shown) one.preview],
+        [
+          [1],
+          [1],
+        ],
+      );
+      expect(phone.store.steps, isEmpty);
+
+      phone.online.online = true;
+      await phone.settle();
+      expect(phone.landed, unorderedEquals(['a', 'b']));
+      expect(phone.shrinker.shrunk, 2);
+    });
+
+    test('one the phone can\'t open says so when its turn comes, not '
+        'before', () async {
+      final phone = _Phone(online: false, ids: ['k1', 'a']);
+      await phone.settle();
+      var read = 0;
+      phone.queue.add(event, [
+        () async {
+          read++;
+          return Uint8List(0);
+        },
+      ]);
+      await phone.settle();
+      expect(phone.steps, [PhotoUploadStep.waiting]);
+      expect(phone.shown.single.failure, isNull);
+      expect(read, 1, reason: 'tried once ahead, and not again and again');
+
+      phone.online.online = true;
+      await phone.settle();
+      expect(phone.shown.single.failure, EventPhotoFailureKind.unreadable);
+      expect(phone.store.steps, isEmpty);
+    });
   });
 
   test('one that fails stays with why while the others carry on, and goes '
