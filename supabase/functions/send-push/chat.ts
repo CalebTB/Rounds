@@ -11,11 +11,17 @@ import type { Notification } from "./types.ts";
 
 /**
  * The most of a message a push carries, in characters as a person counts
- * them. FCM refuses a payload over 4,096 bytes with INVALID_ARGUMENT, which
- * send-push reads as a dead token; a whole 1,000-character message of emoji
- * would be about 4,000 bytes. A phone shows a few lines of a push anyway.
+ * them. A phone shows a few lines of a push anyway.
  */
 export const PUSH_MESSAGE_MAX = 200;
+
+/**
+ * The most of a message a push carries, in bytes as it is sent (UTF-8).
+ * One character as a person counts them can be many bytes, and FCM takes a
+ * push of at most 4,096: this leaves room for the title, the sender's name
+ * and the push's data. 200 emoji are 800.
+ */
+export const PUSH_MESSAGE_MAX_BYTES = 1000;
 
 type Sending = { message_id: string; actor_name: string; card?: string };
 
@@ -45,11 +51,26 @@ export function chatPushes(row: Notification, bodies: Map<string, string>): Noti
   });
 }
 
-/** [text] cut to PUSH_MESSAGE_MAX characters, with an ellipsis when cut. */
-export function shorten(text: string, max = PUSH_MESSAGE_MAX): string {
-  const characters = [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text)];
-  if (characters.length <= max) return text;
-  return `${characters.slice(0, max).map((c) => c.segment).join("").trimEnd()}…`;
+/**
+ * [text] cut to PUSH_MESSAGE_MAX characters and PUSH_MESSAGE_MAX_BYTES
+ * bytes, whichever comes first, with an ellipsis when cut. It is cut
+ * between characters; one character too big to fit alone is cut inside.
+ */
+export function shorten(text: string, max = PUSH_MESSAGE_MAX, maxBytes = PUSH_MESSAGE_MAX_BYTES): string {
+  const characters = [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text)].map((c) => c.segment);
+  const kept = fitting(characters.slice(0, max), maxBytes);
+  if (kept.length === characters.length) return text;
+  // Nothing fits when the first character alone is over the bytes: its code points are kept instead.
+  const start = kept.length === 0 && max > 0 ? fitting([...characters[0]], maxBytes) : kept;
+  return `${start.join("").trimEnd()}…`;
+}
+
+/** The first of [parts] that together are at most [maxBytes] bytes of UTF-8. */
+function fitting(parts: string[], maxBytes: number): string[] {
+  const utf8 = new TextEncoder();
+  let bytes = 0;
+  const end = parts.findIndex((part) => (bytes += utf8.encode(part).length) > maxBytes);
+  return end === -1 ? parts : parts.slice(0, end);
 }
 
 /**
