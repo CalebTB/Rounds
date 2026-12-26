@@ -11,8 +11,9 @@ import 'photos_locked_examples.dart';
 import 'rounds_plus_chip.dart';
 
 /// What a past event's Photos page shows in a group that has never had
-/// Rounds+ (V2PhotosLocked): one card with the Rounds+ chip, three sample
-/// pictures under a padlock, what the pass would do here, and See Rounds+.
+/// Rounds+ (V2PhotosLocked): one card with three sample pictures under a
+/// padlock, what the pass would do here with the Rounds+ chip at the end
+/// of its first line, and See Rounds+.
 ///
 /// The event's Photos page (photos-1 Part B) places it under the switch,
 /// `space-1` below the switch's own `space-3`. It is the card alone: it
@@ -44,21 +45,25 @@ class PhotosLockedPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.space3,
         children: [
-          const Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: RoundsPlusChip(),
-          ),
           const PhotosLockedExamples(),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.space1,
             children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  strings.photosLockedTitle,
-                  style: AppTextStyles.bodyStrong.copyWith(color: c.text),
-                ),
+              Row(
+                spacing: AppSpacing.space3,
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        strings.photosLockedTitle,
+                        style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+                      ),
+                    ),
+                  ),
+                  const RoundsPlusChip(),
+                ],
               ),
               Text(
                 strings.photosLockedBody(people),

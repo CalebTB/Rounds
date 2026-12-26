@@ -99,14 +99,29 @@ class EventPages extends StatelessWidget {
               child: _heading(whileTurning: true, ground: c.bg),
             ),
           ),
-          ColoredBox(
-            color: c.bg,
-            child: ContentMargins(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.space3),
-                child: pageSwitch,
+          // Its ground reaches up over the gap it keeps under the bar, so
+          // the page doesn't show between the two once the heading has
+          // folded away (V2PhotosScrolled).
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                top: -EventPagesAmounts.pinnedGap,
+                height: EventPagesAmounts.pinnedGap,
+                child: IgnorePointer(child: ColoredBox(color: c.bg)),
               ),
-            ),
+              ColoredBox(
+                color: c.bg,
+                child: ContentMargins(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+                    child: pageSwitch,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

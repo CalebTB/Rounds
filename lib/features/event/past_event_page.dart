@@ -149,9 +149,9 @@ class PastEventPage extends StatelessWidget {
   }
 }
 
-/// The top of a past event's page (MvpEventPast): the Past chip, the
-/// title in `title-1`, and its day and place in `callout` and
-/// `text-muted`. The title, then the line, rise in when the page opens
+/// The top of a past event's page (MvpEventPast, V2EventDetails): the
+/// title in `title-1` with the Past chip after it on its line (Caleb,
+/// Dec 25, 2026), and its day and place in `callout` and `text-muted`. The title, then the line, rise in when the page opens
 /// from a card (Motion 14).
 ///
 /// An event with two pages shows it once, above the switch, for both
@@ -191,16 +191,33 @@ class PastEventHeading extends StatelessWidget {
               AppSpacing.space1,
               AppSpacing.space1,
             ),
-            child: Column(
+            // The chip sits on the title's line, after it, in the middle
+            // of its first line; a long title wraps beside it.
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.space2,
+              spacing: AppSpacing.space3,
               children: [
-                AppChip(label: strings.pastEventChip, compact: true),
-                Semantics(
-                  header: true,
-                  child: OneWordFits(
-                    view.event.title,
-                    style: AppTextStyles.title1.copyWith(color: c.text),
+                Flexible(
+                  child: Semantics(
+                    header: true,
+                    child: OneWordFits(
+                      view.event.title,
+                      style: AppTextStyles.title1.copyWith(color: c.text),
+                    ),
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight:
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(AppTextStyles.title1.fontSize!) *
+                        AppTextStyles.title1.height!,
+                  ),
+                  child: Align(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: AppChip(label: strings.pastEventChip, compact: true),
                   ),
                 ),
               ],
@@ -214,7 +231,7 @@ class PastEventHeading extends StatelessWidget {
               AppSpacing.space1,
               0,
               AppSpacing.space1,
-              AppSpacing.space4,
+              AppSpacing.space3,
             ),
             child: Text(
               line,

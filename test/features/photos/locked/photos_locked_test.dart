@@ -71,9 +71,9 @@ void main() {
   setUpAll(loadRoboto);
 
   group('a free group’s Photos page', () {
-    testWidgets('is one card: the chip, three example pictures under a '
-        'padlock, what the pass does for everyone in the group, and '
-        'See Rounds+', (tester) async {
+    testWidgets('is one card: three example pictures under a padlock, what '
+        'the pass does for everyone in the group with the chip at the end '
+        'of its first line, and See Rounds+', (tester) async {
       await _open(tester, (world) => PhotosLockedPage(groupId: world.groupId));
 
       final card = tester.getRect(find.byType(AppCard));
@@ -93,7 +93,15 @@ void main() {
             .icon,
         AppIcons.lock,
       );
-      expect(tester.getRect(chip).left, card.left + AppSpacing.space4);
+      // On the heading's line, at its far end (Caleb, Dec 25, 2026: a
+      // pill never sits on a row above its title).
+      final heading = tester.getRect(find.text('Keep this night’s photos'));
+      expect(tester.getRect(chip).right, card.right - AppSpacing.space4);
+      expect(tester.getRect(chip).center.dy, closeTo(heading.center.dy, 0.5));
+      expect(
+        tester.getRect(chip).left,
+        greaterThanOrEqualTo(heading.right + AppSpacing.space3),
+      );
 
       // Three across, the board's pictures in its order, a little faded.
       final tiles = find.byType(PhotoTile);

@@ -6,7 +6,7 @@ import 'dart:async';
 
 import 'dart:ui' show Tristate;
 
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -425,6 +425,43 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getTopLeft(pageSwitch).dy, closeTo(switchAt, 1));
       expect(_barName, findsNothing);
+    });
+
+    testWidgets('folded, the switch’s ground reaches up to the bar, so no '
+        'photo shows between the two', (tester) async {
+      final (world, id) = _bonfire();
+      await pumpPhotos(tester, world);
+      await openEventPhotos(tester, id);
+      await tester.drag(photosPage, const Offset(0, -600));
+      await tester.pumpAndSettle();
+      final bar = tester.getBottomLeft(find.byType(EventPagesBar)).dy;
+      final switchTop = tester.getTopLeft(pageSwitch).dy;
+      expect(switchTop - bar, closeTo(EventPagesAmounts.pinnedGap, 1));
+      final ground = tester.element(pageSwitch).colors.bg;
+
+      // What is drawn half way down the gap, at the middle of the screen,
+      // where a photo's tile would show.
+      final drawn = await tester.runAsync(() async {
+        RenderObject app = tester.renderObject(find.byType(EventScreen));
+        while (!app.isRepaintBoundary) {
+          app = app.parent!;
+        }
+        final picture = await (app.debugLayer! as OffsetLayer).toImage(
+          app.paintBounds,
+        );
+        final bytes = await picture.toByteData();
+        final at = (app as RenderBox).globalToLocal(
+          Offset(everydayPhone.size.width / 2, (bar + switchTop) / 2),
+        );
+        final first = (at.dy.floor() * picture.width + at.dx.floor()) * 4;
+        return Color.fromARGB(
+          bytes!.getUint8(first + 3),
+          bytes.getUint8(first),
+          bytes.getUint8(first + 1),
+          bytes.getUint8(first + 2),
+        );
+      });
+      expect(drawn!.toARGB32(), ground.toARGB32());
     });
 
     testWidgets('the + is only on Photos, and each page keeps its place', (
