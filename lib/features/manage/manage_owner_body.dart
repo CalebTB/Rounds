@@ -5,6 +5,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_roster.dart';
+import '../photos/album/album_manage_row.dart';
 import 'manage_controller.dart';
 import 'manage_header.dart';
 import 'manage_leave_row.dart';
@@ -17,7 +18,9 @@ import 'manage_working.dart';
 /// Group settings for its owner (MvpManage, MvpManagePhoto): the header,
 /// whose mark opens the photo's action sheet; Group name, which opens the
 /// rename sheet; Group photo with Add, or Change once there is one;
-/// Transfer ownership; Mute this group (`ManageMuteRow`, V2ManageMute);
+/// Transfer ownership; Album, for a group that has or has had Rounds+
+/// (`AlbumManageRow`, V2AlbumManage, photos-1); Mute this group
+/// (`ManageMuteRow`, V2ManageMute);
 /// Nudges (`ManageNudgesRow`, V2NudgeDown);
 /// Leave group turned off with "Transfer ownership first."; and Delete
 /// group (Caleb, Dec 10), turned off with "Settle up first." while anything
@@ -120,6 +123,7 @@ class ManageOwnerBody extends StatelessWidget {
                           onTap: onTransfer,
                           inPlaceOfChevron: working(ManageJob.transfer),
                         ),
+                      AlbumManageRow(groupId: group.id),
                       ManageMuteRow(groupId: group.id, groupName: group.name),
                       ManageNudgesRow(groupId: group.id),
                       ManageOffRow(

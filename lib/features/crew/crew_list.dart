@@ -6,6 +6,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../circles/circle.dart';
 import '../circles/crew_circles.dart';
+import '../photos/album/album_crew_card.dart';
 import '../tour/tour_anchor.dart';
 import 'crew_birthdays.dart';
 import 'crew_chat_card.dart';
@@ -18,7 +19,9 @@ import 'group_mark.dart';
 /// The Crew tab once the group has loaded (MvpCrew, MvpCrewSolo): the
 /// group card, led by the group's photo or letter tile (`GroupMark`), with
 /// Invite; then the crew chat's card (`CrewChatCard`, V2CrewChatCard,
-/// Chat piece 2); then "Birthdays", the next three (`CrewBirthdays`); then
+/// Chat piece 2); then the album's card once the album has a photo
+/// (`AlbumCrewCard`, V2AlbumCrew, photos-1); then "Birthdays", the next
+/// three (`CrewBirthdays`); then
 /// "Circles", the circles you're in and New circle (`CrewCircles`,
 /// V2CircleCrew, Sprint 16.5); then
 /// "Members" and everyone in it, you first, the owner tagged. A friend's
@@ -104,6 +107,7 @@ class CrewList extends StatelessWidget {
                     ),
                   ),
                   if (!justYou) CrewChatCard(group: group),
+                  AlbumCrewCard(groupId: group.id),
                   if (!justYou)
                     CrewBirthdays(
                       group: group,
