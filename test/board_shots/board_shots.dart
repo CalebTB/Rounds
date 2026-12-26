@@ -38,6 +38,7 @@ import 'sprint_16_circles_shots.dart';
 import 'sprint_16_home_shots.dart';
 import 'sprint_16_santa_shots.dart';
 import 'sprint_16_tabs_shots.dart';
+import 'sprint_17_one_off_shots.dart';
 import 'tour_1_shots.dart';
 import 'whats_new_1_shots.dart';
 
@@ -61,6 +62,7 @@ final List<BoardShot> boardShots = [
   ...sprint16TabsShots,
   ...sprint16CirclesShots,
   ...sprint16SantaShots,
+  ...sprint17Shots,
   ...chat1ReactionsShots,
   ...chat1RepliesShots,
   ...chat2CrewShots,
