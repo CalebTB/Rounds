@@ -5,6 +5,7 @@ import '../../features/birthday/chip_in/chip_in_route.dart';
 import '../../features/birthday/plan/birthday_plan_screen.dart';
 import '../../features/birthday/sign/birthday_sign_route.dart';
 import '../../features/birthday/wishlist/wishlist_route.dart';
+import '../../features/app_icon/app_icon_screen.dart';
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
@@ -283,6 +284,12 @@ GoRoute _youPage() => GoRoute(
           path: AppRoutes.calendarFeedSegment,
           pageBuilder: (context, state) =>
               pushPage(state, const CalendarFeedScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.appIconSegment,
+          pageBuilder: (context, state) =>
+              pushPage(state, const AppIconScreen()),
+          routes: [_groupSettingsPage(back: (s) => s.appIconTitle)],
         ),
         _groupSettingsPage(back: (s) => s.calendarFeedBack),
       ],

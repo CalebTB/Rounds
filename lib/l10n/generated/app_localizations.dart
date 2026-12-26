@@ -7864,6 +7864,126 @@ abstract class AppLocalizations {
   /// **'Automatic matches your phone.'**
   String get settingsAppearanceNote;
 
+  /// Settings: the row under Appearance that opens the app icon picker, over the name of the icon on now (V2SettingsAppIcon). Only on iPhone. Rounds+ piece 2, Part B: the picker's own words go under this one, all starting appIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get settingsAppIcon;
+
+  /// The app icon picker's back button, to Settings (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get appIconBack;
+
+  /// The app icon picker's title (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get appIconTitle;
+
+  /// The line under the app icon picker's title (V2AppIconPick). {appName} is the app's name, from the app config. plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'How {appName} looks on your Home Screen. Only your phone changes.'**
+  String appIconIntro(String appName);
+
+  /// The icon every phone starts with, in the app icon picker and under App icon in Settings (V2AppIconPick, V2SettingsAppIcon). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get appIconStandard;
+
+  /// Under Standard in the app icon picker (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'The one everyone has'**
+  String get appIconStandardDetail;
+
+  /// One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral'**
+  String get appIconCoral;
+
+  /// One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get appIconMono;
+
+  /// One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get appIconParty;
+
+  /// One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight'**
+  String get appIconDaylight;
+
+  /// One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get appIconMidnight;
+
+  /// What a screen reader hears for the icon the phone wears now, in the app icon picker (V2AppIconPick). {name} is the icon's name. plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on now'**
+  String appIconOnNow(String name);
+
+  /// What a screen reader hears for an icon behind the padlock, in the app icon picker of a person without Rounds+ (V2AppIconLocked). {name} is the icon's name. plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, part of Rounds+'**
+  String appIconLockedLabel(String name);
+
+  /// Under the list in the app icon picker, for a person in a group with Rounds+ (V2AppIconPick). {group} is that group's name. plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'All but Standard come with Rounds+ in {group}. If it ends, your icon goes back to Standard.'**
+  String appIconFoot(String group);
+
+  /// The chip beside a padlock on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get appIconPlusChip;
+
+  /// On the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'With Rounds+, everyone in the group can pick their own icon.'**
+  String get appIconLockedBody;
+
+  /// The button on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'See Rounds+'**
+  String get appIconSeePlus;
+
+  /// The toast when the phone refuses to change the app icon, beside Retry (Motion 63, build notes). plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change your icon.'**
+  String get appIconFailed;
+
+  /// The app icon picker when it can't ask whether the person has Rounds+: the error state's title. plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your icons'**
+  String get appIconLoadFailedTitle;
+
+  /// The app icon picker when it can't ask whether the person has Rounds+: the error state's message. plus-2 Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get appIconLoadFailedMessage;
+
   /// Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed).
   ///
   /// In en, this message translates to:

@@ -2,6 +2,7 @@
 // tabs around them: Sam signed in, in The Usuals with all seven test
 // people, on a clock at noon on Saturday, Nov 28, 2026, in Central, with
 // the boards' events, Casey's birthday and the boards' money.
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/clock_time.dart';
@@ -366,6 +367,7 @@ class BoardWorld {
     PushPermissionState? pushes,
     double textScale = 1,
     Phone phone = everydayPhone,
+    List<Override> overrides = const [],
   }) => pumpApp(
     tester,
     auth: auth,
@@ -392,5 +394,6 @@ class BoardWorld {
     settle: settle,
     phone: phone,
     chat: chat,
+    overrides: overrides,
   );
 }

@@ -27,6 +27,54 @@ import UIKit
         result(nil)
       }
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppIconSwitch") {
+      let channel = FlutterMethodChannel(
+        name: "rounds/app_icon",
+        binaryMessenger: registrar.messenger()
+      )
+      channel.setMethodCallHandler { call, result in
+        switch call.method {
+        case "canChange":
+          result(AppIconSwitch.canChange)
+        case "current":
+          result(UIApplication.shared.alternateIconName)
+        case "change":
+          let name = (call.arguments as? [String: Any])?["name"] as? String
+          AppIconSwitch.change(to: name, result: result)
+        default:
+          result(FlutterMethodNotImplemented)
+        }
+      }
+    }
+  }
+}
+
+/// The Home Screen icon, swapped for one of the extra icons built into
+/// the app (plus-2 Part B; `lib/core/app_icon/phone_app_icon.dart`). An
+/// icon is named by its Icon Composer file in this folder; nil is the
+/// app's first icon. The phone shows its own message after each change.
+enum AppIconSwitch {
+  /// Whether this phone can swap the icon and this build carries icons to
+  /// swap to (Xcode lists them in the Info.plist it builds, under
+  /// CFBundleIcons).
+  static var canChange: Bool {
+    guard UIApplication.shared.supportsAlternateIcons,
+      let icons = Bundle.main.object(forInfoDictionaryKey: "CFBundleIcons") as? [String: Any],
+      let others = icons["CFBundleAlternateIcons"] as? [String: Any]
+    else { return false }
+    return !others.isEmpty
+  }
+
+  static func change(to name: String?, result: @escaping FlutterResult) {
+    UIApplication.shared.setAlternateIconName(name) { error in
+      DispatchQueue.main.async {
+        if let error = error {
+          result(FlutterError(code: "refused", message: error.localizedDescription, details: nil))
+        } else {
+          result(nil)
+        }
+      }
+    }
   }
 }
 

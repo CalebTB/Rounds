@@ -8967,6 +8967,110 @@
   "@settingsAppearanceNote": {
     "description": "Settings, Appearance: the footnote under the switch."
   },
+  "settingsAppIcon": "App icon",
+  "@settingsAppIcon": {
+    "description": "Settings: the row under Appearance that opens the app icon picker, over the name of the icon on now (V2SettingsAppIcon). Only on iPhone. Rounds+ piece 2, Part B: the picker's own words go under this one, all starting appIcon."
+  },
+  "appIconBack": "Settings",
+  "@appIconBack": {
+    "description": "The app icon picker's back button, to Settings (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconTitle": "App icon",
+  "@appIconTitle": {
+    "description": "The app icon picker's title (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconIntro": "How {appName} looks on your Home Screen. Only your phone changes.",
+  "@appIconIntro": {
+    "description": "The line under the app icon picker's title (V2AppIconPick). {appName} is the app's name, from the app config. plus-2 Part B.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "appIconStandard": "Standard",
+  "@appIconStandard": {
+    "description": "The icon every phone starts with, in the app icon picker and under App icon in Settings (V2AppIconPick, V2SettingsAppIcon). plus-2 Part B."
+  },
+  "appIconStandardDetail": "The one everyone has",
+  "@appIconStandardDetail": {
+    "description": "Under Standard in the app icon picker (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconCoral": "Coral",
+  "@appIconCoral": {
+    "description": "One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconMono": "Mono",
+  "@appIconMono": {
+    "description": "One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconParty": "Party",
+  "@appIconParty": {
+    "description": "One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconDaylight": "Daylight",
+  "@appIconDaylight": {
+    "description": "One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconMidnight": "Midnight",
+  "@appIconMidnight": {
+    "description": "One of the five app icons that come with Rounds+ (V2AppIconPick). plus-2 Part B."
+  },
+  "appIconOnNow": "{name}, on now",
+  "@appIconOnNow": {
+    "description": "What a screen reader hears for the icon the phone wears now, in the app icon picker (V2AppIconPick). {name} is the icon's name. plus-2 Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Coral"
+      }
+    }
+  },
+  "appIconLockedLabel": "{name}, part of Rounds+",
+  "@appIconLockedLabel": {
+    "description": "What a screen reader hears for an icon behind the padlock, in the app icon picker of a person without Rounds+ (V2AppIconLocked). {name} is the icon's name. plus-2 Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Coral"
+      }
+    }
+  },
+  "appIconFoot": "All but Standard come with Rounds+ in {group}. If it ends, your icon goes back to Standard.",
+  "@appIconFoot": {
+    "description": "Under the list in the app icon picker, for a person in a group with Rounds+ (V2AppIconPick). {group} is that group's name. plus-2 Part B.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "appIconPlusChip": "Rounds+",
+  "@appIconPlusChip": {
+    "description": "The chip beside a padlock on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
+  },
+  "appIconLockedBody": "With Rounds+, everyone in the group can pick their own icon.",
+  "@appIconLockedBody": {
+    "description": "On the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
+  },
+  "appIconSeePlus": "See Rounds+",
+  "@appIconSeePlus": {
+    "description": "The button on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
+  },
+  "appIconFailed": "Couldn’t change your icon.",
+  "@appIconFailed": {
+    "description": "The toast when the phone refuses to change the app icon, beside Retry (Motion 63, build notes). plus-2 Part B."
+  },
+  "appIconLoadFailedTitle": "Couldn’t load your icons",
+  "@appIconLoadFailedTitle": {
+    "description": "The app icon picker when it can't ask whether the person has Rounds+: the error state's title. plus-2 Part B."
+  },
+  "appIconLoadFailedMessage": "Check your connection and try again.",
+  "@appIconLoadFailedMessage": {
+    "description": "The app icon picker when it can't ask whether the person has Rounds+: the error state's message. plus-2 Part B."
+  },
   "settingsCalendarFeed": "Calendar feed",
   "@settingsCalendarFeed": {
     "description": "Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed)."
