@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/app_icon/app_icon_return.dart';
 import '../../features/chat/chat_outbox_sending.dart';
 import '../../features/crew/live_membership.dart';
 import '../../features/one_offs/claim/web_answers_toast.dart';
@@ -24,7 +25,9 @@ import 'tab_switch.dart';
 /// another phone is heard live (`LiveMembership`), and chat messages
 /// typed offline go out when the phone is back (`ChatOutboxSending`).
 /// Answers from the web that came over at sign-in are said in a toast
-/// (`WebAnswersToast`, Sprint 18).
+/// (`WebAnswersToast`, Sprint 18). Each time the app is opened on it, the
+/// phone's icon goes back to Standard if Rounds+ has ended
+/// (`AppIconReturn`, plus-2).
 /// A screen inside the tabs that sends you to another tab, as Home's See
 /// all does, switches through the tab bar's own path (`TabSwitch`).
 ///
@@ -97,7 +100,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   selected: widget.oneOff
                       ? currentOneOffIdProvider
                       : currentGroupIdProvider,
-                  child: shell,
+                  child: AppIconReturn(child: shell),
                 ),
               ),
             ),

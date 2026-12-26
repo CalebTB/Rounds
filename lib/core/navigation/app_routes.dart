@@ -287,6 +287,12 @@ abstract final class AppRoutes {
   static String calendarFeedOn(String tabRoot) =>
       '$tabRoot/$youSegment/$settingsSegment/$calendarFeedSegment';
 
+  /// App icon (V2AppIconPick; plus-2 Part B), pushed over Settings in the
+  /// same tab. See Rounds+ pushes the selected group's Group settings over
+  /// it, one [manageSegment] on.
+  static String appIconOn(String tabRoot) =>
+      '$tabRoot/$youSegment/$settingsSegment/$appIconSegment';
+
   /// Group settings (MvpManage) pushed over Your profile by its group card,
   /// in the same tab, so its back returns to Your profile.
   static String groupSettingsOn(String tabRoot) =>
@@ -322,6 +328,9 @@ abstract final class AppRoutes {
 
   /// The part of [calendarFeedOn] after Settings.
   static const calendarFeedSegment = 'calendar';
+
+  /// The part of [appIconOn] after Settings.
+  static const appIconSegment = 'app-icon';
 
   /// An event's Secret Santa, pushed inside the tab its event page is in,
   /// [home] or [events], keeping the tab bar (MvpSantaEvent's card opens
