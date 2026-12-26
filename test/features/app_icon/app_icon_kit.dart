@@ -27,6 +27,10 @@ class FakePhoneAppIcon implements PhoneAppIcon {
   /// While true, the phone won't swap.
   bool refuses = false;
 
+  /// While true, the phone swaps and then answers with an error, as the
+  /// iOS 26.3 simulator does when its own message fails to show.
+  bool swapsThenErrors = false;
+
   /// While set, a swap waits on it.
   Completer<void>? hold;
   final List<String?> changes = [];
@@ -43,6 +47,7 @@ class FakePhoneAppIcon implements PhoneAppIcon {
     if (refuses) throw const PhoneAppIconRefused();
     changes.add(name);
     this.name = name;
+    if (swapsThenErrors) throw const PhoneAppIconRefused();
   }
 }
 
