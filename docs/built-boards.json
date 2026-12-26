@@ -837,67 +837,93 @@
     {
       "board": "V2BringFromChat",
       "dark": "DarkV2BringFromChat",
-      "sprint": "chat-4"
+      "sprint": "chat-4",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatAddMenu",
       "dark": "DarkV2ChatAddMenu",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatHold",
       "dark": "DarkV2ChatHold",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatHoldOwn",
       "dark": "DarkV2ChatHoldOwn",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatHoldPlan",
       "dark": "DarkV2ChatHoldPlan",
-      "sprint": "chat-4"
+      "sprint": "chat-4",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatMadeLines",
       "dark": "DarkV2ChatMadeLines",
-      "sprint": "chat-4"
+      "sprint": "chat-4",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatMention",
       "dark": "DarkV2ChatMention",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatNewBelow",
       "dark": "DarkV2ChatNewBelow",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatReactions",
       "dark": "DarkV2ChatReactions",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatReply",
       "dark": "DarkV2ChatReply",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatReplyGone",
       "dark": "DarkV2ChatReplyGone",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatReplying",
       "dark": "DarkV2ChatReplying",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatWhoReacted",
       "dark": "DarkV2ChatWhoReacted",
-      "sprint": "chat-1"
+      "sprint": "chat-1",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2Circle",
@@ -938,54 +964,71 @@
       "board": "V2CostCreate",
       "dark": "DarkV2CostCreate",
       "sprint": "money-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Money"
     },
     {
       "board": "V2CostEvent",
       "dark": "DarkV2CostEvent",
       "sprint": "money-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Money"
     },
     {
       "board": "V2CostPay",
       "dark": "DarkV2CostPay",
       "sprint": "money-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Money"
     },
     {
       "board": "V2CreateFromChat",
       "dark": "DarkV2CreateFromChat",
-      "sprint": "chat-4"
+      "sprint": "chat-4",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2CreateFromHeadcount",
       "dark": "DarkV2CreateFromHeadcount",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2CrewChat",
       "dark": "DarkV2CrewChat",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2CrewChatBell",
       "dark": "DarkV2CrewChatBell",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2CrewChatCard",
       "dark": "DarkV2CrewChatCard",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2CrewChatEmpty",
       "dark": "DarkV2CrewChatEmpty",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ExpenseFromChat",
       "dark": "DarkV2ExpenseFromChat",
-      "sprint": "chat-4"
+      "sprint": "chat-4",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2GroupAdd",
@@ -997,52 +1040,72 @@
     {
       "board": "V2HeadcountAsk",
       "dark": "DarkV2HeadcountAsk",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2HeadcountCard",
       "dark": "DarkV2HeadcountCard",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2HeadcountDone",
       "dark": "DarkV2HeadcountDone",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2HeadcountHost",
       "dark": "DarkV2HeadcountHost",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2PollAsk",
       "dark": "DarkV2PollAsk",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2PollCard",
       "dark": "DarkV2PollCard",
-      "sprint": "chat-2"
+      "sprint": "chat-2",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatCardGone",
       "dark": "DarkV2ChatCardGone",
-      "sprint": "chat-5"
+      "sprint": "chat-5",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatCardOld",
       "dark": "DarkV2ChatCardOld",
-      "sprint": "chat-5"
+      "sprint": "chat-5",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatCardPoll",
       "dark": "DarkV2ChatCardPoll",
-      "sprint": "chat-5"
+      "sprint": "chat-5",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatCardRsvp",
       "dark": "DarkV2ChatCardRsvp",
-      "sprint": "chat-5"
+      "sprint": "chat-5",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2HomeError",
@@ -1089,7 +1152,9 @@
     {
       "board": "V2PollFromChat",
       "dark": "DarkV2PollFromChat",
-      "sprint": "chat-4"
+      "sprint": "chat-4",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2SelectorHome",
@@ -1141,309 +1206,438 @@
       "canvas": "Rounds · Home and groups"
     },
     {
+      "board": "V2CreateWho",
+      "dark": "DarkV2CreateWho",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2CreateWhoSheet",
+      "dark": "DarkV2CreateWhoSheet",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2CreateOneOff",
+      "dark": "DarkV2CreateOneOff",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2OneOffInside",
+      "dark": "DarkV2OneOffInside",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2OneOffGuests",
+      "dark": "DarkV2OneOffGuests",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2OneOffMoney",
+      "dark": "DarkV2OneOffMoney",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2OneOffHostGuests",
+      "dark": "DarkV2OneOffHostGuests",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2GuestRemove",
+      "dark": "DarkV2GuestRemove",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2GuestApp",
+      "dark": "DarkV2GuestApp",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2EventGuests",
+      "dark": "DarkV2EventGuests",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2GuestList",
+      "dark": "DarkV2GuestList",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2OneOffOver",
+      "dark": "DarkV2OneOffOver",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2RoundSheet",
+      "dark": "DarkV2RoundSheet",
+      "sprint": "17",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · One-offs and guests"
+    },
+    {
+      "board": "V2RoundGroup",
+      "dark": "DarkV2RoundGroup",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
       "board": "V2CostOffer",
       "dark": "DarkV2CostOffer",
       "sprint": "money-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Money"
     },
     {
       "board": "V2CostSplit",
       "dark": "DarkV2CostSplit",
       "sprint": "money-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Money"
     },
     {
       "board": "V2ChatSuggest",
       "dark": "DarkV2ChatSuggest",
-      "sprint": "chat-6"
+      "sprint": "chat-6",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatSuggestMore",
       "dark": "DarkV2ChatSuggestMore",
-      "sprint": "chat-6"
+      "sprint": "chat-6",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2ChatCardWaiting",
       "dark": "DarkV2ChatCardWaiting",
-      "sprint": "chat-6"
+      "sprint": "chat-6",
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Chat"
     },
     {
       "board": "V2NudgeEvent",
       "dark": "DarkV2NudgeEvent",
       "sprint": "nudges-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Events and RSVP"
     },
     {
       "board": "V2NudgeWho",
       "dark": "DarkV2NudgeWho",
       "sprint": "nudges-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Events and RSVP"
     },
     {
       "board": "V2NudgeSent",
       "dark": "DarkV2NudgeSent",
       "sprint": "nudges-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Events and RSVP"
     },
     {
       "board": "V2NudgeDown",
       "dark": "DarkV2NudgeDown",
       "sprint": "nudges-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Events and RSVP"
     },
     {
       "board": "V2NudgeAuto",
       "dark": "DarkV2NudgeAuto",
       "sprint": "nudges-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Events and RSVP"
     },
     {
       "board": "V2WhatsNew",
       "dark": "DarkV2WhatsNew",
       "sprint": "whats-new-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · What's new"
     },
     {
       "board": "V2WhatsNewCard",
       "dark": "DarkV2WhatsNewCard",
       "sprint": "whats-new-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · What's new"
     },
     {
       "board": "V2WhatsNewAlso",
       "dark": "DarkV2WhatsNewAlso",
       "sprint": "whats-new-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · What's new"
     },
     {
       "board": "V2WhatsNewOne",
       "dark": "DarkV2WhatsNewOne",
       "sprint": "whats-new-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · What's new"
     },
     {
       "board": "V2WhatsNewLarge",
       "dark": "DarkV2WhatsNewLarge",
       "sprint": "whats-new-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · What's new"
     },
     {
       "board": "V2SettingsWhatsNew",
       "dark": "DarkV2SettingsWhatsNew",
       "sprint": "whats-new-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · What's new"
     },
     {
       "board": "V2TourOffer",
       "dark": "DarkV2TourOffer",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopGroups",
       "dark": "DarkV2TourStopGroups",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopBell",
       "dark": "DarkV2TourStopBell",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStop",
       "dark": "DarkV2TourStop",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopLow",
       "dark": "DarkV2TourStopLow",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopEvents",
       "dark": "DarkV2TourStopEvents",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopTab",
       "dark": "DarkV2TourStopTab",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopCrewChat",
       "dark": "DarkV2TourStopCrewChat",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopCircles",
       "dark": "DarkV2TourStopCircles",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourStopLast",
       "dark": "DarkV2TourStopLast",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2TourLarge",
       "dark": "DarkV2TourLarge",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2SettingsTour",
       "dark": "DarkV2SettingsTour",
       "sprint": "tour-1",
-      "shipped": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Onboarding tour"
     },
     {
       "board": "V2BdayCrew",
       "dark": "DarkV2BdayCrew",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayMember",
       "dark": "DarkV2BdayMember",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayHome",
       "dark": "DarkV2BdayHome",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayPlan",
       "dark": "DarkV2BdayPlan",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayCard",
       "dark": "DarkV2BdayCard",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayCardSigned",
       "dark": "DarkV2BdayCardSigned",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayHomeLast",
       "dark": "DarkV2BdayHomeLast",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayEnvelope",
       "dark": "DarkV2BdayEnvelope",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayHomeDay",
       "dark": "DarkV2BdayHomeDay",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayCardOpen",
       "dark": "DarkV2BdayCardOpen",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayCardThanks",
       "dark": "DarkV2BdayCardThanks",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayCrewChatDay",
       "dark": "DarkV2BdayCrewChatDay",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayHomeToday",
       "dark": "DarkV2BdayHomeToday",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayYouCards",
       "dark": "DarkV2BdayYouCards",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayPlanAfter",
       "dark": "DarkV2BdayPlanAfter",
       "sprint": "bday-1",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayWish",
       "dark": "DarkV2BdayWish",
       "sprint": "bday-2",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayWishMine",
       "dark": "DarkV2BdayWishMine",
       "sprint": "bday-2",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayChipInNew",
       "dark": "DarkV2BdayChipInNew",
       "sprint": "bday-3",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayChipIn",
       "dark": "DarkV2BdayChipIn",
       "sprint": "bday-3",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     },
     {
       "board": "V2BdayChipInPay",
       "dark": "DarkV2BdayChipInPay",
       "sprint": "bday-3",
-      "shipped": null,
-      "canvas": null
+      "shipped": "v1.6.0",
+      "canvas": "Rounds · Birthdays"
     }
   ]
 }
