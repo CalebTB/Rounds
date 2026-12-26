@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-/// An event opened on its Photos page (`AppRoutes.eventPhotosOn`). Empty
-/// until photos-1 Part B gives the event screen its two pages; then this is
-/// that screen, starting on Photos.
+import '../../event/event_screen.dart';
+
+/// An event opened on its Photos page (`AppRoutes.eventPhotosOn`,
+/// `openEventPhotos`): the event screen, with its two pages turned to
+/// Photos (V2PhotosAll). An event that has no Photos page shows its
+/// Details.
 class EventPhotosScreen extends StatelessWidget {
   const EventPhotosScreen({super.key, required this.eventId});
 
   final String eventId;
 
   @override
-  Widget build(BuildContext context) => const Scaffold();
+  Widget build(BuildContext context) =>
+      EventScreen(eventId: eventId, onPhotos: true);
 }
