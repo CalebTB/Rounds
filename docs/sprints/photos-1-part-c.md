@@ -130,6 +130,7 @@ Run on Dec 25 and 26, 2026, in a cloud thread on Linux with Flutter stable 3.50.
 | `python3 scripts/check_all.py` | Clean: names, references, Dart (2268 files), release guards, push words, board shots (220), tour (9 stops) |
 | `flutter analyze` | No issues found |
 | `flutter test test/features/photos test/core/share test/core/photo_save` | 129 tests, all passed, on the files as committed |
+| `flutter test` (everything) | 7,393 passed, none failed, 25 skipped (none of them this part's). It started before the last small edits to the viewer, which the run above covers |
 | Database tests | Not run: this part changes no migration and no server function |
 | Board shots and goldens | Not made: the Join owns them |
 | Real phones | Not run: the phone steps above are for Caleb |
