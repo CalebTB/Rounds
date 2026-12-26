@@ -1,6 +1,6 @@
 # Rounds+ piece 3 · Part A · The group cost on the server
 
-Built Dec 26, 2026 on `plus-3/group-cost`, from the approved `docs/sprints/plus-plan.md` (approved by Caleb on Dec 25, 2026), piece `plus-3`, Part A. Cut from `dev` at `b3bacaa`, with `plus-1` Part A (pull request 165) already in it. Its own pull request into `dev`: "Rounds+ 3 · Part A: the group cost on the server".
+Built Dec 25, 2026 on `plus-3/group-cost`, from the approved `docs/sprints/plus-plan.md` (approved by Caleb on Dec 25, 2026), piece `plus-3`, Part A. Cut from `dev` at `b3bacaa`, with `plus-1` Part A (pull request 165) already in it. Its own pull request, 174, into `dev`: "Rounds+ 3 · Part A: the group cost on the server".
 
 The close folds this note into `docs/sprints/plus-3.md`.
 
@@ -24,7 +24,7 @@ Every file this part touched outside its own new ones:
 | File | Why |
 | --- | --- |
 | `docs/names.json` | The new table and eight functions |
-| `docs/spec/v1-feature-spec.md` | The `pass_charges` row, the changed `expenses` row and the "Updated Dec 26" line (needs Caleb's yes; see "Known bugs and rough edges") |
+| `docs/spec/v1-feature-spec.md` | The `pass_charges` row, the changed `expenses` row and the "Updated Dec 25" line (needs Caleb's yes; see "Known bugs and rough edges") |
 | `supabase/functions/apple-notices/notice.ts`, `pass_store.ts`, `handler.ts`, `index.ts`, `README.md`, `test_support.ts`, `notice_test.ts`, `pass_store_test.ts` | The four new fields, and the function it calls |
 | `mark_made_from_message` (chat-4's function, replaced in this migration) | One test changed so a pass's cost can't be put in an event's chat as a "cost split" line (the audit's finding) |
 | `supabase/tests/crew_access_test.sql` | Its list of every security definer function gains this part's six |
