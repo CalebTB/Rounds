@@ -124,6 +124,7 @@ class FriendsgivingBoard {
     chat: world.chat,
     money: world.money,
     limits: world.limits,
+    eventPhotos: world.photos,
     waiting: waiting,
     autoNudges: autoNudges,
     online: online,

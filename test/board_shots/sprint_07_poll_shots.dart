@@ -15,6 +15,7 @@ import '../features/poll/poll_test_kit.dart'
     show PollWorld, buttonLabelled, letToastLand, openEvent;
 import '../features/poll_form/poll_form_support.dart' show addTile, openPoll;
 import '../support/app_harness.dart';
+import '../support/fake_event_photos.dart';
 import '../support/wheels.dart';
 import 'board_shot.dart';
 import 'board_world.dart';
@@ -63,7 +64,7 @@ final _five = [
 /// Game night's page in Events, as [me] sees it.
 Future<void> _poll(WidgetTester tester, TestPerson me) async {
   final (:world, :id) = _gameNight(me);
-  await world.pump(tester);
+  await world.pump(tester, eventPhotos: FakeEventPhotos.free());
   await openEvent(tester, id);
 }
 
@@ -77,7 +78,7 @@ Future<void> _pick(WidgetTester tester) async {
 /// Everyone's answers over Game night's page, seen by Sam.
 Future<void> _answers(WidgetTester tester, {bool five = false}) async {
   final (:world, :id) = _gameNight(sam, five: five);
-  await world.pump(tester);
+  await world.pump(tester, eventPhotos: FakeEventPhotos.free());
   GoRouter.of(
     tester.element(find.byType(AppTabBar)),
   ).go(AppRoutes.answersOn(AppRoutes.events, id));

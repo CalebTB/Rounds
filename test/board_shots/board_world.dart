@@ -28,6 +28,7 @@ import '../support/fake_inbox_repository.dart';
 import '../support/fake_link_opener.dart';
 import '../support/fake_pushes.dart';
 import '../support/fake_crew_repository.dart';
+import '../support/fake_event_photos.dart';
 import '../support/fake_events_repository.dart';
 import '../support/fake_groups_repository.dart';
 import '../support/fake_online_status.dart';
@@ -143,6 +144,13 @@ class BoardWorld {
   /// The group's chats: the app's own empty ones unless a shot puts its
   /// own here before [pump].
   FakeChatRepository? chat;
+
+  /// The events' photos and the groups' Rounds+ (photos-1). No group has
+  /// ever had Rounds+ unless a shot says so (`photos.passes`), so the
+  /// screens built before photos are drawn as a free group has them: no
+  /// Photos page on an event that isn't over, no Album in Group settings.
+  /// The photo screens' own shots give The Usuals Rounds+.
+  final photos = FakeEventPhotos.free();
 
   /// Sam's split offers: none unless a shot puts one in (money-1).
   final splits = FakeSplitRepository();
@@ -382,6 +390,7 @@ class BoardWorld {
     links: links,
     inbox: inbox,
     splits: splits,
+    eventPhotos: photos,
     birthdays: birthdays,
     wishlists: wishlists,
     chipIns: chipIns,

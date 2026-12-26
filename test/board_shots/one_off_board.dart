@@ -21,6 +21,7 @@ import '../support/fake_auth.dart';
 import '../support/fake_chat_repository.dart';
 import '../support/fake_clock.dart';
 import '../support/fake_crew_repository.dart';
+import '../support/fake_event_photos.dart';
 import '../support/fake_events_repository.dart';
 import '../support/fake_last_group_store.dart';
 import '../support/fake_money_repository.dart';
@@ -332,6 +333,9 @@ class OneOffBoard {
       lastGroup: lastGroup,
       money: money,
       chat: chat,
+      // As a group that never had Rounds+ (photos-1): the group's event a
+      // guest opens has no Photos page.
+      eventPhotos: FakeEventPhotos.free(),
       clock: clock,
       timeZone: _zone,
       incomingLinks: incomingLinks,
