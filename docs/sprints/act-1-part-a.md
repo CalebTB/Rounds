@@ -99,6 +99,17 @@ Status 200 and one object. A key is there only when it has a value.
 
 Anything that isn't 200 means the answer didn't go through. A 401 is a stale sign-in: refresh once, as `act-0` did, and send it again. No sign-in on the phone at all is the phone's to say. An outcome the phone doesn't know should be shown as "didn't go through".
 
+### If the iPhone draws the opened notification itself
+
+Caleb chose buttons that go across on the iPhone (Dec 25, in the boards thread), which means Rounds draws the opened notification with Apple's custom notification content instead of the system's list of buttons. Nothing on the server changes for it, and Decided 9 stands: the answer is still sent with the person's own sign-in.
+
+- **The push is the same.** `aps.category` is still `answer_plan` or `answer_headcount`: those are the two names the drawn notification has to be registered for. Everything it needs to draw is in `userInfo`: `subject`, `when`, `buttons`, and the ids.
+- **The press is the same call,** with the same headers, the same body and the same outcomes as above. The server can't tell, and doesn't care, whether the app or the piece that draws the notification sent it.
+- **That piece is its own program, not the app.** A press there doesn't start the app, so nothing in the app can send the answer for it. It needs three things of its own: the Supabase address, the app's publishable key, and the person's sign-in. `act-0` read the sign-in from the app's own Keychain item, inside the app. A separate program can only read that item once the two are set up to share it. That is Part B's to build, and it has to be proven on a real phone, locked and after a restart, as `act-0` did for the app.
+- **A stale sign-in is the part to get right.** The piece has to refresh it once and write the new sign-in back to the same Keychain item before it does anything else, so the app finds it the next time it opens. Supabase forgives the app coming back with the sign-in from just before the latest refresh, and nothing older (its sessions guide, "refresh token reuse detection"). A piece that refreshed twice without writing back would sign the person out of Rounds the next time they opened it.
+- **If it can't write the sign-in back, it must not refresh.** Then it can answer only while the sign-in it read is still fresh, and otherwise has to say "open Rounds to answer". That would make most presses fail, since the sign-in goes stale about an hour after Rounds was last open, so treat it as a reason to stop and ask, not as a way to ship.
+- **Not tried anywhere yet.** `act-0` proved the system's buttons, handled inside the app. Reading and writing the sign-in from a separate program is unproven until Part B tries it on a phone.
+
 ### For the Join
 
 - **An Android push with buttons has no notification part,** so with the app open `pushArrivalOf` in `lib/core/pushes/firebase_push_messages.dart` finds no words for the in-app banner. They are in the data as `title` and `body`.
