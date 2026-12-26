@@ -55,12 +55,13 @@ final lapsedPlus = PhotosPass(
   PhotosPass pass = withPlus,
   bool upcoming = false,
   bool cancelled = false,
+  String title = 'Bonfire night',
   List<EventPhoto> Function(String eventId)? photos,
 }) {
   final world = EventWorld(me ?? alex);
   final id = world.friendsgiving(
     host: sam,
-    title: 'Bonfire night',
+    title: title,
     start: StartsAt(
       zone.momentAt(
         upcoming

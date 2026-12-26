@@ -11,9 +11,11 @@ import 'event_pages_layout.dart';
 /// Photos): the pushed screen's bar, back with the tab's name and More,
 /// until the heading has folded away under it. Then "the small name and +
 /// fade in" (V2PhotosScrolled): the bare back chevron, the event's name in
-/// the middle in `headline`, and on Photos a "+" that adds photos, with
-/// More still beside it. The two bars change with the fast crossfade, and
-/// the bar is always as tall as the taller of them.
+/// the middle in `headline` (under the buttons when a word of it is wider
+/// than the room between them, at the largest text), and on Photos a "+"
+/// that adds photos, with More still beside it. The two bars change with
+/// the fast crossfade, and the bar is always as tall as the taller of
+/// them.
 class EventPagesBar extends StatelessWidget {
   const EventPagesBar({
     super.key,
@@ -106,6 +108,27 @@ class _FoldedBar extends StatelessWidget {
   final Widget? more;
   final VoidCallback? onAdd;
 
+  static const _nameStyle = AppTextStyles.headline;
+
+  /// The lines the name may take.
+  static const _nameLines = 2;
+
+  /// Whether every word of the name is whole in [room], at this text
+  /// size.
+  bool _wholeIn(BuildContext context, double room) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: title,
+        style: DefaultTextStyle.of(context).style.merge(_nameStyle),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final widest = painter.minIntrinsicWidth;
+    painter.dispose();
+    return widest <= room;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -131,48 +154,71 @@ class _FoldedBar extends StatelessWidget {
                     ),
                   ?more,
                 ];
-                return Row(
-                  children: [
-                    // As wide as the buttons across from it, so the name
-                    // sits in the middle of the bar.
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minWidth:
-                            AppSizes.tapMin *
-                            (actions.isEmpty ? 1 : actions.length),
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TopBarBackArrow(
-                          onBack: onBack,
-                          parent: parentTitle,
+                // As wide as the buttons across from it, so the name sits
+                // in the middle of the bar.
+                final side =
+                    AppSizes.tapMin * (actions.isEmpty ? 1 : actions.length);
+                final back = ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: side),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TopBarBackArrow(onBack: onBack, parent: parentTitle),
+                  ),
+                );
+                final across = actions.isEmpty
+                    ? [
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minWidth: AppSizes.tapMin,
+                          ),
                         ),
+                      ]
+                    : actions;
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    final beside = _wholeIn(
+                      context,
+                      constraints.maxWidth - side - side,
+                    );
+                    final name = Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        // Two lines, so a short name is whole at the
+                        // largest text; the heading has all of a long
+                        // one.
+                        maxLines: _nameLines,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: _nameStyle.copyWith(color: c.text),
                       ),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          // Two lines, so a short name is whole at the
-                          // largest text; the heading has all of a long
-                          // one.
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.headline.copyWith(color: c.text),
+                    );
+                    if (beside) {
+                      return Row(
+                        children: [
+                          back,
+                          Expanded(child: name),
+                          ...across,
+                        ],
+                      );
+                    }
+                    // A word wider than the room between the buttons, at
+                    // the largest text: the name goes under them, across
+                    // the bar, rather than break the word.
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(children: [back, const Spacer(), ...across]),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: AppSpacing.space2,
+                          ),
+                          child: name,
                         ),
-                      ),
-                    ),
-                    if (actions.isEmpty)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minWidth: AppSizes.tapMin,
-                        ),
-                      )
-                    else
-                      ...actions,
-                  ],
+                      ],
+                    );
+                  },
                 );
               },
             ),

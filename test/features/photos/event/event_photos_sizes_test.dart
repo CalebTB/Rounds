@@ -288,6 +288,60 @@ void main() {
         expectNoBrokenWords(tester, within: bar);
         expect(tester.takeException(), isNull);
       });
+
+      testWidgets('V2PhotosScrolled with a long name: every word of it is '
+          'whole in the folded bar, and the buttons can be tapped $where', (
+        tester,
+      ) async {
+        const long =
+            'Saturday Morning Pancake Supper Club Annual Holiday Bash!!!!';
+        final (world, id) = photosWorld(
+          title: long,
+          photos: (id) => photosFrom(id, 60, [sam, jordan, riley]),
+        );
+        await pumpPhotos(tester, world, phone: phone, textScale: scale);
+        await openEventPhotos(tester, id);
+        final position = tester
+            .state<ScrollableState>(_pageScroll.first)
+            .position;
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pumpAndSettle();
+        expect(pagesOf(tester).folded.value, isTrue);
+
+        final bar = onEvent(find.byType(EventPagesBar));
+        final name = find.descendant(of: bar, matching: find.text(long));
+        // Cut after two lines, as a bar's name is: the heading has it all.
+        expect(name, findsOneWidget);
+        final nameBox = tester.getRect(name);
+        expect(
+          tester.getRect(bar).expandToInclude(nameBox),
+          tester.getRect(bar),
+        );
+        expectNoBrokenWords(tester, within: bar);
+        // Beside the buttons, or under them: never over one.
+        for (final button
+            in find
+                .descendant(of: bar, matching: find.byType(AppIconButton))
+                .evaluate()) {
+          final box = tester.getRect(
+            find.byElementPredicate((e) => e == button),
+          );
+          expect(nameBox.overlaps(box), isFalse);
+        }
+        await expectReachable(
+          tester,
+          find.descendant(
+            of: bar,
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is AppIconButton &&
+                  widget.semanticLabel == strings.photosEventAddPhotos,
+            ),
+          ),
+          whole: true,
+        );
+        expect(tester.takeException(), isNull);
+      });
     }
   }
 }
