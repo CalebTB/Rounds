@@ -9,14 +9,14 @@ The close folds this note into `docs/sprints/photos-1.md`.
 Builds 1, the server side of Builds 3 to 6, 8 and 9, the cover `photos-2` uses, and the shared groundwork Parts B to E start from. No screen.
 
 - **The approved plan**, as the first commit, and again as the coordinator's Dec 25, 4:40 PM version (who owns which files, and free covers), with the groundwork.
-- **Migration** `supabase/migrations/20261225230000_event_photos.sql` (its header lists everything):
+- **Migration** `supabase/migrations/20261226020000_event_photos.sql` (its header lists everything):
   - **A photo** is one row in `event_photos` and two JPEGs in the private bucket `event-photos`: the photo and a small copy for grids. Nothing about it touches a chat.
   - **Who sees it**, row and files alike: active members of the event's group who can open the event, less the people they blocked.
   - **Adding** takes three steps, each safe to send again: `start_event_photo` keeps a place, the phone uploads the two files, `finish_event_photo` shows it to everyone, live. The rules (Rounds+, 300 an event) are in the first step, and Storage's own rule asks again before it takes a file.
   - **Removing:** `remove_event_photo`, for its adder, the event's host or the group's owner. With the event, the group or the adder's account the photo goes too.
   - **The cover:** `set_event_cover`, the host only. One per event; removing the photo clears it. Works before the event.
   - **Reporting:** `report_event_photo`, into the reports the app already has. `resolve_report` now removes a photo's adder from the photo's own group.
-- **The album's read** `supabase/migrations/20261225230100_photo_album.sql`: `photo_album`, a group's events that have photos, newest first, each with its count and six newest photos. It runs as the caller, so the photos' own rules decide.
+- **The album's read** `supabase/migrations/20261226020100_photo_album.sql`: `photo_album`, a group's events that have photos, newest first, each with its count and six newest photos. It runs as the caller, so the photos' own rules decide.
 - **Server function** `supabase/functions/clear-photos/` (its `README.md` is the contract): deletes the files of removed photos from Storage, within seconds. It shares send-push's address and secret, so there is nothing new to set up.
 - **The shrink-and-upload engine**, in `lib/features/photos/data/`: `PhotoUploads` is an app-wide queue. It makes each photo smaller, uploads two at a time, waits while offline, carries on when the person leaves the screen, keeps a failed one with why, and drops everything when someone else signs in. `PhonePhotoShrinker` makes the two JPEGs.
 - **Reading**, in the same folder: `photo_reads.dart` has an event's photos, the album, whether the group has Rounds+, each photo's picture, and the live changes that keep them current.
@@ -64,9 +64,9 @@ Every file this part touched outside its own new ones:
 
 ## Schema changes
 
-`supabase/migrations/20261225230100_photo_album.sql`: function `photo_album`. The plan has one new file for this part; this came after the first was committed, and a committed migration isn't edited.
+`supabase/migrations/20261226020100_photo_album.sql`: function `photo_album`. The plan has one new file for this part; this came after the first was committed, and a committed migration isn't edited.
 
-`supabase/migrations/20261225230000_event_photos.sql`:
+`supabase/migrations/20261226020000_event_photos.sql`:
 
 - Tables `event_photos` and `event_photo_trash`; `reports` gains `photo_id` and `photo_group_id`; bucket `event-photos` with two rules; `event_photos` joins the live publication.
 - Functions `my_photo_event_ids`, `event_photo_path`, `event_photo_id`, `event_photo_may_upload`, `start_event_photo`, `finish_event_photo`, `remove_event_photo`, `set_event_cover`, `report_event_photo`, `event_photos_follow_profile`, `event_photos_to_trash`, `kick_clear_photos`, `clear_event_photos`, `event_photo_files_due`, `event_photo_files_cleared`. Made again: `resolve_report` and `check_rate`.
@@ -121,7 +121,7 @@ Start from this branch's head. Paths are under `lib/features/photos/` unless the
 - **Setting a cover from a new photo (`photos-2`):** add it, wait for its key on `landed`, then call `set_event_cover(event_id, photo_id)`.
 - **Everything a person reads must let go when they sign out** (`autoDispose`), as `test/features/settings/sign_out_leftovers_test.dart` checks.
 - **Trying it without a purchase:** `select public.set_test_plus('<group id>', 'active')` as a member, locally or on staging with the switch on.
-- **Limits (`limits-1` A, pull request 166)** also edits `docs/names.json`, the spec and `crew_access_test.sql`. Whichever merges second keeps both. This migration makes `check_rate` and `rate_counts`' list of kinds again to add `photos`. If that part does the same, start from this one.
+- **Limits (`limits-1` A, pull request 166)** merged first. Dev is merged in here with both sides kept in `docs/names.json`, the spec and `crew_access_test.sql`, and this part's two migrations were given later dates than its three: `20261225230000_event_photos.sql` is now `20261226020000_event_photos.sql`, and `20261225230100_photo_album.sql` is now `20261226020100_photo_album.sql`. Only the names changed, so a comment in the second still gives the first's old name. A branch cut before this one must drop the old names when it merges.
 
 ## Known bugs and rough edges
 
@@ -154,7 +154,7 @@ None for this part: it has no screen. For the close:
 ## Checks
 
 - `python3 scripts/check_all.py`: clean.
-- Database tests, on a scratch Postgres 16 with pgTAP built from every migration (no Docker in this session): 0 of 110 files failed, with search merged in. `event_photos_test.sql`: 178 of 178; `photo_album_test.sql`: 19 of 19. Two connections at once: the same photo started twice is one photo; a start against a removal of the same id is refused.
+- Database tests, on a scratch Postgres 16 with pgTAP built from every migration (no Docker in this session): 0 of 111 files failed, with search and the raised limits merged in. `event_photos_test.sql`: 178 of 178; `photo_album_test.sql`: 19 of 19. Two connections at once: the same photo started twice is one photo; a start against a removal of the same id is refused.
 - `deno test` in `supabase/functions/clear-photos`: 14 passed; `deno lint` clean.
 - `flutter analyze`: nothing in this part's files (four notes in `sign_in_errors.dart`, there before). Flutter tests: all 7,302 passed on the storage, rules and engine; after the groundwork the photo, core and wording tests were run again (1,266 passed), and CI runs them all.
 - gitleaks over the branch: no leaks.

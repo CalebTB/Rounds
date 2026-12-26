@@ -1,5 +1,5 @@
 // clear-photos: deletes the files of event photos that are gone (photos-1,
-// 20261225230000_event_photos.sql). Woken by the database; see README.md.
+// 20261226020000_event_photos.sql). Woken by the database; see README.md.
 
 import { readConfig } from "./config.ts";
 import { clearPhotos } from "./clear_photos.ts";
