@@ -13409,5 +13409,31 @@
         "example": "Stand mixer"
       }
     }
+  },
+  "photosMore": "+{count}",
+  "@photosMore": {
+    "description": "The last tile of an event in the album and on the event chat's photos card, over its picture: how many more photos there are (V2Album). Photos piece 1, shared.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "9"
+      }
+    }
+  },
+  "photosEventPage": "Photos",
+  "@photosEventPage": {
+    "description": "The event's second page, beside Details, and its half of the switch while there are no photos (V2PhotosEmpty). Photos piece 1, Part B: its words go under this one, all starting photosEvent."
+  },
+  "photoOpenSave": "Save",
+  "@photoOpenSave": {
+    "description": "Saves the open photo to the phone (V2PhotoOpen). Photos piece 1, Part C: its words go under this one, all starting photoOpen."
+  },
+  "photosAlbumTitle": "Album",
+  "@photosAlbumTitle": {
+    "description": "The group album's title, its card on Crew and its row in Group settings (V2Album, V2AlbumCrew, V2AlbumManage). Photos piece 1, Part D: its words go under this one, all starting photosAlbum."
+  },
+  "photosLockedSeePlus": "See Rounds+",
+  "@photosLockedSeePlus": {
+    "description": "The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked."
   }
 }

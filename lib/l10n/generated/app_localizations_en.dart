@@ -8443,4 +8443,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String wishlistGroupChipInLabel(String wish) {
     return 'The group’s chip-in for $wish. Opens the chip-in.';
   }
+
+  @override
+  String photosMore(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get photosEventPage => 'Photos';
+
+  @override
+  String get photoOpenSave => 'Save';
+
+  @override
+  String get photosAlbumTitle => 'Album';
+
+  @override
+  String get photosLockedSeePlus => 'See Rounds+';
 }

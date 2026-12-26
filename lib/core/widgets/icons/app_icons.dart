@@ -182,7 +182,23 @@ enum AppIcons {
   /// something: Say happy birthday on Home on a friend's birthday, and Say
   /// thanks at the end of the card (V2BdayHomeToday, V2BdayCardThanks;
   /// Birthday piece 1).
-  chatSay('chat_say');
+  chatSay('chat_say'),
+
+  /// A picture: a page with no photos yet, and Choose from your phone
+  /// (V2PhotosEmpty, V2PhotosAdd; Photos piece 1).
+  photo('photo'),
+
+  /// An arrow into a tray: Save on an open photo (V2PhotoOpen; Photos
+  /// piece 1).
+  photoSave('photo_save'),
+
+  /// A padlock: what Rounds+ opens, on a free group's Photos page
+  /// (V2PhotosLocked; Photos piece 1).
+  lock('lock'),
+
+  /// Four panes: Collage on an event's photos (V2CollageStart; Photos
+  /// piece 2).
+  collage('collage');
 
   const AppIcons(this._file, {this.hasGround = false});
 

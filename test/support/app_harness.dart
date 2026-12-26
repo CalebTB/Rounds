@@ -30,6 +30,8 @@ import 'package:rounds/features/birthday/birthday_providers.dart';
 import 'package:rounds/features/birthday/chip_in/data/chip_in_repository_provider.dart';
 import 'package:rounds/features/birthday/wishlist/data/wishlist_repository_provider.dart';
 import 'package:rounds/features/money/money_providers.dart';
+import 'package:rounds/features/photos/data/event_photo_providers.dart';
+import 'package:rounds/features/photos/data/photo_reads.dart';
 import 'package:rounds/features/split/split_providers.dart';
 import 'package:rounds/features/waiting/waiting_providers.dart';
 import 'package:rounds/features/waiting/auto/auto_nudges_providers.dart';
@@ -91,6 +93,8 @@ import 'fake_calendar_subscriber.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
 import 'fake_member_actions.dart';
+import 'fake_event_photo_store.dart';
+import 'fake_event_photos.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
@@ -176,7 +180,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
 /// costs by default, for whoever [auth] signs in; Sprint 10), and the
 /// host's split offers are [splits] (`FakeSplitRepository`, none by
-/// default; money-1), Who hasn't is [waiting] (`FakeWaitingRepository`,
+/// default; money-1), events' photos are [eventPhotos] (`FakeEventPhotos`,
+/// none by default; photos-1), Who hasn't is [waiting] (`FakeWaitingRepository`,
 /// nobody waiting by default; nudges-1), and an event's automatic nudges
 /// are [autoNudges] (`FakeAutoNudgesRepository`, off by default;
 /// nudges-1). Calendar
@@ -259,6 +264,7 @@ Future<void> pumpApp(
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
+  FakeEventPhotos? eventPhotos,
   FakeBirthdayRepository? birthdays,
   FakeWishlistRepository? wishlists,
   FakeChipInRepository? chipIns,
@@ -332,6 +338,7 @@ Future<void> pumpApp(
       online: online,
       money: money,
       splits: splits,
+      eventPhotos: eventPhotos,
       birthdays: birthdays,
       wishlists: wishlists,
       chipIns: chipIns,
@@ -423,6 +430,7 @@ Widget appOnFakes({
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
+  FakeEventPhotos? eventPhotos,
   FakeBirthdayRepository? birthdays,
   FakeWishlistRepository? wishlists,
   FakeChipInRepository? chipIns,
@@ -592,6 +600,11 @@ Widget appOnFakes({
       splitRepositoryProvider.overrideWithValue(
         splits ?? FakeSplitRepository(),
       ),
+      eventPhotosRepositoryProvider.overrideWithValue(
+        eventPhotos ?? FakeEventPhotos(),
+      ),
+      eventPhotoStoreProvider.overrideWithValue(FakeEventPhotoStore()),
+      photoShrinkerProvider.overrideWithValue(FakePhotoShrinker()),
       birthdayRepositoryProvider.overrideWithValue(
         birthdays ??
             FakeBirthdayRepository(
