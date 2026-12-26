@@ -41,6 +41,11 @@
 4. Buttons can't be turned off separately in 2.0; turning a notification kind off works as today.
 5. A tap answers at once, with no "are you sure".
 6. `act-2` is the part that leaves 2.0 if it runs long.
+7. `act-0` passed on Caleb's iPhone on Dec 25, 2026 (app closed, lock screen after Face ID, after a restart); Caleb: "approvedf act 0 so we can move onto act 1" (9:11 PM Central). Note: `docs/sprints/act-0.md` on `act-0/phone-test` and `/mnt/project-files/act-0.md`.
+8. Built with a small native part on each phone and no new package. iPhone: a notification category handled in Swift. Android: Rounds draws these notifications itself from a data push, with a receiver that isn't exported.
+9. The button answers with the person's own sign-in, read by the native part (tested in `act-0`, including a stale sign-in), not a token sent in the push, so a push never carries anything that can answer for someone (my default).
+10. With previews hidden until unlocked, the iPhone default, the buttons show only after Face ID. Boards and words don't promise a press on a locked phone, and "the phone locked" in Done when means the lock screen after the phone knows it's you.
+11. Still to prove at the close: a real push (staging has no push secrets) and a real Android phone.
 
 ## Parts
 
@@ -54,3 +59,5 @@
 | `act-2` | Reply and heart, one part, one pull request, closed by the same thread | `act-2/chat` | `act-1` in `dev` |
 
 B and C run side by side. The files each part owns are added after `act-0`, because it decides how the iPhone part is built.
+
+**Files each part owns** (added Dec 25 after `act-0`; each thread checks them against `dev` first and says if they differ). A: `supabase/migrations/` (one new file) and its tests, `supabase/functions/send-push/` and the new answer function, `docs/names.json`. B: `ios/Runner/AppDelegate.swift` and new Swift files under `ios/Runner/`, the Xcode project file. C: `android/app/src/main/kotlin/` (new receiver and drawing), `AndroidManifest.xml`. Shared, owned by the Join: `lib/core/pushes/` (ignore an opened-app event that carries a button press), strings.
