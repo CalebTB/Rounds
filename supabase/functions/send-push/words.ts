@@ -202,12 +202,20 @@ export function wordsFor(
     label: text(row.data["label"]),
     amount: dollars(row.data["amount_cents"]),
     share: dollars(row.data["share_cents"]),
-    when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),
+    when: whenFor(row, timeZone),
     ...(row.kind === "event_nudge" ? nudgeValues(row) : {}),
   };
   const title = fill(words[keys.title], values);
   const body = fill(words[keys.body], values);
   return title === null || body === null ? null : { title, body };
+}
+
+/**
+ * When [row]'s event is, as a push to a phone in [timeZone] writes it: in
+ * the phone's zone, then the event's. Null when the row names no time.
+ */
+export function whenFor(row: Notification, timeZone: string): string | null {
+  return eventWhen(row.data, zones(timeZone, row.data["time_zone"]));
 }
 
 /** The keys of a row's title and body: its wordsKey's Title and Body, or an event_nudge's own. */

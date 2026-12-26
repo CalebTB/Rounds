@@ -3,6 +3,7 @@
 // database, so the whole push stays inside what FCM takes.
 
 import { assertEquals } from "jsr:@std/assert@1";
+import { buttonsOf } from "./buttons.ts";
 import { chatPushes, PUSH_MESSAGE_MAX, PUSH_MESSAGE_MAX_BYTES, shorten } from "./chat.ts";
 import { fcmMessage } from "./fcm_message.ts";
 import pushWords from "./push_words.json" with { type: "json" };
@@ -100,4 +101,32 @@ Deno.test("every push's words, each at its longest, make a push well under FCM's
     },
   });
   assertEquals(size(JSON.stringify(message)) < 2560, true, `${size(JSON.stringify(message))} bytes`);
+});
+
+Deno.test("a headcount's push with buttons, its question at the longest a message can be, stays under FCM's 4,096 bytes on both phones", () => {
+  // Buttons (act-1) add the question as the data's subject, and an Android
+  // phone's push carries its words in the data too, so the question goes
+  // out twice.
+  const longest = (ofCharacters: number) => "😀".repeat(ofCharacters);
+  const id = "00000000-0000-4000-8000-000000000001";
+  const questions = [longest(1000), "👨‍👩‍👧‍👦".repeat(142), `e${"\u0301".repeat(999)}`];
+  for (const question of questions) {
+    const row: Notification = {
+      id, user_id: id, kind: "crew_message", event_id: null, group_id: id,
+      data: { title: longest(60), sending: [{ message_id: id, actor_name: longest(40), card: "headcount" }] },
+    };
+    const [push] = chatPushes(row, new Map([[id, question]]));
+    const buttons = buttonsOf(push, new Map([[id, { id, open: true }]]), "America/Chicago");
+    assertEquals(buttons?.buttons, "answer_headcount");
+    const words = wordsFor(push, "America/Chicago");
+    assertEquals(words === null, false);
+    for (const platform of ["ios", "android"]) {
+      const message = fcmMessage({
+        token: "t".repeat(255), platform, ...words!,
+        data: { kind: row.kind, notification_id: id, group_id: id, message_id: id, ...buttons! },
+      });
+      const bytes = new TextEncoder().encode(JSON.stringify(message)).length;
+      assertEquals(bytes < 3584, true, `${platform}: ${bytes} bytes`);
+    }
+  }
 });
