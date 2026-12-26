@@ -4,8 +4,8 @@
 //   {"signedTransaction": "<JWS>"}  the signed transaction of a purchase,
 //                                   from the phone that made it
 // Neither caller is trusted: Apple's signature on the JWS is what counts,
-// checked back to Apple's root. What it proves goes to record_plus_notice,
-// which holds the rules. See README.md for the contract. Logs only the
+// checked back to Apple's root. What it proves goes to
+// record_plus_transaction, which holds the rules. See README.md for the contract. Logs only the
 // outcome: never a JWS, a token or an id.
 
 import type { Bytes } from "./der.ts";
