@@ -12010,6 +12010,222 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get photoOpenSave;
 
+  /// The open photo's Save button once the photo is on the phone, beside a check (Motion 55). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get photoOpenSaved;
+
+  /// Opens the phone's share sheet with the open photo (V2PhotoOpen, V2PhotoShare). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get photoOpenShare;
+
+  /// What a screen reader says for the open photo's X, which closes it back to its tile (V2PhotoOpen). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get photoOpenClose;
+
+  /// What a screen reader says for the open photo's three dots, which open its menu (V2PhotoOpen). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get photoOpenMore;
+
+  /// The middle of the open photo's top bar: which of its event's photos is showing (V2PhotoOpen). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {count}'**
+  String photoOpenCount(int position, int count);
+
+  /// Under the open photo, in place of a first name, on a photo the person added themselves (V2PhotoMenuOwn). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get photoOpenYou;
+
+  /// Under the open photo, in place of a first name, when whoever added it has left the group, so their name can't be read. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get photoOpenSomeone;
+
+  /// What a screen reader says for the open photo. The name is a first name or photoOpenSomeone; the when is its day and time on this phone. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {position} of {count}, added by {name}, {when}'**
+  String photoOpenLabel(int position, int count, String name, String when);
+
+  /// What a screen reader says for the open photo when the person added it themselves. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {position} of {count}, added by you, {when}'**
+  String photoOpenLabelYours(int position, int count, String when);
+
+  /// The toast once the open photo is in the phone's photos (V2PhotoSaved). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your phone'**
+  String get photoOpenSavedToast;
+
+  /// The toast when the open photo couldn't be saved to the phone, with Retry. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the photo. Try again.'**
+  String get photoOpenSaveFailed;
+
+  /// The sheet after Save when adding to the phone's photos is turned off for the app (V2PhotoSaveOff). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} can’t save photos'**
+  String photoOpenSaveOffTitle(String appName);
+
+  /// Under photoOpenSaveOffTitle: what to do (V2PhotoSaveOff). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to your photos is turned off for {appName}. Turn it on in Settings, then save again.'**
+  String photoOpenSaveOffMessage(String appName);
+
+  /// The main button of the sheet that says photos can't be saved: opens the phone's Settings on the app's page (V2PhotoSaveOff). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get photoOpenSaveOffSettings;
+
+  /// Closes the sheet that says photos can't be saved (V2PhotoSaveOff). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get photoOpenSaveOffNotNow;
+
+  /// The name the open photo is shared and saved under, shown at the top of the phone's share sheet (V2PhotoShare). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo from {event}'**
+  String photoOpenShareName(String event);
+
+  /// The name the open photo is shared and saved under while its event's name can't be read. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} photo'**
+  String photoOpenShareNamePlain(String appName);
+
+  /// The toast when the open photo couldn't be fetched to share, with Retry. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t share the photo. Check your connection and try again.'**
+  String get photoOpenShareFailed;
+
+  /// The title of the open photo's menu on a photo the person added (V2PhotoMenuOwn). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get photoOpenMenuYours;
+
+  /// The title of the open photo's menu on a friend's photo, by their first name (V2PhotoMenu, V2PhotoMenuOther). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s photo'**
+  String photoOpenMenuTheirs(String name);
+
+  /// The title of the open photo's menu when whoever added it has left the group. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone’s photo'**
+  String get photoOpenMenuSomeones;
+
+  /// The open photo's menu, on a friend's photo, and the button that confirms it (V2PhotoMenu, V2PhotoReport). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Report photo'**
+  String get photoOpenReport;
+
+  /// The open photo's menu, for whoever added the photo, the event's host and the group's owner, and the button that confirms it (V2PhotoMenu, V2PhotoRemove). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photoOpenRemove;
+
+  /// Asks before a photo is removed (V2PhotoRemove). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this photo?'**
+  String get photoOpenRemoveTitle;
+
+  /// Under photoOpenRemoveTitle (V2PhotoRemove). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s removed for everyone in the group, and from the album. Copies people saved stay on their phones.'**
+  String get photoOpenRemoveMessage;
+
+  /// Backs out of removing or reporting the open photo (V2PhotoRemove, V2PhotoReport). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get photoOpenCancel;
+
+  /// The toast on the screen under, once the open photo has been removed and has closed (V2PhotoRemoved). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get photoOpenRemovedToast;
+
+  /// The toast when removing the open photo didn't go through, with Retry. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove the photo. Check your connection and try again.'**
+  String get photoOpenRemoveFailed;
+
+  /// Asks before a friend's photo is reported (V2PhotoReport). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this photo?'**
+  String get photoOpenReportTitle;
+
+  /// Under photoOpenReportTitle, naming who added the photo (V2PhotoReport). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s hidden for you right away and sent to the {appName} team to review. {name} isn’t told who reported it.'**
+  String photoOpenReportMessage(String appName, String name);
+
+  /// Under photoOpenReportTitle when whoever added the photo has left the group. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s hidden for you right away and sent to the {appName} team to review. Whoever added it isn’t told who reported it.'**
+  String photoOpenReportMessageSomeone(String appName);
+
+  /// The toast on the screen under, once the open photo has been reported and has closed (V2PhotoReported). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. It’s hidden for you while we look.'**
+  String get photoOpenReportedToast;
+
+  /// The toast when reporting the open photo didn't go through, with Retry. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the report. Check your connection and try again.'**
+  String get photoOpenReportFailed;
+
+  /// The toast on the screen under, when someone else removed the photo while it was open, so it closed (V2PhotoGone). Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo was just removed'**
+  String get photoOpenGoneToast;
+
+  /// The open photo when it was opened without its tile, such as from a link, and its event's photos couldn't be read. No board draws it. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this photo'**
+  String get photoOpenLoadFailedTitle;
+
+  /// Under photoOpenLoadFailedTitle. Photos piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get photoOpenLoadFailedMessage;
+
   /// The group album's title, its card on Crew and its row in Group settings (V2Album, V2AlbumCrew, V2AlbumManage). Photos piece 1, Part D: its words go under this one, all starting photosAlbum.
   ///
   /// In en, this message translates to:

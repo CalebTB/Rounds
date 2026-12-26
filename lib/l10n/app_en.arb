@@ -13428,6 +13428,238 @@
   "@photoOpenSave": {
     "description": "Saves the open photo to the phone (V2PhotoOpen). Photos piece 1, Part C: its words go under this one, all starting photoOpen."
   },
+  "photoOpenSaved": "Saved",
+  "@photoOpenSaved": {
+    "description": "The open photo's Save button once the photo is on the phone, beside a check (Motion 55). Photos piece 1, Part C."
+  },
+  "photoOpenShare": "Share",
+  "@photoOpenShare": {
+    "description": "Opens the phone's share sheet with the open photo (V2PhotoOpen, V2PhotoShare). Photos piece 1, Part C."
+  },
+  "photoOpenClose": "Close",
+  "@photoOpenClose": {
+    "description": "What a screen reader says for the open photo's X, which closes it back to its tile (V2PhotoOpen). Photos piece 1, Part C."
+  },
+  "photoOpenMore": "More",
+  "@photoOpenMore": {
+    "description": "What a screen reader says for the open photo's three dots, which open its menu (V2PhotoOpen). Photos piece 1, Part C."
+  },
+  "photoOpenCount": "{position} of {count}",
+  "@photoOpenCount": {
+    "description": "The middle of the open photo's top bar: which of its event's photos is showing (V2PhotoOpen). Photos piece 1, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "1"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photoOpenYou": "You",
+  "@photoOpenYou": {
+    "description": "Under the open photo, in place of a first name, on a photo the person added themselves (V2PhotoMenuOwn). Photos piece 1, Part C."
+  },
+  "photoOpenSomeone": "Someone",
+  "@photoOpenSomeone": {
+    "description": "Under the open photo, in place of a first name, when whoever added it has left the group, so their name can't be read. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenLabel": "Photo {position} of {count}, added by {name}, {when}",
+  "@photoOpenLabel": {
+    "description": "What a screen reader says for the open photo. The name is a first name or photoOpenSomeone; the when is its day and time on this phone. Photos piece 1, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "1"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Oct 17 · 9:42 PM"
+      }
+    }
+  },
+  "photoOpenLabelYours": "Photo {position} of {count}, added by you, {when}",
+  "@photoOpenLabelYours": {
+    "description": "What a screen reader says for the open photo when the person added it themselves. Photos piece 1, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "6"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Oct 17 · 8:20 PM"
+      }
+    }
+  },
+  "photoOpenSavedToast": "Saved to your phone",
+  "@photoOpenSavedToast": {
+    "description": "The toast once the open photo is in the phone's photos (V2PhotoSaved). Photos piece 1, Part C."
+  },
+  "photoOpenSaveFailed": "Couldn’t save the photo. Try again.",
+  "@photoOpenSaveFailed": {
+    "description": "The toast when the open photo couldn't be saved to the phone, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenSaveOffTitle": "{appName} can’t save photos",
+  "@photoOpenSaveOffTitle": {
+    "description": "The sheet after Save when adding to the phone's photos is turned off for the app (V2PhotoSaveOff). Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenSaveOffMessage": "Adding to your photos is turned off for {appName}. Turn it on in Settings, then save again.",
+  "@photoOpenSaveOffMessage": {
+    "description": "Under photoOpenSaveOffTitle: what to do (V2PhotoSaveOff). Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenSaveOffSettings": "Open Settings",
+  "@photoOpenSaveOffSettings": {
+    "description": "The main button of the sheet that says photos can't be saved: opens the phone's Settings on the app's page (V2PhotoSaveOff). Photos piece 1, Part C."
+  },
+  "photoOpenSaveOffNotNow": "Not now",
+  "@photoOpenSaveOffNotNow": {
+    "description": "Closes the sheet that says photos can't be saved (V2PhotoSaveOff). Photos piece 1, Part C."
+  },
+  "photoOpenShareName": "Photo from {event}",
+  "@photoOpenShareName": {
+    "description": "The name the open photo is shared and saved under, shown at the top of the phone's share sheet (V2PhotoShare). Photos piece 1, Part C.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "photoOpenShareNamePlain": "{appName} photo",
+  "@photoOpenShareNamePlain": {
+    "description": "The name the open photo is shared and saved under while its event's name can't be read. No board draws it. Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenShareFailed": "Couldn’t share the photo. Check your connection and try again.",
+  "@photoOpenShareFailed": {
+    "description": "The toast when the open photo couldn't be fetched to share, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenMenuYours": "Your photo",
+  "@photoOpenMenuYours": {
+    "description": "The title of the open photo's menu on a photo the person added (V2PhotoMenuOwn). Photos piece 1, Part C."
+  },
+  "photoOpenMenuTheirs": "{name}’s photo",
+  "@photoOpenMenuTheirs": {
+    "description": "The title of the open photo's menu on a friend's photo, by their first name (V2PhotoMenu, V2PhotoMenuOther). Photos piece 1, Part C.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photoOpenMenuSomeones": "Someone’s photo",
+  "@photoOpenMenuSomeones": {
+    "description": "The title of the open photo's menu when whoever added it has left the group. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenReport": "Report photo",
+  "@photoOpenReport": {
+    "description": "The open photo's menu, on a friend's photo, and the button that confirms it (V2PhotoMenu, V2PhotoReport). Photos piece 1, Part C."
+  },
+  "photoOpenRemove": "Remove photo",
+  "@photoOpenRemove": {
+    "description": "The open photo's menu, for whoever added the photo, the event's host and the group's owner, and the button that confirms it (V2PhotoMenu, V2PhotoRemove). Photos piece 1, Part C."
+  },
+  "photoOpenRemoveTitle": "Remove this photo?",
+  "@photoOpenRemoveTitle": {
+    "description": "Asks before a photo is removed (V2PhotoRemove). Photos piece 1, Part C."
+  },
+  "photoOpenRemoveMessage": "It’s removed for everyone in the group, and from the album. Copies people saved stay on their phones.",
+  "@photoOpenRemoveMessage": {
+    "description": "Under photoOpenRemoveTitle (V2PhotoRemove). Photos piece 1, Part C."
+  },
+  "photoOpenCancel": "Cancel",
+  "@photoOpenCancel": {
+    "description": "Backs out of removing or reporting the open photo (V2PhotoRemove, V2PhotoReport). Photos piece 1, Part C."
+  },
+  "photoOpenRemovedToast": "Photo removed",
+  "@photoOpenRemovedToast": {
+    "description": "The toast on the screen under, once the open photo has been removed and has closed (V2PhotoRemoved). Photos piece 1, Part C."
+  },
+  "photoOpenRemoveFailed": "Couldn’t remove the photo. Check your connection and try again.",
+  "@photoOpenRemoveFailed": {
+    "description": "The toast when removing the open photo didn't go through, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenReportTitle": "Report this photo?",
+  "@photoOpenReportTitle": {
+    "description": "Asks before a friend's photo is reported (V2PhotoReport). Photos piece 1, Part C."
+  },
+  "photoOpenReportMessage": "It’s hidden for you right away and sent to the {appName} team to review. {name} isn’t told who reported it.",
+  "@photoOpenReportMessage": {
+    "description": "Under photoOpenReportTitle, naming who added the photo (V2PhotoReport). Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photoOpenReportMessageSomeone": "It’s hidden for you right away and sent to the {appName} team to review. Whoever added it isn’t told who reported it.",
+  "@photoOpenReportMessageSomeone": {
+    "description": "Under photoOpenReportTitle when whoever added the photo has left the group. No board draws it. Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenReportedToast": "Thanks. It’s hidden for you while we look.",
+  "@photoOpenReportedToast": {
+    "description": "The toast on the screen under, once the open photo has been reported and has closed (V2PhotoReported). Photos piece 1, Part C."
+  },
+  "photoOpenReportFailed": "Couldn’t send the report. Check your connection and try again.",
+  "@photoOpenReportFailed": {
+    "description": "The toast when reporting the open photo didn't go through, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenGoneToast": "That photo was just removed",
+  "@photoOpenGoneToast": {
+    "description": "The toast on the screen under, when someone else removed the photo while it was open, so it closed (V2PhotoGone). Photos piece 1, Part C."
+  },
+  "photoOpenLoadFailedTitle": "Couldn’t load this photo",
+  "@photoOpenLoadFailedTitle": {
+    "description": "The open photo when it was opened without its tile, such as from a link, and its event's photos couldn't be read. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenLoadFailedMessage": "Check your connection and try again.",
+  "@photoOpenLoadFailedMessage": {
+    "description": "Under photoOpenLoadFailedTitle. Photos piece 1, Part C."
+  },
   "photosAlbumTitle": "Album",
   "@photosAlbumTitle": {
     "description": "The group album's title, its card on Crew and its row in Group settings (V2Album, V2AlbumCrew, V2AlbumManage). Photos piece 1, Part D: its words go under this one, all starting photosAlbum."

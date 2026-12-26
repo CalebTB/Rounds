@@ -154,6 +154,12 @@ void main() {
           ],
         ),
       ),
+      // The event has the photo: one it doesn't have closes as gone.
+      photos: FakeEventPhotos(
+        byEvent: {
+          'bonfire': [photoOf('a')],
+        },
+      ),
     );
     await tester.tap(find.byType(EventPhotoTile));
     await tester.pumpAndSettle();

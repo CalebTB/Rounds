@@ -8456,6 +8456,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoOpenSave => 'Save';
 
   @override
+  String get photoOpenSaved => 'Saved';
+
+  @override
+  String get photoOpenShare => 'Share';
+
+  @override
+  String get photoOpenClose => 'Close';
+
+  @override
+  String get photoOpenMore => 'More';
+
+  @override
+  String photoOpenCount(int position, int count) {
+    return '$position of $count';
+  }
+
+  @override
+  String get photoOpenYou => 'You';
+
+  @override
+  String get photoOpenSomeone => 'Someone';
+
+  @override
+  String photoOpenLabel(int position, int count, String name, String when) {
+    return 'Photo $position of $count, added by $name, $when';
+  }
+
+  @override
+  String photoOpenLabelYours(int position, int count, String when) {
+    return 'Photo $position of $count, added by you, $when';
+  }
+
+  @override
+  String get photoOpenSavedToast => 'Saved to your phone';
+
+  @override
+  String get photoOpenSaveFailed => 'Couldn’t save the photo. Try again.';
+
+  @override
+  String photoOpenSaveOffTitle(String appName) {
+    return '$appName can’t save photos';
+  }
+
+  @override
+  String photoOpenSaveOffMessage(String appName) {
+    return 'Adding to your photos is turned off for $appName. Turn it on in Settings, then save again.';
+  }
+
+  @override
+  String get photoOpenSaveOffSettings => 'Open Settings';
+
+  @override
+  String get photoOpenSaveOffNotNow => 'Not now';
+
+  @override
+  String photoOpenShareName(String event) {
+    return 'Photo from $event';
+  }
+
+  @override
+  String photoOpenShareNamePlain(String appName) {
+    return '$appName photo';
+  }
+
+  @override
+  String get photoOpenShareFailed =>
+      'Couldn’t share the photo. Check your connection and try again.';
+
+  @override
+  String get photoOpenMenuYours => 'Your photo';
+
+  @override
+  String photoOpenMenuTheirs(String name) {
+    return '$name’s photo';
+  }
+
+  @override
+  String get photoOpenMenuSomeones => 'Someone’s photo';
+
+  @override
+  String get photoOpenReport => 'Report photo';
+
+  @override
+  String get photoOpenRemove => 'Remove photo';
+
+  @override
+  String get photoOpenRemoveTitle => 'Remove this photo?';
+
+  @override
+  String get photoOpenRemoveMessage =>
+      'It’s removed for everyone in the group, and from the album. Copies people saved stay on their phones.';
+
+  @override
+  String get photoOpenCancel => 'Cancel';
+
+  @override
+  String get photoOpenRemovedToast => 'Photo removed';
+
+  @override
+  String get photoOpenRemoveFailed =>
+      'Couldn’t remove the photo. Check your connection and try again.';
+
+  @override
+  String get photoOpenReportTitle => 'Report this photo?';
+
+  @override
+  String photoOpenReportMessage(String appName, String name) {
+    return 'It’s hidden for you right away and sent to the $appName team to review. $name isn’t told who reported it.';
+  }
+
+  @override
+  String photoOpenReportMessageSomeone(String appName) {
+    return 'It’s hidden for you right away and sent to the $appName team to review. Whoever added it isn’t told who reported it.';
+  }
+
+  @override
+  String get photoOpenReportedToast =>
+      'Thanks. It’s hidden for you while we look.';
+
+  @override
+  String get photoOpenReportFailed =>
+      'Couldn’t send the report. Check your connection and try again.';
+
+  @override
+  String get photoOpenGoneToast => 'That photo was just removed';
+
+  @override
+  String get photoOpenLoadFailedTitle => 'Couldn’t load this photo';
+
+  @override
+  String get photoOpenLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
   String get photosAlbumTitle => 'Album';
 
   @override
