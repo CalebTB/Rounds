@@ -1,6 +1,6 @@
 # Rounds+ piece 2 · Part B · App icons
 
-Built Dec 25 and 26, 2026 on `plus-2/app-icons`, from the approved `docs/sprints/plus-plan.md` (approved by Caleb on Dec 25, 2026), piece `plus-2`, Part B. Cut from `dev` at `434dc8b`. One pull request into `dev`: "Plus 2 · Part B: app icons".
+Built Dec 25 and 26, 2026 on `plus-2/app-icons`, from the approved `docs/sprints/plus-plan.md` (approved by Caleb on Dec 25, 2026), piece `plus-2`, Part B. Cut from `dev` at `434dc8b`. Two pull requests into `dev`: 169, "Plus 2 · Part B: app icons", merged Dec 25 before the icons' iPhone files were pushed, and a second, "Plus 2 · Part B: the icon files", with those files.
 
 The close folds this note into `docs/sprints/plus-2.md`.
 
@@ -15,6 +15,7 @@ Builds 3, and its share of Done when: "each matches its board; a free group sees
 - **Motion 63** (`design/motion/MotionAppIcon.dc.html`): the row darkens on press, the new check pops in from 0.6 on `ease-pop` in `duration-fast` while the old one fades to its ring. With Reduce Motion the check only fades. If the phone refuses, the check goes back and a toast says so.
 - **Back to Standard:** each time Rounds opens or comes to the front wearing another icon, it asks the server whether any of the person's groups still has Rounds+ (`group_has_plus`, plus-1 Part A). On a "no", the phone goes back to its first icon and shows its own message.
 - **The phone's side:** a method channel, `rounds/app_icon`, answered in `ios/Runner/AppDelegate.swift` with `setAlternateIconName`. No new package.
+- **The five icons' iPhone files** (the second pull request): `ios/Runner/AppIconCoral.icon`, `AppIconMono.icon`, `AppIconParty.icon`, `AppIconDaylight.icon` and `AppIconMidnight.icon`, made in Icon Composer 1.2 from the shapes and colours of the art, each with its everyday, dark and tinted looks, and named in the Runner target's "Alternate App Icon Sets" for Debug, Release and Profile. The main icon is unchanged. Xcode writes the five names into the built app; nothing is written by hand in `Info.plist`.
 - **The boards and the art, into `design/`** (Caleb's yes on a card, Dec 25, 8:54 PM Central): the seven boards light and dark, Motion 63, and the fifteen icon pictures under `design/system/assets/AppIcons/`, indexed in `design/INDEX.md` and `design/index.json`. The six pictures the picker draws are in `assets/app_icons/`.
 
 Every file this part touched outside its own new ones:
@@ -53,7 +54,7 @@ All defaults, waiting on Caleb, unless a name is given.
 - **B4:** Rounds+ is asked about when the picker opens and on a pull down, and by the return check on each open. A lapse sends nothing live (plus-1 Part A).
 - **B5:** the return to Standard needs the server's "no". Offline, signed out or a server that can't be reached leaves the icon alone, and the next open asks again. A person in no group at all goes back to Standard.
 - **B6:** a person whose Rounds+ ended while the picker is open keeps the check on the icon they wear, the others lock, and Standard can still be picked. The next open puts Standard back.
-- **B7:** one group on Rounds+ is enough (the board's note). The line under the list names the selected group when it has Rounds+, or else the first of the person's groups that does.
+- **B7** (Caleb, Dec 25, 11:09 PM Central: "if you are in one group, this is unlocked for any rounds+ membership group you are in"): one group on Rounds+ is enough. The line under the list names the selected group when it has Rounds+, or else the first of the person's groups that does.
 - **B8:** the row and the picker need both an iPhone that says it can swap icons and a build that carries the other icons. A build without them shows no row rather than a picker that fails.
 - **B9:** the picker's pictures are the icons' own drawings (`assets/app_icons/`), the everyday look in light and dark, as on the boards. The metadata block in each file is taken out of these copies; the copies in `design/` are whole.
 - **B10:** sizes the boards draw that have no token are in `lib/core/theme/app_icon_amounts.dart`: the 48 point picture, its corner, the 14 point check, the 20 point padlock and the pop's 0.6. The list uses the app's shared grouped list, so its corners are `radius-md` where the board writes `radius-lg`, and the Settings row's second line is the shared row's `footnote` where the board writes `callout`.
@@ -77,8 +78,10 @@ None in `docs/names.json`: no table, server function or tab. The five icons are 
 
 - The iPhone shows its own "You have changed the icon" message on the return to Standard too. That is Apple's, and can't be turned off.
 - Dark, tinted and clear looks of the five are the iPhone's to draw from each icon's file; the picker always shows the everyday look.
-- **Tried in the iOS 26.3 simulator only** (Xcode 26.3, Icon Composer 1.2, Dec 25): all five and the return to Standard changed the Home Screen, in the everyday, dark, tinted and clear looks. Each change also came back as an error there, with the simulator failing to load Apple's message and then refusing the next change until its service was restarted. That looks like the simulator's own fault but isn't proven: phone step 4 settles it.
-- **Nothing older than iOS 26 was tried.** No older simulator is on the Mac. The build carries flat pictures of each icon for older versions, which is a good sign and not proof. Phone step 9.
+- **In the iOS 26.3 simulator** (Xcode 26.3, Dec 25): all five and the return to Standard changed the Home Screen, in the everyday, dark, tinted and clear looks. Each change also came back as an error there, with the simulator failing to load Apple's message and then refusing the next change until its service was restarted (B13 is the answer in the app).
+- **On Caleb's iPhone, iOS 27.2.1** (Dec 25, a staging build with the icon files): "this works!". Phone steps 4 to 6 are still his to walk in full.
+- **Nothing older than iOS 26 was tried.** No older simulator is on the Mac. The build carries flat pictures of each icon for older versions, which is a good sign and not proof. Phone step 10.
+- **Notifications may keep the old icon for a while.** A push carries no icon: the iPhone adds it. Developers report that since iOS 18.1 Notification Center can keep showing the standard icon after a change, sometimes until a restart. That is the iPhone's, and the app can't clear it. Phone step 7.
 - Xcode's icon compiler warns "No applicable app icon found" for the five. They work anyway.
 - Midnight is the faintest of the five when tinted on a dark Home Screen.
 
@@ -86,15 +89,26 @@ None in `docs/names.json`: no table, server function or tab. The five icons are 
 
 | Line | Result | How |
 | --- | --- | --- |
-| Each matches its board | Passed here, phone step 1 to 4 | Goldens for V2SettingsAppIcon, V2AppIconPick, V2AppIconPicked, V2AppIconLocked, light and dark, looked at beside the boards; `app_icon_sizes_test.dart` on the smallest and largest phones at 1x, 2x and 3.1x text; `app_icon_motion_test.dart` for Motion 63 |
+| Each matches its board | Passed here, phone steps 1 to 5 | Goldens for V2SettingsAppIcon, V2AppIconPick, V2AppIconPicked, V2AppIconLocked, light and dark, looked at beside the boards; `app_icon_sizes_test.dart` on the smallest and largest phones at 1x, 2x and 3.1x text; `app_icon_motion_test.dart` for Motion 63 |
 | A free group sees them locked | Passed | `app_icon_screen_test.dart`, "Without Rounds+" |
 | A lapse returns the icon to the standard one | Passed here, phone step 6 | `app_icon_return_test.dart` |
 | Members of a Rounds+ group can pick from five icons, on iPhone | Passed here, phone steps 3 to 5 | `app_icon_screen_test.dart`, "With Rounds+"; `phone_app_icon_test.dart`; `supabase_app_icon_repository_test.dart` |
-| Android keeps its icon | Passed, phone step 8 | `phone_app_icon_test.dart`; `app_icon_screen_test.dart`, "has no App icon row" |
+| Android keeps its icon | Passed, phone step 9 | `phone_app_icon_test.dart`; `app_icon_screen_test.dart`, "has no App icon row" |
 
 ## Phone steps
 
-On an iPhone with a staging build, signed in to a group. The test switch is on staging (`docs/RELEASES.md`, "Staging, before the first test"). In the Supabase SQL editor for staging, `select public.set_test_plus('<group id>', 'active');` gives the group Rounds+, and `'lapsed'` ends it.
+On an iPhone with a staging build, signed in to a group. The test switch has been on on staging since Dec 25, 2026 (`docs/RELEASES.md`, "Staging, before the first test").
+
+`set_test_plus` answers "not signed in" from the Supabase SQL editor, because it works only for a member of the group. Run it as the group's owner, in one go, on `staging-dev` and never on live. `'active'` gives the group Rounds+ and `'lapsed'` ends it:
+
+```sql
+begin;
+select set_config('request.jwt.claims',
+  json_build_object('sub', owner_id, 'role', 'authenticated')::text, true)
+from public.groups where id = '<group id>';
+select public.set_test_plus('<group id>', 'active');
+commit;
+```
 
 1. With no Rounds+: open your profile, Settings. Under Appearance there is an **App icon** row with the Rounds icon and "Standard".
 2. Tap it. Standard has the check; Coral, Mono, Party, Daylight and Midnight have padlocks; the Rounds+ card is under them. Tap **See Rounds+**: Group settings opens, and back returns to App icon.
@@ -102,9 +116,10 @@ On an iPhone with a staging build, signed in to a group. The test switch is on s
 4. Tap **Coral**. The check pops onto Coral, the iPhone shows its own message, no "Couldn’t change your icon" toast shows, and the Home Screen wears the coral icon. Back: the Settings row says "Coral". Then tap **Mono**: a second change works too.
 5. Try each of the five, then look at the Home Screen in the phone's Dark, Tinted and Clear icon looks. Each should hold up.
 6. End Rounds+ (`'lapsed'`). Leave Rounds and come back to it. The iPhone shows its message and the icon is Standard again; the picker shows the padlocks.
-7. With Rounds+ on and Coral picked, turn on Airplane Mode and open Rounds. The icon stays Coral.
-8. On an Android phone: Settings has no App icon row.
-9. On an iPhone older than iOS 26, if one is to hand: steps 1 to 6 again.
+7. With Coral on, have someone send a chat message so a new notification arrives. It should wear the coral icon, as should Rounds in Spotlight and in the iPhone's Settings. If the notification shows the standard icon, restart the phone and try one more.
+8. With Rounds+ on and Coral picked, turn on Airplane Mode and open Rounds. The icon stays Coral.
+9. On an Android phone: Settings has no App icon row.
+10. On an iPhone older than iOS 26, if one is to hand: steps 1 to 6 again.
 
 ## Checks
 
