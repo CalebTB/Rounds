@@ -1,6 +1,6 @@
 # Photos piece 1 · Part C · One photo open
 
-Built Dec 25, 2026 on `photos-1/viewer`, from the approved `docs/sprints/photos-plan.md` (approved by Caleb on Dec 25, 2026), piece `photos-1`, Part C. Cut from `photos-1/server` at `51e3390`, which is pull request 167 and **was not merged into `dev` when this was built**. On Dec 26 the branch took `photos-1/server` at `6fad1f2`, which adds the `gal` package after Caleb's yes (Dec 25, 7:59 PM Central), and Save became real. No pull request of its own: the join merges Parts B to E.
+Built Dec 25, 2026 on `photos-1/viewer`, from the approved `docs/sprints/photos-plan.md` (approved by Caleb on Dec 25, 2026), piece `photos-1`, Part C. Cut from `photos-1/server` at `51e3390`, which is pull request 167 and **was not merged into `dev` when this was built**. On Dec 26 the branch took `photos-1/server` at `d03d8bf` (the base the join works from, with `dev` merged in), which adds the `gal` package after Caleb's yes (Dec 25, 7:59 PM Central), and Save became real. No pull request of its own: the join merges Parts B to E.
 
 The close folds this note into `docs/sprints/photos-1.md`.
 
