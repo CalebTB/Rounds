@@ -8522,11 +8522,519 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosEventPage => 'Photos';
 
   @override
+  String photosEventPageCount(int count) {
+    return 'Photos · $count';
+  }
+
+  @override
+  String get photosEventPageAdding => 'Photos, adding';
+
+  @override
+  String get photosEventDetails => 'Details';
+
+  @override
+  String get photosEventPagesLabel => 'Event pages';
+
+  @override
+  String photosEventFromYou(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 from you';
+  }
+
+  @override
+  String photosEventFromOne(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 from $name';
+  }
+
+  @override
+  String photosEventFromOneAndYou(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 from $name and you';
+  }
+
+  @override
+  String photosEventFromTwo(int count, String first, String second) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 from $first and $second';
+  }
+
+  @override
+  String photosEventFromPeople(int count, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people people',
+      one: '1 person',
+    );
+    return '$_temp0 from $_temp1';
+  }
+
+  @override
+  String get photosEventAdd => 'Add';
+
+  @override
+  String get photosEventAddPhotos => 'Add photos';
+
+  @override
+  String get photosEventEmptyTitle => 'No photos yet';
+
+  @override
+  String get photosEventEmptyPast =>
+      'Add yours. Everyone in this event can see and save them.';
+
+  @override
+  String get photosEventEmptyLive =>
+      'Add them as the night goes on. Everyone in the event sees them right away.';
+
+  @override
+  String get photosEventErrorTitle => 'Couldn’t load the photos';
+
+  @override
+  String get photosEventErrorMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get photosEventLoading => 'Loading photos';
+
+  @override
+  String photosEventSheetLine(String event) {
+    return 'To $event. Everyone in the event sees them.';
+  }
+
+  @override
+  String get photosEventChoose => 'Choose from your phone';
+
+  @override
+  String photosEventChooseNote(int limit) {
+    return 'Up to $limit at a time';
+  }
+
+  @override
+  String get photosEventTake => 'Take a photo';
+
+  @override
+  String photosEventAdding(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adding $count photos',
+      one: 'Adding 1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosEventAddingDone(int done) {
+    return '$done done. You can leave, they keep going.';
+  }
+
+  @override
+  String photosEventFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos didn’t upload',
+      one: '1 photo didn’t upload',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosEventFailedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Only you see these.',
+      two: 'Only you see these two.',
+      one: 'Only you see this one.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosEventTryAgain => 'Try again';
+
+  @override
+  String photosEventCantAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos can’t be added',
+      one: '1 photo can’t be added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosEventCantAddFull => 'This event is full.';
+
+  @override
+  String get photosEventCantAddEnded => 'Rounds+ has ended for this group.';
+
+  @override
+  String get photosEventCantAddCancelled => 'This event was cancelled.';
+
+  @override
+  String get photosEventCantAddOther =>
+      'Your phone couldn’t read them, or the event is gone.';
+
+  @override
+  String get photosEventRemoveFailed => 'Remove';
+
+  @override
+  String get photosEventOfflineTitle => 'You’re offline';
+
+  @override
+  String photosEventOfflineNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos will add when you’re back.',
+      one: '1 photo will add when you’re back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photosEventFullTitle => 'This event is full';
+
+  @override
+  String photosEventFullNote(int limit) {
+    return 'It holds $limit photos. Remove one to add another.';
+  }
+
+  @override
+  String photosEventPhoto(String name) {
+    return 'Photo from $name';
+  }
+
+  @override
+  String get photosEventPhotoYours => 'Your photo';
+
+  @override
+  String get photosEventPhotoSomeone => 'Photo';
+
+  @override
+  String get photosEventUploading => 'Photo uploading';
+
+  @override
+  String get photosEventWaiting => 'Photo waiting to upload';
+
+  @override
   String get photoOpenSave => 'Save';
+
+  @override
+  String get photoOpenSaved => 'Saved';
+
+  @override
+  String get photoOpenShare => 'Share';
+
+  @override
+  String get photoOpenClose => 'Close';
+
+  @override
+  String get photoOpenMore => 'More';
+
+  @override
+  String photoOpenCount(int position, int count) {
+    return '$position of $count';
+  }
+
+  @override
+  String get photoOpenYou => 'You';
+
+  @override
+  String get photoOpenSomeone => 'Someone';
+
+  @override
+  String photoOpenLabel(int position, int count, String name, String when) {
+    return 'Photo $position of $count, added by $name, $when';
+  }
+
+  @override
+  String photoOpenLabelYours(int position, int count, String when) {
+    return 'Photo $position of $count, added by you, $when';
+  }
+
+  @override
+  String get photoOpenSavedToast => 'Saved to your phone';
+
+  @override
+  String get photoOpenSaveFailed => 'Couldn’t save the photo. Try again.';
+
+  @override
+  String photoOpenSaveOffTitle(String appName) {
+    return '$appName can’t save photos';
+  }
+
+  @override
+  String photoOpenSaveOffMessage(String appName) {
+    return 'Adding to your photos is turned off for $appName. Turn it on in Settings, then save again.';
+  }
+
+  @override
+  String get photoOpenSaveOffSettings => 'Open Settings';
+
+  @override
+  String get photoOpenSaveOffNotNow => 'Not now';
+
+  @override
+  String photoOpenShareName(String event) {
+    return 'Photo from $event';
+  }
+
+  @override
+  String photoOpenShareNamePlain(String appName) {
+    return '$appName photo';
+  }
+
+  @override
+  String get photoOpenShareFailed =>
+      'Couldn’t share the photo. Check your connection and try again.';
+
+  @override
+  String get photoOpenMenuYours => 'Your photo';
+
+  @override
+  String photoOpenMenuTheirs(String name) {
+    return '$name’s photo';
+  }
+
+  @override
+  String get photoOpenMenuSomeones => 'Someone’s photo';
+
+  @override
+  String get photoOpenReport => 'Report photo';
+
+  @override
+  String get photoOpenRemove => 'Remove photo';
+
+  @override
+  String get photoOpenRemoveTitle => 'Remove this photo?';
+
+  @override
+  String get photoOpenRemoveMessage =>
+      'It’s removed for everyone in the group, and from the album. Copies people saved stay on their phones.';
+
+  @override
+  String get photoOpenCancel => 'Cancel';
+
+  @override
+  String get photoOpenRemovedToast => 'Photo removed';
+
+  @override
+  String get photoOpenRemoveFailed =>
+      'Couldn’t remove the photo. Check your connection and try again.';
+
+  @override
+  String get photoOpenReportTitle => 'Report this photo?';
+
+  @override
+  String photoOpenReportMessage(String appName, String name) {
+    return 'It’s hidden for you right away and sent to the $appName team to review. $name isn’t told who reported it.';
+  }
+
+  @override
+  String photoOpenReportMessageSomeone(String appName) {
+    return 'It’s hidden for you right away and sent to the $appName team to review. Whoever added it isn’t told who reported it.';
+  }
+
+  @override
+  String get photoOpenReportedToast =>
+      'Thanks. It’s hidden for you while we look.';
+
+  @override
+  String get photoOpenReportFailed =>
+      'Couldn’t send the report. Check your connection and try again.';
+
+  @override
+  String get photoOpenGoneToast => 'That photo was just removed';
+
+  @override
+  String get photoOpenLoadFailedTitle => 'Couldn’t load this photo';
+
+  @override
+  String get photoOpenLoadFailedMessage =>
+      'Check your connection and try again.';
 
   @override
   String get photosAlbumTitle => 'Album';
 
   @override
+  String photosAlbumSubtitle(String group, String counts) {
+    return '$group · $counts';
+  }
+
+  @override
+  String photosAlbumCounts(int photos, int events) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other: '$events events',
+      one: '1 event',
+    );
+    return '$_temp0 from $_temp1';
+  }
+
+  @override
+  String get photosAlbumNone => 'No photos yet';
+
+  @override
+  String get photosAlbumYearsLabel => 'Jump to a year';
+
+  @override
+  String photosAlbumEventLine(DateTime day, int count) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$dayString · $_temp0';
+  }
+
+  @override
+  String photosAlbumPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosAlbumPhoto(String event) {
+    return 'Photo from $event';
+  }
+
+  @override
+  String photosAlbumMore(int count, String event) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more photos',
+      one: '1 more photo',
+    );
+    return '$_temp0 from $event';
+  }
+
+  @override
+  String photosAlbumCardLine(int count, String event) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 · newest from $event';
+  }
+
+  @override
+  String photosAlbumCardLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return 'Album, $_temp0';
+  }
+
+  @override
+  String get photosAlbumEmptyTitle => 'Every event, in one place';
+
+  @override
+  String get photosAlbumEmptyMessage =>
+      'Photos you all add to events land here. Past events count too, so start with one you remember.';
+
+  @override
+  String get photosAlbumEmptyAction => 'Pick a past event';
+
+  @override
+  String get photosAlbumLoadFailedTitle => 'Couldn’t load the album';
+
+  @override
+  String get photosAlbumLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
   String get photosLockedSeePlus => 'See Rounds+';
+
+  @override
+  String get photosLockedChip => 'Rounds+';
+
+  @override
+  String get photosLockedExamples => 'Example photos';
+
+  @override
+  String get photosLockedTitle => 'Keep this night’s photos';
+
+  @override
+  String photosLockedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all $count of you.',
+      two:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.',
+      one:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
+      zero:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosLockedEndedOn(String date) {
+    return 'Rounds+ ended on $date';
+  }
+
+  @override
+  String get photosLockedEnded => 'Rounds+ ended';
+
+  @override
+  String get photosLockedEndedKept => 'You can still see and save every photo.';
+
+  @override
+  String get photosLockedRenew => 'Renew';
 }

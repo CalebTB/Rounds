@@ -618,6 +618,64 @@ Members of a group with Rounds+ can pick the app’s icon on their own iPhone fr
 | --- | --- | --- |
 | Motion 63 · Picking an icon | `design/motion/MotionAppIcon.dc.html` | Approved Dec 25. The row darkens under your finger, the new check pops in as the old one fades to a ring, then the iPhone shows its own message. Back in Settings the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides. |
 
+## Photos piece 1 · Event photos and the album
+
+An event is two pages, Details and Photos, side by side under one switch. With Rounds+ everyone in the group adds photos to an event while it is on and after, opens one full screen, saves or shares it, and finds every event’s photos in the group album from the Crew tab. A group without Rounds+ sees a locked Photos page on its past events, and one whose Rounds+ ended keeps what it has and can’t add. The open photo is dark in light and dark. Approved by Caleb on Dec 25, 2026, with the whole Rounds · Photos canvas; the status pill sits on the title’s line (Caleb, Dec 25). The boards’ sample pictures stay on the canvas: the boards name them as `./photo-<name>.jpg`. The canvas’s other boards, for covers, the ask in the chat and the collage, come with the pieces that build them.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Past event, Details | `design/screens/light/V2EventDetails.dc.html` | Dark: `design/screens/dark/DarkV2EventDetails.dc.html` |
+| Photos, a full event | `design/screens/light/V2PhotosAll.dc.html` | Dark: `design/screens/dark/DarkV2PhotosAll.dc.html` |
+| Photos, scrolled down | `design/screens/light/V2PhotosScrolled.dc.html` | Dark: `design/screens/dark/DarkV2PhotosScrolled.dc.html` |
+| Photos, the first three | `design/screens/light/V2PhotosFew.dc.html` | Dark: `design/screens/dark/DarkV2PhotosFew.dc.html` |
+| Photos, none yet | `design/screens/light/V2PhotosEmpty.dc.html` | Dark: `design/screens/dark/DarkV2PhotosEmpty.dc.html` |
+| Photos, loading | `design/screens/light/V2PhotosLoading.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLoading.dc.html` |
+| Photos didn’t load | `design/screens/light/V2PhotosError.dc.html` | Dark: `design/screens/dark/DarkV2PhotosError.dc.html` |
+| While it’s on, Details | `design/screens/light/V2EventDetailsUpcoming.dc.html` | Dark: `design/screens/dark/DarkV2EventDetailsUpcoming.dc.html` |
+| While it’s on, no photos yet | `design/screens/light/V2PhotosLiveEmpty.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLiveEmpty.dc.html` |
+| While it’s on, Photos | `design/screens/light/V2PhotosUpcoming.dc.html` | Dark: `design/screens/dark/DarkV2PhotosUpcoming.dc.html` |
+| Add photos | `design/screens/light/V2PhotosAdd.dc.html` | Dark: `design/screens/dark/DarkV2PhotosAdd.dc.html` |
+| The phone’s own photo picker | `design/screens/light/V2PhotosPicker.dc.html` | Dark: `design/screens/dark/DarkV2PhotosPicker.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| The phone’s own camera | `design/screens/light/V2PhotosCamera.dc.html` | Dark: `design/screens/dark/DarkV2PhotosCamera.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| The phone’s own camera, use or retake | `design/screens/light/V2PhotosCameraUse.dc.html` | Dark: `design/screens/dark/DarkV2PhotosCameraUse.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| Photos uploading | `design/screens/light/V2PhotosUploading.dc.html` | Dark: `design/screens/dark/DarkV2PhotosUploading.dc.html` |
+| Uploads carry on while you’re on Details | `design/screens/light/V2PhotosUploadingEvent.dc.html` | Dark: `design/screens/dark/DarkV2PhotosUploadingEvent.dc.html` |
+| Two photos didn’t upload | `design/screens/light/V2PhotosFailed.dc.html` | Dark: `design/screens/dark/DarkV2PhotosFailed.dc.html` |
+| Adding with no connection | `design/screens/light/V2PhotosOffline.dc.html` | Dark: `design/screens/dark/DarkV2PhotosOffline.dc.html` |
+| An event that’s full | `design/screens/light/V2PhotosFull.dc.html` | Dark: `design/screens/dark/DarkV2PhotosFull.dc.html` |
+| One photo, full screen | `design/screens/light/V2PhotoOpen.dc.html` | Dark: `design/screens/dark/DarkV2PhotoOpen.dc.html` |
+| A wide photo, full screen | `design/screens/light/V2PhotoWide.dc.html` | Dark: `design/screens/dark/DarkV2PhotoWide.dc.html` |
+| Zoomed in, controls away | `design/screens/light/V2PhotoZoom.dc.html` | Dark: `design/screens/dark/DarkV2PhotoZoom.dc.html` |
+| The phone asks, the first save | `design/screens/light/V2PhotoSaveAsk.dc.html` | Dark: `design/screens/dark/DarkV2PhotoSaveAsk.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| Saved to your phone | `design/screens/light/V2PhotoSaved.dc.html` | Dark: `design/screens/dark/DarkV2PhotoSaved.dc.html` |
+| Saving is turned off | `design/screens/light/V2PhotoSaveOff.dc.html` | Dark: `design/screens/dark/DarkV2PhotoSaveOff.dc.html` |
+| The phone’s own share sheet | `design/screens/light/V2PhotoShare.dc.html` | Dark: `design/screens/dark/DarkV2PhotoShare.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| Photo menu, your own photo | `design/screens/light/V2PhotoMenuOwn.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenuOwn.dc.html` |
+| Photo menu, for the host | `design/screens/light/V2PhotoMenu.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenu.dc.html` |
+| Photo menu, someone else’s photo | `design/screens/light/V2PhotoMenuOther.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenuOther.dc.html` |
+| Remove a photo | `design/screens/light/V2PhotoRemove.dc.html` | Dark: `design/screens/dark/DarkV2PhotoRemove.dc.html` |
+| After a photo is removed | `design/screens/light/V2PhotoRemoved.dc.html` | Dark: `design/screens/dark/DarkV2PhotoRemoved.dc.html` |
+| Report a photo | `design/screens/light/V2PhotoReport.dc.html` | Dark: `design/screens/dark/DarkV2PhotoReport.dc.html` |
+| After a photo is reported | `design/screens/light/V2PhotoReported.dc.html` | Dark: `design/screens/dark/DarkV2PhotoReported.dc.html` |
+| Someone removed it while you looked | `design/screens/light/V2PhotoGone.dc.html` | Dark: `design/screens/dark/DarkV2PhotoGone.dc.html` |
+| The album on the Crew tab | `design/screens/light/V2AlbumCrew.dc.html` | Dark: `design/screens/dark/DarkV2AlbumCrew.dc.html` |
+| The group album | `design/screens/light/V2Album.dc.html` | Dark: `design/screens/dark/DarkV2Album.dc.html` |
+| The album, jumped to 2026 | `design/screens/light/V2AlbumYear.dc.html` | Dark: `design/screens/dark/DarkV2AlbumYear.dc.html` |
+| The album, nothing in it yet | `design/screens/light/V2AlbumEmpty.dc.html` | Dark: `design/screens/dark/DarkV2AlbumEmpty.dc.html` |
+| The album, loading | `design/screens/light/V2AlbumLoading.dc.html` | Dark: `design/screens/dark/DarkV2AlbumLoading.dc.html` |
+| The album in Group settings | `design/screens/light/V2AlbumManage.dc.html` | Dark: `design/screens/dark/DarkV2AlbumManage.dc.html` |
+| Photos in a free group | `design/screens/light/V2PhotosLocked.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLocked.dc.html` |
+| Photos after Rounds+ ends | `design/screens/light/V2PhotosLapsed.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLapsed.dc.html` |
+| The album after Rounds+ ends | `design/screens/light/V2AlbumLapsed.dc.html` | Dark: `design/screens/dark/DarkV2AlbumLapsed.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 53 · A photo opens | `design/motion/MotionPhotoOpen.dc.html` | Approved Dec 25. A tile grows into the photo, full screen, and the photo goes back to its tile. Pulling down to close is one fluid motion, with no hold or swap between the drag and the return (Caleb, Dec 25). Reduce Motion gets the fast crossfade. |
+| Motion 54 · Photos arrive | `design/motion/MotionPhotosArrive.dc.html` | Approved Dec 25. Photos added on this phone take their places in the grid, dimmed under a ring that fills, and the dimming lifts as each one is up. |
+| Motion 55 · Save, menu and remove | `design/motion/MotionPhotoSave.dc.html` | Approved Dec 25. Save and Saved, the photo’s menu, and a removed photo’s place closing in the grid. |
+| Motion 56 · Through the album | `design/motion/MotionAlbum.dc.html` | Approved Dec 25. From the Crew tab’s card into the album, through its years and into an event’s photos. A picture fades in over its tile as it loads. |
+| Motion 60 · Swipe between Details and Photos | `design/motion/MotionEventPages.dc.html` | Approved Dec 25. An event’s two pages, Details and Photos, side by side under one switch: a swipe or a tap moves between them (Caleb, Dec 25). |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

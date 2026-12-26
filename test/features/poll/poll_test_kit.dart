@@ -11,6 +11,7 @@ import '../../support/fake_auth.dart';
 import '../../support/fake_calendar_adder.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
+import '../../support/fake_event_photos.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_maps_opener.dart';
 import '../../support/fake_nudge_repository.dart';
@@ -101,12 +102,14 @@ class PollWorld {
     Phone phone = everydayPhone,
     double textScale = 1,
     FakeTimeZone timeZone = zone,
+    FakeEventPhotos? eventPhotos,
   }) => pumpApp(
     tester,
     auth: auth,
     crew: crew,
     events: events,
     polls: polls,
+    eventPhotos: eventPhotos,
     maps: maps,
     calendar: calendar,
     nudges: nudges,

@@ -174,7 +174,7 @@ void main() {
     // a chip, a badge) is a pair this test must hold. Text on a card's or
     // screen's ground is inherited and listed by hand above.
     final listed = {for (final (ink, ground, _) in _pairs) '$ink on $ground'};
-    final style = RegExp(r'style="([^"]*)"');
+    final style = RegExp(r'style="([^"]*)"(>\s*<img\b)?');
     final colour = RegExp(r'(?:^|;)\s*color:\s*var\(--([\w-]+)\)');
     final ground = RegExp(
       r'(?:^|;)\s*background(?:-color)?:\s*var\(--([\w-]+)\)',
@@ -188,6 +188,9 @@ void main() {
     for (final board in boards) {
       for (final m in style.allMatches(board.readAsStringSync())) {
         final s = m.group(1)!;
+        // A photo's tile (photos-1): the picture covers the tile's ground,
+        // and a mark over it sits on the photo's veil, not on the ground.
+        if (m.group(2) != null) continue;
         final ink = colour.allMatches(s).lastOrNull?.group(1);
         final back = ground.allMatches(s).lastOrNull?.group(1);
         if (ink == null || back == null || ink == back) continue;

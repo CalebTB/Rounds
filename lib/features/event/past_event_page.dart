@@ -5,6 +5,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/event_navigation.dart';
+import '../photos/event/event_pages_layout.dart';
 import 'event_view.dart';
 import 'live_event_costs.dart';
 import 'past_event_chat.dart';
@@ -43,6 +44,7 @@ class PastEventPage extends StatelessWidget {
     this.riseAfter = Duration.zero,
     this.onMakeRound,
     this.doItAgain = true,
+    this.top,
   });
 
   final EventView view;
@@ -60,103 +62,184 @@ class PastEventPage extends StatelessWidget {
   /// one-off's guests.
   final bool doItAgain;
 
+  /// When the event has two pages (photos-1, `EventPages`), what the
+  /// scroll starts with: their shared heading and the switch's room, in
+  /// place of the page's own heading. Null for an event with Details
+  /// alone.
+  final EventPagesTop? top;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    Widget rising(int order, Widget child) =>
+        RiseIn(order: order, after: riseAfter, play: opening, child: child);
+    final eventId = view.event.id;
+    final top = this.top;
+    final content = ContentMargins(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (top == null)
+            PastEventHeading(
+              view: view,
+              line: line,
+              opening: opening,
+              riseAfter: riseAfter,
+            ),
+          rising(
+            3,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PastEventStats(eventId: eventId, wentCount: view.goingCount),
+                // Its own space-3 above, so nothing stands there
+                // while the chat's settings load.
+                PastEventChat(event: view.event),
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space3),
+                  child: WhoCameCard(view: view),
+                ),
+                PastEventCosts(eventId: eventId),
+                if (onMakeRound != null || doItAgain)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.space4),
+                    child: onMakeRound != null
+                        ? AppButton(
+                            label: strings.pastEventMakeRound,
+                            icon: AppIcons.repeat,
+                            tone: AppButtonTone.secondary,
+                            onPressed: onMakeRound,
+                          )
+                        : AppButton(
+                            label: strings.pastEventDoItAgain,
+                            icon: AppIcons.repeat,
+                            tone: AppButtonTone.secondary,
+                            onPressed: () =>
+                                openEventAgain(context, view.event),
+                          ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    const under = EdgeInsets.only(bottom: AppSpacing.space6);
+    final page = top == null
+        ? ListView(padding: under, children: [content])
+        // One box under the sliver that says what stays over the scroll,
+        // so the page is all built even where the heading is taller than
+        // the screen.
+        : CustomScrollView(
+            slivers: [
+              top.stays,
+              SliverPadding(
+                padding: under,
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [top.room, content],
+                  ),
+                ),
+              ),
+            ],
+          );
+    return WhileShown(listen: liveEventCostsProvider(eventId), child: page);
+  }
+}
+
+/// The top of a past event's page (MvpEventPast, V2EventDetails): the
+/// title in `title-1` with the Past chip after it on its line (Caleb,
+/// Dec 25, 2026), and its day and place in `callout` and `text-muted`. The title, then the line, rise in when the page opens
+/// from a card (Motion 14).
+///
+/// An event with two pages shows it once, above the switch, for both
+/// (photos-1, `EventPages`; V2EventDetails).
+class PastEventHeading extends StatelessWidget {
+  const PastEventHeading({
+    super.key,
+    required this.view,
+    required this.line,
+    this.opening = false,
+    this.riseAfter = Duration.zero,
+  });
+
+  final EventView view;
+
+  /// The day and place line (`PastEventWords.pastEventLine`).
+  final String line;
+  final bool opening;
+  final Duration riseAfter;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     Widget rising(int order, Widget child) =>
         RiseIn(order: order, after: riseAfter, play: opening, child: child);
-    final eventId = view.event.id;
-    final page = ListView(
-      padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        ContentMargins(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              rising(
-                1,
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.space1,
-                    AppSpacing.space2,
-                    AppSpacing.space1,
-                    AppSpacing.space1,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppSpacing.space2,
-                    children: [
-                      AppChip(label: strings.pastEventChip, compact: true),
-                      Semantics(
-                        header: true,
-                        child: OneWordFits(
-                          view.event.title,
-                          style: AppTextStyles.title1.copyWith(color: c.text),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              rising(
-                2,
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.space1,
-                    0,
-                    AppSpacing.space1,
-                    AppSpacing.space4,
-                  ),
-                  child: Text(
-                    line,
-                    style: AppTextStyles.callout.copyWith(color: c.textMuted),
-                  ),
-                ),
-              ),
-              rising(
-                3,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    PastEventStats(
-                      eventId: eventId,
-                      wentCount: view.goingCount,
+        rising(
+          1,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space1,
+              AppSpacing.space2,
+              AppSpacing.space1,
+              AppSpacing.space1,
+            ),
+            // The chip sits on the title's line, after it, in the middle
+            // of its first line; a long title wraps beside it.
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.space3,
+              children: [
+                Flexible(
+                  child: Semantics(
+                    header: true,
+                    child: OneWordFits(
+                      view.event.title,
+                      style: AppTextStyles.title1.copyWith(color: c.text),
                     ),
-                    // Its own space-3 above, so nothing stands there
-                    // while the chat's settings load.
-                    PastEventChat(event: view.event),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space3),
-                      child: WhoCameCard(view: view),
-                    ),
-                    PastEventCosts(eventId: eventId),
-                    if (onMakeRound != null || doItAgain)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.space4),
-                        child: onMakeRound != null
-                            ? AppButton(
-                                label: strings.pastEventMakeRound,
-                                icon: AppIcons.repeat,
-                                tone: AppButtonTone.secondary,
-                                onPressed: onMakeRound,
-                              )
-                            : AppButton(
-                                label: strings.pastEventDoItAgain,
-                                icon: AppIcons.repeat,
-                                tone: AppButtonTone.secondary,
-                                onPressed: () =>
-                                    openEventAgain(context, view.event),
-                              ),
-                      ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight:
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(AppTextStyles.title1.fontSize!) *
+                        AppTextStyles.title1.height!,
+                  ),
+                  child: Align(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: AppChip(label: strings.pastEventChip, compact: true),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        rising(
+          2,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space1,
+              0,
+              AppSpacing.space1,
+              AppSpacing.space3,
+            ),
+            child: Text(
+              line,
+              style: AppTextStyles.callout.copyWith(color: c.textMuted),
+            ),
           ),
         ),
       ],
     );
-    return WhileShown(listen: liveEventCostsProvider(eventId), child: page);
   }
 }

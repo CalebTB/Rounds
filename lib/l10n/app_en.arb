@@ -13528,16 +13528,701 @@
   "@photosEventPage": {
     "description": "The event's second page, beside Details, and its half of the switch while there are no photos (V2PhotosEmpty). Photos piece 1, Part B: its words go under this one, all starting photosEvent."
   },
+  "photosEventPageCount": "Photos · {count}",
+  "@photosEventPageCount": {
+    "description": "The Photos half of the event's switch once the event has photos (V2PhotosAll: Photos · 24). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photosEventPageAdding": "Photos, adding",
+  "@photosEventPageAdding": {
+    "description": "What a screen reader hears after the Photos half of the switch while photos from this phone are still uploading, where the board draws a small ring (V2PhotosUploadingEvent). Photos piece 1, Part B."
+  },
+  "photosEventDetails": "Details",
+  "@photosEventDetails": {
+    "description": "The event's first page, the event as it has always been, and its half of the switch (V2EventDetails). Photos piece 1, Part B."
+  },
+  "photosEventPagesLabel": "Event pages",
+  "@photosEventPagesLabel": {
+    "description": "What a screen reader hears for the Details and Photos switch (V2EventDetails). Photos piece 1, Part B."
+  },
+  "photosEventFromYou": "{count, plural, =1{1 photo} other{{count} photos}} from you",
+  "@photosEventFromYou": {
+    "description": "The line over an event's photos when only you have added any (V2PhotosFew). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "photosEventFromOne": "{count, plural, =1{1 photo} other{{count} photos}} from {name}",
+  "@photosEventFromOne": {
+    "description": "The line over an event's photos when one other person added them all (V2PhotosFew). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photosEventFromOneAndYou": "{count, plural, =1{1 photo} other{{count} photos}} from {name} and you",
+  "@photosEventFromOneAndYou": {
+    "description": "The line over an event's photos when you and one other person added them (V2PhotosFew: 3 photos from Sam and you). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photosEventFromTwo": "{count, plural, =1{1 photo} other{{count} photos}} from {first} and {second}",
+  "@photosEventFromTwo": {
+    "description": "The line over an event's photos when two other people added them (V2PhotosUpcoming: 3 photos from Jordan and Priya). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "first": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "second": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "photosEventFromPeople": "{count, plural, =1{1 photo} other{{count} photos}} from {people, plural, =1{1 person} other{{people} people}}",
+  "@photosEventFromPeople": {
+    "description": "The line over an event's photos when three or more people added them, or someone who has left the group did (V2PhotosAll: 24 photos from 6 people). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      },
+      "people": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "photosEventAdd": "Add",
+  "@photosEventAdd": {
+    "description": "The small button beside the count line that opens Add photos (V2PhotosAll). Photos piece 1, Part B."
+  },
+  "photosEventAddPhotos": "Add photos",
+  "@photosEventAddPhotos": {
+    "description": "The button of an event with no photos, the title of the sheet it opens, and what a screen reader hears for the + in the top bar once the page is scrolled (V2PhotosEmpty, V2PhotosAdd, V2PhotosScrolled). Photos piece 1, Part B."
+  },
+  "photosEventEmptyTitle": "No photos yet",
+  "@photosEventEmptyTitle": {
+    "description": "The heading of an event's Photos page with no photos (V2PhotosEmpty). Photos piece 1, Part B."
+  },
+  "photosEventEmptyPast": "Add yours. Everyone in this event can see and save them.",
+  "@photosEventEmptyPast": {
+    "description": "Under No photos yet on an event that is over (V2PhotosEmpty). Photos piece 1, Part B."
+  },
+  "photosEventEmptyLive": "Add them as the night goes on. Everyone in the event sees them right away.",
+  "@photosEventEmptyLive": {
+    "description": "Under No photos yet on an event that is on, or still to come (V2PhotosLiveEmpty). Photos piece 1, Part B."
+  },
+  "photosEventErrorTitle": "Couldn’t load the photos",
+  "@photosEventErrorTitle": {
+    "description": "The heading when an event's photos couldn't be read (V2PhotosError). Photos piece 1, Part B."
+  },
+  "photosEventErrorMessage": "Check your connection and try again. Nothing has been lost.",
+  "@photosEventErrorMessage": {
+    "description": "Under Couldn’t load the photos (V2PhotosError). Photos piece 1, Part B."
+  },
+  "photosEventLoading": "Loading photos",
+  "@photosEventLoading": {
+    "description": "What a screen reader hears while an event's photos load (V2PhotosLoading). Photos piece 1, Part B."
+  },
+  "photosEventSheetLine": "To {event}. Everyone in the event sees them.",
+  "@photosEventSheetLine": {
+    "description": "The line under Add photos in its sheet (V2PhotosAdd: To Bonfire night. Everyone in the event sees them.). Photos piece 1, Part B.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "photosEventChoose": "Choose from your phone",
+  "@photosEventChoose": {
+    "description": "Add photos: opens the phone's own photo picker (V2PhotosAdd). Photos piece 1, Part B."
+  },
+  "photosEventChooseNote": "Up to {limit} at a time",
+  "@photosEventChooseNote": {
+    "description": "Under Choose from your phone (V2PhotosAdd: Up to 20 at a time). Photos piece 1, Part B.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "photosEventTake": "Take a photo",
+  "@photosEventTake": {
+    "description": "Add photos: opens the phone's own camera (V2PhotosAdd). Photos piece 1, Part B."
+  },
+  "photosEventAdding": "{count, plural, =1{Adding 1 photo} other{Adding {count} photos}}",
+  "@photosEventAdding": {
+    "description": "The card over the photos while photos from this phone upload (V2PhotosUploading: Adding 8 photos). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "photosEventAddingDone": "{done} done. You can leave, they keep going.",
+  "@photosEventAddingDone": {
+    "description": "Under Adding 8 photos (V2PhotosUploading: 5 done. You can leave, they keep going.). Photos piece 1, Part B.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "photosEventFailed": "{count, plural, =1{1 photo didn’t upload} other{{count} photos didn’t upload}}",
+  "@photosEventFailed": {
+    "description": "The card over the photos when photos from this phone didn't go and can be tried again (V2PhotosFailed: 2 photos didn’t upload). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photosEventFailedNote": "{count, plural, =1{Only you see this one.} =2{Only you see these two.} other{Only you see these.}}",
+  "@photosEventFailedNote": {
+    "description": "Under 2 photos didn’t upload (V2PhotosFailed: Only you see these two.). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photosEventTryAgain": "Try again",
+  "@photosEventTryAgain": {
+    "description": "The button on the card that tries the failed photos again, and what a screen reader hears for a failed photo's tile (V2PhotosFailed). Photos piece 1, Part B."
+  },
+  "photosEventCantAdd": "{count, plural, =1{1 photo can’t be added} other{{count} photos can’t be added}}",
+  "@photosEventCantAdd": {
+    "description": "The card over the photos when photos from this phone were refused and trying again can't help. No board draws it; it takes V2PhotosFailed's card. Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photosEventCantAddFull": "This event is full.",
+  "@photosEventCantAddFull": {
+    "description": "Under 2 photos can’t be added, when the event holds as many photos as it can. Photos piece 1, Part B."
+  },
+  "photosEventCantAddEnded": "Rounds+ has ended for this group.",
+  "@photosEventCantAddEnded": {
+    "description": "Under 2 photos can’t be added, when the group's Rounds+ ran out on the way. Rounds+ is the pass's name. Photos piece 1, Part B."
+  },
+  "photosEventCantAddCancelled": "This event was cancelled.",
+  "@photosEventCantAddCancelled": {
+    "description": "Under 2 photos can’t be added, when the event was cancelled on the way. Photos piece 1, Part B."
+  },
+  "photosEventCantAddOther": "Your phone couldn’t read them, or the event is gone.",
+  "@photosEventCantAddOther": {
+    "description": "Under 2 photos can’t be added, for any other reason trying again can't fix. Photos piece 1, Part B."
+  },
+  "photosEventRemoveFailed": "Remove",
+  "@photosEventRemoveFailed": {
+    "description": "The button on the card that takes the refused photos off the page, and what a screen reader hears for a refused photo's tile. Photos piece 1, Part B."
+  },
+  "photosEventOfflineTitle": "You’re offline",
+  "@photosEventOfflineTitle": {
+    "description": "The card over the photos while the phone is offline and photos wait to upload (V2PhotosOffline). Photos piece 1, Part B."
+  },
+  "photosEventOfflineNote": "{count, plural, =1{1 photo will add when you’re back.} other{{count} photos will add when you’re back.}}",
+  "@photosEventOfflineNote": {
+    "description": "Under You’re offline (V2PhotosOffline: 3 photos will add when you’re back.). Photos piece 1, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "photosEventFullTitle": "This event is full",
+  "@photosEventFullTitle": {
+    "description": "The card over the photos once the event holds as many as it can (V2PhotosFull). Photos piece 1, Part B."
+  },
+  "photosEventFullNote": "It holds {limit} photos. Remove one to add another.",
+  "@photosEventFullNote": {
+    "description": "Under This event is full (V2PhotosFull: It holds 300 photos. Remove one to add another.). Photos piece 1, Part B.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "example": "300"
+      }
+    }
+  },
+  "photosEventPhoto": "Photo from {name}",
+  "@photosEventPhoto": {
+    "description": "What a screen reader hears for a photo on an event's Photos page. Photos piece 1, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photosEventPhotoYours": "Your photo",
+  "@photosEventPhotoYours": {
+    "description": "What a screen reader hears for a photo you added, on an event's Photos page. Photos piece 1, Part B."
+  },
+  "photosEventPhotoSomeone": "Photo",
+  "@photosEventPhotoSomeone": {
+    "description": "What a screen reader hears for a photo whose adder has left the group. Photos piece 1, Part B."
+  },
+  "photosEventUploading": "Photo uploading",
+  "@photosEventUploading": {
+    "description": "What a screen reader hears for a photo still on its way from this phone (V2PhotosUploading). Photos piece 1, Part B."
+  },
+  "photosEventWaiting": "Photo waiting to upload",
+  "@photosEventWaiting": {
+    "description": "What a screen reader hears for a photo waiting for the phone to be back online (V2PhotosOffline). Photos piece 1, Part B."
+  },
   "photoOpenSave": "Save",
   "@photoOpenSave": {
     "description": "Saves the open photo to the phone (V2PhotoOpen). Photos piece 1, Part C: its words go under this one, all starting photoOpen."
+  },
+  "photoOpenSaved": "Saved",
+  "@photoOpenSaved": {
+    "description": "The open photo's Save button once the photo is on the phone, beside a check (Motion 55). Photos piece 1, Part C."
+  },
+  "photoOpenShare": "Share",
+  "@photoOpenShare": {
+    "description": "Opens the phone's share sheet with the open photo (V2PhotoOpen, V2PhotoShare). Photos piece 1, Part C."
+  },
+  "photoOpenClose": "Close",
+  "@photoOpenClose": {
+    "description": "What a screen reader says for the open photo's X, which closes it back to its tile (V2PhotoOpen). Photos piece 1, Part C."
+  },
+  "photoOpenMore": "More",
+  "@photoOpenMore": {
+    "description": "What a screen reader says for the open photo's three dots, which open its menu (V2PhotoOpen). Photos piece 1, Part C."
+  },
+  "photoOpenCount": "{position} of {count}",
+  "@photoOpenCount": {
+    "description": "The middle of the open photo's top bar: which of its event's photos is showing (V2PhotoOpen). Photos piece 1, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "1"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photoOpenYou": "You",
+  "@photoOpenYou": {
+    "description": "Under the open photo, in place of a first name, on a photo the person added themselves (V2PhotoMenuOwn). Photos piece 1, Part C."
+  },
+  "photoOpenSomeone": "Someone",
+  "@photoOpenSomeone": {
+    "description": "Under the open photo, in place of a first name, when whoever added it has left the group, so their name can't be read. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenLabel": "Photo {position} of {count}, added by {name}, {when}",
+  "@photoOpenLabel": {
+    "description": "What a screen reader says for the open photo. The name is a first name or photoOpenSomeone; the when is its day and time on this phone. Photos piece 1, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "1"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Oct 17 · 9:42 PM"
+      }
+    }
+  },
+  "photoOpenLabelYours": "Photo {position} of {count}, added by you, {when}",
+  "@photoOpenLabelYours": {
+    "description": "What a screen reader says for the open photo when the person added it themselves. Photos piece 1, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "6"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Oct 17 · 8:20 PM"
+      }
+    }
+  },
+  "photoOpenSavedToast": "Saved to your phone",
+  "@photoOpenSavedToast": {
+    "description": "The toast once the open photo is in the phone's photos (V2PhotoSaved). Photos piece 1, Part C."
+  },
+  "photoOpenSaveFailed": "Couldn’t save the photo. Try again.",
+  "@photoOpenSaveFailed": {
+    "description": "The toast when the open photo couldn't be saved to the phone, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenSaveOffTitle": "{appName} can’t save photos",
+  "@photoOpenSaveOffTitle": {
+    "description": "The sheet after Save when adding to the phone's photos is turned off for the app (V2PhotoSaveOff). Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenSaveOffMessage": "Adding to your photos is turned off for {appName}. Turn it on in Settings, then save again.",
+  "@photoOpenSaveOffMessage": {
+    "description": "Under photoOpenSaveOffTitle: what to do (V2PhotoSaveOff). Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenSaveOffSettings": "Open Settings",
+  "@photoOpenSaveOffSettings": {
+    "description": "The main button of the sheet that says photos can't be saved: opens the phone's Settings on the app's page (V2PhotoSaveOff). Photos piece 1, Part C."
+  },
+  "photoOpenSaveOffNotNow": "Not now",
+  "@photoOpenSaveOffNotNow": {
+    "description": "Closes the sheet that says photos can't be saved (V2PhotoSaveOff). Photos piece 1, Part C."
+  },
+  "photoOpenShareName": "Photo from {event}",
+  "@photoOpenShareName": {
+    "description": "The name the open photo is shared and saved under, shown at the top of the phone's share sheet (V2PhotoShare). Photos piece 1, Part C.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "photoOpenShareNamePlain": "{appName} photo",
+  "@photoOpenShareNamePlain": {
+    "description": "The name the open photo is shared and saved under while its event's name can't be read. No board draws it. Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenShareFailed": "Couldn’t share the photo. Check your connection and try again.",
+  "@photoOpenShareFailed": {
+    "description": "The toast when the open photo couldn't be fetched to share, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenMenuYours": "Your photo",
+  "@photoOpenMenuYours": {
+    "description": "The title of the open photo's menu on a photo the person added (V2PhotoMenuOwn). Photos piece 1, Part C."
+  },
+  "photoOpenMenuTheirs": "{name}’s photo",
+  "@photoOpenMenuTheirs": {
+    "description": "The title of the open photo's menu on a friend's photo, by their first name (V2PhotoMenu, V2PhotoMenuOther). Photos piece 1, Part C.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photoOpenMenuSomeones": "Someone’s photo",
+  "@photoOpenMenuSomeones": {
+    "description": "The title of the open photo's menu when whoever added it has left the group. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenReport": "Report photo",
+  "@photoOpenReport": {
+    "description": "The open photo's menu, on a friend's photo, and the button that confirms it (V2PhotoMenu, V2PhotoReport). Photos piece 1, Part C."
+  },
+  "photoOpenRemove": "Remove photo",
+  "@photoOpenRemove": {
+    "description": "The open photo's menu, for whoever added the photo, the event's host and the group's owner, and the button that confirms it (V2PhotoMenu, V2PhotoRemove). Photos piece 1, Part C."
+  },
+  "photoOpenRemoveTitle": "Remove this photo?",
+  "@photoOpenRemoveTitle": {
+    "description": "Asks before a photo is removed (V2PhotoRemove). Photos piece 1, Part C."
+  },
+  "photoOpenRemoveMessage": "It’s removed for everyone in the group, and from the album. Copies people saved stay on their phones.",
+  "@photoOpenRemoveMessage": {
+    "description": "Under photoOpenRemoveTitle (V2PhotoRemove). Photos piece 1, Part C."
+  },
+  "photoOpenCancel": "Cancel",
+  "@photoOpenCancel": {
+    "description": "Backs out of removing or reporting the open photo (V2PhotoRemove, V2PhotoReport). Photos piece 1, Part C."
+  },
+  "photoOpenRemovedToast": "Photo removed",
+  "@photoOpenRemovedToast": {
+    "description": "The toast on the screen under, once the open photo has been removed and has closed (V2PhotoRemoved). Photos piece 1, Part C."
+  },
+  "photoOpenRemoveFailed": "Couldn’t remove the photo. Check your connection and try again.",
+  "@photoOpenRemoveFailed": {
+    "description": "The toast when removing the open photo didn't go through, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenReportTitle": "Report this photo?",
+  "@photoOpenReportTitle": {
+    "description": "Asks before a friend's photo is reported (V2PhotoReport). Photos piece 1, Part C."
+  },
+  "photoOpenReportMessage": "It’s hidden for you right away and sent to the {appName} team to review. {name} isn’t told who reported it.",
+  "@photoOpenReportMessage": {
+    "description": "Under photoOpenReportTitle, naming who added the photo (V2PhotoReport). Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "photoOpenReportMessageSomeone": "It’s hidden for you right away and sent to the {appName} team to review. Whoever added it isn’t told who reported it.",
+  "@photoOpenReportMessageSomeone": {
+    "description": "Under photoOpenReportTitle when whoever added the photo has left the group. No board draws it. Photos piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photoOpenReportedToast": "Thanks. It’s hidden for you while we look.",
+  "@photoOpenReportedToast": {
+    "description": "The toast on the screen under, once the open photo has been reported and has closed (V2PhotoReported). Photos piece 1, Part C."
+  },
+  "photoOpenReportFailed": "Couldn’t send the report. Check your connection and try again.",
+  "@photoOpenReportFailed": {
+    "description": "The toast when reporting the open photo didn't go through, with Retry. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenGoneToast": "That photo was just removed",
+  "@photoOpenGoneToast": {
+    "description": "The toast on the screen under, when someone else removed the photo while it was open, so it closed (V2PhotoGone). Photos piece 1, Part C."
+  },
+  "photoOpenLoadFailedTitle": "Couldn’t load this photo",
+  "@photoOpenLoadFailedTitle": {
+    "description": "The open photo when it was opened without its tile, such as from a link, and its event's photos couldn't be read. No board draws it. Photos piece 1, Part C."
+  },
+  "photoOpenLoadFailedMessage": "Check your connection and try again.",
+  "@photoOpenLoadFailedMessage": {
+    "description": "Under photoOpenLoadFailedTitle. Photos piece 1, Part C."
   },
   "photosAlbumTitle": "Album",
   "@photosAlbumTitle": {
     "description": "The group album's title, its card on Crew and its row in Group settings (V2Album, V2AlbumCrew, V2AlbumManage). Photos piece 1, Part D: its words go under this one, all starting photosAlbum."
   },
+  "photosAlbumSubtitle": "{group} · {counts}",
+  "@photosAlbumSubtitle": {
+    "description": "The line under the album's title once it has photos: the group's name, then photosAlbumCounts (V2Album: The Usuals · 85 photos from 4 events). Empty or loading, the line is the group's name alone (V2AlbumEmpty, V2AlbumLoading).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "counts": {
+        "type": "String",
+        "example": "85 photos from 4 events"
+      }
+    }
+  },
+  "photosAlbumCounts": "{photos, plural, =1{1 photo} other{{photos} photos}} from {events, plural, =1{1 event} other{{events} events}}",
+  "@photosAlbumCounts": {
+    "description": "How much the album holds: under its title after the group's name (V2Album), and under Album on its row in Group settings (V2AlbumManage: 85 photos from 4 events).",
+    "placeholders": {
+      "photos": {
+        "type": "int",
+        "example": "85"
+      },
+      "events": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "photosAlbumNone": "No photos yet",
+  "@photosAlbumNone": {
+    "description": "Under Album on its row in Group settings while the album is empty, in place of photosAlbumCounts. No board draws it: V2AlbumManage has photos."
+  },
+  "photosAlbumYearsLabel": "Jump to a year",
+  "@photosAlbumYearsLabel": {
+    "description": "What a screen reader calls the row of years over the album, each of which scrolls the album to that year's events (V2Album, Motion 56)."
+  },
+  "photosAlbumEventLine": "{day} · {count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosAlbumEventLine": {
+    "description": "Under an event's name in the album: its day on this phone's calendar and how many photos it has (V2Album: Sat, Jan 16 · 12 photos). The year is the heading over it. In the phone's region's order.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Jan 16"
+      },
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "photosAlbumPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosAlbumPhotoCount": {
+    "description": "Under an event's name in the album when its day is still being picked, so there is no day to say: how many photos it has alone.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "photosAlbumPhoto": "Photo from {event}",
+  "@photosAlbumPhoto": {
+    "description": "What a screen reader calls one of an event's photos in the album. A tap opens it full screen (V2Album).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Snow cabin"
+      }
+    }
+  },
+  "photosAlbumMore": "{count, plural, =1{1 more photo} other{{count} more photos}} from {event}",
+  "@photosAlbumMore": {
+    "description": "What a screen reader calls an event's last tile in the album, the one with +9 over it. A tap opens the event on its Photos page (V2Album).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "9"
+      },
+      "event": {
+        "type": "String",
+        "example": "Snow cabin"
+      }
+    }
+  },
+  "photosAlbumCardLine": "{count, plural, =1{1 photo} other{{count} photos}} · newest from {event}",
+  "@photosAlbumCardLine": {
+    "description": "Under Album on the album's card on the Crew tab: how many photos the album holds, and its newest event (V2AlbumCrew: 85 photos · newest from Snow cabin).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "85"
+      },
+      "event": {
+        "type": "String",
+        "example": "Snow cabin"
+      }
+    }
+  },
+  "photosAlbumCardLabel": "Album, {count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosAlbumCardLabel": {
+    "description": "What a screen reader calls the album's card on the Crew tab, which opens the album (V2AlbumCrew, aria-label: Album, 85 photos).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "85"
+      }
+    }
+  },
+  "photosAlbumEmptyTitle": "Every event, in one place",
+  "@photosAlbumEmptyTitle": {
+    "description": "The album with nothing in it yet: its heading (V2AlbumEmpty)."
+  },
+  "photosAlbumEmptyMessage": "Photos you all add to events land here. Past events count too, so start with one you remember.",
+  "@photosAlbumEmptyMessage": {
+    "description": "The album with nothing in it yet: the line under the heading (V2AlbumEmpty)."
+  },
+  "photosAlbumEmptyAction": "Pick a past event",
+  "@photosAlbumEmptyAction": {
+    "description": "The album with nothing in it yet: the button, which opens the Events tab on Past (V2AlbumEmpty)."
+  },
+  "photosAlbumLoadFailedTitle": "Couldn’t load the album",
+  "@photosAlbumLoadFailedTitle": {
+    "description": "The album when its first load failed: the heading, as the event's Photos page words its own (V2PhotosError). No board draws the album's."
+  },
+  "photosAlbumLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@photosAlbumLoadFailedMessage": {
+    "description": "The album when its first load failed: the line under the heading, as V2PhotosError words it."
+  },
   "photosLockedSeePlus": "See Rounds+",
   "@photosLockedSeePlus": {
     "description": "The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked."
+  },
+  "photosLockedChip": "Rounds+",
+  "@photosLockedChip": {
+    "description": "The chip at the top of a free group's Photos page, beside a padlock: what opens photos (V2PhotosLocked). Photos piece 1, Part E."
+  },
+  "photosLockedExamples": "Example photos",
+  "@photosLockedExamples": {
+    "description": "What a screen reader hears for the three sample pictures under the padlock on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E."
+  },
+  "photosLockedTitle": "Keep this night’s photos",
+  "@photosLockedTitle": {
+    "description": "The heading on a free group's Photos page, on a past event (V2PhotosLocked). Photos piece 1, Part E."
+  },
+  "photosLockedBody": "{count, plural, =0{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =1{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =2{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.} other{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all {count} of you.}}",
+  "@photosLockedBody": {
+    "description": "Under the heading on a free group's Photos page (V2PhotosLocked). {count} is how many people are in the group; 0 while it isn't known, which leaves the last sentence out, as a group of one does. Photos piece 1, Part E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "photosLockedEndedOn": "Rounds+ ended on {date}",
+  "@photosLockedEndedOn": {
+    "description": "The line over a group's photos once its Rounds+ has ended, on an event's Photos page and in the album (V2PhotosLapsed, V2AlbumLapsed). {date} is the day it ended, such as Mar 3. Photos piece 1, Part E.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Mar 3"
+      }
+    }
+  },
+  "photosLockedEnded": "Rounds+ ended",
+  "@photosLockedEnded": {
+    "description": "The same line when the day Rounds+ ended isn't known (V2PhotosLapsed). Photos piece 1, Part E."
+  },
+  "photosLockedEndedKept": "You can still see and save every photo.",
+  "@photosLockedEndedKept": {
+    "description": "Under “Rounds+ ended on Mar 3”: what still works (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
+  },
+  "photosLockedRenew": "Renew",
+  "@photosLockedRenew": {
+    "description": "The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
   }
 }

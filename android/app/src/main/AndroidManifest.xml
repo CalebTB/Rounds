@@ -2,6 +2,13 @@
     <!-- Android 13 and later ask before showing pushes: Allow
          notifications shows the phone's own prompt for it (Sprint 6). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Save on a photo (photos-1): Android 9 and earlier ask before a
+         picture is added to the phone's photos. Later versions need
+         nothing and are never asked. The gal package asks for this line
+         up to Android 10. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
     <!-- No auto backup (Sprint 14.5): the session is kept encrypted with a
          Keystore key that a restore can't bring back, so a restored copy
          can't be opened, and a restored first-run flag would keep a

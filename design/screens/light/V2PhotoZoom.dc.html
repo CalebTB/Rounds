@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zoomed in, controls away</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); position: relative; background: var(--bg); color: var(--text); ">
+<div style="position: absolute; inset: 0"><img src="./photo-friends.jpg" alt="Five friends by the fire" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 38% 60%; transform: scale(1.35); transform-origin: 38% 60%; "></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/events/event_detail.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/photos/data/photos_pass.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
@@ -20,6 +21,7 @@ import '../../support/fake_calendar_adder.dart';
 import '../../support/fake_chat_repository.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
+import '../../support/fake_event_photos.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_link_opener.dart';
@@ -113,6 +115,14 @@ class EventWorld {
   /// Where pay links open (money-1's pay sheet).
   final links = FakeLinkOpener();
 
+  /// The events' photos and the group's Rounds+ (photos-1). The group has
+  /// never had it unless a test says so (`photos.passes`), so an event
+  /// that isn't over looks as it did before photos; the tests of the two
+  /// pages give it Rounds+.
+  late final photos = FakeEventPhotos(
+    passes: {groupId: const PhotosPass(PhotosPassState.never)},
+  );
+
   /// Friendsgiving as MvpEvent has it: Jordan's, Sat, Nov 28 at 5 PM in
   /// Central, at Jordan's place, with the note.
   String friendsgiving({
@@ -181,6 +191,7 @@ class EventWorld {
     phone: phone,
     textScale: textScale,
     links: links,
+    eventPhotos: photos,
   );
 }
 

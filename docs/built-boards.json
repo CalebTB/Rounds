@@ -1666,6 +1666,272 @@
       "sprint": "plus-2",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2EventDetails",
+      "dark": "DarkV2EventDetails",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosAll",
+      "dark": "DarkV2PhotosAll",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosScrolled",
+      "dark": "DarkV2PhotosScrolled",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosFew",
+      "dark": "DarkV2PhotosFew",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosEmpty",
+      "dark": "DarkV2PhotosEmpty",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosLoading",
+      "dark": "DarkV2PhotosLoading",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosError",
+      "dark": "DarkV2PhotosError",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventDetailsUpcoming",
+      "dark": "DarkV2EventDetailsUpcoming",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosLiveEmpty",
+      "dark": "DarkV2PhotosLiveEmpty",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosUpcoming",
+      "dark": "DarkV2PhotosUpcoming",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosAdd",
+      "dark": "DarkV2PhotosAdd",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosUploading",
+      "dark": "DarkV2PhotosUploading",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosUploadingEvent",
+      "dark": "DarkV2PhotosUploadingEvent",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosFailed",
+      "dark": "DarkV2PhotosFailed",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosOffline",
+      "dark": "DarkV2PhotosOffline",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosFull",
+      "dark": "DarkV2PhotosFull",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosLocked",
+      "dark": "DarkV2PhotosLocked",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotosLapsed",
+      "dark": "DarkV2PhotosLapsed",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoOpen",
+      "dark": "DarkV2PhotoOpen",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoWide",
+      "dark": "DarkV2PhotoWide",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoZoom",
+      "dark": "DarkV2PhotoZoom",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoSaved",
+      "dark": "DarkV2PhotoSaved",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoSaveOff",
+      "dark": "DarkV2PhotoSaveOff",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoMenuOwn",
+      "dark": "DarkV2PhotoMenuOwn",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoMenu",
+      "dark": "DarkV2PhotoMenu",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoMenuOther",
+      "dark": "DarkV2PhotoMenuOther",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoRemove",
+      "dark": "DarkV2PhotoRemove",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoRemoved",
+      "dark": "DarkV2PhotoRemoved",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoReport",
+      "dark": "DarkV2PhotoReport",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoReported",
+      "dark": "DarkV2PhotoReported",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoGone",
+      "dark": "DarkV2PhotoGone",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AlbumCrew",
+      "dark": "DarkV2AlbumCrew",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2Album",
+      "dark": "DarkV2Album",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AlbumYear",
+      "dark": "DarkV2AlbumYear",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AlbumEmpty",
+      "dark": "DarkV2AlbumEmpty",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AlbumLoading",
+      "dark": "DarkV2AlbumLoading",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AlbumManage",
+      "dark": "DarkV2AlbumManage",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AlbumLapsed",
+      "dark": "DarkV2AlbumLapsed",
+      "sprint": "photos-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

@@ -26,6 +26,30 @@ void main() {
     ),
   );
 
+  /// The same button under a screen that keeps the dark theme whatever
+  /// the phone has, as the open photo does.
+  Widget appWithDarkScreen() => MaterialApp(
+    theme: AppTheme.light,
+    darkTheme: AppTheme.dark,
+    themeAnimationDuration: Duration.zero,
+    localizationsDelegates: appLocalizationsDelegates,
+    home: Scaffold(
+      body: Theme(
+        data: AppTheme.dark,
+        child: Builder(
+          builder: (context) => AppButton(
+            label: 'More',
+            onPressed: () => showAppSheet<void>(
+              context: context,
+              title: 'Sam’s photo',
+              builder: (_) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
   Color? scrim(WidgetTester tester) =>
       tester.widget<ModalBarrier>(find.byType(ModalBarrier).last).color;
 
@@ -48,5 +72,18 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(scrim(tester), AppColors.light.scrim);
+  });
+
+  testWidgets('a sheet over a screen that keeps dark dims with the dark '
+      'scrim, on a light phone too', (tester) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pumpWidget(appWithDarkScreen());
+    await tester.tap(find.byType(AppButton));
+    await tester.pumpAndSettle();
+    expect(scrim(tester), AppColors.dark.scrim);
+    await tester.pump();
+    await tester.pump();
+    expect(scrim(tester), AppColors.dark.scrim);
   });
 }
