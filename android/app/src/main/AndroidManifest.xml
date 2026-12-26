@@ -72,6 +72,27 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/notification_coral" />
+        <!-- Answering from a notification (act-1). A push with answers on it
+             is data alone, so Firebase draws nothing: AnswerPushReceiver gets
+             it as Google's services hand it over, app closed or not, and
+             draws the notification with its buttons. firebase_messaging's
+             own receiver still gets the same broadcast. Exported because the
+             sender is outside the app, and open only to Google's services,
+             as Firebase's receivers are. -->
+        <receiver
+            android:name=".answer.AnswerPushReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+        </receiver>
+        <!-- A press on one of those buttons: sends the answer with no screen,
+             so Rounds stays closed. Not exported: only the app's own
+             notification reaches it. -->
+        <receiver
+            android:name=".answer.AnswerPressReceiver"
+            android:exported="false"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -8,5 +8,18 @@
          (http://10.0.2.2:54321 from the emulator, the Mac's address on the
          Wi-Fi from a phone). Release builds keep Android's default, https
          only. -->
-    <application android:usesCleartextTraffic="true"/>
+    <application android:usesCleartextTraffic="true">
+        <!-- Debug builds only (act-1): stands in for a push with answers
+             arriving, where no real push can be sent, such as an emulator
+             against the local stack. Open only to callers holding DUMP, as
+             adb does. The adb command is in AnswerPushStandIn.kt. -->
+        <receiver
+            android:name=".answer.AnswerPushStandIn"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.calebbyers.rounds.answer.STAND_IN"/>
+            </intent-filter>
+        </receiver>
+    </application>
 </manifest>
