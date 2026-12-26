@@ -74,14 +74,14 @@ class ViewerKit {
 }
 
 /// Pumps the app as [me], Taylor unless told, with the event's photos in
-/// a grid over Home. [standInSaver] leaves saving to the app's own
-/// stand-in.
+/// a grid over Home. [realSaver] leaves saving to the app's own saver,
+/// which has no phone under it in a test.
 Future<ViewerKit> pumpPhotoGrid(
   WidgetTester tester, {
   TestPerson? me,
   Phone phone = everydayPhone,
   double textScale = 1,
-  bool standInSaver = false,
+  bool realSaver = false,
 }) async {
   final kit = ViewerKit(me ?? taylor);
   await pumpApp(
@@ -96,7 +96,7 @@ Future<ViewerKit> pumpPhotoGrid(
     phone: phone,
     textScale: textScale,
     overrides: [
-      if (!standInSaver) photoSaverProvider.overrideWithValue(kit.saver),
+      if (!realSaver) photoSaverProvider.overrideWithValue(kit.saver),
     ],
   );
   kit.store =
@@ -140,14 +140,14 @@ Future<ViewerKit> pumpOpenPhoto(
   TestPerson? me,
   Phone phone = everydayPhone,
   double textScale = 1,
-  bool standInSaver = false,
+  bool realSaver = false,
 }) async {
   final kit = await pumpPhotoGrid(
     tester,
     me: me,
     phone: phone,
     textScale: textScale,
-    standInSaver: standInSaver,
+    realSaver: realSaver,
   );
   await tester.tap(tileOf(kit, id));
   await tester.pumpAndSettle();

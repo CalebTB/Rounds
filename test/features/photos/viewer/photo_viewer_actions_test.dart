@@ -5,6 +5,7 @@
 // menu remove it or report it.
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/photo_save/photo_saver.dart';
@@ -169,13 +170,56 @@ void main() {
       expect(kit.saver.tries, 0);
     });
 
-    testWidgets('until the package that saves is in, it says it couldn\'t '
-        'rather than pretend', (tester) async {
-      await pumpOpenPhoto(tester, standInSaver: true);
-      await tester.tap(_button('Save'));
-      await pumpFor(tester, AppDurations.durationBase);
-      expect(toast('Couldn’t save the photo. Try again.'), findsOneWidget);
-      expect(_button('Saved'), findsNothing);
+    group('with the app\'s own saver, on the gal package', () {
+      const gal = MethodChannel('gal');
+      final asked = <MethodCall>[];
+      var allowed = true;
+
+      setUp(() {
+        asked.clear();
+        allowed = true;
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(gal, (call) async {
+              asked.add(call);
+              return call.method == 'requestPermission' ? allowed : null;
+            });
+      });
+
+      tearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(gal, null);
+      });
+
+      testWidgets('the phone is handed the photo\'s own file and the '
+          'button says Saved', (tester) async {
+        final kit = await pumpOpenPhoto(tester, realSaver: true);
+        await tester.tap(_button('Save'));
+        await pumpFor(tester, AppDurations.durationBase);
+        final put =
+            asked
+                    .singleWhere((call) => call.method == 'putImageBytes')
+                    .arguments
+                as Map<Object?, Object?>;
+        expect(put['name'], 'Photo from Bonfire night');
+        expect(
+          String.fromCharCodes(put['bytes']! as List<int>),
+          kit.list.first.path,
+        );
+        expect(_button('Saved'), findsOneWidget);
+        expect(toast('Saved to your phone'), findsOneWidget);
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets('a no to the phone\'s prompt opens the sheet that says how '
+          'to turn it on, and nothing is added', (tester) async {
+        allowed = false;
+        await pumpOpenPhoto(tester, realSaver: true);
+        await tester.tap(_button('Save'));
+        await tester.pumpAndSettle();
+        expect(find.text('Rounds can’t save photos'), findsOneWidget);
+        expect(asked.where((call) => call.method == 'putImageBytes'), isEmpty);
+        expect(_button('Saved'), findsNothing);
+      });
     });
   });
 
