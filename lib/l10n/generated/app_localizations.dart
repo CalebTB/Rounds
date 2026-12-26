@@ -12004,6 +12004,252 @@ abstract class AppLocalizations {
   /// **'Photos'**
   String get photosEventPage;
 
+  /// The Photos half of the event's switch once the event has photos (V2PhotosAll: Photos · 24). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos · {count}'**
+  String photosEventPageCount(int count);
+
+  /// What a screen reader hears after the Photos half of the switch while photos from this phone are still uploading, where the board draws a small ring (V2PhotosUploadingEvent). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, adding'**
+  String get photosEventPageAdding;
+
+  /// The event's first page, the event as it has always been, and its half of the switch (V2EventDetails). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get photosEventDetails;
+
+  /// What a screen reader hears for the Details and Photos switch (V2EventDetails). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Event pages'**
+  String get photosEventPagesLabel;
+
+  /// The line over an event's photos when only you have added any (V2PhotosFew). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} from you'**
+  String photosEventFromYou(int count);
+
+  /// The line over an event's photos when one other person added them all (V2PhotosFew). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} from {name}'**
+  String photosEventFromOne(int count, String name);
+
+  /// The line over an event's photos when you and one other person added them (V2PhotosFew: 3 photos from Sam and you). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} from {name} and you'**
+  String photosEventFromOneAndYou(int count, String name);
+
+  /// The line over an event's photos when two other people added them (V2PhotosUpcoming: 3 photos from Jordan and Priya). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} from {first} and {second}'**
+  String photosEventFromTwo(int count, String first, String second);
+
+  /// The line over an event's photos when three or more people added them, or someone who has left the group did (V2PhotosAll: 24 photos from 6 people). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} from {people, plural, =1{1 person} other{{people} people}}'**
+  String photosEventFromPeople(int count, int people);
+
+  /// The small button beside the count line that opens Add photos (V2PhotosAll). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get photosEventAdd;
+
+  /// The button of an event with no photos, the title of the sheet it opens, and what a screen reader hears for the + in the top bar once the page is scrolled (V2PhotosEmpty, V2PhotosAdd, V2PhotosScrolled). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get photosEventAddPhotos;
+
+  /// The heading of an event's Photos page with no photos (V2PhotosEmpty). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet'**
+  String get photosEventEmptyTitle;
+
+  /// Under No photos yet on an event that is over (V2PhotosEmpty). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add yours. Everyone in this event can see and save them.'**
+  String get photosEventEmptyPast;
+
+  /// Under No photos yet on an event that is on, or still to come (V2PhotosLiveEmpty). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add them as the night goes on. Everyone in the event sees them right away.'**
+  String get photosEventEmptyLive;
+
+  /// The heading when an event's photos couldn't be read (V2PhotosError). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the photos'**
+  String get photosEventErrorTitle;
+
+  /// Under Couldn’t load the photos (V2PhotosError). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get photosEventErrorMessage;
+
+  /// What a screen reader hears while an event's photos load (V2PhotosLoading). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading photos'**
+  String get photosEventLoading;
+
+  /// The line under Add photos in its sheet (V2PhotosAdd: To Bonfire night. Everyone in the event sees them.). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'To {event}. Everyone in the event sees them.'**
+  String photosEventSheetLine(String event);
+
+  /// Add photos: opens the phone's own photo picker (V2PhotosAdd). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your phone'**
+  String get photosEventChoose;
+
+  /// Under Choose from your phone (V2PhotosAdd: Up to 20 at a time). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {limit} at a time'**
+  String photosEventChooseNote(int limit);
+
+  /// Add photos: opens the phone's own camera (V2PhotosAdd). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photosEventTake;
+
+  /// The card over the photos while photos from this phone upload (V2PhotosUploading: Adding 8 photos). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Adding 1 photo} other{Adding {count} photos}}'**
+  String photosEventAdding(int count);
+
+  /// Under Adding 8 photos (V2PhotosUploading: 5 done. You can leave, they keep going.). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} done. You can leave, they keep going.'**
+  String photosEventAddingDone(int done);
+
+  /// The card over the photos when photos from this phone didn't go and can be tried again (V2PhotosFailed: 2 photos didn’t upload). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo didn’t upload} other{{count} photos didn’t upload}}'**
+  String photosEventFailed(int count);
+
+  /// Under 2 photos didn’t upload (V2PhotosFailed: Only you see these two.). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Only you see this one.} =2{Only you see these two.} other{Only you see these.}}'**
+  String photosEventFailedNote(int count);
+
+  /// The button on the card that tries the failed photos again, and what a screen reader hears for a failed photo's tile (V2PhotosFailed). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get photosEventTryAgain;
+
+  /// The card over the photos when photos from this phone were refused and trying again can't help. No board draws it; it takes V2PhotosFailed's card. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo can’t be added} other{{count} photos can’t be added}}'**
+  String photosEventCantAdd(int count);
+
+  /// Under 2 photos can’t be added, when the event holds as many photos as it can. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is full.'**
+  String get photosEventCantAddFull;
+
+  /// Under 2 photos can’t be added, when the group's Rounds+ ran out on the way. Rounds+ is the pass's name. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ has ended for this group.'**
+  String get photosEventCantAddEnded;
+
+  /// Under 2 photos can’t be added, when the event was cancelled on the way. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled.'**
+  String get photosEventCantAddCancelled;
+
+  /// Under 2 photos can’t be added, for any other reason trying again can't fix. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone couldn’t read them, or the event is gone.'**
+  String get photosEventCantAddOther;
+
+  /// The button on the card that takes the refused photos off the page, and what a screen reader hears for a refused photo's tile. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get photosEventRemoveFailed;
+
+  /// The card over the photos while the phone is offline and photos wait to upload (V2PhotosOffline). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline'**
+  String get photosEventOfflineTitle;
+
+  /// Under You’re offline (V2PhotosOffline: 3 photos will add when you’re back.). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo will add when you’re back.} other{{count} photos will add when you’re back.}}'**
+  String photosEventOfflineNote(int count);
+
+  /// The card over the photos once the event holds as many as it can (V2PhotosFull). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is full'**
+  String get photosEventFullTitle;
+
+  /// Under This event is full (V2PhotosFull: It holds 300 photos. Remove one to add another.). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It holds {limit} photos. Remove one to add another.'**
+  String photosEventFullNote(int limit);
+
+  /// What a screen reader hears for a photo on an event's Photos page. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo from {name}'**
+  String photosEventPhoto(String name);
+
+  /// What a screen reader hears for a photo you added, on an event's Photos page. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get photosEventPhotoYours;
+
+  /// What a screen reader hears for a photo whose adder has left the group. Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photosEventPhotoSomeone;
+
+  /// What a screen reader hears for a photo still on its way from this phone (V2PhotosUploading). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo uploading'**
+  String get photosEventUploading;
+
+  /// What a screen reader hears for a photo waiting for the phone to be back online (V2PhotosOffline). Photos piece 1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo waiting to upload'**
+  String get photosEventWaiting;
+
   /// Saves the open photo to the phone (V2PhotoOpen). Photos piece 1, Part C: its words go under this one, all starting photoOpen.
   ///
   /// In en, this message translates to:

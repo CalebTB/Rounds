@@ -4,6 +4,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/rsvp_response.dart';
+import '../photos/event/event_photos_states.dart';
 
 /// The event page on its first load (Loading README, Skeleton): its shape
 /// in `fill` blocks, laid out as `EventPage` lays out MvpEvent. The title's
@@ -14,14 +15,67 @@ import '../events/rsvp_response.dart';
 ///
 /// It shows nothing for its first 300 ms. Screen readers hear "Loading"
 /// once. Its blocks pulse together (`SkeletonPulse`).
+///
+/// An event opened on its Photos page ([onPhotos], photos-1) loads in
+/// that page's shape instead: the title's line, the switch, and the
+/// photos' squares (V2PhotosLoading).
 class EventSkeleton extends StatelessWidget {
-  const EventSkeleton({super.key});
+  const EventSkeleton({super.key, this.onPhotos = false});
+
+  /// Whether the event opens on Photos.
+  final bool onPhotos;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     const titles = ComponentAmounts.skeletonTitleWidths;
     const details = ComponentAmounts.skeletonDetailWidths;
+    if (onPhotos) {
+      return ListView(
+        padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+        children: [
+          QuietStart(
+            child: Semantics(
+              container: true,
+              liveRegion: true,
+              label: strings.loadingLabel,
+              child: ExcludeSemantics(
+                child: ContentMargins(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.space1,
+                          AppSpacing.space2,
+                          AppSpacing.space1,
+                          AppSpacing.space3,
+                        ),
+                        child: SkeletonText(
+                          style: AppTextStyles.title1,
+                          widthFactor: titles.first,
+                        ),
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: AppSpacing.space3),
+                        child: SkeletonBlock(
+                          height:
+                              ComponentAmounts.viewSwitchSegmentMin +
+                              ComponentAmounts.viewSwitchInset * 2,
+                          radius: AppRadii.radiusSm,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Heard once, above.
+          const ExcludeSemantics(child: EventPhotosLoading()),
+        ],
+      );
+    }
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
