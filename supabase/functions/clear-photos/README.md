@@ -1,6 +1,6 @@
 # clear-photos
 
-Deletes the files of event photos that are gone, from Storage's private bucket `event-photos` (photos-1, `supabase/migrations/20261225230000_event_photos.sql`).
+Deletes the files of event photos that are gone, from Storage's private bucket `event-photos` (photos-1, `supabase/migrations/20261226020000_event_photos.sql`).
 
 A row in `storage.objects` can't be deleted with SQL without leaving its file behind, so the database can't do this itself. When a photo goes, however it goes (removed, or with its event, its group or its adder's account), the trigger `event_photos_to_trash` lists its two files in `event_photo_trash` and `kick_clear_photos()` wakes this function through `pg_net`. The `pg_cron` job `clear_event_photos` wakes it again every 15 minutes while any file is due, so a wake that fails is made up for.
 

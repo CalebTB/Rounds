@@ -1,7 +1,7 @@
 // The database's list of files to delete, and Storage, both as the service
 // role with plain fetch. The key is only ever sent to SUPABASE_URL.
 
-/** The private bucket, as 20261225230000_event_photos.sql makes it. */
+/** The private bucket, as 20261226020000_event_photos.sql makes it. */
 export const BUCKET = "event-photos";
 
 export interface PhotoFiles {
