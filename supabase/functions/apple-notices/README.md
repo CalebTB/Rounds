@@ -1,7 +1,8 @@
 # apple-notices
 
-How the server learns that a group has Rounds+ (plus-1, `docs/sprints/plus-plan.md`, Builds 2). The phone never decides:
-a pass is written only from something Apple signed.
+How the server learns that a group has Rounds+ (plus-1, `docs/sprints/plus-plan.md`, Builds 2), and what Apple charged
+for it (plus-3, Builds 5). The phone never decides: a pass is written only from something Apple signed, and so is the
+amount its buyer may share with the group.
 
 Two callers post here, and neither is trusted for itself:
 
@@ -12,9 +13,11 @@ Two callers post here, and neither is trusted for itself:
 
 What counts is Apple's signature. Everything Apple signs is a JWS carrying its certificate chain. The function checks the
 chain back to Apple Root CA - G3, which it holds itself (`apple_root.ts`), checks the signature, and checks the purchase
-is this app's (`com.calebbyers.rounds`). Then it hands what Apple signed to the SQL function `record_plus_notice` through
-PostgREST with the service key. That function holds every rule about what a transaction does to a pass
-(`supabase/migrations/20261225210000_rounds_plus_pass.sql`) and is granted to the service role alone.
+is this app's (`com.calebbyers.rounds`). Then it hands what Apple signed to the SQL function `record_plus_transaction`
+through PostgREST with the service key. That function is granted to the service role alone. It passes the pass on to
+`record_plus_notice`, which holds every rule about what a transaction does to a pass
+(`supabase/migrations/20261225210000_rounds_plus_pass.sql`), and keeps the transaction's charge in `pass_charges`
+(`supabase/migrations/20261226060000_group_cost.sql`).
 
 The gateway checks no JWT (`verify_jwt = false` in `supabase/config.toml`): Apple has none.
 
@@ -27,6 +30,15 @@ The gateway checks no JWT (`verify_jwt = false` in `supabase/config.toml`): Appl
 
 The type of a notification decides nothing. The transaction's own dates and the renewal information say what the pass is
 now: when the paid period ends, whether Apple will renew it, Apple's grace days, a refund.
+
+What Apple charged is read from the same signed transaction: its own `transactionId`, `purchaseDate`, `price` (Apple
+signs the price times 1000, a whole number) and `currency` (ISO 4217). The server keeps the price to the cent in that
+currency, and that amount is the most a buyer can share out. A transaction Apple signed no price for, or a price of
+nothing, is still a pass; it just leaves nothing to split. Apple's price is what the product is priced at in the buyer's
+storefront. Where Apple adds sales tax on top of that price, the tax isn't in it.
+
+`record_plus_transaction` arrives with its migration. If this function is deployed before the migration is in the
+database it answers `store_failed` (the database has no such function yet) and Apple sends the notice again.
 
 Which group and which buyer a purchase is for comes from its `appAccountToken`: the id `start_plus_purchase` gave the
 phone before Apple's sheet opened. A purchase made without one can't be placed and is left alone (`unknown_token`).
@@ -120,6 +132,6 @@ Nothing calls out. The tests make a certificate chain in Apple's shape and sign 
 - `handler.ts` turns a request into a response.
 - `jws.ts` proves a JWS; `chain.ts` its certificate chain; `x509.ts` and `der.ts` read a certificate.
 - `apple_root.ts` is Apple Root CA - G3. Changing it changes who can say a group has Rounds+.
-- `notice.ts` turns Apple's payload into `record_plus_notice`'s arguments.
+- `notice.ts` turns Apple's payload into `record_plus_transaction`'s arguments.
 - `pass_store.ts` is the `PassStore` interface and its PostgREST call.
 - `config.ts` holds the settings; `index.ts` wires it all to `Deno.serve`.

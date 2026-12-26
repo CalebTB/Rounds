@@ -16,7 +16,7 @@ function notice(type: string, tx: Record<string, unknown>, renew?: Record<string
   }, overrides);
 }
 
-Deno.test("a purchase notice becomes the arguments of record_plus_notice", () => {
+Deno.test("a purchase notice becomes the arguments of record_plus_transaction", () => {
   const read = fromNotification(notice("SUBSCRIBED", transaction(), renewal()), BUNDLE);
   assertEquals(read.kind === "pass" && read.type, "SUBSCRIBED");
   assertEquals(pass(read), {
@@ -30,7 +30,43 @@ Deno.test("a purchase notice becomes the arguments of record_plus_notice", () =>
     has_renewal: true,
     renews: true,
     grace_until: null,
+    transaction_id: "2000000000000002",
+    purchased_at: iso(NOW - DAY),
+    price_milli: 39990,
+    currency: "USD",
   });
+});
+
+Deno.test("what Apple charged is read as Apple signed it, or left out", () => {
+  const read = (tx: Record<string, unknown>) => {
+    const notice = pass(fromTransaction(transaction(tx), BUNDLE));
+    return [notice.transaction_id, notice.purchased_at, notice.price_milli, notice.currency];
+  };
+  // A renewal: its own id and its own charge, in the storefront's currency.
+  assertEquals(
+    read({ transactionId: "2000000000000009", purchaseDate: NOW, price: 54990, currency: "cad" }),
+    ["2000000000000009", iso(NOW), 54990, "CAD"],
+  );
+  // Free, as an offer can be: a price of nothing is still Apple's price.
+  assertEquals(read({ price: 0 })[2], 0);
+  // Apple signs a whole number. Anything else isn't a price.
+  for (const price of [undefined, null, "39990", 39.99, -1, Number.NaN, 2 ** 60]) {
+    assertEquals(read({ price })[2], null);
+  }
+  for (const currency of [undefined, 840, "", "US", "USDX", "U$D"]) {
+    assertEquals(read({ currency })[3], null);
+  }
+  assertEquals(read({ transactionId: undefined })[0], null);
+  assertEquals(read({ transactionId: 2000000000000002 })[0], null);
+  assertEquals(read({ purchaseDate: "yesterday" })[1], null);
+});
+
+Deno.test("a subscription Apple signed no charge for is still a pass", () => {
+  const read = fromTransaction(
+    transaction({ transactionId: undefined, purchaseDate: undefined, price: undefined, currency: undefined }),
+    BUNDLE,
+  );
+  assertEquals(read.kind, "pass");
 });
 
 Deno.test("the notice's own signing time is the one kept, not the transaction's", () => {
@@ -118,6 +154,10 @@ Deno.test("a transaction from the phone is read the same way, with no renewal in
     has_renewal: false,
     renews: null,
     grace_until: null,
+    transaction_id: "2000000000000002",
+    purchased_at: iso(NOW - DAY),
+    price_milli: 39990,
+    currency: "USD",
   });
 });
 

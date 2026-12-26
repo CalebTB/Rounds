@@ -14,6 +14,10 @@ const NOTICE: PassNotice = {
   has_renewal: true,
   renews: true,
   grace_until: null,
+  transaction_id: "2000000000000002",
+  purchased_at: "2026-12-24T21:00:00.000Z",
+  price_milli: 39990,
+  currency: "USD",
 };
 
 function scripted(...responses: Array<Response | Error>) {
@@ -28,24 +32,28 @@ function scripted(...responses: Array<Response | Error>) {
   return { calls, fetcher };
 }
 
-Deno.test("record calls record_plus_notice with the function's own argument names", async () => {
+Deno.test("record calls record_plus_transaction with the function's own argument names", async () => {
   const { calls, fetcher } = scripted(jsonResponse(200, "recorded"));
   const store = new PostgrestPassStore("https://db.example.test/", "sb_secret_abc", fetcher);
   assertEquals(await store.record(NOTICE), "recorded");
-  assertEquals(calls[0].url, "https://db.example.test/rest/v1/rpc/record_plus_notice");
+  assertEquals(calls[0].url, "https://db.example.test/rest/v1/rpc/record_plus_transaction");
   assertEquals(calls[0].init.method, "POST");
   assertEquals(JSON.parse(calls[0].init.body as string), NOTICE);
   assertEquals(Object.keys(JSON.parse(calls[0].init.body as string)).sort(), [
+    "currency",
     "environment",
     "expires_at",
     "grace_until",
     "has_renewal",
     "original_transaction_id",
+    "price_milli",
     "product_id",
+    "purchased_at",
     "renews",
     "revoked_at",
     "signed_at",
     "token",
+    "transaction_id",
   ]);
 });
 
