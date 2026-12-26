@@ -317,7 +317,17 @@
   "set_test_plus",
   "plus_product_id",
   "pass_is_on",
-  "search_group"
+  "search_group",
+  "group_limit",
+  "wishlist_limit",
+  "group_limits",
+  "is_emoji",
+  "group_plus_until",
+  "crew_chat_locks_before",
+  "crew_chat_locked",
+  "my_locked_crew_chats",
+  "crew_chat_clears_at",
+  "refuse_locked_crew_message"
  ],
  "notification_kinds": [
   "event_new",
