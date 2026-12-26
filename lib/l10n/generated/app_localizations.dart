@@ -12021,6 +12021,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See Rounds+'**
   String get photosLockedSeePlus;
+
+  /// The chip at the top of a free group's Photos page, beside a padlock: what opens photos (V2PhotosLocked). Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get photosLockedChip;
+
+  /// What a screen reader hears for the three sample pictures under the padlock on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Example photos'**
+  String get photosLockedExamples;
+
+  /// The heading on a free group's Photos page, on a past event (V2PhotosLocked). Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this night’s photos'**
+  String get photosLockedTitle;
+
+  /// Under the heading on a free group's Photos page (V2PhotosLocked). {count} is how many people are in the group; 0 while it isn't known, which leaves the last sentence out, as a group of one does. Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =1{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =2{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.} other{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all {count} of you.}}'**
+  String photosLockedBody(int count);
+
+  /// The line over a group's photos once its Rounds+ has ended, on an event's Photos page and in the album (V2PhotosLapsed, V2AlbumLapsed). {date} is the day it ended, such as Mar 3. Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ ended on {date}'**
+  String photosLockedEndedOn(String date);
+
+  /// The same line when the day Rounds+ ended isn't known (V2PhotosLapsed). Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ ended'**
+  String get photosLockedEnded;
+
+  /// Under “Rounds+ ended on Mar 3”: what still works (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still see and save every photo.'**
+  String get photosLockedEndedKept;
+
+  /// The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get photosLockedRenew;
 }
 
 class _AppLocalizationsDelegate
