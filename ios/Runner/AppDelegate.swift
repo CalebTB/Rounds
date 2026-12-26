@@ -153,9 +153,13 @@ import UserNotifications
 final class Act0bApp {
   static let shared = Act0bApp()
 
-  private let processStart = Date()
+  private let clearing = ProcessInfo.processInfo.environment["ACT0B_CLEAR"] == "1"
 
   func start() {
+    if clearing {
+      clear()
+      return
+    }
     // No actions: the extension draws the answers itself.
     UNUserNotificationCenter.current().setNotificationCategories([
       UNNotificationCategory(
@@ -189,6 +193,10 @@ final class Act0bApp {
   }
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    if clearing {
+      result(nil)
+      return
+    }
     switch call.method {
     case "arm":
       guard let args = call.arguments as? [String: String],
@@ -210,6 +218,36 @@ final class Act0bApp {
       result(Act0bCore.readLog())
     default:
       result(FlutterMethodNotImplemented)
+    }
+  }
+
+  /// After the test, before a clean build goes back on: a notification
+  /// scheduled here would outlive the build. Takes away every test
+  /// notification and the test's own two Keychain items. Leaves the
+  /// person's sign-in alone.
+  private func clear() {
+    let center = UNUserNotificationCenter.current()
+    center.setNotificationCategories([])
+    center.getPendingNotificationRequests { pending in
+      let ours = pending.map(\.identifier).filter { $0.hasPrefix("act0b-") }
+      center.removePendingNotificationRequests(withIdentifiers: ours)
+      center.getDeliveredNotifications { shown in
+        let old = shown.map(\.request.identifier).filter { $0.hasPrefix("act0b-") }
+        center.removeDeliveredNotifications(withIdentifiers: old)
+        for account in ["config", "log"] {
+          SecItemDelete(
+            [
+              kSecClass: kSecClassGenericPassword, kSecAttrService: Act0bCore.ownService,
+              kSecAttrAccount: account,
+            ] as CFDictionary)
+        }
+        let gone = (try? Act0bCore.read(Act0bCore.ownService, "config")) == nil
+        let line = "cleared pending=\(ours.count) shown=\(old.count) keychainGone=\(gone)"
+        try? line.write(
+          to: self.folder().appendingPathComponent("cleared.txt"), atomically: true,
+          encoding: .utf8)
+        NSLog("act0b \(line)")
+      }
     }
   }
 
@@ -286,10 +324,14 @@ final class Act0bApp {
   /// A copy of the log in the app's own files, where it can be fetched
   /// from the phone.
   private func dumpLog() {
+    try? Data(Act0bCore.readLog().utf8).write(
+      to: folder().appendingPathComponent("log.jsonl"), options: [.atomic, .noFileProtection])
+  }
+
+  private func folder() -> URL {
     let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
     let folder = base.appendingPathComponent("act0b", isDirectory: true)
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    try? Data(Act0bCore.readLog().utf8).write(
-      to: folder.appendingPathComponent("log.jsonl"), options: [.atomic, .noFileProtection])
+    return folder
   }
 }
