@@ -60,6 +60,8 @@ All defaults, waiting on Caleb, unless a name is given.
 - **B11:** the Rounds+ chip on the locked card is this part's own small widget. The photos join brings a shared one (`RoundsPlusChip`); the close can fold the two together once both are in `dev`.
 - **B12:** tests have no phone to swap an icon on, so every Settings golden that shipped stays as it is: the row isn't there. Only this part's four shots stand in for the phone. A real iPhone's Settings will show the row; the next `/board-shots` run takes that picture.
 
+- **B13:** a swap the phone made but answered with an error counts as made: the picker asks the phone what it wears before putting the check back. The iOS 26.3 simulator does this every time, when Apple's own "You have changed the icon" message fails to load.
+
 ## Names added or changed
 
 None in `docs/names.json`: no table, server function or tab. The five icons are named `AppIconCoral`, `AppIconMono`, `AppIconParty`, `AppIconDaylight` and `AppIconMidnight` to the phone (`lib/features/app_icon/app_icon_choice.dart`); the iPhone's icon files must carry the same names.
@@ -75,6 +77,10 @@ None in `docs/names.json`: no table, server function or tab. The five icons are 
 
 - The iPhone shows its own "You have changed the icon" message on the return to Standard too. That is Apple's, and can't be turned off.
 - Dark, tinted and clear looks of the five are the iPhone's to draw from each icon's file; the picker always shows the everyday look.
+- **Tried in the iOS 26.3 simulator only** (Xcode 26.3, Icon Composer 1.2, Dec 25): all five and the return to Standard changed the Home Screen, in the everyday, dark, tinted and clear looks. Each change also came back as an error there, with the simulator failing to load Apple's message and then refusing the next change until its service was restarted. That looks like the simulator's own fault but isn't proven: phone step 4 settles it.
+- **Nothing older than iOS 26 was tried.** No older simulator is on the Mac. The build carries flat pictures of each icon for older versions, which is a good sign and not proof. Phone step 9.
+- Xcode's icon compiler warns "No applicable app icon found" for the five. They work anyway.
+- Midnight is the faintest of the five when tinted on a dark Home Screen.
 
 ## Done-when checks
 
@@ -93,7 +99,7 @@ On an iPhone with a staging build, signed in to a group. The test switch is on s
 1. With no Rounds+: open your profile, Settings. Under Appearance there is an **App icon** row with the Rounds icon and "Standard".
 2. Tap it. Standard has the check; Coral, Mono, Party, Daylight and Midnight have padlocks; the Rounds+ card is under them. Tap **See Rounds+**: Group settings opens, and back returns to App icon.
 3. Give the group Rounds+ (`'active'`), pull down on App icon. The padlocks become rings and the line names the group.
-4. Tap **Coral**. The check pops onto Coral, the iPhone shows its own message, and the Home Screen wears the coral icon. Back: the Settings row says "Coral".
+4. Tap **Coral**. The check pops onto Coral, the iPhone shows its own message, no "Couldn’t change your icon" toast shows, and the Home Screen wears the coral icon. Back: the Settings row says "Coral". Then tap **Mono**: a second change works too.
 5. Try each of the five, then look at the Home Screen in the phone's Dark, Tinted and Clear icon looks. Each should hold up.
 6. End Rounds+ (`'lapsed'`). Leave Rounds and come back to it. The iPhone shows its message and the icon is Standard again; the picker shows the padlocks.
 7. With Rounds+ on and Coral picked, turn on Airplane Mode and open Rounds. The icon stays Coral.

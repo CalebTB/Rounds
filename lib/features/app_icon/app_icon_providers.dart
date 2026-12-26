@@ -48,7 +48,8 @@ final appIconPassProvider = FutureProvider.autoDispose<AppIconPass>((
 /// The icon on this phone now.
 ///
 /// [pick] shows the new one at once and puts the old one back if the
-/// phone refuses, which throws. An icon the phone names that this version
+/// phone refuses, which throws. A swap that the phone made but answered
+/// with an error counts as made. An icon the phone names that this version
 /// doesn't know reads as Standard.
 class AppIconPicked extends AsyncNotifier<AppIconChoice> {
   bool _changing = false;
@@ -70,9 +71,14 @@ class AppIconPicked extends AsyncNotifier<AppIconChoice> {
       final before = state.value ?? await future;
       if (before == choice) return;
       state = AsyncData(choice);
+      final phone = ref.read(phoneAppIconProvider);
       try {
-        await ref.read(phoneAppIconProvider).change(choice.phoneName);
+        await phone.change(choice.phoneName);
       } catch (_) {
+        // The phone can answer with an error after it has swapped the
+        // icon (seen in the iOS 26.3 simulator, when its own message
+        // failed to show). What it wears now is the truth.
+        if (await phone.current() == choice.phoneName) return;
         if (ref.mounted) state = AsyncData(before);
         rethrow;
       }

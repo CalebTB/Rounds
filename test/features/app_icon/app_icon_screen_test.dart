@@ -186,6 +186,19 @@ void main() {
       expect(markOf(tester, AppIconChoice.daylight), AppIconMarkKind.on);
     });
 
+    testWidgets('a swap the phone made but answered with an error counts: '
+        'the check stays and no toast shows', (tester) async {
+      final phone = FakePhoneAppIcon()..swapsThenErrors = true;
+      await pump(tester, phone, FakeAppIconRepository(every: true));
+      await openAppIcon(tester);
+
+      await tapIcon(tester, AppIconChoice.party);
+      await tester.pumpAndSettle();
+      expect(phone.name, 'AppIconParty');
+      expect(markOf(tester, AppIconChoice.party), AppIconMarkKind.on);
+      expect(find.text(strings.appIconFailed), findsNothing);
+    });
+
     testWidgets('one group with Rounds+ is enough, and the line names it', (
       tester,
     ) async {
