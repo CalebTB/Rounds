@@ -1671,6 +1671,51 @@
    "piece": "bday-1",
    "dark": "design/screens/dark/DarkV2BdayPlanAfter.dc.html",
    "note": "`bday-1` builds the Group card row only."
+  },
+  {
+   "title": "App icon · Settings, the App icon row under Appearance",
+   "file": "design/screens/light/V2SettingsAppIcon.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2SettingsAppIcon.dc.html"
+  },
+  {
+   "title": "App icon · Pick an icon, with Rounds+",
+   "file": "design/screens/light/V2AppIconPick.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2AppIconPick.dc.html"
+  },
+  {
+   "title": "App icon · Tap one, and the phone says it changed",
+   "file": "design/screens/light/V2AppIconChanged.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2AppIconChanged.dc.html",
+   "note": "The message is the iPhone’s own: not drawn by the app, and no golden."
+  },
+  {
+   "title": "App icon · Picked",
+   "file": "design/screens/light/V2AppIconPicked.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2AppIconPicked.dc.html"
+  },
+  {
+   "title": "App icon · Without Rounds+",
+   "file": "design/screens/light/V2AppIconLocked.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2AppIconLocked.dc.html"
+  },
+  {
+   "title": "App icon · The five on a Home Screen",
+   "file": "design/screens/light/V2AppIconHome.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2AppIconHome.dc.html",
+   "note": "The phone’s own screen, for the icons’ art. Not a screen of the app."
+  },
+  {
+   "title": "App icon · The five in every iPhone style",
+   "file": "design/screens/light/V2AppIconStyles.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2AppIconStyles.dc.html",
+   "note": "Default, dark, tinted and clear, for the icons’ art (`design/system/assets/AppIcons/`). Not a screen of the app."
   }
  ],
  "motion": [
@@ -2094,6 +2139,15 @@
     "chat-7"
    ],
    "note": "Approved Dec 19. The underlined bring item or cost slides its page in over the event chat (Motion 10), what you tapped glows once (Motion 41’s glow), and Back returns to the chat."
+  },
+  {
+   "number": 63,
+   "title": "Picking an icon",
+   "file": "design/motion/MotionAppIcon.dc.html",
+   "pieces": [
+    "plus-2"
+   ],
+   "note": "Approved Dec 25. The row darkens under your finger (duration-press), the new check pops in (duration-fast, ease-pop) as the old one fades to a ring (duration-fast), then the iPhone shows its own message. Back to Settings as in Motion 9, where the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides."
   }
  ],
  "dark_only": [
@@ -2110,6 +2164,7 @@
   "tour-1": "Tour piece 1: a first look around",
   "bday-1": "Birthday piece 1: the card",
   "bday-2": "Birthday piece 2: the wishlist",
-  "bday-3": "Birthday piece 3: the gift chip-in"
+  "bday-3": "Birthday piece 3: the gift chip-in",
+  "plus-2": "Rounds+ piece 2: the small extras"
  }
 }
