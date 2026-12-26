@@ -590,7 +590,7 @@ void main() {
       await openEventPhotos(tester, id);
 
       final line = tester.widget<PhotosLapsedLine>(
-        find.byType(PhotosLapsedLine, skipOffstage: false),
+        onEvent(find.byType(PhotosLapsedLine)),
       );
       expect(line.groupId, world.groupId);
       expect(line.endedAt, lapsedPlus.endedAt);

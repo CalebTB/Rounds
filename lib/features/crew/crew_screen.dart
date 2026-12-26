@@ -25,6 +25,7 @@ import 'crew_skeleton.dart';
 import 'group_left_check.dart';
 import '../groups/my_groups.dart';
 import '../groups/selector/group_selector.dart';
+import '../photos/data/photo_reads.dart';
 
 /// The Crew tab (MvpCrew, MvpCrewSolo): "Crew" pinned in the top bar with
 /// the Group settings button and your avatar, then the group, the next
@@ -104,15 +105,20 @@ class _CrewBody extends ConsumerWidget {
       hasContent: crew.hasValue && circles.hasValue,
       failed: crew.hasError || circles.hasError,
       working: crew.isLoading || circles.isLoading,
-      onRefresh: () => Future.wait([
-        ref.refresh(crewGroupProvider(groupId).future),
-        ref.refresh(groupCirclesProvider(groupId).future),
-        // The crew chat's card reads again too; its failure keeps what
-        // showed and never fails the tab's refresh.
-        ref
-            .refresh(chatSummaryProvider(ChatRoom.group(groupId)).future)
-            .then<void>((_) {}, onError: (Object _) {}),
-      ]),
+      onRefresh: () {
+        // The album's card reads again too, keeping what it shows
+        // meanwhile; its failure never fails the tab's refresh (photos-1).
+        ref.invalidate(photoAlbumProvider(groupId));
+        return Future.wait([
+          ref.refresh(crewGroupProvider(groupId).future),
+          ref.refresh(groupCirclesProvider(groupId).future),
+          // The crew chat's card reads again too; its failure keeps what
+          // showed and never fails the tab's refresh.
+          ref
+              .refresh(chatSummaryProvider(ChatRoom.group(groupId)).future)
+              .then<void>((_) {}, onError: (Object _) {}),
+        ]);
+      },
       content: (context) => CrewList(
         group: crew.requireValue,
         circles: circles.requireValue,

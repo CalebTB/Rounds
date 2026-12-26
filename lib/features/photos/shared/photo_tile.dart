@@ -8,7 +8,8 @@ import '../../../core/widgets/widgets.dart';
 /// (V2PhotosAll, V2Album).
 ///
 /// [image] fills the square from its middle. Until it is there, and when it
-/// can't load, the square is `fill`. [over] is drawn on top, edge to edge,
+/// can't load, the square is `fill`; as it loads it fades in over that in
+/// `duration-fast` (Motion 56), and one already loaded shows at once. [over] is drawn on top, edge to edge,
 /// such as a [PhotoTileVeil]. It takes the width it is given; [radius] is
 /// 0 on a page that runs edge to edge and `radius-xs` elsewhere.
 ///
@@ -51,6 +52,14 @@ class PhotoTile extends StatelessWidget {
                   fit: BoxFit.cover,
                   gaplessPlayback: true,
                   excludeFromSemantics: true,
+                  frameBuilder: (context, child, frame, synchronous) =>
+                      synchronous
+                      ? child
+                      : AnimatedOpacity(
+                          opacity: frame == null ? 0 : 1,
+                          duration: AppDurations.durationFast,
+                          child: child,
+                        ),
                   errorBuilder: (context, error, stack) =>
                       const SizedBox.shrink(),
                 ),

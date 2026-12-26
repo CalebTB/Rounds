@@ -323,10 +323,8 @@ void main() {
       await tester.tap(switchHalf(strings.photosEventPage));
       await tester.pumpAndSettle();
       expectOnPhotos(tester);
-      // Part E's page is an empty stand-in until the parts are joined, and
-      // a sliver with nothing to draw counts as off stage.
       final locked = tester.widget<PhotosLockedPage>(
-        find.byType(PhotosLockedPage, skipOffstage: false),
+        onEvent(find.byType(PhotosLockedPage)),
       );
       expect(locked.groupId, world.groupId);
       // Nothing to add to.

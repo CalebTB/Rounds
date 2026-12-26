@@ -260,7 +260,11 @@ void main() {
     });
 
     testWidgets('a photo opens that photo', (tester) async {
-      final album = AlbumWorld(album: boardAlbum);
+      // The open photo closes one its event no longer has, so the event
+      // has the photos its album shows.
+      final cabin = boardAlbum.events.first;
+      final album = AlbumWorld(album: boardAlbum)
+        ..photos.byEvent = {cabin.eventId: cabin.newest};
       await album.pump(tester);
       await album.open(tester);
 
