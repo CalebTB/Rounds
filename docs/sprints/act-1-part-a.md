@@ -1,6 +1,6 @@
 # Act from a notification piece 1 · Part A · The server
 
-Built Dec 25, 2026 on `act-1/server`, from the approved `docs/sprints/act-plan.md` (approved by Caleb on Dec 25, 2026), piece `act-1`, Part A. Cut from `dev` at `434dc8b`. Pull request PR_NUMBER into `dev`: "Act 1 · Part A: the server".
+Built Dec 25, 2026 on `act-1/server`, from the approved `docs/sprints/act-plan.md` (approved by Caleb on Dec 25, 2026), piece `act-1`, Part A. Cut from `dev` at `434dc8b`. Pull request 170 into `dev`: "Act 1 · Part A: the server".
 
 The close folds this note into `docs/sprints/act-1.md`.
 
