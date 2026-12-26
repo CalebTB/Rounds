@@ -1,6 +1,6 @@
 # Photos piece 1 · Part C · One photo open
 
-Built Dec 25, 2026 on `photos-1/viewer`, from the approved `docs/sprints/photos-plan.md` (approved by Caleb on Dec 25, 2026), piece `photos-1`, Part C. Cut from `photos-1/server` at `51e3390`, which is pull request 167 and **was not merged into `dev` when this was built**. No pull request of its own: the join merges Parts B to E.
+Built Dec 25, 2026 on `photos-1/viewer`, from the approved `docs/sprints/photos-plan.md` (approved by Caleb on Dec 25, 2026), piece `photos-1`, Part C. Cut from `photos-1/server` at `51e3390`, which is pull request 167 and **was not merged into `dev` when this was built**. On Dec 26 the branch took `photos-1/server` at `d03d8bf` (the base the join works from, with `dev` merged in), which adds the `gal` package after Caleb's yes (Dec 25, 7:59 PM Central), and Save became real. No pull request of its own: the join merges Parts B to E.
 
 The close folds this note into `docs/sprints/photos-1.md`.
 
@@ -12,7 +12,7 @@ Builds 4, the open photo's side of Builds 8 and 9, and Motions 53 and 55. Boards
 - **Swipe** to the next photo and back, `space-4` apart as they slide (`photo_pager.dart`).
 - **Zoom** (V2PhotoZoom): pinch up to 4 times, double tap to 2.2 times where it was tapped and back. Zoomed, a drag moves the photo. One tap hides and shows the controls (`photo_zoom_page.dart`).
 - **Motion 53**: the photo grows out of its tile and the controls fade in after. Pulled down it follows the finger and gets smaller while the screen under shows through; let go far enough, or flicked, it carries on into its tile on one curve at the finger's speed, with no stop and no step back to full size (Caleb's rule, Dec 25). A short, slow pull settles back. Close and the phone's back take the same way from full size. It lands on the tile of the photo it is on. The maths is in `photo_flight.dart` and `photo_stage.dart`, the amounts in `lib/core/theme/photo_open_amounts.dart`.
-- **Save** (V2PhotoSaved, V2PhotoSaveOff, Motion 55): fetches the photo's own file and hands it to `PhotoSaver` (`lib/core/photo_save/`). Saved, the button's icon pops to a check, it reads "Saved", the phone taps lightly and "Saved to your phone" rises over who added it. When the phone doesn't allow it, a sheet says how to turn it on, with Open Settings. **Until the `gal` package is in, the saver is a stand-in that always says it couldn't** (see "For the other parts").
+- **Save** (V2PhotoSaved, V2PhotoSaveOff, Motion 55): fetches the photo's own file and hands it to `PhotoSaver` (`lib/core/photo_save/`). Saved, the button's icon pops to a check, it reads "Saved", the phone taps lightly and "Saved to your phone" rises over who added it. When the phone doesn't allow it, a sheet says how to turn it on, with Open Settings. The saver is `GalPhotoSaver`, on the `gal` package: the phone asks with its own prompt the first time (V2PhotoSaveAsk), only to add, and the picture goes into the library itself, in no album.
 - **Share** (V2PhotoShare): the photo's file to the phone's own share sheet, named "Photo from Bonfire night.jpg" (`ShareSheet.sharePhoto` in `lib/core/share/`).
 - **The menu** (V2PhotoMenuOwn, V2PhotoMenu, V2PhotoMenuOther): "Your photo" or "Sam's photo" over the time; Report photo on a friend's; Remove photo for whoever added it, the event's host and the group's owner.
 - **Remove and Report** (V2PhotoRemove, V2PhotoRemoved, V2PhotoReport, V2PhotoReported): the menu becomes the question in the same sheet. Confirmed, the photo shrinks to 0.6 and fades, the screen closes, and the screen under says "Photo removed" or "Thanks. It's hidden for you while we look."
@@ -22,8 +22,8 @@ Builds 4, the open photo's side of Builds 8 and 9, and Motions 53 and 55. Boards
 
 ## What was left out, and why
 
-- **Really saving to the phone.** `gal` isn't in `pubspec.yaml` (it waits on Caleb's yes, and the shared groundwork owns `pubspec.yaml`). Everything round it is built and tested against a fake phone.
-- **Android's manifest.** Untouched: what it needs depends on the package. To check when `gal` lands.
+- **Saving into an album named for the app or the event.** No board draws one, and an album needs reading the library on iPhone and more on Android 10. A photo goes into the library itself.
+- **A photo saved on a real phone.** The package's phone side can't run in a test: the tests play the phone's answers. Phone step 9 is the proof.
 - **Goldens and board shots.** `test/goldens/`, `test/board_shots/` and `docs/built-boards.json` are the join's.
 - **The grid closing the gap** after a photo is removed (Motion 55's last line): the grids are Part B's and D's. This part reads the event's photos and the album again, so they have the change.
 - **"Make it the event cover"** in the menu: `photos-2` Part C.
@@ -37,7 +37,7 @@ None.
 All defaults, waiting on Caleb, unless a line says otherwise.
 
 - C1. A photo the event no longer has closes as gone, also when that is found just as it opens (a tile that was a moment out of date).
-- C2. The stand-in saver fails rather than pretend: Save says "Couldn't save the photo. Try again."
+- C2. Anything the phone says other than yes or no (no room, a picture it can't read, no answer at all) is the one message, "Couldn't save the photo. Try again." A no, at the prompt or as it adds, is the Settings sheet.
 - C3. "Saved" lasts while the photo screen is open, per photo, and the button does nothing more: a second tap doesn't save a second copy.
 - C4. Save, Share, Remove and Report show no working state: no board draws one. A second press while one runs does nothing.
 - C5. Remove and Report run once the sheet has closed. If one doesn't go through, the photo stays and a toast says so with Retry, which doesn't ask twice.
@@ -54,11 +54,13 @@ All defaults, waiting on Caleb, unless a line says otherwise.
 - C16. "Saved to your phone" comes in on Settle, as Motion 55 draws it, in the room between the bars.
 - C17. Opened by its path alone, with no tile, the screen shows the loader, or "Couldn't load this photo" with Try again. No board draws it. Nothing opens it that way today.
 - C18. When a free group's pass has lapsed nothing changes here: the photo opens, saves and shares as long as the server lets it be read (Builds 8).
-- C19. iPhone's wording is added now, though Save can't save until `gal` is in, so that step is two files.
+- C19. iPhone has the add-only wording, `NSPhotoLibraryAddUsageDescription`. The library wording that was already there for the group's picture is untouched.
+- C20. Android's manifest gets `WRITE_EXTERNAL_STORAGE` up to version 29, as the package's own steps give it. Only Android 9 and earlier ask the person; Android 10 and later need nothing and never ask. `requestLegacyExternalStorage` is left out: it is only for albums.
+- C21. The phone is asked before the picture is handed over, so a no adds nothing. The name goes without its `.jpg`: the package reads the kind of picture from the picture.
 
 ## Names added or changed
 
-No table or server function. New in the code: `PhotoSaver`, `PhotoSaveOutcome`, `PhotoSaveFailure`, `photoSaverProvider`; `ShareSheet.sharePhoto`; `PhotoOpening` and `PhotoLeft` (what a tile hands the screen, and what it closes with).
+No table or server function. New in the code: `PhotoSaver`, `GalPhotoSaver`, `PhotoSaveOutcome`, `PhotoSaveFailure`, `photoSaverProvider`; `ShareSheet.sharePhoto`; `PhotoOpening` and `PhotoLeft` (what a tile hands the screen, and what it closes with).
 
 ## For the other parts
 
@@ -74,14 +76,14 @@ No table or server function. New in the code: `PhotoSaver`, `PhotoSaveOutcome`, 
 | `test/support/fake_share_sheet.dart` | `sharePhoto`, so every test's share sheet still implements `ShareSheet` |
 | `test/features/photos/shared/photo_tiles_test.dart` | One test, "a tile opens its photo": its event now has the photo it opens, since one the event doesn't have closes as gone (C1). What it checks is the same |
 
-- **When `gal` is approved:** merge the new `photos-1/server` head, write `GalPhotoSaver` in `lib/core/photo_save/` (save the bytes under the name; "not allowed" when the phone refuses; `PhotoSaveFailure` otherwise), point `photoSaverProvider` at it, add what Android's manifest needs, and change the two tests that say the stand-in is in use.
+- **`gal` is in and used** (`lib/core/photo_save/gal_photo_saver.dart`). `android/app/src/main/AndroidManifest.xml` has one new permission line, for Android 10 and earlier (C20): the store listing's and privacy notes' owners should know the app now adds to the phone's photos and never reads them.
 - **For the join's board shots:** this part builds V2PhotoOpen, V2PhotoWide, V2PhotoZoom, V2PhotoSaved, V2PhotoSaveOff, V2PhotoMenuOwn, V2PhotoMenu, V2PhotoMenuOther, V2PhotoRemove, V2PhotoRemoved, V2PhotoReport, V2PhotoReported and V2PhotoGone, each with its dark twin, which looks the same. V2PhotoSaveAsk and V2PhotoShare are the phone's own sheets. `test/features/photos/viewer/photo_viewer_kit.dart` opens the screen on fakes.
 - **Tour:** no stop's control is in this part.
 - **`photos-2` Part C** adds its menu line in `photo_menu_sheet.dart`.
 
 ## Known bugs and rough edges
 
-- Save can't save yet (above).
+- Saving twice in two visits adds the photo twice: the app doesn't remember what it saved once the photo screen closes (C3).
 - The flying photo and the cover over its tile are square. A tile with `radius-xs` corners shows a hair of `fill` at each corner while the photo is pulled, and the photo's corners round only when it lands. `PhotoPlaces` could carry each tile's radius; it is Part A's.
 - On the smallest phone at the largest text, "Save" and "Share" are each shrunk to fit their half, by different amounts.
 - If removing says the photo isn't yours to remove, the toast is the plain "Couldn't remove the photo", with a Retry that can't help.
@@ -95,8 +97,8 @@ No table or server function. New in the code: `PhotoSaver`, `PhotoSaveOutcome`, 
 | --- | --- | --- |
 | 5. Removing a photo removes its files | Passed for this part's half | The screen calls `remove`; the files are Part A's (`event_photos_test.sql`, `clear-photos`) |
 | 6. Screens match their boards, light and dark, and the motions play, with Reduce Motion crossfades | Passed in tests; the look on a phone not run | `photo_flight_test.dart`, `photo_viewer_test.dart`, `photo_viewer_actions_test.dart`. Goldens are the join's |
-| Builds 4: full screen, pinch, swipe, who and when, save, share, remove | Passed in tests, but Save on the stand-in and pinch on a phone only | The same tests |
-| Builds 8: a lapsed group's photos can be seen and saved | Not run | Nothing here asks about the pass (C18); to walk once `gal` is in |
+| Builds 4: full screen, pinch, swipe, who and when, save, share, remove | Passed in tests, with the phone's side of Save played; a real save and pinch are phone steps | The same tests |
+| Builds 8: a lapsed group's photos can be seen and saved | Not run | Nothing here asks about the pass (C18); a phone step |
 | Builds 9: report a photo | Passed | `photo_viewer_actions_test.dart`, "Report" |
 
 Lines 1 to 4, 7 and 8 are other parts'.
@@ -113,7 +115,7 @@ Two phones in a Rounds+ group, as Sam (owner), Jordan (host of the event) and Ta
 6. On Android, the back gesture closes it the same way.
 7. Turn on Reduce Motion (iPhone: Settings, Accessibility, Motion). Open and close: a quick fade, nothing flies. Pull down: it closes without following.
 8. Tap Share: the phone's sheet shows the photo named "Photo from …". Send it to yourself and open it: the full photo.
-9. Tap Save. Until `gal` is in: "Couldn't save the photo. Try again." After: allow the prompt, see the check, "Saved" and "Saved to your phone", and the photo in the phone's Photos. Then turn the permission off in Settings and tap Save on another photo: the sheet "Rounds can't save photos", and Open Settings opens Rounds' page.
+9. Tap Save. Allow the prompt, see the check, "Saved" and "Saved to your phone", and the photo in the phone's Photos. Then turn the permission off in Settings and tap Save on another photo: the sheet "Rounds can't save photos", and Open Settings opens Rounds' page.
 10. As Taylor on Sam's photo, the three dots: "Sam's photo", Report photo only. On Taylor's own: "Your photo", Remove photo only. As Jordan and as Sam on someone else's: both.
 11. As Taylor, Remove on your own photo, Cancel: nothing changes. Remove again and confirm: it shrinks away, the grid says "Photo removed", and the other phone loses it within a few seconds.
 12. As Taylor, report Sam's photo: "Thanks. It's hidden for you while we look." It is gone for Taylor and still there for Jordan.
@@ -123,14 +125,13 @@ Two phones in a Rounds+ group, as Sam (owner), Jordan (host of the event) and Ta
 
 ## Checks
 
-Run on Dec 25 and 26, 2026, in a cloud thread on Linux with Flutter stable 3.50.4.
+Run on Dec 25 and 26, 2026, in a cloud thread on Linux with Flutter stable 3.50.4. The first four rows were run again on Dec 26 after `gal` came in.
 
 | Check | Result |
 | --- | --- |
 | `python3 scripts/check_all.py` | Clean: names, references, Dart (2268 files), release guards, push words, board shots (220), tour (9 stops) |
 | `flutter analyze` | No issues found |
-| `flutter test test/features/photos test/core/share test/core/photo_save` | 129 tests, all passed, on the files as committed |
-| `flutter test` (everything) | 7,393 passed, none failed, 25 skipped (none of them this part's). It started before the last small edits to the viewer, which the run above covers |
+| `flutter test test/features/photos test/core/share test/core/photo_save` | 135 tests, all passed, on the files as committed |
 | Database tests | Not run: this part changes no migration and no server function |
 | Board shots and goldens | Not made: the Join owns them |
 | Real phones | Not run: the phone steps above are for Caleb |
