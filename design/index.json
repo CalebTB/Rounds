@@ -1671,6 +1671,269 @@
    "piece": "bday-1",
    "dark": "design/screens/dark/DarkV2BdayPlanAfter.dc.html",
    "note": "`bday-1` builds the Group card row only."
+  },
+  {
+   "title": "Photos · Past event, Details",
+   "file": "design/screens/light/V2EventDetails.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2EventDetails.dc.html"
+  },
+  {
+   "title": "Photos · Photos, a full event",
+   "file": "design/screens/light/V2PhotosAll.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosAll.dc.html"
+  },
+  {
+   "title": "Photos · Photos, scrolled down",
+   "file": "design/screens/light/V2PhotosScrolled.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosScrolled.dc.html"
+  },
+  {
+   "title": "Photos · Photos, the first three",
+   "file": "design/screens/light/V2PhotosFew.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosFew.dc.html"
+  },
+  {
+   "title": "Photos · Photos, none yet",
+   "file": "design/screens/light/V2PhotosEmpty.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosEmpty.dc.html"
+  },
+  {
+   "title": "Photos · Photos, loading",
+   "file": "design/screens/light/V2PhotosLoading.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosLoading.dc.html"
+  },
+  {
+   "title": "Photos · Photos didn’t load",
+   "file": "design/screens/light/V2PhotosError.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosError.dc.html"
+  },
+  {
+   "title": "Photos · While it’s on, Details",
+   "file": "design/screens/light/V2EventDetailsUpcoming.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2EventDetailsUpcoming.dc.html"
+  },
+  {
+   "title": "Photos · While it’s on, no photos yet",
+   "file": "design/screens/light/V2PhotosLiveEmpty.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosLiveEmpty.dc.html"
+  },
+  {
+   "title": "Photos · While it’s on, Photos",
+   "file": "design/screens/light/V2PhotosUpcoming.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosUpcoming.dc.html"
+  },
+  {
+   "title": "Photos · Add photos",
+   "file": "design/screens/light/V2PhotosAdd.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosAdd.dc.html"
+  },
+  {
+   "title": "Photos · The phone’s own photo picker",
+   "file": "design/screens/light/V2PhotosPicker.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosPicker.dc.html",
+   "note": "The phone’s own screen: drawn to show the step, nothing to build."
+  },
+  {
+   "title": "Photos · The phone’s own camera",
+   "file": "design/screens/light/V2PhotosCamera.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosCamera.dc.html",
+   "note": "The phone’s own screen: drawn to show the step, nothing to build."
+  },
+  {
+   "title": "Photos · The phone’s own camera, use or retake",
+   "file": "design/screens/light/V2PhotosCameraUse.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosCameraUse.dc.html",
+   "note": "The phone’s own screen: drawn to show the step, nothing to build."
+  },
+  {
+   "title": "Photos · Photos uploading",
+   "file": "design/screens/light/V2PhotosUploading.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosUploading.dc.html"
+  },
+  {
+   "title": "Photos · Uploads carry on while you’re on Details",
+   "file": "design/screens/light/V2PhotosUploadingEvent.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosUploadingEvent.dc.html"
+  },
+  {
+   "title": "Photos · Two photos didn’t upload",
+   "file": "design/screens/light/V2PhotosFailed.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosFailed.dc.html"
+  },
+  {
+   "title": "Photos · Adding with no connection",
+   "file": "design/screens/light/V2PhotosOffline.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosOffline.dc.html"
+  },
+  {
+   "title": "Photos · An event that’s full",
+   "file": "design/screens/light/V2PhotosFull.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosFull.dc.html"
+  },
+  {
+   "title": "Photos · One photo, full screen",
+   "file": "design/screens/light/V2PhotoOpen.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoOpen.dc.html"
+  },
+  {
+   "title": "Photos · A wide photo, full screen",
+   "file": "design/screens/light/V2PhotoWide.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoWide.dc.html"
+  },
+  {
+   "title": "Photos · Zoomed in, controls away",
+   "file": "design/screens/light/V2PhotoZoom.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoZoom.dc.html"
+  },
+  {
+   "title": "Photos · The phone asks, the first save",
+   "file": "design/screens/light/V2PhotoSaveAsk.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoSaveAsk.dc.html",
+   "note": "The phone’s own screen: drawn to show the step, nothing to build."
+  },
+  {
+   "title": "Photos · Saved to your phone",
+   "file": "design/screens/light/V2PhotoSaved.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoSaved.dc.html"
+  },
+  {
+   "title": "Photos · Saving is turned off",
+   "file": "design/screens/light/V2PhotoSaveOff.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoSaveOff.dc.html"
+  },
+  {
+   "title": "Photos · The phone’s own share sheet",
+   "file": "design/screens/light/V2PhotoShare.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoShare.dc.html",
+   "note": "The phone’s own screen: drawn to show the step, nothing to build."
+  },
+  {
+   "title": "Photos · Photo menu, your own photo",
+   "file": "design/screens/light/V2PhotoMenuOwn.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoMenuOwn.dc.html"
+  },
+  {
+   "title": "Photos · Photo menu, for the host",
+   "file": "design/screens/light/V2PhotoMenu.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoMenu.dc.html"
+  },
+  {
+   "title": "Photos · Photo menu, someone else’s photo",
+   "file": "design/screens/light/V2PhotoMenuOther.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoMenuOther.dc.html"
+  },
+  {
+   "title": "Photos · Remove a photo",
+   "file": "design/screens/light/V2PhotoRemove.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoRemove.dc.html"
+  },
+  {
+   "title": "Photos · After a photo is removed",
+   "file": "design/screens/light/V2PhotoRemoved.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoRemoved.dc.html"
+  },
+  {
+   "title": "Photos · Report a photo",
+   "file": "design/screens/light/V2PhotoReport.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoReport.dc.html"
+  },
+  {
+   "title": "Photos · After a photo is reported",
+   "file": "design/screens/light/V2PhotoReported.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoReported.dc.html"
+  },
+  {
+   "title": "Photos · Someone removed it while you looked",
+   "file": "design/screens/light/V2PhotoGone.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotoGone.dc.html"
+  },
+  {
+   "title": "Photos · The album on the Crew tab",
+   "file": "design/screens/light/V2AlbumCrew.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2AlbumCrew.dc.html"
+  },
+  {
+   "title": "Photos · The group album",
+   "file": "design/screens/light/V2Album.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2Album.dc.html"
+  },
+  {
+   "title": "Photos · The album, jumped to 2026",
+   "file": "design/screens/light/V2AlbumYear.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2AlbumYear.dc.html"
+  },
+  {
+   "title": "Photos · The album, nothing in it yet",
+   "file": "design/screens/light/V2AlbumEmpty.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2AlbumEmpty.dc.html"
+  },
+  {
+   "title": "Photos · The album, loading",
+   "file": "design/screens/light/V2AlbumLoading.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2AlbumLoading.dc.html"
+  },
+  {
+   "title": "Photos · The album in Group settings",
+   "file": "design/screens/light/V2AlbumManage.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2AlbumManage.dc.html"
+  },
+  {
+   "title": "Photos · Photos in a free group",
+   "file": "design/screens/light/V2PhotosLocked.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosLocked.dc.html"
+  },
+  {
+   "title": "Photos · Photos after Rounds+ ends",
+   "file": "design/screens/light/V2PhotosLapsed.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2PhotosLapsed.dc.html"
+  },
+  {
+   "title": "Photos · The album after Rounds+ ends",
+   "file": "design/screens/light/V2AlbumLapsed.dc.html",
+   "piece": "photos-1",
+   "dark": "design/screens/dark/DarkV2AlbumLapsed.dc.html"
   }
  ],
  "motion": [
@@ -2094,6 +2357,51 @@
     "chat-7"
    ],
    "note": "Approved Dec 19. The underlined bring item or cost slides its page in over the event chat (Motion 10), what you tapped glows once (Motion 41’s glow), and Back returns to the chat."
+  },
+  {
+   "number": 53,
+   "title": "A photo opens",
+   "file": "design/motion/MotionPhotoOpen.dc.html",
+   "pieces": [
+    "photos-1"
+   ],
+   "note": "Approved Dec 25. A tile grows into the photo, full screen, and the photo goes back to its tile. Pulling down to close is one fluid motion, with no hold or swap between the drag and the return (Caleb, Dec 25). Reduce Motion gets the fast crossfade."
+  },
+  {
+   "number": 54,
+   "title": "Photos arrive",
+   "file": "design/motion/MotionPhotosArrive.dc.html",
+   "pieces": [
+    "photos-1"
+   ],
+   "note": "Approved Dec 25. Photos added on this phone take their places in the grid, dimmed under a ring that fills, and the dimming lifts as each one is up."
+  },
+  {
+   "number": 55,
+   "title": "Save, menu and remove",
+   "file": "design/motion/MotionPhotoSave.dc.html",
+   "pieces": [
+    "photos-1"
+   ],
+   "note": "Approved Dec 25. Save and Saved, the photo’s menu, and a removed photo’s place closing in the grid."
+  },
+  {
+   "number": 56,
+   "title": "Through the album",
+   "file": "design/motion/MotionAlbum.dc.html",
+   "pieces": [
+    "photos-1"
+   ],
+   "note": "Approved Dec 25. From the Crew tab’s card into the album, through its years and into an event’s photos. A picture fades in over its tile as it loads."
+  },
+  {
+   "number": 60,
+   "title": "Swipe between Details and Photos",
+   "file": "design/motion/MotionEventPages.dc.html",
+   "pieces": [
+    "photos-1"
+   ],
+   "note": "Approved Dec 25. An event’s two pages, Details and Photos, side by side under one switch: a swipe or a tap moves between them (Caleb, Dec 25)."
   }
  ],
  "dark_only": [
@@ -2110,6 +2418,7 @@
   "tour-1": "Tour piece 1: a first look around",
   "bday-1": "Birthday piece 1: the card",
   "bday-2": "Birthday piece 2: the wishlist",
-  "bday-3": "Birthday piece 3: the gift chip-in"
+  "bday-3": "Birthday piece 3: the gift chip-in",
+  "photos-1": "Photos piece 1: event photos and the album"
  }
 }
