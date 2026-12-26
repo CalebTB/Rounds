@@ -27,6 +27,8 @@ final class NotificationViewController: UIViewController, UNNotificationContentE
   private var inFlight = 0
   private let shownAt = Date()
   private var closed = false
+  private var requestId = ""
+  private var saved = false
 
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -74,6 +76,8 @@ final class NotificationViewController: UIViewController, UNNotificationContentE
   override func viewDidDisappear(_ animated: Bool) {
     super.viewDidDisappear(animated)
     closed = true
+    // Answered: the notification leaves the list once it is closed.
+    if saved && inFlight == 0 { leaveList() }
     Act0bCore.log([
       "what": "ext-closed", "n": info["n"] as? String ?? "?", "inFlight": inFlight,
     ])
@@ -83,6 +87,7 @@ final class NotificationViewController: UIViewController, UNNotificationContentE
     guard info.isEmpty else { return }
     let content = notification.request.content
     info = content.userInfo
+    requestId = notification.request.identifier
     planTitle = info["event_title"] as? String ?? content.title
     words = content.body
     titleLabel.text = content.title
@@ -91,9 +96,54 @@ final class NotificationViewController: UIViewController, UNNotificationContentE
     Act0bCore.log([
       "what": "ext-shown", "n": info["n"] as? String ?? "?", "remote": info["aps"] != nil,
     ])
+    showGiven()
+  }
+
+  private func leaveList() {
+    let center = UNUserNotificationCenter.current()
+    let id = requestId
+    center.removeDeliveredNotifications(withIdentifiers: [id])
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+      center.getDeliveredNotifications { left in
+        Act0bCore.log([
+          "what": "ext-left-list", "gone": !left.contains { $0.request.identifier == id },
+          "stillListed": left.count,
+        ])
+      }
+    }
+  }
+
+  /// Shows the answer the person already gave as picked, when it can be
+  /// read before they press one. Never refreshes the sign-in for this.
+  private func showGiven() {
+    guard let eventId = info["event_id"] as? String else { return }
+    let started = Date()
+    Task {
+      do {
+        let config = try Act0bCore.readConfig()
+        let kept = try Act0bCore.readSession(config).session
+        guard kept.secondsLeft > 60 else {
+          Act0bCore.log(["what": "ext-given", "skipped": "sign-in is stale"])
+          return
+        }
+        let mine = try await Act0bCore.myAnswer(config, kept, eventId: eventId)
+        Act0bCore.log([
+          "what": "ext-given", "mine": mine ?? "none",
+          "ms": Int(Date().timeIntervalSince(started) * 1000),
+        ])
+        await MainActor.run { if self.presses == 0 { self.mark(chosen: mine) } }
+      } catch {
+        Act0bCore.log(["what": "ext-given", "error": "\(error)"])
+      }
+    }
   }
 
   private func press(_ answer: String) {
+    if (info["open"] as? String) == "1" {
+      Act0bCore.log(["what": "ext-open-app"])
+      extensionContext?.performNotificationDefaultAction()
+      return
+    }
     guard let eventId = info["event_id"] as? String else {
       bodyLabel.text = "That didn’t go through. This notification names no plan."
       return
@@ -181,6 +231,10 @@ final class NotificationViewController: UIViewController, UNNotificationContentE
       Act0bCore.log(record)
       await MainActor.run {
         self.inFlight -= 1
+        if failure == nil {
+          self.saved = true
+          if self.closed && self.inFlight == 0 { self.leaveList() }
+        }
         // An older press that comes back late doesn't overwrite a newer one.
         guard press == self.presses else { return }
         if let failure {

@@ -183,6 +183,20 @@ enum Act0bCore {
     return Plan(eventId: id, title: plan["title"] as? String ?? "the plan", mine: mine)
   }
 
+  static func myAnswer(
+    _ config: Config, _ session: Session, eventId: String
+  ) async throws -> String? {
+    var parts = URLComponents(string: "\(config.url)/rest/v1/rsvps")!
+    parts.queryItems = [
+      URLQueryItem(name: "select", value: "response"),
+      URLQueryItem(name: "event_id", value: "eq.\(eventId)"),
+      URLQueryItem(name: "user_id", value: "eq.\(session.userId)"),
+    ]
+    let data = try await send(URLRequest(url: parts.url!), config, bearer: session.accessToken)
+    let rows = try JSONSerialization.jsonObject(with: data) as? [[String: Any]]
+    return rows?.first?["response"] as? String
+  }
+
   /// The same write the app makes: one row in `rsvps`, the person's own.
   /// (`answer_from_push` is not on staging until Part A merges.)
   static func saveAnswer(
