@@ -97,3 +97,85 @@ Deno.test("the error code is the FcmError detail's, else the status", () => {
   assertEquals(errorCode(null), null);
   assertEquals(errorCode({}), null);
 });
+
+// act-1: a push with buttons ---------------------------------------------------------------
+
+const WITH_BUTTONS: PushMessage = {
+  token: "fcm-token-abcdef123456",
+  platform: "ios",
+  title: "Holiday party",
+  body: "Marcus invited you. Sat, Nov 28 · 9 PM.",
+  data: {
+    kind: "event_new", event_id: "e1", notification_id: "n1", group_id: "g1",
+    buttons: "answer_plan", user_id: "u1", subject: "Holiday party", when: "Sat, Nov 28 · 9 PM",
+  },
+};
+
+Deno.test("an iPhone's push with buttons names them in aps.category, and is otherwise the same notification", () => {
+  assertEquals(fcmMessage(WITH_BUTTONS), {
+    message: {
+      token: WITH_BUTTONS.token,
+      notification: { title: "Holiday party", body: "Marcus invited you. Sat, Nov 28 · 9 PM." },
+      data: WITH_BUTTONS.data,
+      android: { priority: "high", notification: { sound: "default" } },
+      apns: { headers: { "apns-priority": "10" }, payload: { aps: { sound: "default", category: "answer_plan" } } },
+    },
+  });
+});
+
+Deno.test("an Android phone's push with buttons is data alone, with its words in the data, at high priority", () => {
+  assertEquals(fcmMessage({ ...WITH_BUTTONS, platform: "android" }), {
+    message: {
+      token: WITH_BUTTONS.token,
+      data: {
+        ...WITH_BUTTONS.data,
+        title: "Holiday party",
+        body: "Marcus invited you. Sat, Nov 28 · 9 PM.",
+      },
+      android: { priority: "high" },
+    },
+  });
+});
+
+Deno.test("without buttons, both phones get the notification Firebase draws, with no category", () => {
+  for (const platform of ["ios", "android"]) {
+    const message = fcmMessage({ ...MESSAGE, platform }) as { message: Record<string, unknown> };
+    assertEquals(message.message["notification"], { title: MESSAGE.title, body: MESSAGE.body });
+    assertEquals(message.message["apns"], { headers: { "apns-priority": "10" }, payload: { aps: { sound: "default" } } });
+    assertEquals(message.message["data"], MESSAGE.data);
+  }
+});
+
+Deno.test("every value of a data-only push is a string, as FCM requires, and none is a notification's own key", () => {
+  const { message } = fcmMessage({ ...WITH_BUTTONS, platform: "android" }) as {
+    message: { data: Record<string, unknown>; notification?: unknown };
+  };
+  assertEquals(message.notification, undefined);
+  assertEquals(Object.values(message.data).every((value) => typeof value === "string"), true);
+  const reserved = Object.keys(message.data).filter((key) =>
+    key === "from" || key === "notification" || key === "message_type" || key.startsWith("google") || key.startsWith("gcm")
+  );
+  assertEquals(reserved, []);
+});
+
+Deno.test("the longest plan name and headcount question still make a push with buttons well under FCM's 4,096 bytes", () => {
+  // event_title_max_length is 60 characters as the database counts them, and
+  // a headcount's question follows it: at most 4 bytes each.
+  const longest = "😀".repeat(60);
+  for (const platform of ["ios", "android"]) {
+    const message = fcmMessage({
+      ...WITH_BUTTONS,
+      platform,
+      title: longest,
+      body: `Marcus asked who’s free: ${longest}`,
+      data: {
+        kind: "crew_message", notification_id: "00000000-0000-4000-8000-000000000001",
+        group_id: "00000000-0000-4000-8000-000000000002", buttons: "answer_headcount",
+        user_id: "00000000-0000-4000-8000-000000000004", subject: longest,
+        headcount_id: "00000000-0000-4000-8000-000000000003",
+      },
+    });
+    const bytes = new TextEncoder().encode(JSON.stringify(message)).length;
+    assertEquals(bytes < 4096, true, `${platform}: ${bytes} bytes`);
+  }
+});

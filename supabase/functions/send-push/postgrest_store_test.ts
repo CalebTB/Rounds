@@ -149,3 +149,38 @@ Deno.test("the answers of a change's or a cancel's people are read from rsvps (n
   assertEquals(await store.answers(["e1"], []), []);
   assertEquals(calls.length, 1);
 });
+
+Deno.test("the first app version that draws buttons on a push is read from app_config (act-1)", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () => jsonResponse(200, [{ value: "2.0.0" }]),
+    () => jsonResponse(200, []),
+  ]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.pushButtonsMinVersion(), "2.0.0");
+  assertEquals(
+    calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/app_config?select=value&key=eq.push_buttons_min_app_version",
+  );
+  assertEquals(await store.pushButtonsMinVersion(), null, "not set");
+});
+
+Deno.test("headcounts are read by their cards' messages, with whether each is open (act-1)", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () =>
+      jsonResponse(200, [
+        { id: "h1", message_id: "m1", closed_at: null },
+        { id: "h2", message_id: "m2", closed_at: "2026-12-25T18:00:00Z" },
+      ]),
+  ]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(
+    await store.headcounts(["m1", "m2", "m3"]),
+    new Map([["m1", { id: "h1", open: true }], ["m2", { id: "h2", open: false }]]),
+  );
+  assertEquals(
+    calls[0].url,
+    'http://127.0.0.1:54321/rest/v1/headcounts?select=id,message_id,closed_at&message_id=in.("m1","m2","m3")',
+  );
+  assertEquals(await store.headcounts([]), new Map(), "no cards asks nothing");
+  assertEquals(calls.length, 1);
+});

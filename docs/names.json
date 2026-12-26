@@ -345,7 +345,8 @@
   "crew_chat_locked",
   "my_locked_crew_chats",
   "crew_chat_clears_at",
-  "refuse_locked_crew_message"
+  "refuse_locked_crew_message",
+  "answer_from_push"
  ],
  "notification_kinds": [
   "event_new",
