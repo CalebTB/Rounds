@@ -1638,6 +1638,34 @@
       "sprint": "bday-3",
       "shipped": "v1.6.0",
       "canvas": "Rounds · Birthdays"
+    },
+    {
+      "board": "V2SettingsAppIcon",
+      "dark": "DarkV2SettingsAppIcon",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AppIconPick",
+      "dark": "DarkV2AppIconPick",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AppIconPicked",
+      "dark": "DarkV2AppIconPicked",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2AppIconLocked",
+      "dark": "DarkV2AppIconLocked",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }
