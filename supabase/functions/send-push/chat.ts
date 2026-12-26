@@ -24,6 +24,11 @@ export function isChatRow(row: Notification): boolean {
   return row.kind === "chat_message" || row.kind === "crew_message";
 }
 
+/** The ids of the messages a claimed row has to push that are headcount cards (act-1: their buttons). */
+export function headcountSendingIds(row: Notification): string[] {
+  return sending(row).filter((item) => item.card === "headcount").map((item) => item.message_id);
+}
+
 /** The ids of the messages a claimed row has to push. */
 export function sendingIds(row: Notification): string[] {
   return sending(row).map((item) => item.message_id);
@@ -31,7 +36,8 @@ export function sendingIds(row: Notification): string[] {
 
 /**
  * One row per message to push, as wordsFor reads it: the row's data with
- * that message's sender as actor_name and its words, shortened, as message.
+ * that message's sender as actor_name, its words, shortened, as message,
+ * and its id as message_id (act-1: a headcount's buttons are found by it).
  * A message no longer in [bodies] (deleted, or cleared with the chat) is
  * left out.
  */
@@ -39,7 +45,12 @@ export function chatPushes(row: Notification, bodies: Map<string, string>): Noti
   return sending(row).flatMap((item) => {
     const body = bodies.get(item.message_id);
     if (body === undefined) return [];
-    const data: Record<string, unknown> = { ...row.data, actor_name: item.actor_name, message: shorten(body) };
+    const data: Record<string, unknown> = {
+      ...row.data,
+      actor_name: item.actor_name,
+      message: shorten(body),
+      message_id: item.message_id,
+    };
     if (typeof item.card === "string") data.card = item.card;
     return [{ ...row, data }];
   });
