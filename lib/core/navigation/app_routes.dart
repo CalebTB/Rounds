@@ -274,6 +274,16 @@ abstract final class AppRoutes {
   /// [collage]'s path, for the router.
   static const collagePattern = '$collageRoot/:$eventIdParameter';
 
+  /// Buy Rounds+ for a group (V2PlusBuy; plus-1): full screen, rising over
+  /// the tabs, with no tab bar.
+  static String plusBuy(String groupId) => '$plusBuyRoot/$groupId';
+
+  /// What every [plusBuy] starts with.
+  static const plusBuyRoot = '/rounds-plus';
+
+  /// [plusBuy]'s path, for the router.
+  static const plusBuyPattern = '$plusBuyRoot/:$groupIdParameter';
+
   /// Your profile (MvpYou), pushed inside the tab it was opened from,
   /// keeping the tab bar: your initial in the top bar, or your own row on
   /// Crew (Sprint 11).
@@ -426,6 +436,22 @@ abstract final class AppRoutes {
 
   /// The last part of [crewManage], for the router.
   static const manageSegment = 'manage';
+
+  /// A group's Rounds+ pass (V2PlusPass; plus-1), pushed over the Group
+  /// settings at [groupSettings], in its tab and for its group, so its back
+  /// returns there.
+  static String passOver(String groupSettings) => '$groupSettings/$passSegment';
+
+  /// The part of [passOver] after Group settings.
+  static const passSegment = 'pass';
+
+  /// Nudge voice (V2NudgeVoice; plus-2), pushed over the Group settings at
+  /// [groupSettings] as [passOver] is.
+  static String nudgeVoiceOver(String groupSettings) =>
+      '$groupSettings/$nudgeVoiceSegment';
+
+  /// The part of [nudgeVoiceOver] after Group settings.
+  static const nudgeVoiceSegment = 'nudge-voice';
 
   /// The part of [crewMember] before the person's id.
   static const memberSegment = 'member';

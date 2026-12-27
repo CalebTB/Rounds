@@ -26,6 +26,7 @@ import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
 import '../../features/photos/collage/collage_route.dart';
 import '../../features/photos/viewer/photo_viewer_route.dart';
+import '../../features/plus/buy/buy_screen.dart';
 import '../../features/poll_form/poll_from_crew_chat.dart';
 import '../../features/poll_form/poll_from_message.dart';
 import '../../features/poll_form/start_poll_screen.dart';
@@ -423,6 +424,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       // form does (photos-2).
       photoViewerRoute(),
       collageRoute(),
+      // Buy Rounds+ rises over the tabs, for one group (plus-1).
+      GoRoute(
+        path: AppRoutes.plusBuyPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          BuyScreen(groupId: state.pathParameters[AppRoutes.groupIdParameter]!),
+        ),
+      ),
       _tabsShell(appTabs, root),
       // Inside a one-off: its own tabs (Sprint 17).
       _tabsShell(oneOffTabs, root, oneOff: true),
