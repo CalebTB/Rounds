@@ -32,7 +32,7 @@ Deno.test("a purchase notice becomes the arguments of record_plus_transaction", 
     grace_until: null,
     transaction_id: "2000000000000002",
     purchased_at: iso(NOW - DAY),
-    price_milli: 39990,
+    price_milli: 24990,
     currency: "USD",
   });
 });
@@ -44,13 +44,13 @@ Deno.test("what Apple charged is read as Apple signed it, or left out", () => {
   };
   // A renewal: its own id and its own charge, in the storefront's currency.
   assertEquals(
-    read({ transactionId: "2000000000000009", purchaseDate: NOW, price: 54990, currency: "cad" }),
-    ["2000000000000009", iso(NOW), 54990, "CAD"],
+    read({ transactionId: "2000000000000009", purchaseDate: NOW, price: 34990, currency: "cad" }),
+    ["2000000000000009", iso(NOW), 34990, "CAD"],
   );
   // Free, as an offer can be: a price of nothing is still Apple's price.
   assertEquals(read({ price: 0 })[2], 0);
   // Apple signs a whole number. Anything else isn't a price.
-  for (const price of [undefined, null, "39990", 39.99, -1, Number.NaN, 2 ** 60]) {
+  for (const price of [undefined, null, "24990", 24.99, -1, Number.NaN, 2 ** 60]) {
     assertEquals(read({ price })[2], null);
   }
   for (const currency of [undefined, 840, "", "US", "USDX", "U$D"]) {
@@ -156,7 +156,7 @@ Deno.test("a transaction from the phone is read the same way, with no renewal in
     grace_until: null,
     transaction_id: "2000000000000002",
     purchased_at: iso(NOW - DAY),
-    price_milli: 39990,
+    price_milli: 24990,
     currency: "USD",
   });
 });
