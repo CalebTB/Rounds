@@ -150,6 +150,34 @@ void main() {
     expect(field(), findsNothing);
   });
 
+  testWidgets('with Reduce Motion on the Add tile opens the field and closes '
+      'again with a fade and no slide', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final world = rolls();
+    await world.pump(tester);
+    await world.open(tester);
+    final closed = tester.getSize(onBring(find.byType(AnimatedSize)));
+
+    await tester.tap(addTile());
+    await tester.pump();
+    // The field's height is taken at once: nothing slides.
+    await tester.pump(const Duration(milliseconds: 1));
+    final opened = tester.getSize(onBring(find.byType(AnimatedSize)));
+    expect(opened.height, greaterThan(closed.height));
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(onBring(find.byType(AnimatedSize))), opened);
+    expect(field(), findsOneWidget);
+
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(addTile(), findsOneWidget);
+    expect(tester.getSize(onBring(find.byType(AnimatedSize))), closed);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a slow add keeps its words until it saves', (tester) async {
     final world = rolls();
     world.bring.holdAdds = Completer<void>();
