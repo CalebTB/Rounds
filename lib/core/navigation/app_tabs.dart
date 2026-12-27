@@ -17,6 +17,7 @@ import '../../features/event/over_crew_chat.dart';
 import '../../features/event/over_event_chat.dart';
 import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
+import '../../features/group_theme/group_theme_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inbox/inbox_screen.dart';
 import '../../features/manage/manage_screen.dart';
@@ -151,6 +152,7 @@ final appTabs = <AppTab>[
       GoRoute(
         path: AppRoutes.manageSegment,
         pageBuilder: (context, state) => pushPage(state, const ManageScreen()),
+        routes: [_groupThemePage()],
       ),
       GoRoute(
         path: AppRoutes.memberPattern,
@@ -273,6 +275,7 @@ GoRoute _youPage() => GoRoute(
               groupId: state.pathParameters['groupId'],
             ),
           ),
+          routes: [_groupThemePage()],
         ),
       ],
     ),
@@ -320,6 +323,17 @@ GoRoute _groupSettingsPage({
 }) => GoRoute(
   path: AppRoutes.manageSegment,
   pageBuilder: (context, state) => pushPage(state, ManageScreen(back: back)),
+  routes: [_groupThemePage()],
+);
+
+/// The theme picker pushed over the Group settings it was opened from, for
+/// the same group: the one Your groups opened, or the selected one.
+GoRoute _groupThemePage() => GoRoute(
+  path: AppRoutes.groupThemeSegment,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    GroupThemeScreen(groupId: state.pathParameters['groupId']),
+  ),
 );
 
 /// A cost's Expense screen (`AppRoutes.expenseOn`).

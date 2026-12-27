@@ -16,7 +16,7 @@ import 'group_theme_view.dart';
 
 /// Theme (V2ThemePick, V2ThemePicked, V2ThemeFailed; themes-1 Part C): the
 /// owner of a group with Rounds+ picks the look everyone in it sees.
-/// Pushed from Group settings inside its tab (`groupThemeRoute`), keeping
+/// Pushed from Group settings inside its tab (`AppRoutes.groupThemeSegment`), keeping
 /// the tab bar, with back to Group settings.
 ///
 /// A tap is the pick: the check moves and, for the group on screen, the

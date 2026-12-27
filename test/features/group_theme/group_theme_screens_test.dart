@@ -6,12 +6,15 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/appearance/group_theme_providers.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/group_theme/group_theme_mark.dart';
 import 'package:rounds/features/group_theme/group_theme_screen.dart';
+import 'package:rounds/features/group_theme/group_theme_view.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -107,6 +110,60 @@ void main() {
       expect(settingsRow(), findsNothing);
       expect(coloursOn(tester, ManageScreen), same(AppColors.light));
       expect(world.themes.picks, {world.usuals: GroupTheme.forest});
+    });
+  });
+
+  group('every way into Group settings', () {
+    testWidgets('opens the picker over it, and back comes there again', (
+      tester,
+    ) async {
+      final world = ThemeWorld();
+      await world.pump(tester);
+      final router = GoRouter.of(tester.element(find.byType(AppTabBar)));
+      for (final settings in [
+        AppRoutes.crewManage,
+        AppRoutes.groupSettingsOn(AppRoutes.home),
+        AppRoutes.groupSettingsOverSettingsOn(AppRoutes.money),
+        AppRoutes.youGroupManageOn(AppRoutes.events, world.usuals),
+      ]) {
+        router.go(settings);
+        await tester.pumpAndSettle();
+        await openPicker(tester);
+        expect(find.byType(GroupThemeView), findsOneWidget, reason: settings);
+        await tester.tap(topBarText(strings.manageTitle));
+        await tester.pumpAndSettle();
+        expect(find.byType(GroupThemeScreen), findsNothing, reason: settings);
+        expect(find.byType(ManageScreen), findsOneWidget, reason: settings);
+        // Back to the tab's root: another tab keeps its pages.
+        router.go('/${Uri.parse(settings).pathSegments.first}');
+        await tester.pumpAndSettle();
+      }
+    });
+
+    testWidgets('from Your groups it picks for the group it was opened for, '
+        'and the app keeps the selected group\'s look', (tester) async {
+      final world = ThemeWorld();
+      final climbers = world.crew.addGroup(
+        name: 'Climbers',
+        members: [sam.id, jordan.id],
+      );
+      world.limits.byGroup[climbers] = fakePlusGroupLimits;
+      await world.pump(tester);
+      final router = GoRouter.of(tester.element(find.byType(AppTabBar)))
+        ..go(AppRoutes.crew);
+      await tester.pumpAndSettle();
+      router.go(AppRoutes.youGroupManageOn(AppRoutes.home, climbers));
+      await tester.pumpAndSettle();
+      await openPicker(tester);
+      expect(
+        onPicker(find.text('How Rounds looks for everyone in Climbers.')),
+        findsOneWidget,
+      );
+      await tester.tap(themeRow(GroupTheme.mono));
+      await tester.pumpAndSettle();
+      expect(checked(tester), GroupTheme.mono);
+      expect(world.themes.picks, {climbers: GroupTheme.mono});
+      expect(coloursOn(tester, GroupThemeScreen), same(AppColors.light));
     });
   });
 
