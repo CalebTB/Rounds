@@ -39,9 +39,9 @@ None.
 
 ## Decisions made along the way
 
-All defaults, waiting on Caleb.
+G1 and G2 were defaults until Caleb approved them with Amendment 1 on Dec 27, 2026. G3 is his call. G4 is a default, waiting on him.
 
-- **G1: the plan is out of date against `dev` in six places,** all about which part owns which files, and a draft "Amendment 1" says how to fix each. It is in the project's files beside the plan (`sprints/v2/photos-plan-amendment-1-draft.md`). Parts A, B and C wait for Caleb's yes to it. In short:
+- **G1: the plan is out of date against `dev` in six places,** all about which part owns which files, and "Amendment 1" says how to fix each. Caleb approved it on Dec 27, 2026, and it is folded into `docs/sprints/photos-plan.md`, committed on this branch after the boards. Parts A, B and C build from that plan. In short:
   1. The event's heading, top bar and fold are in the four `event_pages` files of `lib/features/photos/event/`, which the plan gives to B for one button. The cover on the event needs them, so they should be C's.
   2. A free group's cover goes through the store and the upload queue in `lib/features/photos/data/`, which no `photos-2` part owns. They should be C's.
   3. An event chat's 30 days belong with every other group limit, in `lib/core/config/group_limits.dart` and the server's `group_limits` (`limits-1` G). That file should be A's.
@@ -50,7 +50,7 @@ All defaults, waiting on Caleb.
   6. One-off covers (Decided 11) have no boards and no files, and the plan has no "Tour:" line.
 - **G2: amounts go in a new file per part,** in `lib/core/theme/`: `photo_ask_amounts.dart` (A), `collage_amounts.dart` (B), `event_cover_amounts.dart` (C). Nothing is added to `photo_amounts.dart`, so the three parts don't meet there. Such a file is imported where it is used, as `event_pages_amounts.dart` is.
 - **G3: the boards are in `design/` now, not left to the Join.** Caleb chose "Copy them now" on a card on Dec 27, so each part builds from the repo. Not a default: his call. Three things about the copy are defaults:
-  - Each board's row in `design/INDEX.md` names the part that builds it as the draft amendment cuts them (A the ask, the count, "clears soon" and the push; B the collage; C every cover). If the amendment changes, the rows follow.
+  - Each board's row in `design/INDEX.md` names the part that builds it as amendment 1 cuts them (A the ask, the count, "clears soon" and the push; B the collage; C every cover).
   - The six boards that draw a menu as stacked boxes are copied as drawn, with a note on each row that the menu is built in the bordered list.
   - The four free-group boards are copied too. Nothing on them mentions Rounds+.
 - **G4: the stand-ins take the event's id and nothing else.** Part C decides what they read. `pickEventCover` is one call for an event with a cover and one without, so the four places that set a cover don't each decide which sheet to open.
@@ -61,7 +61,7 @@ None in `docs/names.json`: no table and no server function.
 
 ## For the other parts
 
-Start from this branch's head. Check your file list against `dev` first, and wait for the amendment (G1).
+Start from this branch's head. Your files are the ones your row lists in `docs/sprints/photos-plan.md`, with amendment 1.
 
 - **Strings:** add yours in one block straight under your own first word, and leave the other two alone: `photosAsk…` (A), `collage…` (B), `eventCover…` (C). A push's words also need a `push…` key, which `scripts/export_push_words.py` copies to `send-push`. Don't commit `lib/l10n/generated/` changes you can avoid: the Join makes it again.
 - **Opening the collage (B fills, C calls):** `context.push(AppRoutes.collage(eventId))`, which opens `CollageScreen(eventId)`. C's past event menu calls it for "Make a collage".
