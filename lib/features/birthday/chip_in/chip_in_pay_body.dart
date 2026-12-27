@@ -23,7 +23,7 @@ enum _Stage { amount, marking, paid, undoing, takingBack }
 
 /// The pay sheet's body (V2BdayChipInPay): Your amount; `space-4` under it
 /// the organiser's ways to pay, Venmo and Cash App opening with the amount
-/// filled in and Zelle copying the handle, as the money pay sheet's tiles
+/// filled in and Zelle copying the handle, as the money pay sheet's rows
 /// do (`PayWayTiles`); and Mark as paid. With no pay links, a line says so
 /// in their place, and Mark as paid still works (Decided 4); the organiser
 /// has neither (Builds 5). Once you have marked paid, Take back your $30

@@ -12,7 +12,7 @@ Records an answer: the RSVP. On the screen the track is `surface` with `radius-m
 
 ## Tile grid
 
-When each option needs a second line, or the list may grow past four, lay the options out as tiles, two per row, instead of one strip. Each tile is `bg` on a `surface` sheet or card, `radius-md`, with the `outline` edge until it is picked, and a `body-strong` title and a `footnote` line in `text-muted`. The picked tile is `plum` with `on-plum` text, `on-plum-muted` for its second line and a check in the corner. New options are added in pairs so the grid stays even. Repeats on the create form is the first use.
+When each option needs a second line, or the list may grow past four, lay the options out as tiles, two per row, instead of one strip. On a sheet each tile is `surface` with the text field's edge, 2px `fill`, and `radius-md`, with a `body-strong` title and a `footnote` line in `text-muted`. The picked tile is `plum`, its edge too, with `on-plum` text, `on-plum-muted` for its second line and a check at the end of its title's row. New options are added in pairs so the grid stays even. Repeats on the create form is the first use.
 
 ## Rules
 
