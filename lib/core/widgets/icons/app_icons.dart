@@ -198,7 +198,26 @@ enum AppIcons {
 
   /// Four panes: Collage on an event's photos (V2CollageStart; Photos
   /// piece 2).
-  collage('collage');
+  collage('collage'),
+
+  /// The magnifying glass: the Events tab's search button and the search
+  /// field (V2SearchFromEvents, V2SearchEmpty; Search piece 1).
+  search('search'),
+
+  /// The glass at the lighter stroke V2SearchNothing draws in its circle.
+  searchLight('search_light'),
+
+  /// A speech bubble with square corners: Messages on search before
+  /// typing (V2SearchEmpty; Search piece 1).
+  searchMessages('search_messages'),
+
+  /// A map pin: Places on search, and a found place's row (V2SearchEmpty,
+  /// V2SearchResults; Search piece 1).
+  searchPlace('search_place'),
+
+  /// The heavy x in the search field's round Clear (V2SearchTyping; Search
+  /// piece 1).
+  clear('clear');
 
   const AppIcons(this._file, {this.hasGround = false});
 

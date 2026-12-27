@@ -26,6 +26,7 @@ import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
 import '../../features/photos/collage/collage_route.dart';
 import '../../features/photos/viewer/photo_viewer_route.dart';
+import '../../features/search/search_route.dart';
 import '../../features/poll_form/poll_from_crew_chat.dart';
 import '../../features/poll_form/poll_from_message.dart';
 import '../../features/poll_form/start_poll_screen.dart';
@@ -423,6 +424,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       // form does (photos-2).
       photoViewerRoute(),
       collageRoute(),
+      // Search covers the tabs, and a result's page opens over it
+      // (search-1).
+      searchRoute(root),
       _tabsShell(appTabs, root),
       // Inside a one-off: its own tabs (Sprint 17).
       _tabsShell(oneOffTabs, root, oneOff: true),

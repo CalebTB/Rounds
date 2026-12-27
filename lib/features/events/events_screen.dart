@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
+import '../../core/config/group_limits_providers.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
@@ -14,6 +15,8 @@ import 'new_event_button.dart';
 import 'past_events_view.dart';
 import 'upcoming_events_view.dart';
 import '../groups/selector/group_selector.dart';
+import '../search/search_from.dart';
+import '../search/search_glass.dart';
 
 /// The Events tab (MvpEvents, MvpEventsEmpty, MvpEventsPast): "Events"
 /// pinned in the top bar with the "+" for a new event and your avatar,
@@ -30,6 +33,10 @@ import '../groups/selector/group_selector.dart';
 ///
 /// While the tab shows, answers are heard live, and Upcoming's counts
 /// follow without a pull down (`liveGroupAnswersProvider`, `WhileShown`).
+///
+/// A group with Rounds+ has the magnifying glass before the "+"
+/// (V2SearchFromEvents, search-1); a group without it has none and nothing
+/// in its place (V2SearchHiddenEvents; `hasSearch`).
 class EventsScreen extends ConsumerWidget {
   const EventsScreen({super.key});
 
@@ -93,12 +100,24 @@ class EventsScreen extends ConsumerWidget {
     return AppScreen(
       topBar: AppTopBar.tabRoot(
         title: strings.tabEvents,
-        actions: const [NewEventButton(), AccountButton()],
+        actions: [
+          if (hasSearch(ref, groupId))
+            SearchGlass(groupId: groupId!, from: SearchFrom.events),
+          const NewEventButton(),
+          const AccountButton(),
+        ],
         selector: groupSelectorOf(ref),
       ),
       body: groupId == null
           ? body
-          : WhileShown(listen: liveGroupAnswersProvider(groupId), child: body),
+          : WhileShown(
+              listen: liveGroupAnswersProvider(groupId),
+              // The glass follows Rounds+ starting and ending (search-1).
+              child: WhileShown(
+                listen: liveGroupLimitsProvider(groupId),
+                child: body,
+              ),
+            ),
     );
   }
 }
