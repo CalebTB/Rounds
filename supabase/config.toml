@@ -466,6 +466,14 @@ verify_jwt = false
 [functions.clear-photos]
 verify_jwt = false
 
+# place-search finds an address for the Where sheet (places-1). It is called by a signed-in
+# person, so the gateway checks their JWT (the default), and the function asks the database, as
+# that person, whether they may: in the group, the group has Rounds+, not too many lookups. Only
+# then does it ask Geoapify, with a key that stays on the server (see
+# supabase/functions/place-search/README.md).
+[functions.place-search]
+verify_jwt = true
+
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.
 enabled = false
