@@ -189,6 +189,12 @@ class _ChatHoldMenuState extends ConsumerState<ChatHoldMenu>
     ref.listen(chatAnyEmojiProvider(held.room), (_, now) {
       if (!now) _picking.stop();
     });
+    // The connection went with the keyboard open: an emoji picked now
+    // would be dropped without a word, so the keyboard is put away and the
+    // row says why.
+    ref.listen(chatCanReactProvider, (_, now) {
+      if (!now) _picking.stop();
+    });
     final start = !held.atEnd;
     final from =
         (start

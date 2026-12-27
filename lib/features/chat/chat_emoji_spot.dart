@@ -11,7 +11,7 @@ import '../../core/widgets/widgets.dart';
 /// [open] (V2EmojiPick) it is a slot waiting for an emoji: a `text` ring
 /// with a caret in it, and taps do nothing. One fades into the other in
 /// `durationFast` (Motion 74, "the slot opens").
-class ChatEmojiSpot extends StatelessWidget {
+class ChatEmojiSpot extends StatefulWidget {
   const ChatEmojiSpot({
     super.key,
     required this.open,
@@ -30,8 +30,19 @@ class ChatEmojiSpot extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
+  State<ChatEmojiSpot> createState() => _ChatEmojiSpotState();
+}
+
+class _ChatEmojiSpotState extends State<ChatEmojiSpot> {
+  /// Keeps the fade's own state while what wraps it changes: closed it is
+  /// a button, open only a label, and without this each change would
+  /// start the circle afresh, with nothing to fade from.
+  final _circle = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final open = widget.open;
     final spot = ConstrainedBox(
       constraints: const BoxConstraints(
         minWidth: AppSizes.tapMin,
@@ -44,6 +55,7 @@ class ChatEmojiSpot extends StatelessWidget {
           width: AppSizes.iconButton,
           height: AppSizes.iconButton,
           child: KeptSwitcher(
+            key: _circle,
             duration: AppDurations.durationFast,
             switchInCurve: AppEasing.easeSettle,
             switchOutCurve: AppEasing.easeSettle,
@@ -80,9 +92,13 @@ class ChatEmojiSpot extends StatelessWidget {
       ),
     );
     if (open) {
-      return Semantics(container: true, label: openLabel, child: spot);
+      return Semantics(container: true, label: widget.openLabel, child: spot);
     }
-    return Pressable(onTap: onTap, semanticLabel: label, child: spot);
+    return Pressable(
+      onTap: widget.onTap,
+      semanticLabel: widget.label,
+      child: spot,
+    );
   }
 }
 
