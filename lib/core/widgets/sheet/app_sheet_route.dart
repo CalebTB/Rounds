@@ -167,7 +167,11 @@ class AppSheetRoute<T> extends PopupRoute<T>
         ),
       ),
     );
-    return watchScrim(themes?.wrap(page) ?? page);
+    // Inside the opener's own themes, so a sheet over a screen that keeps
+    // its own theme, as the open photo keeps dark, dims with that theme's
+    // scrim and not the phone's.
+    final watched = watchScrim(page);
+    return themes?.wrap(watched) ?? watched;
   }
 
   @override
