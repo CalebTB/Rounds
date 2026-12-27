@@ -48,7 +48,7 @@ import '../photos/data/photo_reads.dart';
 import '../photos/data/photos_pass.dart';
 import '../photos/event/add_event_photos.dart';
 import '../photos/event/event_pages.dart';
-import '../photos/event/event_pages_amounts.dart';
+import '../../core/theme/event_pages_amounts.dart';
 import '../photos/event/event_pages_bar.dart';
 import '../photos/event/event_pages_controller.dart';
 import '../photos/event/event_pages_switch.dart';

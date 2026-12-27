@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
-import 'event_pages_amounts.dart';
+import '../../../core/theme/event_pages_amounts.dart';
 import 'event_pages_layout.dart';
 
 /// Where an event's two pages stand (Motion 60 · Details and Photos): how

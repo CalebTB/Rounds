@@ -5,7 +5,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/choice/choice_track.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import 'event_pages_amounts.dart';
+import '../../../core/theme/event_pages_amounts.dart';
 import 'event_pages_controller.dart';
 import 'photo_ring.dart';
 
