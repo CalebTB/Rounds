@@ -14252,5 +14252,17 @@
   "photosLockedRenew": "Renew",
   "@photosLockedRenew": {
     "description": "The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
+  },
+  "photosAskTitle": "Got photos from last night?",
+  "@photosAskTitle": {
+    "description": "The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk."
+  },
+  "collageTitle": "Collage",
+  "@collageTitle": {
+    "description": "The button over an event's photos that starts a collage, and the title of the screens that make one (V2CollageStart, V2CollagePick, V2CollageGrid). Photos piece 2, Part B: its words go under this one, all starting collage."
+  },
+  "eventCoverTitle": "Event cover",
+  "@eventCoverTitle": {
+    "description": "The row on the new and edit event screens and in the host's menu that sets an event's cover, and the title of picking one (V2CreateCover, V2EventMenuUpcoming, V2CoverPick). Photos piece 2, Part C: its words go under this one, all starting eventCover."
   }
 }

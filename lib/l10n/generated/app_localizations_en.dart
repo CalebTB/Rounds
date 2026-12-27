@@ -9053,4 +9053,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLockedRenew => 'Renew';
+
+  @override
+  String get photosAskTitle => 'Got photos from last night?';
+
+  @override
+  String get collageTitle => 'Collage';
+
+  @override
+  String get eventCoverTitle => 'Event cover';
 }

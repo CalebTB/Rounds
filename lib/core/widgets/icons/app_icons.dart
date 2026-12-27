@@ -198,7 +198,12 @@ enum AppIcons {
 
   /// Four panes: Collage on an event's photos (V2CollageStart; Photos
   /// piece 2).
-  collage('collage');
+  collage('collage'),
+
+  /// A star: the photo that is the event's cover, in an open photo's menu
+  /// and a past event's (V2PhotoMenuCover, V2EventMenuPast; Photos piece
+  /// 2).
+  star('star');
 
   const AppIcons(this._file, {this.hasGround = false});
 

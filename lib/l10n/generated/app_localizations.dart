@@ -12765,6 +12765,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renew'**
   String get photosLockedRenew;
+
+  /// The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from last night?'**
+  String get photosAskTitle;
+
+  /// The button over an event's photos that starts a collage, and the title of the screens that make one (V2CollageStart, V2CollagePick, V2CollageGrid). Photos piece 2, Part B: its words go under this one, all starting collage.
+  ///
+  /// In en, this message translates to:
+  /// **'Collage'**
+  String get collageTitle;
+
+  /// The row on the new and edit event screens and in the host's menu that sets an event's cover, and the title of picking one (V2CreateCover, V2EventMenuUpcoming, V2CoverPick). Photos piece 2, Part C: its words go under this one, all starting eventCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cover'**
+  String get eventCoverTitle;
 }
 
 class _AppLocalizationsDelegate
