@@ -15,6 +15,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/chat/chat_reaction_art.dart';
 import 'package:rounds/features/chat/chat_hold_actions.dart';
 import 'package:rounds/features/chat/chat_message.dart';
+import 'package:rounds/features/chat/chat_reacting.dart';
 import 'package:rounds/features/chat/chat_reaction_row.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
 import 'package:rounds/features/events/event_start.dart';
@@ -369,6 +370,52 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(keyboard.opens, 0);
+    });
+
+    testWidgets('an emoji is still given when the row that asked has left '
+        'the thread, as when the list moves while the emoji flies', (
+      tester,
+    ) async {
+      final hold = emojiWorld(FakeEmojiKeyboard());
+      await hold.open(tester);
+      final reacting = ChatReacting.of(
+        tester.element(bubbleOf(friendsWords)),
+        ChatRoom.event(hold.id),
+      );
+
+      final giving = reacting.give(null, hold.friends, pie);
+      await tester.pumpAndSettle();
+      await giving;
+
+      expect(hold.world.chat.reacts.single.reaction, pie);
+      expect(badgeOf(friendsWords, pie), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the connection going with the keyboard open puts it away, '
+        'says why, and an emoji already on its way sends nothing', (
+      tester,
+    ) async {
+      final keyboard = FakeEmojiKeyboard();
+      final hold = emojiWorld(keyboard);
+      await hold.open(tester);
+      await holdOn(tester, friendsWords);
+      await tester.tap(emojiSpot);
+      await tester.pumpAndSettle();
+      expect(keyboard.isOpen, isTrue);
+
+      hold.world.online.online = false;
+      await tester.pumpAndSettle();
+
+      expect(keyboard.isOpen, isFalse);
+      expect(spotIsOpen(tester), isFalse);
+      expect(find.text(strings.chatReactOffline), findsOneWidget);
+      expect(holdItem(strings.chatReply), findsOneWidget);
+      keyboard.type('🥧');
+      await tester.pumpAndSettle();
+      expect(hold.world.chat.reacts, isEmpty);
+      expect(holdMenu, findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 
