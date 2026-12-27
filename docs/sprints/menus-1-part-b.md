@@ -1,6 +1,6 @@
 # Menus piece 1 · Part B · The pickers
 
-Built Dec 27, 2026 on `menus-1/pickers`, pull request PRNUM into `dev`. From `docs/sprints/menus-1-plan.md`, Part B.
+Built Dec 27, 2026 on `menus-1/pickers`, pull request 184 into `dev`. From `docs/sprints/menus-1-plan.md`, Part B.
 
 It builds on Part A's branch, `menus-1/list`, at `28aa9e7` (the shared list, the ··· menus, the design rules; pull request 180), which was not merged when this was pushed. Its pull request goes in after Part A's, and until then it shows Part A's changes too.
 
