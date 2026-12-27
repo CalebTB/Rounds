@@ -42,6 +42,7 @@ None.
 - `AppIconButton`'s `raised` look has no caller left now that the sheet's stepper uses `fill`. It isn't Part C's file, so it stays for `/prune`.
 - `lib/core/widgets/tile/tile_tick.dart`'s comment still says the tick "pops into its corner". It isn't Part C's file; the tick itself is unchanged.
 - For the close: `design/` still has the old boards for these five screens, and `design/INDEX.md` doesn't list the `V2Look` boards. All five have shipped, so their goldens decide the look.
+- For the close, and Caleb's yes: three lines of the design rules still describe the old boxes, and `design/` is read-only, so they are unchanged. `design/system/components/SegmentedControl/README.md`, Tile grid: each tile is `bg` with the `outline` edge, and the picked one has "a check in the corner". `design/system/README.md`, Colour: a plain tile carries the `outline` edge, and a round stepper button is `raised`. The plan's "The design rules" table covers none of them.
 
 ## Known bugs and rough edges
 

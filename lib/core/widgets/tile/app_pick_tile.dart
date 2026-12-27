@@ -37,7 +37,7 @@ class TileInk {
 
   /// A pill tile on a screen's `bg` (MvpSettings' reminder times):
   /// resting is `surface` with a `fill` ring, `text-muted` words; picked is
-  /// `plum` with no ring and `on-plum` words, as [TileInk.at].
+  /// `plum` with no ring and `on-plum` words.
   factory TileInk.pill(AppColors c, double t) => TileInk(
     ground: Color.lerp(c.surface, c.plum, t)!,
     edge: Color.lerp(c.fill, c.fill.withValues(alpha: 0), t)!,
