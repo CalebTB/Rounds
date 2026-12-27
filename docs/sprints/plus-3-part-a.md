@@ -24,7 +24,7 @@ Every file this part touched outside its own new ones:
 | File | Why |
 | --- | --- |
 | `docs/names.json` | The new table and eight functions |
-| `docs/spec/v1-feature-spec.md` | The `pass_charges` row, the changed `expenses` row and the "Updated Dec 25" line (needs Caleb's yes; see "Known bugs and rough edges") |
+| `docs/spec/v1-feature-spec.md` | The `pass_charges` row, the changed `expenses` row and the "Updated Dec 27" line (Caleb's yes on a card, Dec 27, 10:54 AM Central) |
 | `supabase/functions/apple-notices/notice.ts`, `pass_store.ts`, `handler.ts`, `index.ts`, `README.md`, `test_support.ts`, `notice_test.ts`, `pass_store_test.ts` | The four new fields, and the function it calls |
 | `mark_made_from_message` (chat-4's function, replaced in this migration) | One test changed so a pass's cost can't be put in an event's chat as a "cost split" line (the audit's finding) |
 | `supabase/tests/crew_access_test.sql` | Its list of every security definer function gains this part's six |
@@ -98,7 +98,6 @@ In `docs/names.json`: table `pass_charges`; functions `record_plus_transaction`,
 
 ## Known bugs and rough edges
 
-- **The spec row waits on Caleb.** `scripts/check_all.py` fails with `table "pass_charges" is not in the data model` until `docs/spec/v1-feature-spec.md` has the row, and that file is Caleb's to change. Asked on a card in the thread.
 - **Old phones and pass costs:** see A2.
 - **Apple's price field** (`price`, the price times 1000, and `currency`) is read as Apple's own App Store Server Library describes it. No real purchase has been through it yet; nothing can be test-bought until the Paid Apps agreement is done.
 - **Upgrading from monthly to yearly.** Apple ends the monthly period early and charges for the year. A split of the monthly charge stays as it was beside any split of the yearly one, unless Apple sends the monthly one as refunded. The buyer can take the old split back while nobody has paid it.
@@ -126,7 +125,7 @@ None for this part: it changes no screen. After it merges, one thing is worth a 
 
 - Database tests on a scratch Postgres 16 built from every migration: 113 of 113 files pass (5,920 checks), `group_cost_test.sql` among them, and `supabase/seeds/cases_test.sql`.
 - `deno test` and `deno lint` in `supabase/functions/apple-notices`: 71 passed, lint clean.
-- `python3 scripts/check_all.py`: names, Dart, release guards, push words, board shots and tour clean; the reference check fails on the one spec row above.
+- `python3 scripts/check_all.py`: clean, once the spec rows were in (Dec 27).
 - The access rules were audited by the `rls-auditor`, on a copy of the built database. It found no way to read or change another group's or another person's data, and no way for a signed-in person to make a charge. Four findings were fixed in the migration with tests: a pass's cost could be put in an event's chat as a "cost split" line; Undo after a refund could put a share back as owed; a charge too big to be a cost was offered to split; a person leaving at the very moment of a split could be given a share. The rest are decisions A2 and A15 and the rough edges above.
 - gitleaks over the changed files: no leaks.
 - No Dart changed, so `flutter analyze` and the Flutter tests are left to CI.
