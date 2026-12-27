@@ -238,7 +238,7 @@ export function transaction(overrides: Record<string, unknown> = {}): Record<str
     inAppOwnershipType: "PURCHASED",
     appAccountToken: PURCHASE_UUID,
     purchaseDate: NOW - DAY,
-    price: 39990,
+    price: 24990,
     currency: "USD",
     expiresDate: NOW + 364 * DAY,
     signedDate: NOW,

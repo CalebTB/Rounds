@@ -101,7 +101,7 @@ Store Connect, once the Paid Apps agreement is done:
    ceiling the tables were built for, and someone paying for nine groups at once has no slot for a tenth
    (`RD095 plus_no_slot`). 18 products in all:
 
-   | Subscription group | Yearly, $39.99 | Monthly, $4.99 |
+   | Subscription group | Yearly, $24.99 | Monthly, $2.99 |
    | --- | --- | --- |
    | Rounds+ pass 1 | `com.calebbyers.rounds.plus.1.yearly` | `com.calebbyers.rounds.plus.1.monthly` |
    | Rounds+ pass 2 | `com.calebbyers.rounds.plus.2.yearly` | `com.calebbyers.rounds.plus.2.monthly` |
