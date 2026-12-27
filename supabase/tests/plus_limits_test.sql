@@ -1,7 +1,8 @@
 -- Raised limits piece 1, Part A: each limit for a free group, a group with
 -- Rounds+ and one whose pass has ended, on the server, as the test people
 -- and signed out (docs/sprints/limits-search-plan.md, limits-1: Builds 1, 2
--- and 5, and the server's half of its Done when).
+-- and 5, and the server's half of its Done when). Search follows the same
+-- pass (search-1 Part A2): refused free and lapsed, answered with Rounds+.
 --
 -- now() stands still inside this transaction, so every date is written as so
 -- long before or after it, and the clearing job is given its own clock.
@@ -11,7 +12,7 @@
 --   Riley: in Book Club too, later in The Usuals. Morgan: no group.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(212);
+select plan(225);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -147,15 +148,28 @@ as $$
      and m.kind = 'system' and m.data ->> 'line' = 'chat_clearing';
 $$;
 
--- The crew messages search finds for a word, as person n.
+-- The crew messages search finds for a word, as person n; or, when search
+-- refuses them, the error's code and words (search-1 Part A2: it asks for
+-- Rounds+).
 create function pg_temp.found(n integer, group_name text, word text)
 returns text
-language sql
+language plpgsql
 as $$
-  select pg_temp.run(n, format(
-    'select coalesce(string_agg(m ->> ''body'', '', ''), ''none'')
-       from jsonb_array_elements(public.search_group(%L, %L) -> ''messages'') m',
-    pg_temp.t(group_name), word));
+declare
+  answer text;
+begin
+  perform pg_temp.become(n);
+  begin
+    execute format(
+      'select coalesce(string_agg(m ->> ''body'', '', ''), ''none'')
+         from jsonb_array_elements(public.search_group(%L, %L) -> ''messages'') m',
+      pg_temp.t(group_name), word) into answer;
+  exception when others then
+    answer := sqlstate || ' ' || sqlerrm;
+  end;
+  reset role;
+  return answer;
+end;
 $$;
 
 create function pg_temp.limits(n integer, group_name text)
@@ -333,12 +347,17 @@ select is(pg_temp.wish(2, 10), 'ok', 'free: a wishlist of 10 links');
 select is(pg_temp.wish(2), '23514 a wishlist has at most 10 links', 'not 11');
 select is(pg_temp.wish(6, 10), 'ok', 'in no group: 10 links too');
 select is(pg_temp.wish(6), '23514 a wishlist has at most 10 links', 'not 11');
+select is(pg_temp.found(2, 'usuals', 'hello'), 'RD105 plus_only', 'free: no search of the group');
+select is(pg_temp.found(7, 'book', 'book_hello'), 'RD105 plus_only', 'nor of Book Club');
 
 
 -- With Rounds+: more ----------------------------------------------------------------------
 
 select pg_temp.pass('usuals', interval '30 days');
 
+select is(pg_temp.found(2, 'usuals', 'hello'), 'hello', 'with Rounds+: search answers');
+select is(pg_temp.found(7, 'book', 'book_hello'), 'RD105 plus_only',
+  'Book Club still has none: The Usuals'' pass isn''t its own');
 select is(pg_temp.limits(2, 'usuals'),
   '{"has_plus": true, "any_emoji": true, "wish_links_max_count": 30,
     "poll_choices_max_count": 12, "poll_max_days": 10,
@@ -383,6 +402,7 @@ select is(pg_temp.limits(4, 'book') ->> 'wish_links_max_count', '30',
 
 select pg_temp.pass('usuals', interval '-1 day', interval '15 days');
 select is(pg_temp.limits(2, 'usuals') ->> 'poll_max_days', '10', 'Apple''s grace days keep the limits');
+select is(pg_temp.found(2, 'usuals', 'hello'), 'hello', 'and search');
 
 
 -- The crew chat with Rounds+ -----------------------------------------------------------------
@@ -448,6 +468,7 @@ select is(pg_temp.limits(2, 'usuals') - 'crew_chat' - 'with_plus',
   '{"has_plus": false, "any_emoji": false, "wish_links_max_count": 10,
     "poll_choices_max_count": 6, "poll_max_days": 5}'::jsonb,
   'lapsed: the limits go back');
+select is(pg_temp.found(2, 'usuals', 'hello'), 'RD105 plus_only', 'and search goes');
 select is(
   pg_temp.run(3, format('select reaction from public.group_message_reactions where message_id = %L', pg_temp.t('hello'))),
   '🎉', 'an emoji given with Rounds+ stays');
@@ -504,8 +525,13 @@ select is(pg_temp.seen(3, format('select 1 from public.chat_poll_choices where p
   0, 'with its choices');
 select is(pg_temp.seen(3, format('select 1 from public.headcounts where id = %L', pg_temp.t('old_headcount'))),
   0, 'and an old headcount');
-select is(pg_temp.found(3, 'usuals', 'usuals_old'), 'none', 'search leaves a locked message out');
-select is(pg_temp.found(3, 'usuals', 'usuals_near'), 'usuals_near', 'and finds one of the last year');
+-- Search went with the pass (search-1 Part A2), so it finds no locked message
+-- because it finds nothing: before, it answered here and left the locked one
+-- out.
+select is(pg_temp.found(3, 'usuals', 'usuals_old'), 'RD105 plus_only',
+  'search finds no locked message: it is refused');
+select is(pg_temp.found(3, 'usuals', 'usuals_near'), 'RD105 plus_only',
+  'for one of the last year too, until the pass is renewed');
 select ok(pg_temp.seen(3, format('select 1 from public.chat_polls where group_id = %L', pg_temp.t('usuals'))) > 0,
   'newer polls are read');
 select is(pg_temp.try(3, format('select public.react_to_group_message(%L, ''like'')', pg_temp.t('usuals_old'))),
@@ -633,6 +659,10 @@ begin
   return next is(public.group_plus_until(pg_temp.t('usuals')), now() + until, 'ends: ' || what);
   return next is(public.group_has_plus(pg_temp.t('usuals')), until > interval '0',
     'on or off, the same: ' || what);
+  return next is(
+    pg_temp.try(2, format('select public.search_group(%L, ''since'')', pg_temp.t('usuals'))),
+    case when until > interval '0' then 'ok' else 'RD105 plus_only' end,
+    'and search answers or refuses with it: ' || what);
 end;
 $$;
 
@@ -652,6 +682,8 @@ update public.memberships
 select is(public.group_plus_until(pg_temp.t('usuals')), now() - interval '3 days',
   'the buyer left in the grace days: it ended as they left');
 select is(public.group_has_plus(pg_temp.t('usuals')), false, 'and it is off');
+select is(pg_temp.try(2, format('select public.search_group(%L, ''since'')', pg_temp.t('usuals'))),
+  'RD105 plus_only', 'so search is refused from that moment');
 select is(public.group_plus_until(pg_temp.t('book')), null, 'a group that never had a pass has no end');
 select is(public.crew_chat_locked(pg_temp.t('book')), false, 'and nothing locked');
 insert into public.group_passes (group_id, buyer_id, environment, plan, expires_at, renews, original_transaction_id, slot, apple_expires_at, apple_signed_at)
