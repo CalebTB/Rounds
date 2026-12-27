@@ -2,6 +2,14 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Photos piece 1:
+
+- **Spec:** the rows for `event_photos` and `event_photo_trash`, the two `reports` columns and the three `app_config` keys are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with the errors RD100 to RD104 and the `clear-photos` function.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for the photo screens. The behavior is in the part notes: the event's two pages and who gets a Photos page (B2 to B5), adding and its states, the open photo (C1 to C21), the album (D1 to D13), locked and lapsed (E1 to E10).
+- **The plan** (`photos-plan.md`, committed, so not edited): Builds 3's "say so if one fails" is met on the Photos page only; Decided 12's Group settings stand-in is in place; Done when 7's size is 0.5 MB, from sample pictures.
+- **The canvas** Rounds · Photos: the app differs from six boards in small ways (`photos-1-join.md`). Redraw them, or leave them until the boards become the app's screenshots. The boards for `photos-2` are approved on the canvas and not yet in `design/`.
+- **Notion:** done by this close. Photos piece 1's calls are in 5 Decisions, its open questions in 6 Open questions, and the Features and Sprints rows read as built. The Rounds+ deep dive stays on the hub until the last 2.0 piece closes.
+
 From the write limits (Dec 24, after the 1.6.0 audit):
 
 - **Spec:** `app_config` gains `rate_event_edits_max_count` (30), `rate_groups_max_count` (10), `rate_links_max_count` (20), `web_guests_per_event_max` (200), `guest_answer_pushes_max_count` (10), `email_codes_target_max_count` (5) and `email_codes_all_max_count` (30); `rate_counts` gains the kinds `event_edits`, `groups`, `links`, `email_codes_target` and `email_codes_all`; RD080 `too_many_guests`. A poll now counts as an event and an RSVP as an answer. `known_time_zone` is new. Other people's photos open by name but don't list.

@@ -1,12 +1,12 @@
-import '../../../core/theme/theme.dart';
+import 'generated/app_spacing.dart';
 
 /// The amounts an event's two pages and its Photos page are drawn with,
 /// where no token names them (the "Rounds · Photos" canvas; Motion 60 ·
 /// Details and Photos, Motion 54 · Photos arrive). Each is named once here
 /// with its board.
 ///
-/// They sit beside the screens they draw: photos-1 Part B owns no file in
-/// `lib/core/theme/`, where `PhotoAmounts` is.
+/// Beside `PhotoAmounts`, and imported by its own path. Part B kept them in
+/// its own folder, since it owned no file here; the close moved them.
 abstract final class EventPagesAmounts {
   /// Past either end the pages follow the finger at a quarter of its way
   /// (Motion 60, "It gives a little at the ends", `* 0.25`).
