@@ -28,14 +28,14 @@ Every file this part touched:
 | `lib/core/theme/search_amounts.dart`, `lib/l10n/app_en.arb` and the generated strings | The arrow's icon size; two strings, `searchMessageGone` and `searchToNewest` |
 | `test/features/search/found_chat_kit.dart`, `open_found_test.dart`, `test/features/chat/chat_top_bar_test.dart` | New: the kit and the tests |
 | `test/features/chat/crew_chat_limits_test.dart`, `supabase_chat_repository_test.dart`, `test/support/fake_chat_repository.dart` | Tests for the partial copy and for reading on from a message; the fake reads on too |
-| `test/board_shots/search_1_shots.dart`, `test/goldens/`, `docs/built-boards.json` | Six boards, 12 new goldens, and 16 changed ones (see "Look changes") |
+| `test/board_shots/search_1_shots.dart`, `test/goldens/`, `docs/built-boards.json` | Six boards, 12 new goldens, and 20 changed ones (see "Look changes") |
 | `docs/sprints/search-1-part-c.md` | This note |
 
 `chat_jump_glow.dart` was in the plan's list and needed no change.
 
 ### Look changes
 
-No shipped golden changed. Sixteen goldens of the raised limits piece, not shipped yet, gained the glass in the crew chat's bar and nothing else: `V2CrewChatKept`, `V2CrewChatKeptEmpty`, `V2EmojiLetters`, `V2EmojiPick`, `V2EmojiPickDroid`, `V2EmojiReacted`, `V2EmojiWho` and `V2EmojiYours`, light and dark.
+No shipped golden changed. Twenty goldens of the raised limits piece, not shipped yet, gained the glass in the crew chat's bar and nothing else: `V2CrewChatKept`, `V2CrewChatKeptEmpty`, `V2EmojiLetters`, `V2EmojiPick`, `V2EmojiPickDroid`, `V2EmojiReacted`, `V2EmojiWho`, `V2EmojiYours`, `V2ReactMore` and `V2ReactMoreOwn`, light and dark.
 
 ## What was left out, and why
 
@@ -119,6 +119,6 @@ On staging, with the test switch for Rounds+. Sign in as someone in a group with
 - `flutter analyze`: no issues.
 - After `dev` with pull request 193 was merged in: `test/features/chat`, `test/features/search`, `test/core/navigation`, `test/docs` and `test/theme`, 713 passed.
 - The board shots of the chat and search boards: 198 passed.
-- The whole suite was not run here. GitHub runs it on the pull request.
+- The whole suite was not run here. GitHub ran it on the pull request: all passed but four goldens this part had not updated, `V2ReactMore` and `V2ReactMoreOwn`, light and dark, where the glass shows blurred behind the hold menu. They were updated and pass.
 - `/design-check`: see Done-when 7.
 - No database change, so no database tests.
