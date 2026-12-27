@@ -1,6 +1,6 @@
 # Search piece 1 · Part A2 · Search asks for Rounds+
 
-Built Dec 27, 2026 on `search-1/plus-only`, cut from `dev` at `b3bacaa`. Its own pull request into `dev`: "Search 1 · Part A2: search asks for Rounds+". From the raised limits and search plan with amendment 1 (approved by Caleb, Dec 27, 2026), piece `search-1`, Part A2.
+Built Dec 27, 2026 on `search-1/plus-only`, cut from `dev` at `b3bacaa`. Pull request 175 into `dev`: "Search 1 · Part A2: search asks for Rounds+". From the raised limits and search plan with amendment 1 (approved by Caleb, Dec 27, 2026), piece `search-1`, Part A2.
 
 The plan this was built from is the amended one in the project files. The copy at `docs/sprints/limits-search-plan.md` is still the one from before the amendment until Part G commits the new one, and this part leaves it alone.
 
