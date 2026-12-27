@@ -17,6 +17,8 @@ import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/photos/data/photos_pass.dart';
+import 'package:rounds/features/photos/event/event_pages.dart';
+import 'package:rounds/features/photos/event/event_photos_page.dart';
 import 'package:rounds/features/settings/settings_screen.dart';
 
 import '../../board_shots/board_world.dart';
@@ -65,6 +67,10 @@ void _expectNothing(WidgetTester tester, Type screen) {
     findsNothing,
   );
 }
+
+/// Not on the screen, nor built and kept out of sight.
+void _expectNowhere(Type widget) =>
+    expect(find.byType(widget, skipOffstage: false), findsNothing);
 
 void main() {
   /// The boards' world as [me], on an iPhone that can swap its icon, with
@@ -131,15 +137,20 @@ void main() {
       await go(tester, AppRoutes.eventOn(AppRoutes.events, past));
       expect(find.text('Game night'), findsWidgets);
       _expectNothing(tester, EventScreen);
+      // A page waiting beside this one would say nothing yet.
+      _expectNowhere(EventPages);
+      _expectNowhere(EventPhotosPage);
 
       await go(tester, AppRoutes.crew);
       _expectNothing(tester, CrewScreen);
 
       await go(tester, AppRoutes.crewManage);
       _expectNothing(tester, ManageScreen);
+      expect(find.text(strings.photosAlbumTitle), findsNothing);
 
       await go(tester, AppRoutes.settingsOn(AppRoutes.home));
       _expectNothing(tester, SettingsScreen);
+      expect(find.text(strings.settingsAppIcon), findsNothing);
 
       unawaited(
         GoRouter.of(

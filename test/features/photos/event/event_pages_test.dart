@@ -328,6 +328,24 @@ void main() {
       await _expectOnePage(tester);
     });
 
+    testWidgets('and once its last photo is taken away the page goes with '
+        'it, back to the Details', (tester) async {
+      final (world, id) = photosWorld(
+        pass: lapsedPlus,
+        photos: (id) => photosFrom(id, 1, [sam]),
+      );
+      await pumpPhotos(tester, world);
+      await openEventPhotos(tester, id);
+      expectOnPhotos(tester);
+
+      world.photos
+        ..byEvent = {id: const []}
+        ..heard(id);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await _expectOnePage(tester);
+    });
+
     testWidgets('with Rounds+, an event still to come has the two pages '
         'too', (tester) async {
       final (world, id) = photosWorld(upcoming: true);
