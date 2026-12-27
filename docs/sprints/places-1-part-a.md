@@ -64,6 +64,7 @@ No table, server function, tab or app name. Strings, under `places`: `placesRece
 - "The group's last address", to lean results toward its town: the first place with an address in `recentPlacesProvider(groupId)`'s value, or in the phone's copy (`placesMemoryProvider`), which holds up to 20.
 - If the tall sheet of `V2WhereResults` is needed, it needs a least height on the list or a change to the shared sheet (A11).
 - The address box's "Use" and next-key path is `_toAddress`; a picked row goes through `_pick`.
+- A sheet that has had no places to list draws Address and Done without the fold wrapper (`_folding`), so `MvpCreateWhere` and `DarkCreateWhere` keep their goldens to the pixel. Search has to keep that for a group with no Rounds+ and no places.
 
 **The Join**
 

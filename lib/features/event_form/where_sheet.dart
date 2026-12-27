@@ -104,6 +104,11 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
   RecentPlacesList? _places;
   Timer? _keyboardWaits;
 
+  /// Whether there have been places to list since the sheet opened. They
+  /// only arrive before a field is tapped (the list holds still after),
+  /// so nothing with the keyboard is ever rebuilt by this turning true.
+  bool _listed = false;
+
   /// True from "Use" or the name's next key until the address has the
   /// keyboard: the address is back in the sheet to take it.
   bool _goingToAddress = false;
@@ -164,6 +169,12 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
 
   void _placesChanged() => setState(() {});
 
+  /// [child] ready to fold away while the sheet is a list. A sheet that
+  /// has had no places to list never folds, so [child] is drawn as it
+  /// always was, to the pixel (MvpCreateWhere's golden).
+  Widget _folding({required bool open, required Widget child}) =>
+      _listed ? Unfold(open: open, child: child) : child;
+
   /// Keeps the words typed and goes on to the address (V2WhereOwn).
   void _toAddress() {
     setState(() => _goingToAddress = true);
@@ -185,6 +196,7 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
     final limits = ref.watch(eventLimitsProvider).value;
     final places = _places;
     final any = places != null && places.shown.isNotEmpty;
+    if (any) _listed = true;
     // The sheet as a list: the name has the keyboard and there are places
     // to show under it.
     final asList = any && _nameFocus.hasFocus && !_goingToAddress;
@@ -211,7 +223,7 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
             valueMovesLayout: false,
             onEditingComplete: _toAddress,
           ),
-          Unfold(
+          _folding(
             open: !asList,
             child: Padding(
               padding: const EdgeInsets.only(top: AppSpacing.space3),
@@ -242,7 +254,7 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
                 ),
               ),
             ),
-          Unfold(
+          _folding(
             open: !asList,
             child: Padding(
               padding: const EdgeInsets.only(top: AppSpacing.space4),
