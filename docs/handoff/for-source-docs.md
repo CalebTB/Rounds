@@ -2,6 +2,15 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Raised limits piece 1:
+
+- **Spec:** the `app_config`, `message_reactions` and `group_messages` rows are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with the ten functions, RD105 `plus_only` and the `chat_clearing` line. The `wishlist_items` row still says up to 10 links.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for these screens. The behavior is in the part notes: the seventh spot and the two phones' pickers (B1 to B15), New poll, the poll's card, the wishlist, Find a date, Everyone's answers and the crew chat's lines (C1 to C17).
+- **The plan** (`limits-search-plan.md`, committed, so not edited): Builds 7's "Tapping it opens the Buy screen" is Group settings until `plus-1` B; Part B's note about the board's small line under the open spot is gone with Caleb's call.
+- **The canvases:** Rounds · Chat, Birthdays and Find a date hold these boards on their Planned pages until `/board-shots` runs after 2.0. Where the app differs from them: a single emoji's badge has no "1" (B4), Who reacted keeps its shipped look (B5), date tiles on the ten-day boards (C11), two totals on `V2DaysTenGrid` (C14), the day lines on `V2CrewChatLocked` read without the weekday, and "clears 30 days after the event" on `V2PollCardTwelve` is `photos-2`'s. The 19 boards that named `on-mint` on a rose avatar name `on-rose` now, here and in `design/` (G10; Caleb's yes, Dec 27).
+- **`docs/SOURCES.md`** has the Rounds · Search canvas since the Join. The Rounds · Photos and Rounds · Rounds+ canvases still have no row.
+- **Notion:** done by this close. The piece's calls are in 5 Decisions, its open questions in 6 Open questions, and its rows in 3 Features and 7 Sprints read as built.
+
 From Menus piece 1:
 
 - **Design system** (the claude.ai copy of `design/system/`): the Sheet rules and two lines of the system rules changed with Part A (the plan's "The design rules" table), and the Tile grid paragraph, three more lines of the system rules and the Sheet's preview page with the close (`docs/sprints/menus-1.md`, Z2; Caleb's yes, Dec 27). Carry both sets back together. One line the close left as it found it: the system rules say the remove badge on a tile is `raised`, and the app draws it `fill` (`lib/core/widgets/tile/app_link_tile.dart`).
