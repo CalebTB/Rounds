@@ -73,7 +73,7 @@ jobs:
         run: |
           set -o pipefail
           size() { stat -c %s build/app/outputs/flutter-apk/app-release.apk; }
-          dex() { unzip -v build/app/outputs/flutter-apk/app-release.apk 'classes*.dex' | tail -1 | awk '{print $3}'; }
+          dex() { unzip -v build/app/outputs/flutter-apk/app-release.apk 'classes*.dex' | tail -1 | awk '{print $2}'; }
           flutter build apk --release --target-platform android-arm64 2>&1 | tee with.log | tail -5
           with_apk=$(size); with_dex=$(dex)
           git fetch --depth=1 origin dev

@@ -168,13 +168,18 @@ class _EmojiTestScreenState extends State<EmojiTestScreen> {
     switch (name) {
       case 'opened':
         final keyboards = said['keyboards'];
+        // What the phone calls the keyboard in use was wrong on the
+        // simulator (en-US with the emoji keyboard plainly up), so it is
+        // written down as the phone's word, not as what opened.
         _note(
           said['became'] == true
-              ? 'The keyboard opened on: ${said['showing']}'
+              ? 'The keyboard was asked for and came'
               : 'The keyboard would not open',
           detail:
               'Asked for: ${said['wanted']}. Turned on in Settings: '
-              '${keyboards is List ? keyboards.join(', ') : '?'}',
+              '${keyboards is List ? keyboards.join(', ') : '?'}. '
+              'The phone names the one in use as ${said['showing']}, which '
+              'can be wrong: go by what is on screen.',
           ms: ms,
         );
       case 'keyboard':
@@ -193,7 +198,11 @@ class _EmojiTestScreenState extends State<EmojiTestScreen> {
           ms: ms,
         );
       case 'mode':
-        _note('Keyboard switched to: ${said['showing']}', ms: ms);
+        _note(
+          'The phone says the keyboard in use is now: ${said['showing']} '
+          '(can be wrong)',
+          ms: ms,
+        );
       case 'picker':
         _note('The picker was drawn ${said['ms']} ms after it was made');
       case 'return':
@@ -213,7 +222,6 @@ class _EmojiTestScreenState extends State<EmojiTestScreen> {
       codePointsOf(text),
       '${text.runes.length} code points',
       'Flutter counts $seen character${seen == 1 ? '' : 's'}',
-      if (said['showing'] != null) 'keyboard: ${said['showing']}',
       if (said['variants'] is int && said['variants'] != 0)
         '${said['variants']} looks to choose from',
       if (last != null && ms - last < 80)
