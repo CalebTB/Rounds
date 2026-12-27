@@ -496,7 +496,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     final keepDays =
         ref
             .read(
-              eventChatDaysProvider((groupId: event?.groupId, endsAt: ends)),
+              eventChatDaysNowProvider((groupId: event?.groupId, endsAt: ends)),
             )
             .value
             ?.keepDays ??

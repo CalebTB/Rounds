@@ -65,7 +65,7 @@ In `docs/names.json`: the functions `event_chat_keep_days` and `post_photo_asks`
 
 ## What the Join and the close need
 
-- **`lib/features/chat/chat_body.dart` is also `search-1` Part C's.** This part changed one read there (the days, from `eventChatDaysProvider`) and its import. The second of the two to merge keeps both.
+- **`lib/features/chat/chat_body.dart` is also `search-1` Part C's.** This part changed one read there (the days, from `eventChatDaysProvider`) and its import. The second of the two to merge keeps both. Tried on Dec 27 against pull request 195 (`9d53462`): it clashes in `chat_body.dart` (one block, the notice's days beside search's change), in `app_icons.dart` (the groundwork's star beside search's glass) and in `app_en.arb` with the generated strings (each part's words at the end). Pull request 194 and `dev` at `0ff411a` merge clean.
 - **Every phone needs the server first.** The app now expects `event_chat` in what `group_limits` answers, and treats an answer without it as an error. The migration goes out with the release, before the app, as always.
 - **Goldens to make:** `V2ChatPhotoAsk`, `V2ChatPhotoCount`, `V2ChatClearsSoon`, light and dark.
 - **`openEventPhotos` in `lib/features/events/event_navigation.dart`** says in its comment that the chat's ask uses it. It can't (A10); the comment wants a word changed.
@@ -89,3 +89,13 @@ For the close's list, on a real iPhone and a real Android phone, in a group with
 3. On a second phone with the chat open, watch the photo pop into the card.
 4. See all opens the event's photos.
 
+## Checks
+
+Run on this branch, Dec 27, 2026, with Flutter 3.50.4:
+
+- Database: all 116 test files on a scratch Postgres; the new `photo_ask_test.sql` has 66 checks. Before this part, 115 files passed.
+- `send-push`: `deno test`, 208 passed.
+- `python3 scripts/check_all.py`: clean. `flutter analyze`: no issues.
+- `flutter test` on `test/core`, `test/l10n`, `test/theme`, `test/docs`, and the features `chat`, `chat_cards`, `chat_plan`, `chat_poll`, `chat_suggest`, `inbox`, `event`, `photos`, `headcount`, `home`, `notify`, `poll_form` and `one_offs`.
+- `test/board_shots`: every screen already built still matches its goldens.
+- Not run: the rest of the Flutter suite, and `test/local_stack`, which needs the Supabase stack. The full suites run on GitHub with the Join's pull request, since a branch with no pull request gets no CI.

@@ -25,15 +25,26 @@ typedef EventChatDays = ({int keepDays, int? warnDays});
 /// (`groupHasPlusProvider`): then it can't say, rather than say 7 days of
 /// a chat kept 30.
 ///
-/// The group's limits are kept current while something watches it.
+/// Watching it keeps the group's limits current ([liveGroupLimitsProvider]),
+/// so it is for a screen that shows the days. To ask once, read
+/// [eventChatDaysNowProvider].
 final eventChatDaysProvider = Provider.autoDispose
+    .family<AsyncValue<EventChatDays>, EventChatOf>((ref, chat) {
+      if (chat.groupId case final groupId?) {
+        ref.watch(liveGroupLimitsProvider(groupId));
+      }
+      return ref.watch(eventChatDaysNowProvider(chat));
+    });
+
+/// [eventChatDaysProvider]'s answer from the group's limits as they were
+/// last read, asking the server for nothing more once they are.
+final eventChatDaysNowProvider = Provider.autoDispose
     .family<AsyncValue<EventChatDays>, EventChatOf>((ref, chat) {
       final free = ref
           .watch(chatLimitsProvider)
           .whenData((limits) => (keepDays: limits.keepDays, warnDays: null));
       final groupId = chat.groupId;
       if (groupId == null) return free;
-      ref.watch(liveGroupLimitsProvider(groupId));
       final limits = ref.watch(groupLimitsProvider(groupId));
       if (limits.value?.eventChat case final keep?) {
         final month = keep.monthFor(chat.endsAt);
