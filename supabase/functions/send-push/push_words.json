@@ -31,6 +31,8 @@
     "pushChatPollTitle": "{title}",
     "pushChatReactionDislikeBody": "{name} disliked: {message}",
     "pushChatReactionDislikeTitle": "{title}",
+    "pushChatReactionEmojiBody": "{name} reacted {emoji}: {message}",
+    "pushChatReactionEmojiTitle": "{title}",
     "pushChatReactionHahaBody": "{name} laughed at: {message}",
     "pushChatReactionHahaTitle": "{title}",
     "pushChatReactionLikeBody": "{name} liked: {message}",

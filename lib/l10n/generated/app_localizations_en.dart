@@ -9053,4 +9053,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLockedRenew => 'Renew';
+
+  @override
+  String get chatReactMoreLabel => 'React with another emoji';
+
+  @override
+  String get chatEmojiPickLabel => 'Pick an emoji';
+
+  @override
+  String get chatEmojiLetterHint =>
+      'That’s a letter. Tap ☺ on your keyboard for emoji.';
+
+  @override
+  String pushChatReactionEmojiTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionEmojiBody(String name, String emoji, String message) {
+    return '$name reacted $emoji: $message';
+  }
 }
