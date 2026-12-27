@@ -407,6 +407,9 @@ class _EventScreenState extends ConsumerState<EventScreen>
                       )
                     : EventPageHeading(
                         view: view,
+                        landing:
+                            !view.event.isPolling &&
+                            _landsInPlace(context, pick.picked),
                         opening: widget.opening,
                         riseAfter: riseAfter,
                       ),
@@ -494,7 +497,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final strings = AppLocalizations.of(context);
     final twentyFourHour = MediaQuery.alwaysUse24HourFormatOf(context);
     final event = view.event;
-    final inPlace = landing && !ReduceMotion.isOn(context);
+    final inPlace = _landsInPlace(context, landing);
     final page = EventPage(
       view: view,
       when: event.isPolling
@@ -539,6 +542,11 @@ class _EventScreenState extends ConsumerState<EventScreen>
       ),
     );
   }
+
+  /// Whether a pick that has [landed] on this phone turns the poll into
+  /// the event in place (Motion 22), rather than by the plain crossfade.
+  static bool _landsInPlace(BuildContext context, bool landed) =>
+      landed && !ReduceMotion.isOn(context);
 
   /// No such event, or one the signed-in person can't see: trying again
   /// can't help.
