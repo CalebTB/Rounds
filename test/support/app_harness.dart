@@ -51,6 +51,7 @@ import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
 import 'package:rounds/features/one_offs/claim/pending_guest_claim.dart';
 import 'package:rounds/features/one_offs/one_offs_providers.dart';
+import 'package:rounds/features/places/places_providers.dart';
 import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
@@ -106,6 +107,7 @@ import 'fake_online_status.dart';
 import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
+import 'fake_recent_places_repository.dart';
 import 'fake_santa_repository.dart';
 import 'fake_saved_groups_store.dart';
 import 'fake_saved_plans_store.dart';
@@ -216,6 +218,11 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// ([settingsLinks]; otherwise the app config's: the help address, and no
 /// terms page while `WEB_BASE` is unset).
 ///
+/// The Where sheet's recent places are [recentPlaces]
+/// (`FakeRecentPlacesRepository`, the places of [events]' events by
+/// default) and what the phone keeps of them is [placesMemory]
+/// (`MemoryPlacesMemory`, nothing kept by default; places-1).
+///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
 Future<void> pumpApp(
@@ -282,6 +289,8 @@ Future<void> pumpApp(
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
+  FakeRecentPlacesRepository? recentPlaces,
+  MemoryPlacesMemory? placesMemory,
   FakeGroupsRepository? groups,
   FakeOneOffsRepository? oneOffs,
   FakeLastGroupStore? lastGroup,
@@ -356,6 +365,8 @@ Future<void> pumpApp(
       seenInviteAtStart: seenInviteAtStart,
       invitePreviews: invitePreviews,
       savedPlans: savedPlans,
+      recentPlaces: recentPlaces,
+      placesMemory: placesMemory,
       groups: groups,
       oneOffs: oneOffs,
       lastGroup: lastGroup,
@@ -448,6 +459,8 @@ Widget appOnFakes({
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
+  FakeRecentPlacesRepository? recentPlaces,
+  MemoryPlacesMemory? placesMemory,
   FakeGroupsRepository? groups,
   FakeOneOffsRepository? oneOffs,
   FakeLastGroupStore? lastGroup,
@@ -577,6 +590,18 @@ Widget appOnFakes({
       // No phone preferences in a test: Home's saved plans stay in memory.
       savedPlansStoreProvider.overrideWithValue(
         savedPlans ?? FakeSavedPlansStore(),
+      ),
+      // The Where sheet's recent places are the fake events' own, and
+      // what the phone keeps of them stays in memory (places-1).
+      recentPlacesRepositoryProvider.overrideWithValue(
+        recentPlaces ??
+            FakeRecentPlacesRepository(
+              events: theEvents,
+              caller: () => auth.current?.id,
+            ),
+      ),
+      placesMemoryProvider.overrideWithValue(
+        placesMemory ?? MemoryPlacesMemory(),
       ),
       circlesRepositoryProvider.overrideWithValue(
         circles ?? FakeCirclesRepository(caller: () => auth.current?.id),

@@ -1855,6 +1855,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventFormWhereDone => 'Done';
 
   @override
+  String get placesRecentHeading => 'Recent places';
+
+  @override
+  String get placesUndo => 'Undo';
+
+  @override
+  String placesRemove(String place) {
+    return 'Remove $place from recent places';
+  }
+
+  @override
+  String placesUseOwn(String words) {
+    return 'Use “$words”';
+  }
+
+  @override
   String get eventFormNoteLabel => 'Note to guests';
 
   @override
