@@ -9,6 +9,7 @@ import '../../core/clock/clock_provider.dart';
 import '../../core/clock/freshness.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../core/clock/time_zone_provider.dart';
+import '../../core/config/group_limits_providers.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/pushes/chat_on_screen.dart';
@@ -127,7 +128,8 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
         : ref.watch(eventDetailProvider(eventId));
     // A crew chat is its own group's; an event's chat is the selected one's.
     final groupId = _room.groupId ?? ref.watch(currentGroupIdProvider);
-    // When the phone's copy of a crew chat clears (`ChatThreadController`).
+    // When the phone's copy of a crew chat clears (`ChatThreadController`):
+    // the year here, and its group's limits while it shows ([_onScreen]).
     if (_room is GroupChatRoom) ref.watch(crewChatKeepDaysProvider);
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final limits = ref.watch(chatLimitsProvider).value;
@@ -273,14 +275,22 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   }
 
   /// [child] as the chat on screen, so a push about it shows no banner
-  /// (`showingChatProvider`, `showingCrewChatProvider`).
-  Widget _onScreen({required Widget child}) => WhileShown(
-    listen: switch (_room) {
-      EventChatRoom(:final eventId) => showingChatProvider(eventId),
-      GroupChatRoom(:final groupId) => showingCrewChatProvider(groupId),
-    },
-    child: child,
-  );
+  /// (`showingChatProvider`, `showingCrewChatProvider`). While a crew chat
+  /// shows, its group's limits are kept current too
+  /// (`liveGroupLimitsProvider`): they say how long it keeps a message.
+  Widget _onScreen({required Widget child}) => switch (_room) {
+    EventChatRoom(:final eventId) => WhileShown(
+      listen: showingChatProvider(eventId),
+      child: child,
+    ),
+    GroupChatRoom(:final groupId) => WhileShown(
+      listen: showingCrewChatProvider(groupId),
+      child: WhileShown(
+        listen: liveGroupLimitsProvider(groupId),
+        child: child,
+      ),
+    ),
+  };
 
   Widget _thread(
     BuildContext context, {

@@ -1,0 +1,218 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
+
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
+import 'event_pages_amounts.dart';
+import 'event_pages_layout.dart';
+
+/// Where an event's two pages stand (Motion 60 · Details and Photos): how
+/// far the pages have turned from Details (0) to Photos (1), and how far
+/// the heading above the switch has folded away under the bar.
+///
+/// The pages, the switch's thumb and the bar all read it, so they move as
+/// one: under the finger while it drags, then on Settle to the page it
+/// ends on. "A quick flick or half way across turns the page. Less, and
+/// it goes back." Past either end it gives a little.
+///
+/// Each page keeps its own place. The heading folds by as much as the page
+/// showing has scrolled, up to its own height, and between two pages by a
+/// blend of both, so it never jumps as the pages turn.
+class EventPagesController extends ChangeNotifier {
+  EventPagesController({required TickerProvider vsync, int startOn = details})
+    : page = ValueNotifier(startOn),
+      _turn = AnimationController.unbounded(
+        vsync: vsync,
+        value: startOn.toDouble(),
+        // Timed at its full length with the phone's own Reduce Motion on.
+        animationBehavior: ReduceMotion.behavior,
+      ) {
+    _turn.addListener(_tell);
+    topRoom.addListener(_tell);
+  }
+
+  /// The two pages, in the order the switch has them.
+  static const int details = 0;
+  static const int photos = 1;
+
+  final AnimationController _turn;
+  final _scrolled = [0.0, 0.0];
+  double _heading = 0;
+  double _pageHeight = 0;
+  double _dragged = 0;
+  bool _dragging = false;
+  bool _tellAfterFrame = false;
+  bool _gone = false;
+
+  /// How much room the heading and the switch take, for the pages'
+  /// scrolls to leave at their top (`EventPagesLayout`).
+  final EventPagesTopRoom topRoom = EventPagesTopRoom();
+
+  /// The page showing, or the one the pages are turning to.
+  final ValueNotifier<int> page;
+
+  /// Whether the heading has folded far enough for the bar to carry the
+  /// event's name (Motion 60).
+  final ValueNotifier<bool> folded = ValueNotifier(false);
+
+  /// How far the pages have turned: 0 on Details, 1 on Photos, and a
+  /// little past either while a drag pulls at an end.
+  double get at => _turn.value;
+
+  /// [at] kept between the two pages.
+  double get share => at.clamp(0.0, 1.0);
+
+  /// Whether the switch stays under the bar once the heading has folded
+  /// away. At the largest text on a small phone it would cover too much of
+  /// the page, so there it goes with the heading, and comes back with it.
+  bool get _switchStays =>
+      topRoom.height - _heading <=
+      _pageHeight * EventPagesAmounts.switchStaysUnder;
+
+  /// The furthest the top folds: all of the heading but the gap the
+  /// switch keeps under the bar, or the switch too where it doesn't stay.
+  double get _foldMost => math.max(
+    0,
+    _switchStays ? _heading - EventPagesAmounts.pinnedGap : topRoom.height,
+  );
+
+  /// A page pulled down past its top takes the heading and the switch
+  /// down with it, as the phone's own pages do.
+  double _foldOf(int page) => math.min(_scrolled[page], _foldMost);
+
+  /// Whether the pages are between the two, turning or held by a finger:
+  /// then the heading is drawn once, over them, and stays still.
+  bool get turning => at != details && at != photos;
+
+  /// How far up the heading and the switch have moved.
+  double get fold => lerpDouble(_foldOf(details), _foldOf(photos), share)!;
+
+  /// [fold] as a share of all the way.
+  double get foldShare =>
+      _foldMost <= 0 ? 0 : (fold / _foldMost).clamp(0.0, 1.0);
+
+  /// How far down [page] is moved so its top stays under the switch while
+  /// the pages turn between two that have scrolled differently.
+  double shiftOf(int page) => _foldOf(page) - fold;
+
+  /// The heading's height, told as it is laid out.
+  void headingIs(double height) {
+    if (height == _heading) return;
+    _heading = height;
+    _tell();
+  }
+
+  /// The height the pages have, told as they are laid out.
+  void pageHeightIs(double height) {
+    if (height == _pageHeight) return;
+    _pageHeight = height;
+    _tell();
+  }
+
+  /// How far [page] has scrolled.
+  void scrolledTo(int page, double pixels) {
+    if (pixels == _scrolled[page]) return;
+    _scrolled[page] = pixels;
+    _tell();
+  }
+
+  /// A finger starts dragging the pages sideways.
+  void dragStart() {
+    _turn.stop();
+    _dragged = share;
+    _dragging = true;
+  }
+
+  /// The finger moved by [turned], a share of the pages' width, towards
+  /// Photos when positive. With [still], Reduce Motion's, nothing follows
+  /// it: the page changes when it lets go.
+  void dragBy(double turned, {required bool still}) {
+    if (!_dragging) return;
+    _dragged += turned;
+    if (still) return;
+    final past = _dragged < 0
+        ? _dragged
+        : _dragged > 1
+        ? _dragged - 1
+        : 0.0;
+    _turn.value = _dragged.clamp(0.0, 1.0) + past * EventPagesAmounts.endGive;
+  }
+
+  /// The finger let go at [speed], in widths a second, towards Photos when
+  /// positive. A touch that never became a sideways drag, as one that
+  /// scrolled the page instead, ends nothing.
+  void dragEnd(double speed, {required bool still}) {
+    if (!_dragging) return;
+    _dragging = false;
+    final int to;
+    if (speed.abs() >= GestureAmounts.backFlingWidthsPerSecond) {
+      to = speed > 0 ? photos : details;
+    } else if (still) {
+      final moved = _dragged - page.value;
+      to = moved.abs() >= GestureAmounts.backPastShare
+          ? (moved > 0 ? photos : details)
+          : page.value;
+    } else {
+      to = _dragged >= GestureAmounts.backPastShare ? photos : details;
+    }
+    turnTo(to, still: still);
+  }
+
+  /// Turns to [to], with a light tap when the page changes. With [still],
+  /// in the time of the fast crossfade, which the pages draw as one.
+  void turnTo(int to, {required bool still}) {
+    if (to != page.value) {
+      page.value = to;
+      unawaited(HapticFeedback.lightImpact());
+    }
+    final plan = still
+        ? MotionPlan.fade
+        : const MotionPlan(
+            duration: AppDurations.durationBase,
+            curve: AppEasing.easeSettle,
+          );
+    unawaited(
+      _turn.animateTo(
+        to.toDouble(),
+        duration: plan.duration,
+        curve: plan.curve,
+      ),
+    );
+  }
+
+  /// Tells everything reading it, after the frame when the news came
+  /// while one was being laid out.
+  void _tell() {
+    if (SchedulerBinding.instance.schedulerPhase !=
+        SchedulerPhase.persistentCallbacks) {
+      return _told();
+    }
+    if (_tellAfterFrame) return;
+    _tellAfterFrame = true;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _tellAfterFrame = false;
+      if (!_gone) _told();
+    });
+  }
+
+  void _told() {
+    topRoom.stays = topRoom.height - _foldMost;
+    folded.value = foldShare > EventPagesAmounts.foldedPast;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _gone = true;
+    _turn.dispose();
+    topRoom.dispose();
+    page.dispose();
+    folded.dispose();
+    super.dispose();
+  }
+}
