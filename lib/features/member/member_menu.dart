@@ -6,9 +6,10 @@ import '../../l10n/generated/app_localizations.dart';
 import 'member_icons.dart';
 
 /// A member's More menu (MvpMemberMenu): a sheet with their [name] for
-/// its title and the stack of outlined tiles, "Block Alex" over "Hide
-/// Alex's chat messages from you.", then "Report Alex" over "Tell the
-/// Rounds team about a problem.", the app's name from the app config.
+/// its title and its choices as rows in one bordered list
+/// (`AppSheetActions`), "Block Alex" over "Hide Alex's chat messages from
+/// you.", then "Report Alex" over "Tell the Rounds team about a
+/// problem.", the app's name from the app config.
 ///
 /// Once they are [blocked], Block goes and Report stays: the Blocked
 /// banner's Unblock is the way back (screen build notes, set 6), and no

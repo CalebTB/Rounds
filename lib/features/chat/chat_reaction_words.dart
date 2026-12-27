@@ -2,18 +2,20 @@ import '../../core/theme/theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'chat_reaction.dart';
 
-/// How chat words its six reactions and their counts (V2ReactionPack,
+/// How chat words its reactions and their counts (V2ReactionPack,
 /// V2ChatReactions, V2ChatWhoReacted), from the strings file.
 extension ChatReactionWords on AppLocalizations {
   /// The reaction's name: "Like", "Love", "Dislike", "Ha ha", "Wow",
-  /// "Question".
+  /// "Question". An emoji is its own name (V2EmojiYours, `aria-label`): a
+  /// screen reader says what it shows.
   String chatReactionName(ChatReaction reaction) => switch (reaction) {
-    ChatReaction.like => chatReactionLike,
-    ChatReaction.love => chatReactionLove,
-    ChatReaction.dislike => chatReactionDislike,
-    ChatReaction.haha => chatReactionHaha,
-    ChatReaction.wow => chatReactionWow,
-    ChatReaction.question => chatReactionQuestion,
+    RoundsReaction.like => chatReactionLike,
+    RoundsReaction.love => chatReactionLove,
+    RoundsReaction.dislike => chatReactionDislike,
+    RoundsReaction.haha => chatReactionHaha,
+    RoundsReaction.wow => chatReactionWow,
+    RoundsReaction.question => chatReactionQuestion,
+    EmojiReaction(:final emoji) => emoji,
   };
 
   /// A count as a badge shows it: "3", and "9+" past 9.

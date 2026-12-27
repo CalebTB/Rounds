@@ -12766,6 +12766,78 @@ abstract class AppLocalizations {
   /// **'Renew'**
   String get photosLockedRenew;
 
+  /// Chat: what a screen reader hears for the seventh spot at the end of the hold menu's reaction row, a face with a plus, which opens the phone's emoji keyboard or picker (V2ReactMore). Only shown where the chat's group has Rounds+; nothing is said without it. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'React with another emoji'**
+  String get chatReactMoreLabel;
+
+  /// Chat: what a screen reader hears for the seventh spot while the phone's emoji keyboard or picker is open from it, a ring with a caret waiting for an emoji (V2EmojiPick, V2EmojiPickDroid). limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an emoji'**
+  String get chatEmojiPickLabel;
+
+  /// Chat: the line under the held message after a letter was typed where an emoji was wanted, when the keyboard was switched to letters. Nothing is sent (V2EmojiLetters; limits-1, Decided 10). limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s a letter. Tap ☺ on your keyboard for emoji.'**
+  String get chatEmojiLetterHint;
+
+  /// Push, an emoji reaction to your message in a chat (chat_reaction, reaction an emoji, from a group with Rounds+): the push's title, the event's title, or the group's name for a crew chat. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionEmojiTitle(String title);
+
+  /// Push, an emoji reaction to your message: the reactor's first name, the emoji itself, and the start of your message, cut to 200 characters with an ellipsis (limits-1, Decided 19). No board draws it. Tapping it opens the chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reacted {emoji}: {message}'**
+  String pushChatReactionEmojiBody(String name, String emoji, String message);
+
+  /// Under the first six choices of a longer poll in a chat: opens the rest in place (V2PollCardTwelve). {count} is how many more there are. Limits piece 1, Part C: its words go under this one, all starting limits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more choice} other{and {count} more choices}}'**
+  String limitsPollMoreChoices(int count);
+
+  /// Under a longer poll's choices once the rest are open, and under your wishlist once all its links show: folds them away again (V2PollCardTwelveOpen, V2WishManyOpen). limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get limitsShowFewer;
+
+  /// Under the first ten links of your own wishlist when it holds more: opens the rest in place (V2WishMany, V2WishLapsed). {count} is every link on the list, always more than ten. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count} links'**
+  String limitsWishShowAll(int count);
+
+  /// The small line at the top of the crew chat of a group whose messages are kept, beside a tick (V2CrewChatKept). Other groups read crewChatNotice. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are kept'**
+  String get limitsChatKept;
+
+  /// The empty crew chat of a group whose messages are kept: the line under the title (V2CrewChatKeptEmpty). Other groups read crewChatEmptyMessage. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group can read this chat. Messages are kept.'**
+  String get limitsChatKeptEmpty;
+
+  /// The grey line in the crew chat of a group whose Rounds+ has ended, where its locked messages start; tapping it opens Rounds+ (V2CrewChatLocked). {day} is the day they are deleted, on this phone's calendar. Only such a group sees it. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Older messages are locked until Rounds+ is renewed. They’re deleted on {day}.'**
+  String limitsChatLocked(DateTime day);
+
+  /// The grey line the crew chat of a group whose Rounds+ has ended gets 14 days before its older messages are deleted (V2CrewChatClearing). {day} is that day, on this phone's calendar. Only such a group gets it, and it stays after a renewal. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Without Rounds+, messages over a year old are deleted on {day}.'**
+  String limitsChatClearing(DateTime day);
+
   /// The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk.
   ///
   /// In en, this message translates to:

@@ -65,6 +65,12 @@ typedef ChatSender = ({String name, AvatarColor color});
 /// new" pill above the message box (V2ChatNewBelow), which glides down to
 /// them and clears once the newest is in view. After a jump the pill reads
 /// "Back to newest" ([jump]).
+///
+/// Limits piece 1: [top] sits above the oldest row, as the line where a
+/// lapsed group's locked messages start does (V2CrewChatLocked), and with
+/// [olderFadeIn] an older page fades in as it comes, as the messages a
+/// renewal unlocks do (Motion 75 · Longer polls, older messages). The
+/// line that warns before they are deleted is a row like any grey line.
 class ChatThreadView extends StatefulWidget {
   const ChatThreadView({
     super.key,
@@ -82,6 +88,8 @@ class ChatThreadView extends StatefulWidget {
     required this.jump,
     this.onReply,
     required this.onJump,
+    this.top,
+    this.olderFadeIn = false,
   });
 
   final List<ChatRow> rows;
@@ -121,6 +129,13 @@ class ChatThreadView extends StatefulWidget {
   /// Takes the thread to a quote's original, by its id.
   final ValueChanged<String> onJump;
 
+  /// Above the oldest row, in the thread's margins, or null for nothing.
+  final Widget? top;
+
+  /// Whether the rows of an older page fade in over `durationFast` as
+  /// they come in above, rather than simply being there.
+  final bool olderFadeIn;
+
   @override
   State<ChatThreadView> createState() => _ChatThreadViewState();
 }
@@ -149,6 +164,13 @@ class _ChatThreadViewState extends State<ChatThreadView> {
 
   /// Whether an older page failed to read during this scroll.
   bool _olderHeld = false;
+
+  /// The rows of an older page still to fade in ([ChatThreadView
+  /// .olderFadeIn]): each leaves as it is first built.
+  final _fadesIn = <String>{};
+
+  /// On [ChatThreadView.top], the far end of the list above the anchor.
+  static const _topKey = ValueKey<Type>(ChatThreadView);
 
   @override
   void initState() {
@@ -229,6 +251,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       if (_seen.contains(key)) continue;
       if (i < firstSeen) {
         _seen.add(key);
+        if (widget.olderFadeIn) _fadesIn.add(key);
       } else {
         fresh.add(key);
       }
@@ -259,6 +282,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   Widget build(BuildContext context) {
     final rows = widget.rows;
     if (rows.isEmpty) return widget.empty;
+    final top = widget.top;
     var split = rows.length;
     while (split > 0 && _below.contains(rows[split - 1].key)) {
       split--;
@@ -326,9 +350,12 @@ class _ChatThreadViewState extends State<ChatThreadView> {
                 holds: holds,
                 list: SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (context, i) => _item(context, split - 1 - i),
-                    childCount: split,
+                    (context, i) => i == split
+                        ? ContentMargins(key: _topKey, child: top!)
+                        : _item(context, split - 1 - i),
+                    childCount: split + (top == null ? 0 : 1),
                     findChildIndexCallback: (key) {
+                      if (key == _topKey) return top == null ? null : split;
                       final index = indexOf(key);
                       return index == null || index >= split
                           ? null
@@ -403,7 +430,11 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       risesAfter: card == null ? Duration.zero : AppDurations.durationFast,
       startsWhen: (card?.own ?? false) ? _landing : null,
       onArrived: () => _arrived.remove(row.key),
-      child: ContentMargins(child: _folds(row, _spaced(context, index))),
+      child: _FadesInOnce(
+        id: row.key,
+        waiting: _fadesIn,
+        child: ContentMargins(child: _folds(row, _spaced(context, index))),
+      ),
     );
   }
 
@@ -443,6 +474,20 @@ class _ChatThreadViewState extends State<ChatThreadView> {
         message: ChatMessage(line: ChatLineBirthdayToday(:final personName)),
       ) =>
         BirthdayTodayMark(name: personName),
+      // Before a lapsed group's older messages go (limits-1): the grey
+      // line, in from the sides as the board draws it.
+      ChatLineRow(message: ChatMessage(line: final ChatLineClearing line)) =>
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space6),
+          child: ChatLineMark(
+            words: words.chatLineText(
+              line,
+              widget.zone,
+              viewerId: widget.viewerId,
+              twentyFourHour: twentyFourHour,
+            ),
+          ),
+        ),
       ChatLineRow(:final message) => ChatLineMark(
         words: words.chatLineText(
           message.line!,
@@ -542,4 +587,55 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       onJump: widget.onJump,
     );
   }
+}
+
+/// A row that fades in over `durationFast` the first time it is built, if
+/// its [id] is among [waiting], which it then leaves: a row of an older
+/// page that came in where the reader is looking (Motion 75: "older
+/// messages fade in above"). Any other row is simply there, and so is
+/// this one when it is built again.
+class _FadesInOnce extends StatefulWidget {
+  const _FadesInOnce({
+    required this.id,
+    required this.waiting,
+    required this.child,
+  });
+
+  final String id;
+  final Set<String> waiting;
+  final Widget child;
+
+  @override
+  State<_FadesInOnce> createState() => _FadesInOnceState();
+}
+
+class _FadesInOnceState extends State<_FadesInOnce>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _run;
+  CurvedAnimation? _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.waiting.remove(widget.id)) return;
+    final run = _run = AnimationController(
+      vsync: this,
+      animationBehavior: ReduceMotion.behavior,
+      duration: AppDurations.durationFast,
+    )..forward();
+    _fade = CurvedAnimation(parent: run, curve: AppEasing.easeSettle);
+  }
+
+  @override
+  void dispose() {
+    _fade?.dispose();
+    _run?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _fade ?? kAlwaysCompleteAnimation,
+    child: widget.child,
+  );
 }
