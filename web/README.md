@@ -4,7 +4,7 @@ The pages on roundsapp.net, served by Cloudflare Pages from `main`. A change her
 
 | Page | Served at | What it is | Who points at it |
 | --- | --- | --- | --- |
-| `index.html` | `/` | The home page (Sprint 17.6): the Rounds Website preview's home view, with its motion. Apple's and Google's store badges once each link is public (until then "The app is on its way to iPhone and Android") | App Store Connect: Marketing URL. Play Console: Website |
+| `index.html` | `/` | The home page (Sprint 17.6): the Rounds Website preview's home view, with its motion. Apple's store badge, and Google's once Rounds is public on Google Play (until then "Coming soon to Android.") | App Store Connect: Marketing URL. Play Console: Website |
 | `privacy/index.html` | `/privacy` | The privacy policy (Sprint 17.6) | App Store Connect: Privacy Policy URL. Play Console: Privacy policy. In the app: Settings' "Privacy policy" row (Sprint 17.6 Part C) |
 | `terms/index.html` | `/terms` | The terms of use, with the privacy policy and child safety standards linked at the top. Until the app's Privacy policy row ships, today's Settings row "Terms and privacy" opens this page | Play Console: trader status. In the app: Settings' "Terms" row |
 | `help/index.html` | `/help` | Help and contact: the address, a reply time, common questions, links to every page | App Store Connect: Support URL. Play Console: Website or support (with the email) |
@@ -33,7 +33,7 @@ Every page shares one header (the wordmark, back to `/`) and one footer: Help, P
 
 Apple's "Download on the App Store" and Google's "Get it on Google Play" badges, official and unaltered, each shown only once its link is public:
 
-- **App Store:** once Rounds is on the App Store, add Apple's badge (black, US English, SVG, from Apple's marketing tools) as `badges/app-store.svg`, and put `https://apps.apple.com/app/id<the Apple ID>` in `APP_STORE_URL` in `js/site.js`. The invite page's and the guest page's iPhone buttons turn on with it.
+- **App Store:** on since Dec 27, 2026. `badges/app-store.svg` is Apple's own file (black, US English, from Apple's marketing tools), and `APP_STORE_URL` in `js/site.js` is Rounds' page there. The home page's badge and the invite and guest pages' "Get Rounds for iPhone" all read that one link.
 - **Google Play:** once Rounds reaches production, add Google's badge (English, PNG, from Google's badge page) as `badges/google-play.png`, and set `PLAY_PUBLIC` to `true` in `js/site.js`. Google's trademark line shows in the footer with it, and the guest page's "Get Rounds for Android" turns on (Sprint 18).
 
 A badge whose file isn't there stays hidden, link or not.
@@ -82,7 +82,7 @@ To try it without a host, serve `web/` (`cd web && python3 -m http.server 8000`)
 
 ### Fill in before hosting
 
-- `js/config.js`: the Turnstile widget's site key (public), in `turnstileSiteKey` for the live and staging projects. The guest page reads its project and site key there too, since the Sprint 18 close, so they are named once with the create flow's: roundsapp.net asks the live project, Pages' preview of `dev` asks staging, and plain http the local stack. Live and staging each have a widget of their own: live's list of hostnames needs `roundsapp.net`, staging's `rounds-5v4.pages.dev`, which covers the `dev` preview. The store links come from `js/site.js` (until `APP_STORE_URL` is set there, Get Rounds for iPhone is hidden).
+- `js/config.js`: the Turnstile widget's site key (public), in `turnstileSiteKey` for the live and staging projects. The guest page reads its project and site key there too, since the Sprint 18 close, so they are named once with the create flow's: roundsapp.net asks the live project, Pages' preview of `dev` asks staging, and plain http the local stack. Live and staging each have a widget of their own: live's list of hostnames needs `roundsapp.net`, staging's `rounds-5v4.pages.dev`, which covers the `dev` preview. The store links come from `js/site.js`.
 - The function's secrets, `TURNSTILE_SECRET_KEY` and `WEB_BASE`, and from Sprint 18 `RESEND_API_KEY`: without it every "Keep this for the app" code is refused, and the page says codes can't be sent right now.
 
 ## Sprint 18: make an event on the website
@@ -117,7 +117,7 @@ To try it locally: `node tool/serve_web.cjs` serves `web/` as Pages does, with t
 Android was on hold from Dec 4 to Dec 10, when Rounds 1.5.1 went to Google Play's closed test track (Alpha) with Play App Signing. App Links came back after it:
 
 - `.well-known/assetlinks.json` (moved here from `android/app-links/`) holds the SHA-256 of the Play app-signing key, from Play Console, Test and release, App signing. Google re-signs every build installed from Play with that key. The upload key isn't listed, so a build installed outside Play opens links in the browser, not the app; add its SHA-256 to `sha256_cert_fingerprints` if that should change. `_headers` serves the file as `application/json`.
-- `join/index.html` shows "Get Rounds for Android" with `PLAY_STORE_URL` (`js/site.js`), first and primary on an Android phone. While `APP_STORE_URL` is still a placeholder and the iPhone button hidden, other phones and computers don't see it either. Until the app is in production, that store page opens only for testers who have opted in to the closed test.
+- `join/index.html` shows "Get Rounds for Android" with `PLAY_STORE_URL` (`js/site.js`), first and primary on an Android phone. Other phones and computers see it once `PLAY_PUBLIC` is true. Until the app is in production, that store page opens only for testers who have opted in to the closed test.
 - `android/app/src/main/AndroidManifest.xml` has the https `intent-filter` for `roundsapp.net` (`/join` prefix, `/auth`) with `autoVerify`. It isn't in 1.5.1: it ships with the next Android build.
 
 To check, once the site deploys: `curl -I https://roundsapp.net/.well-known/assetlinks.json` shows `200` and `application/json`, with no redirect. Once that build is installed from Play: `adb shell pm get-app-links com.calebbyers.rounds` shows `roundsapp.net: verified`.
