@@ -34,9 +34,9 @@ Future<ExpenseEventChoice?> pickExpenseEvent(
   );
 }
 
-/// The sheet's events, as rows in one bordered list (`AppMenuList`); skeleton rows while they
-/// load; a line and Try again when they couldn't be read; and a line when
-/// the group has none a cost can go on.
+/// The sheet's events, as rows in one bordered list (`AppMenuList`);
+/// skeleton rows while they load; a line and Try again when they couldn't
+/// be read; and a line when the group has none a cost can go on.
 class ExpenseEventList extends ConsumerWidget {
   const ExpenseEventList({super.key, required this.groupId, this.pickedId});
 

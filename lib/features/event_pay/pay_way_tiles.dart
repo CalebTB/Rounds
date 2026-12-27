@@ -62,9 +62,10 @@ class _WayRow extends StatelessWidget {
   }
 }
 
-/// The pay app's letter (V, C, Z): an `avatar-sm` square in `radius-xs` on
-/// `bg`, the ground it has on "How do friends pay you back?", in `label`.
-/// Screen readers skip it; the row's title names the app.
+/// The pay app's letter (V, C, Z), drawn as it is on "How do friends pay
+/// you back?" (MvpPay): at least `avatar-sm` square, `radius-xs`, on `bg`,
+/// in `body-strong`. It grows with the text. Screen readers skip it; the
+/// row's title names the app.
 class _LetterTile extends StatelessWidget {
   const _LetterTile(this.letter);
 
@@ -74,19 +75,24 @@ class _LetterTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return ExcludeSemantics(
-      child: SizedBox.fromSize(
-        size: const Size.square(AppSizes.avatarSm),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: AppSizes.avatarSm,
+          minHeight: AppSizes.avatarSm,
+        ),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: c.bg,
             borderRadius: BorderRadius.circular(AppRadii.radiusXs),
           ),
           child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.space1),
               child: Text(
                 letter,
-                style: AppTextStyles.label.copyWith(color: c.text),
+                style: AppTextStyles.bodyStrong.copyWith(color: c.text),
               ),
             ),
           ),
