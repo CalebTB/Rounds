@@ -45,6 +45,7 @@ import 'sprint_16_home_shots.dart';
 import 'sprint_16_santa_shots.dart';
 import 'sprint_16_tabs_shots.dart';
 import 'sprint_17_one_off_shots.dart';
+import 'themes_1_shots.dart';
 import 'tour_1_shots.dart';
 import 'whats_new_1_shots.dart';
 
@@ -94,4 +95,5 @@ final List<BoardShot> boardShots = [
   ...plus2AppIconsShots,
   ...limits1EmojiShots,
   ...limits1ScreensShots,
+  ...themes1Shots,
 ];

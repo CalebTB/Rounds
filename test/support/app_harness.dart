@@ -67,6 +67,7 @@ import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
+import 'every_group_wears.dart';
 import 'fake_auth.dart';
 import 'fake_birthday_repository.dart';
 import 'fake_chip_in_repository.dart';
@@ -555,6 +556,7 @@ Widget appOnFakes({
       ),
       groupPlusMemoryProvider.overrideWithValue(groupPlus ?? MemoryGroupPlus()),
       ...groupThemeOverrides,
+      ...everyGroupWearsOverrides(),
       groupThemeRepositoryProvider.overrideWithValue(
         groupThemes ?? FakeGroupThemeRepository(),
       ),

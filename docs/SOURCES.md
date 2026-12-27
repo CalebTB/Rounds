@@ -45,6 +45,7 @@ Since Dec 12, 2026 the boards live on one design canvas per feature, not on the 
 | Rounds · Secret Santa | https://claude.ai/artifact/9FS88E4WQ5XEUhVj7QwPB2 |
 | Rounds · Birthdays | https://claude.ai/artifact/9Sd4DzpPUN3GwMS2qmAPG3 |
 | Rounds · Traditions and rotation | https://claude.ai/artifact/WDA5yrPLerppD7tCNhEXAc |
+| Rounds Themes | https://claude.ai/artifact/JqRWGzoDzrkwPiS1n7qD6Q |
 | Rounds · Website | https://claude.ai/artifact/6bFYvHMD5ot8NuPBayezJ8 |
 | Rounds · Foundations | https://claude.ai/artifact/QuXnqD3uN5TnD8pxou9GNA |
 | Rounds · Early ideas | https://claude.ai/artifact/XJZfHS7MuLn1qWzGiTLtEc |
