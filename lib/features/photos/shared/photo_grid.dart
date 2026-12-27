@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 
 /// A few photos in a card or under a heading, all laid out at once
-/// (V2Album, V2ChatPhotoCount, V2PhotosLocked): [columns] in a row,
+/// (V2Album, V2ChatPhotoCount): [columns] in a row,
 /// `space-1` apart. It takes the width it is given and doesn't scroll.
 ///
 /// A page of an event's photos is a [SliverPhotoGrid] instead.

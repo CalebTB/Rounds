@@ -8,39 +8,28 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'app_icon_choice.dart';
 import 'app_icon_heading.dart';
-import 'app_icon_locked_card.dart';
 import 'app_icon_mark.dart';
-import 'app_icon_pass.dart';
 import 'app_icon_providers.dart';
 import 'app_icon_row.dart';
 
-/// The picker once it knows whether the person has Rounds+ (V2AppIconPick,
-/// V2AppIconPicked, V2AppIconLocked): the title and its line, the six
-/// icons in one group, and under it, `space-3` down, the line naming the
-/// group whose Rounds+ opens them, or the Rounds+ card for a person
-/// without it.
+/// The picker once it knows the person has Rounds+ (V2AppIconPick,
+/// V2AppIconPicked): the title and its line, the six icons in one group,
+/// and under it, `space-3` down, the line naming the group whose Rounds+
+/// opens them ([groupName]).
 ///
-/// With Rounds+, a tap swaps the phone's icon: the check moves at once
-/// (Motion 63) and the iPhone shows its own message. If the phone
-/// refuses, the check goes back and a toast says so, with Retry. Without
-/// it, Standard is the only one to pick and the others lead where See
-/// Rounds+ does ([onSeePlus]). An icon picked while the person had
-/// Rounds+ keeps its check until the app puts Standard back
-/// (`AppIconReturnCheck`).
+/// A tap swaps the phone's icon: the check moves at once (Motion 63) and
+/// the iPhone shows its own message. If the phone refuses, the check goes
+/// back and a toast says so, with Retry.
 class AppIconView extends ConsumerWidget {
-  const AppIconView({super.key, required this.pass, required this.onSeePlus});
+  const AppIconView({super.key, required this.groupName});
 
-  final AppIconPass pass;
-
-  /// Opens what See Rounds+ leads to; null when there is nothing to open.
-  final VoidCallback? onSeePlus;
+  final String groupName;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final picked =
         ref.watch(appIconPickedProvider).value ?? AppIconChoice.standard;
-    final group = pass.groupName;
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
@@ -57,19 +46,17 @@ class AppIconView extends ConsumerWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space3),
-                child: group == null
-                    ? AppIconLockedCard(onSeePlus: onSeePlus)
-                    : Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.space1,
-                        ),
-                        child: Text(
-                          strings.appIconFoot(group),
-                          style: AppTextStyles.footnote.copyWith(
-                            color: context.colors.textMuted,
-                          ),
-                        ),
-                      ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.space1,
+                  ),
+                  child: Text(
+                    strings.appIconFoot(groupName),
+                    style: AppTextStyles.footnote.copyWith(
+                      color: context.colors.textMuted,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -85,19 +72,13 @@ class AppIconView extends ConsumerWidget {
     AppIconChoice picked,
   ) {
     final strings = AppLocalizations.of(context);
-    final on = choice == picked;
-    final locked = !on && choice.withPlus && !pass.on;
     return AppIconRow(
       choice: choice,
       detail: choice == AppIconChoice.standard
           ? strings.appIconStandardDetail
           : null,
-      mark: on
-          ? AppIconMarkKind.on
-          : locked
-          ? AppIconMarkKind.locked
-          : AppIconMarkKind.off,
-      onTap: locked ? onSeePlus : () => unawaited(_pick(context, ref, choice)),
+      mark: choice == picked ? AppIconMarkKind.on : AppIconMarkKind.off,
+      onTap: () => unawaited(_pick(context, ref, choice)),
     );
   }
 

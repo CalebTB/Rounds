@@ -20,7 +20,6 @@ import 'package:rounds/features/photos/event/event_pages_bar.dart';
 import 'package:rounds/features/photos/event/event_photos_page.dart';
 import 'package:rounds/features/photos/event/event_photos_states.dart';
 import 'package:rounds/features/photos/event/photo_ring.dart';
-import 'package:rounds/features/photos/locked/photos_locked_page.dart';
 
 import '../../../support/app_harness.dart';
 import '../../../support/real_font.dart';
@@ -34,6 +33,24 @@ import 'event_photos_kit.dart';
 
 Finder get _photosHalf => switchHalf(strings.photosEventPageCount(30));
 Finder get _detailsHalf => switchHalf(strings.photosEventDetails);
+
+/// The event is its Details alone: no switch, no Photos page away to the
+/// side, and a swipe across it turns nothing.
+Future<void> _expectOnePage(WidgetTester tester) async {
+  void expectDetailsAlone() {
+    expect(onEvent(find.text('Bonfire night')), findsOneWidget);
+    expect(pageSwitch, findsNothing);
+    expect(find.byType(EventPages), findsNothing);
+    expect(find.byType(EventPagesBar), findsNothing);
+    expect(find.byType(EventPhotosPage, skipOffstage: false), findsNothing);
+    expect(onEvent(find.textContaining('Rounds+')), findsNothing);
+  }
+
+  expectDetailsAlone();
+  await tester.drag(onEvent(find.text('Bonfire night')), const Offset(-250, 0));
+  await tester.pumpAndSettle();
+  expectDetailsAlone();
+}
 
 /// How far across the screen the Photos page sits, away or not.
 double _photosLeft(WidgetTester tester) =>
@@ -292,44 +309,23 @@ void main() {
   });
 
   group('who has two pages', () {
-    testWidgets('a free group’s upcoming event looks as it does today: no '
-        'switch, one page', (tester) async {
-      final (world, id) = photosWorld(pass: neverPlus, upcoming: true);
+    for (final upcoming in [true, false]) {
+      final when = upcoming ? 'upcoming' : 'past';
+      testWidgets('a free group’s $when event has no Photos page: no switch, '
+          'and a swipe does nothing', (tester) async {
+        final (world, id) = photosWorld(pass: neverPlus, upcoming: upcoming);
+        await pumpPhotos(tester, world);
+        await openEvent(tester, id);
+        await _expectOnePage(tester);
+      });
+    }
+
+    testWidgets('nor has a past event with no photos, once the group’s '
+        'Rounds+ has ended', (tester) async {
+      final (world, id) = photosWorld(pass: lapsedPlus);
       await pumpPhotos(tester, world);
       await openEvent(tester, id);
-
-      expect(onEvent(find.text('Bonfire night')), findsOneWidget);
-      expect(pageSwitch, findsNothing);
-      expect(find.byType(EventPages), findsNothing);
-      expect(find.byType(EventPagesBar), findsNothing);
-      expect(find.byType(EventPhotosPage, skipOffstage: false), findsNothing);
-
-      // And a swipe across it turns nothing.
-      await tester.drag(
-        onEvent(find.text('Bonfire night')),
-        const Offset(-250, 0),
-      );
-      await tester.pumpAndSettle();
-      expect(onEvent(find.text('Bonfire night')), findsOneWidget);
-    });
-
-    testWidgets('a free group’s past event has the page that offers '
-        'Rounds+ as its Photos', (tester) async {
-      final (world, id) = photosWorld(pass: neverPlus);
-      await pumpPhotos(tester, world);
-      await openEvent(tester, id);
-
-      expect(switchHalf(strings.photosEventPage), findsOneWidget);
-      await tester.tap(switchHalf(strings.photosEventPage));
-      await tester.pumpAndSettle();
-      expectOnPhotos(tester);
-      final locked = tester.widget<PhotosLockedPage>(
-        onEvent(find.byType(PhotosLockedPage)),
-      );
-      expect(locked.groupId, world.groupId);
-      // Nothing to add to.
-      expect(find.byType(EventPhotosEmpty), findsNothing);
-      expect(onEvent(find.text(strings.photosEventAddPhotos)), findsNothing);
+      await _expectOnePage(tester);
     });
 
     testWidgets('with Rounds+, an event still to come has the two pages '
