@@ -600,9 +600,51 @@ During a birthday plan one friend starts a chip-in for one gift with a target. F
 | Motion 6 · Mark as paid → All square | `design/motion/MotionPaid.dc.html` |  |
 | Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
 
+## Rounds+ piece 1 · The pass
+
+One person buys Rounds+ for a group, yearly or monthly, and everyone in it has it. A free group sees one plain row in Group settings, only the word Rounds+, which opens the Buy screen: the one place that says what Rounds+ gives. Once bought, the row opens the pass: who it is on, when it renews, and the way to Apple’s own page. Android sells nothing in 2.0. Boards approved by Caleb on Dec 27, 2026, 4:34 PM Central; the plan is `docs/sprints/plus-plan.md`. Each row names the part that builds it. The boards’ sample pictures stay on the canvas: the boards name them as `./photo-<name>.jpg`.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The Buy screen | `design/screens/light/V2PlusBuy.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuy.dc.html`. Part B. Yearly is picked when it opens. |
+| Monthly picked | `design/screens/light/V2PlusBuyMonthly.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyMonthly.dc.html`. Part B. |
+| Apple’s own payment sheet | `design/screens/light/V2PlusBuyApple.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyApple.dc.html`. Apple’s own sheet: drawn to show the step, nothing to build, no golden. |
+| Paid, and turning it on | `design/screens/light/V2PlusBuying.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuying.dc.html`. Part B. |
+| The thank-you | `design/screens/light/V2PlusThanks.dc.html` | Dark: `design/screens/dark/DarkV2PlusThanks.dc.html`. Part B. |
+| Apple couldn’t take it | `design/screens/light/V2PlusBuyFailed.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyFailed.dc.html`. Part B. |
+| Paid, and it’s taking a while | `design/screens/light/V2PlusBuySlow.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuySlow.dc.html`. Part B. |
+| A kid buys, and a parent has to say yes | `design/screens/light/V2PlusBuyPending.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyPending.dc.html`. Part B. Apple’s Ask to Buy. |
+| Someone else just bought it | `design/screens/light/V2PlusTaken.dc.html` | Dark: `design/screens/dark/DarkV2PlusTaken.dc.html`. Part B. |
+| Restore, and nothing to bring back | `design/screens/light/V2PlusRestoreNone.dc.html` | Dark: `design/screens/dark/DarkV2PlusRestoreNone.dc.html`. Part B. |
+| Group settings without Rounds+, one plain row | `design/screens/light/V2PlusManageFree.dc.html` | Dark: `design/screens/dark/DarkV2PlusManageFree.dc.html`. Part C. |
+| Group settings, bought, and it’s on you | `design/screens/light/V2PlusManageOn.dc.html` | Dark: `design/screens/dark/DarkV2PlusManageOn.dc.html`. Part C. |
+| Group settings, bought, as anyone else sees it | `design/screens/light/V2PlusManageMember.dc.html` | Dark: `design/screens/dark/DarkV2PlusManageMember.dc.html`. Part C. |
+| Group settings, ended | `design/screens/light/V2PlusManageLapsed.dc.html` | Dark: `design/screens/dark/DarkV2PlusManageLapsed.dc.html`. Part C. |
+| Getting it back | `design/screens/light/V2PlusBuyAgain.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyAgain.dc.html`. Part B. |
+| Restore, and it’s back | `design/screens/light/V2PlusRestored.dc.html` | Dark: `design/screens/dark/DarkV2PlusRestored.dc.html`. Part B. |
+| The pass, when it’s on you | `design/screens/light/V2PlusPass.dc.html` | Dark: `design/screens/dark/DarkV2PlusPass.dc.html`. Part C. |
+| The pass, as anyone else sees it | `design/screens/light/V2PlusPassMember.dc.html` | Dark: `design/screens/dark/DarkV2PlusPassMember.dc.html`. Part C. |
+| Apple couldn’t charge you | `design/screens/light/V2PlusPassGrace.dc.html` | Dark: `design/screens/dark/DarkV2PlusPassGrace.dc.html`. Part C. The buyer only. |
+| Renewal is off | `design/screens/light/V2PlusPassEnding.dc.html` | Dark: `design/screens/dark/DarkV2PlusPassEnding.dc.html`. Part C. |
+| The buyer has left | `design/screens/light/V2PlusPassLeft.dc.html` | Dark: `design/screens/dark/DarkV2PlusPassLeft.dc.html`. Part C. |
+| Leaving a group you pay for | `design/screens/light/V2PlusLeave.dc.html` | Dark: `design/screens/dark/DarkV2PlusLeave.dc.html`. Part D. |
+| Deleting a group you pay for | `design/screens/light/V2PlusDelete.dc.html` | Dark: `design/screens/dark/DarkV2PlusDelete.dc.html`. Part D. |
+| Deleting your account while you pay | `design/screens/light/V2PlusDeleteAccount.dc.html` | Dark: `design/screens/dark/DarkV2PlusDeleteAccount.dc.html`. Part D. |
+| The same plain row, on Android | `design/screens/light/V2PlusDroidManageFree.dc.html` | Dark: `design/screens/dark/DarkV2PlusDroidManageFree.dc.html`. Part C. |
+| What it is, with nothing to buy, on Android | `design/screens/light/V2PlusDroidBuy.dc.html` | Dark: `design/screens/dark/DarkV2PlusDroidBuy.dc.html`. Part B. |
+| On, seen from Android | `design/screens/light/V2PlusDroidPass.dc.html` | Dark: `design/screens/dark/DarkV2PlusDroidPass.dc.html`. Part C. |
+| The Buy screen, small phone, largest text | `design/screens/light/V2PlusBuyLarge.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyLarge.dc.html`. Part B. |
+| The same, scrolled down | `design/screens/light/V2PlusBuyLargeEnd.dc.html` | Dark: `design/screens/dark/DarkV2PlusBuyLargeEnd.dc.html`. Part B. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 66 · Opening Rounds+ | `design/motion/MotionPlusBuy.dc.html` | Approved Dec 27. The Rounds+ row in Group settings, or Renew, opens the Buy screen from the bottom, and the three photos fan out as it lands. Tap a plan and the ring, check and button change together. Pulling down closes it, following the finger as in Motion 53. Reduce Motion: it fades in with the photos already fanned. |
+| Motion 67 · Buying it, to thank you | `design/motion/MotionPlusThanks.dc.html` | Approved Dec 27. The button works while Rounds+ turns on, then the plum grows, everyone’s faces pop in and the confetti lands, with one light tap on the phone as the faces start. Still nothing after ten seconds: it says you’ve paid and it’s on its way. Reduce Motion: one fade, confetti already down. |
+| Motion 68 · Rounds+ turns on | `design/motion/MotionPlusOn.dc.html` | Approved Dec 27. Back in Group settings, once the thank-you is all the way down, the row says On and the new rows open. Reduce Motion: the changes fade, nothing slides. |
+
 ## Rounds+ piece 2 · The small extras
 
-Members of a group with Rounds+ can pick the app’s icon on their own iPhone from five: Coral, Mono, Party, Daylight and Midnight (Caleb’s five, Dec 25, 2026; the icons that match a theme come in a later release). Everyone keeps today’s icon, called Standard. The picker is in Settings under Appearance; without Rounds+ the five show with a padlock. Android keeps its icon in 2.0. Boards approved by Caleb on Dec 25, 2026. The icons’ art is in `design/system/assets/AppIcons/`: each of the five as it looks by default, dark, and in gray for the iPhone’s tinted and clear styles. These icons are the one exception to the logo rule against recolouring the mark. The nudge voice picker’s boards (Part A) aren’t drawn yet.
+Members of a group with Rounds+ can pick the app’s icon on their own iPhone from five: Coral, Mono, Party, Daylight and Midnight (Caleb’s five, Dec 25, 2026; the icons that match a theme come in a later release). Everyone keeps today’s icon, called Standard. The picker is in Settings under Appearance; without Rounds+ the five show with a padlock. Android keeps its icon in 2.0. Boards approved by Caleb on Dec 25, 2026. The icons’ art is in `design/system/assets/AppIcons/`: each of the five as it looks by default, dark, and in gray for the iPhone’s tinted and clear styles. These icons are the one exception to the logo rule against recolouring the mark. The owner of a Rounds+ group also picks how its nudges are worded, from three voices: Standard, Playful and Dry. Those boards and words were approved by Caleb on Dec 27, 2026, 4:34 PM Central.
 
 | Screen | Board | Note |
 | --- | --- | --- |
@@ -613,10 +655,49 @@ Members of a group with Rounds+ can pick the app’s icon on their own iPhone fr
 | Without Rounds+ | `design/screens/light/V2AppIconLocked.dc.html` | Dark: `design/screens/dark/DarkV2AppIconLocked.dc.html` |
 | The five on a Home Screen | `design/screens/light/V2AppIconHome.dc.html` | Dark: `design/screens/dark/DarkV2AppIconHome.dc.html`. The phone’s own screen, for the icons’ art. Not a screen of the app. |
 | The five in every iPhone style | `design/screens/light/V2AppIconStyles.dc.html` | Dark: `design/screens/dark/DarkV2AppIconStyles.dc.html`. Default, dark, tinted and clear, for the icons’ art (`design/system/assets/AppIcons/`). Not a screen of the app. |
+| Nudge voice in Group settings, for the owner | `design/screens/light/V2NudgeVoiceRow.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoiceRow.dc.html`. Part A2. |
+| Nudge voice, Standard, as today | `design/screens/light/V2NudgeVoice.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoice.dc.html`. Part A2. |
+| Nudge voice, Playful | `design/screens/light/V2NudgeVoicePlayful.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoicePlayful.dc.html`. Part A2. |
+| Nudge voice, Dry | `design/screens/light/V2NudgeVoiceDry.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoiceDry.dc.html`. Part A2. |
+| Nudge voice, it didn’t save | `design/screens/light/V2NudgeVoiceFailed.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoiceFailed.dc.html`. Part A2. |
+| A nudge on a phone, Playful | `design/screens/light/V2NudgeVoicePushPlayful.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoicePushPlayful.dc.html`. Part A1. The server’s words: no golden, the push words test holds them. |
+| A nudge on a phone, Dry | `design/screens/light/V2NudgeVoicePushDry.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoicePushDry.dc.html`. Part A1. The server’s words: no golden, the push words test holds them. |
+| Every nudge in the three voices | `design/screens/light/V2NudgeVoiceWords.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoiceWords.dc.html`. Part A1. The words, as approved. The server’s words: no golden, the push words test holds them. |
 
 | Motion | Board | Note |
 | --- | --- | --- |
 | Motion 63 · Picking an icon | `design/motion/MotionAppIcon.dc.html` | Approved Dec 25. The row darkens under your finger, the new check pops in as the old one fades to a ring, then the iPhone shows its own message. Back in Settings the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides. |
+| Motion 69 · Picking a voice | `design/motion/MotionNudgeVoice.dc.html` | Approved Dec 27. The check pops in and the three sample nudges change their words, top to bottom, without changing size. Back in Group settings the row has the new name. If it doesn’t save, the check and the words go back and a toast says so. Reduce Motion: the words change together with one fade. |
+
+## Rounds+ piece 3 · Split the cost of the pass
+
+Whoever bought Rounds+ can share what it cost with the group, the way an event’s cost is shared. Paying back never unlocks anything: everyone has Rounds+ either way. Boards approved by Caleb on Dec 27, 2026, 4:34 PM Central; the plan is `docs/sprints/plus-plan.md`. Each row names the part that builds it.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The offer, on the thank-you | `design/screens/light/V2PlusThanksSplit.dc.html` | Dark: `design/screens/dark/DarkV2PlusThanksSplit.dc.html`. Part B. |
+| Even shares, everyone in | `design/screens/light/V2PlusSplit.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplit.dc.html`. Part B. |
+| Two people left out | `design/screens/light/V2PlusSplitLeftOut.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplitLeftOut.dc.html`. Part B. |
+| Shares you change yourself | `design/screens/light/V2PlusSplitUneven.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplitUneven.dc.html`. Part B. |
+| Split, and back on the thank-you | `design/screens/light/V2PlusThanksDone.dc.html` | Dark: `design/screens/dark/DarkV2PlusThanksDone.dc.html`. Part B. |
+| The offer, on the pass | `design/screens/light/V2PlusPassSplit.dc.html` | Dark: `design/screens/dark/DarkV2PlusPassSplit.dc.html`. Part B. |
+| Split, seen from the pass | `design/screens/light/V2PlusPassShares.dc.html` | Dark: `design/screens/dark/DarkV2PlusPassShares.dc.html`. Part B. |
+| Money, for the one who paid | `design/screens/light/V2PlusMoney.dc.html` | Dark: `design/screens/dark/DarkV2PlusMoney.dc.html`. Part M. |
+| The cost, for the one who paid | `design/screens/light/V2PlusCost.dc.html` | Dark: `design/screens/dark/DarkV2PlusCost.dc.html`. Part M. |
+| Money, for everyone else | `design/screens/light/V2PlusMoneyMember.dc.html` | Dark: `design/screens/dark/DarkV2PlusMoneyMember.dc.html`. Part M. |
+| The cost, for everyone else | `design/screens/light/V2PlusCostMember.dc.html` | Dark: `design/screens/dark/DarkV2PlusCostMember.dc.html`. Part M. |
+| Paying your share | `design/screens/light/V2PlusSettle.dc.html` | Dark: `design/screens/dark/DarkV2PlusSettle.dc.html`. Part M. |
+| Everyone in the split gets one push | `design/screens/light/V2PlusSplitPush.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplitPush.dc.html`. Part N. The server’s words: no golden, the push words test holds them. |
+| In the bell | `design/screens/light/V2PlusInbox.dc.html` | Dark: `design/screens/dark/DarkV2PlusInbox.dc.html`. Part M. |
+| It renewed: split it again? | `design/screens/light/V2PlusRenewAsk.dc.html` | Dark: `design/screens/dark/DarkV2PlusRenewAsk.dc.html`. Part B. |
+| Nobody else in | `design/screens/light/V2PlusSplitOne.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplitOne.dc.html`. Part B. |
+| It didn’t go through | `design/screens/light/V2PlusSplitFailed.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplitFailed.dc.html`. Part B. |
+| The split, small phone, largest text | `design/screens/light/V2PlusSplitLarge.dc.html` | Dark: `design/screens/dark/DarkV2PlusSplitLarge.dc.html`. Part B. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 70 · Splitting the pass | `design/motion/MotionPlusSplit.dc.html` | Approved Dec 27. Split it opens from the bottom. Tap a friend and they fade back while everyone’s share changes in place. After Split the screen goes all the way down, and only then does the offer turn into the receipt (Caleb, Dec 27). Reduce Motion: the screen fades, the card swaps with no slide. |
+| Motion 71 · Paid back, and renewals | `design/motion/MotionPlusShare.dc.html` | Approved Dec 27. A friend marks their share paid: Paid pops in, the row closes and the totals change, as for any other cost. A year later the renewal card on Home asks once. Reduce Motion: things fade and the list closes up at once. |
 
 ## Limits piece 1 · Rounds+ opens the limits
 
