@@ -86,7 +86,8 @@
   "pass_tokens",
   "event_photos",
   "event_photo_trash",
-  "pass_charges"
+  "pass_charges",
+  "group_themes"
  ],
  "server_functions": [
   "is_group_member",
@@ -356,7 +357,8 @@
   "split_pass_cost",
   "unsplit_pass_cost",
   "close_pass_split_ask",
-  "allow_place_search"
+  "allow_place_search",
+  "set_group_theme"
  ],
  "notification_kinds": [
   "event_new",
