@@ -1,6 +1,6 @@
 # Raised limits piece 1 · Part G · Groundwork
 
-Built Dec 27, 2026 on `limits-1/groundwork`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part G. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `b3bacaa`. Its own pull request into `dev`: "Limits 1 · Part G: groundwork".
+Built Dec 27, 2026 on `limits-1/groundwork`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part G. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `b3bacaa`. Pull request 178 into `dev`: "Limits 1 · Part G: groundwork".
 
 The close folds this note into the piece's own note. `limits-1` B and C and `search-1` B start from this branch's head.
 
@@ -88,6 +88,7 @@ Read these three, all in `lib/core/config/group_limits_providers.dart`:
 - **Tests.** `pumpApp` and `appOnFakes` take `groupLimits:` (`FakeGroupLimitsRepository`, a free group by default) and `groupPlus:` (`MemoryGroupPlus`). `fakePlusGroupLimits` and `fakeLapsedGroupLimits(...)` are ready, and `fake.change(groupId, limits)` is a live pass change. `ChatWorld` has `groupLimits`.
 - **`design/INDEX.md`, `design/index.json`** are also changed by the photos pull request (171). Whichever merges second keeps both sets of lines.
 - **For the close:** `docs/SOURCES.md` lists no Rounds · Search canvas yet.
+- **`docs/sprints/2.0-plan.md` is the plan as it stood at amendment 1** (Dec 27, 11:23 AM Central). The project files' copy changed again half an hour later, for the price and for address search. That is the places amendment's to commit, not this part's.
 
 ## Known bugs and rough edges
 
