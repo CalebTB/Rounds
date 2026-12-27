@@ -86,17 +86,20 @@ Deno.test("every push's words, each at its longest, make a push well under FCM's
   };
   const words: Record<string, string> = pushWords.words;
   const size = (text: string) => new TextEncoder().encode(text).length;
-  const longestOf = (ending: string) =>
-    Object.keys(words).filter((key) => key.endsWith(ending)).map((key) => {
+  // A nudge's body also comes in its voices (voice.ts, plus-2).
+  const titles = /Title$/;
+  const bodies = /Body(Playful|Dry)?$/;
+  const longestOf = (ending: RegExp) =>
+    Object.keys(words).filter((key) => ending.test(key)).map((key) => {
       const filled = fill(words[key], values);
       assertEquals(filled === null, false, `${key} has a word with no longest value here`);
       return filled!;
     }).reduce((a, b) => (size(a) >= size(b) ? a : b));
-  assertEquals(Object.keys(words).every((key) => key.endsWith("Title") || key.endsWith("Body")), true);
+  assertEquals(Object.keys(words).every((key) => titles.test(key) || bodies.test(key)), true);
   // The longest title with the longest body is at least as long as any real pair.
   const id = "00000000-0000-4000-8000-000000000001";
   const message = fcmMessage({
-    token: "t".repeat(255), platform: "ios", title: longestOf("Title"), body: longestOf("Body"),
+    token: "t".repeat(255), platform: "ios", title: longestOf(titles), body: longestOf(bodies),
     data: {
       kind: "birthday_last_call", notification_id: id, event_id: id, group_id: id,
       expense_id: id, actor_id: id, message_id: id, plan_id: id,
