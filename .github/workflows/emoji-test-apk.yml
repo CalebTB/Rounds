@@ -1,0 +1,70 @@
+name: Emoji test APK
+
+# limits-1 Part T, the emoji test: a throwaway. It runs only for pushes to
+# the test's own branch, which is never merged, so it never runs on `dev` or
+# `main`. It builds the Android test app (tool/emoji_test/main.dart) so it
+# can be put on a real phone, and says what Google's emoji picker adds to
+# the size of Rounds itself.
+on:
+  push:
+    branches: ["limits-1/emoji-test"]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Emoji test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+
+      # The build's own words are kept as an annotation when it fails, so
+      # the reason can be read without opening the log.
+      - name: Build the test app
+        run: |
+          set -o pipefail
+          if ! flutter build apk --release --target-platform android-arm64 \
+              -t tool/emoji_test/main.dart 2>&1 | tee build.log; then
+            python3 .github/emoji_test_say.py error "The test app did not build" build.log
+            exit 1
+          fi
+          cp build/app/outputs/flutter-apk/app-release.apk emoji-test.apk
+          echo "::notice title=Emoji test app::$(stat -c %s emoji-test.apk) bytes, for arm64 phones"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: emoji-test-apk
+          path: emoji-test.apk
+          retention-days: 14
+
+      # Rounds itself, built twice from this branch: once as it is, with
+      # the picker, and once with the Android folder as `dev` has it. The
+      # difference is what the picker adds. Only when the push asks for it
+      # with [size] in its message: it is two more builds.
+      - name: What the picker adds to Rounds
+        if: contains(github.event.head_commit.message, '[size]')
+        run: |
+          set -o pipefail
+          size() { stat -c %s build/app/outputs/flutter-apk/app-release.apk; }
+          dex() { unzip -v build/app/outputs/flutter-apk/app-release.apk 'classes*.dex' | tail -1 | awk '{print $3}'; }
+          flutter build apk --release --target-platform android-arm64 2>&1 | tee with.log | tail -5
+          with_apk=$(size); with_dex=$(dex)
+          git fetch --depth=1 origin dev
+          git rm -q --cached android/app/src/main/kotlin/com/calebbyers/rounds/EmojiTest.kt
+          rm android/app/src/main/kotlin/com/calebbyers/rounds/EmojiTest.kt
+          git checkout FETCH_HEAD -- android
+          flutter build apk --release --target-platform android-arm64 2>&1 | tee without.log | tail -5
+          without_apk=$(size); without_dex=$(dex)
+          echo "::notice title=What the picker adds::Rounds for arm64 with the picker: $with_apk bytes (code $with_dex). Without: $without_apk bytes (code $without_dex). The picker adds $((with_apk - without_apk)) bytes to the download, $((with_dex - without_dex)) of them code."

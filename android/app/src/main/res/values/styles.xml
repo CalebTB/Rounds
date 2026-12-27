@@ -15,4 +15,7 @@
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>
+    <!-- limits-1 Part T, the emoji test: the theme Google's emoji picker is
+         made in. It follows light and dark by the context it is given. -->
+    <style name="EmojiTestPicker" parent="Theme.AppCompat.DayNight" />
 </resources>

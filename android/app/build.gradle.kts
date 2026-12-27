@@ -81,3 +81,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // limits-1 Part T, the emoji test: Google's emoji picker (Caleb's yes
+    // to adding it, Dec 27, amendment 1 of the limits and search plan).
+    implementation("androidx.emoji2:emoji2-emojipicker:1.7.0")
+}
