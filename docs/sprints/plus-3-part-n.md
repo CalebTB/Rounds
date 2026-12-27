@@ -35,7 +35,7 @@ Every file this part touched outside its own new ones:
 | `supabase/functions/send-push/` | The new kind's words, switch, version gate and tap data, their tests, and the README |
 | `lib/l10n/app_en.arb`, its generated files, `push_words.json` | `pushPassSplitTitle` and `pushPassSplitBody` |
 | `docs/names.json` | `pass_split` and `keep_split_ask_closed` |
-| `docs/spec/v1-feature-spec.md` | The kind and the setting (Caleb's yes is amendment 2's approval) |
+| `docs/spec/v1-feature-spec.md` | The kind and the setting (Caleb's yes is amendment 2's approval), and `ask_declined_at` (his yes in the thread, Dec 27) |
 | `supabase/tests/group_cost_test.sql` | One check said a split tells nobody. It now says the three others are told |
 
 ## Decisions made along the way
