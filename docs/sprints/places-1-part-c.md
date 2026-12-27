@@ -13,7 +13,7 @@ The close folds this note into `docs/sprints/places-1.md`.
 
 ## What was left out, and why
 
-- **The spec's `app_config` row** (`docs/spec/v1-feature-spec.md`). The plan gives Part C the one new key there, and says Caleb's yes to amendment 1 covers it. The hook blocks edits under `docs/spec/`, and the session's own guard stopped a script from going around it, twice. It is asked of Caleb in the thread. The line to add, after the Act from a notification sentence: "Address search adds `rate_place_searches_max_count` (the most address lookups one person makes in an hour, 100)."
+- **The spec's `app_config` row** (`docs/spec/v1-feature-spec.md`) wasn't in the pull request at first: the repo guards that folder, and the spec is Caleb's to change or to say yes to. He said yes on a card in the thread on Dec 27, 2026, and the row has `rate_place_searches_max_count` since the commit that followed, in the same pull request.
 - **`supabase/functions/.env.example`** has no `GEOAPIFY_API_KEY` line: the file isn't one of Part C's. The function's README says what to add to `.env.local`.
 - **A real search.** No Geoapify key existed when this was built, and a key never goes in the repo. Every test uses fakes shaped from Geoapify's documentation.
 
