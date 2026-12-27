@@ -112,9 +112,8 @@ import 'poll_host_menu.dart';
 /// `EventPages`, Motion 60): swipe or tap the switch to change page, and a
 /// swipe in from the left edge is still Back. Scrolled, the heading folds
 /// away and the bar carries the event's name, with a "+" on Photos
-/// (`EventPagesBar`). A past event in a group that never had Rounds+ has
-/// the two pages too, with Photos offering it; any other event there, and
-/// every one-off, looks as it did before (`EventPhotosAccess`). With
+/// (`EventPagesBar`). An event in a group that never had Rounds+, and
+/// every one-off, is its Details alone (`EventPhotosAccess`). With
 /// [onPhotos] it opens on Photos, when it has that page.
 ///
 /// With [asTab] it is a one-off's Event tab (Sprint 17, V2OneOffInside):
@@ -234,7 +233,6 @@ class _EventScreenState extends ConsumerState<EventScreen>
         ? null
         : EventPhotosAccess.of(
             event: event,
-            past: past,
             pass: pass?.value,
             photoCount: photos?.value?.length,
           );
@@ -246,7 +244,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                 ? EventPagesController.photos
                 : EventPagesController.details,
           );
-    final adding = access?.page == EventPhotosKind.photos
+    final adding = access != null
         ? ref.watch(eventPhotoAddingProvider(eventId))
         : null;
     // The photos everyone sees: those read, and this phone's just up.

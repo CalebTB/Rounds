@@ -2,6 +2,11 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Hidden piece 1:
+
+- **Build notes and spec:** neither describes the locked states, so nothing to take out. If the photos, app icons or themes get their set in the claude.ai build notes, a free group has none of them and no word of it.
+- **The canvases:** Rounds · Photos, Rounds · Rounds+ and Rounds Themes lost their locked boards on Dec 27, before this piece merged. `design/` follows for the two boards it had.
+
 From Raised limits piece 1:
 
 - **Spec:** the `app_config`, `message_reactions` and `group_messages` rows are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with the ten functions, RD105 `plus_only` and the `chat_clearing` line. The `wishlist_items` row still says up to 10 links.

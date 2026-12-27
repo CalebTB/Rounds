@@ -290,7 +290,6 @@ GoRoute _youPage() => GoRoute(
           path: AppRoutes.appIconSegment,
           pageBuilder: (context, state) =>
               pushPage(state, const AppIconScreen()),
-          routes: [_groupSettingsPage(back: (s) => s.appIconTitle)],
         ),
         _groupSettingsPage(back: (s) => s.calendarFeedBack),
       ],

@@ -1,0 +1,58 @@
+// A free group never sees Rounds+ outside the Buy screen (hidden-1; Caleb,
+// Dec 27, 2026: "only the buy screen of Rounds+ will show what it has to
+// offer, never the app while using it for planning"). This lists every
+// sentence in the strings file that says Rounds+ or Renew, who sees it, and
+// the one file that may show it. A new one, or one shown somewhere new,
+// fails here until it is put on the list on purpose.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// Each sentence's name in `app_en.arb`, and where it may show.
+const _mayShow = {
+  // A person in a group with Rounds+: the line under the app icons.
+  'appIconFoot': 'lib/features/app_icon/app_icon_view.dart',
+  // A group whose Rounds+ ended, over the photos it keeps.
+  'photosLockedEndedOn': 'lib/features/photos/locked/photos_lapsed_line.dart',
+  'photosLockedEnded': 'lib/features/photos/locked/photos_lapsed_line.dart',
+  // A group whose Rounds+ ran out while a photo was on its way up.
+  'photosEventCantAddEnded':
+      'lib/features/photos/event/event_photos_status.dart',
+  // The crew chat of a group whose Rounds+ ended: what is locked, and what
+  // is about to be deleted.
+  'limitsChatLocked': 'lib/features/chat/chat_locked_line.dart',
+  'limitsChatClearing': 'lib/features/chat/chat_line_words.dart',
+};
+
+final _saysIt = RegExp(r'rounds\s*\+|\brenew', caseSensitive: false);
+
+void main() {
+  final strings =
+      jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+          as Map<String, dynamic>;
+
+  test('only the listed sentences say Rounds+ or Renew', () {
+    expect({
+      for (final MapEntry(:key, :value) in strings.entries)
+        if (!key.startsWith('@') && _saysIt.hasMatch(value as String)) key,
+    }, _mayShow.keys.toSet());
+  });
+
+  test('each shows only where the list says', () {
+    final shown = {for (final name in _mayShow.keys) name: <String>{}};
+    final name = RegExp('\\b(${_mayShow.keys.join('|')})\\b');
+    for (final file in Directory(
+      'lib',
+    ).listSync(recursive: true).whereType<File>()) {
+      final path = file.path.replaceAll(r'\', '/');
+      if (!path.endsWith('.dart') || path.startsWith('lib/l10n/')) continue;
+      for (final use in name.allMatches(file.readAsStringSync())) {
+        shown[use.group(1)]!.add(path);
+      }
+    }
+    expect(shown, {
+      for (final MapEntry(:key, :value) in _mayShow.entries) key: {value},
+    });
+  });
+}

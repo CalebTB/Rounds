@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 class AppIconPass {
   const AppIconPass({required this.groupName});
 
-  /// Nobody's Rounds+ covers this person: the icons are locked.
+  /// Nobody's Rounds+ covers this person: Settings has no App icon row.
   static const none = AppIconPass(groupName: null);
 
   /// The group whose Rounds+ opens the icons: the selected one when it has
