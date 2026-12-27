@@ -13,13 +13,12 @@ Builds 1, 2 and 5, from `V2LookMenu` and `DarkV2LookMenu` on the canvas "Rounds 
   - `AppMenuRow` (`app_menu_row.dart`) draws a row, at least `row-min` tall, `space-3` in at the start and `space-4` at the end. It takes a plain `icon` or a colored `mark`, a `title`, a second line (`detail`), and what sits at its end: `end`, part of the row (a tick, a count, or a switch on a row with no tap), or `endButton`, a button with its own tap.
   - `AppMenuRowButton` (`app_menu_row_button.dart`) is that button: an icon in `text-subtle` in a box at least `tap-min` wide and as tall as the row.
   - Every row but the first has a 1px `border` line above it, from where its words start to `space-4` short of the edge.
-- **The ··· menus** (Builds 2): `AppSheetActions` keeps its name and how it is called, and draws its choices as rows of an `AppMenuList`. The ··· menu on an event for the host and for a guest, on a date poll and on a person follow with no change of their own.
+- **The ··· menus** (Builds 2): `AppSheetActions` keeps its name and how it is called, and draws its choices as rows of an `AppMenuList`. The ··· menu on an event for the host and for a guest, on a date poll and on a person follow with no change of their own. So do the open photo's menu and Add photos: pull request 171 merged into `dev` while this one was open, `dev` was merged into this branch, and their goldens were made again here, as the plan says for whichever goes in second.
 - **The design rules** (Builds 5): the edits the plan lists to `design/system/components/Sheet/README.md` and `design/system/README.md`, and no others, in one commit that starts "Design:".
 
 ## What was left out, and why
 
 - **The pickers and the side-by-side boxes** are Parts B and C.
-- **The open photo's menu and Add photos** are in pull request 171, which isn't in `dev` yet. They use `AppSheetActions`, so they take the new look when the two meet, and whichever merges second makes `V2PhotoMenu`, `V2PhotoMenuOwn`, `V2PhotoMenuOther`, `V2PhotosAdd` and their dark twins again.
 
 ## Schema changes
 
@@ -61,7 +60,7 @@ No tables or server functions, so `docs/names.json` doesn't change.
 1. **The menus match `V2LookMenu`, light and dark.** Passed for this part's four menus: `sheet_test.dart` and `menu_list_test.dart` check the edge, the lines, the spacing, the icon's size and color and the destructive row; the goldens below were looked at beside the board.
 4. **Every row does what it did before, and a screen reader hears what it did before.** Passed: the event, member and poll tests that open each menu and tap its choices pass unchanged, and `sheet_test.dart` checks a choice is heard as a button by its label and second line.
 5. **It holds on a small and a large phone and at the largest text size.** Passed: both tests run at 320 and 430 points wide at twice the text size, and `event_sizes_test.dart` and `member_sizes_test.dart` pass.
-7. **Every changed golden is listed under "Look changes".** Passed: `MvpEventMenu`, `DarkEventMenu`, `MvpMemberMenu`, `DarkMemberMenu`, and no other golden changed (all 470 board shots were run).
+7. **Every changed golden is listed under "Look changes".** Passed: `MvpEventMenu`, `MvpMemberMenu`, `V2PhotoMenu`, `V2PhotoMenuOwn`, `V2PhotoMenuOther`, `V2PhotosAdd` and each one's dark twin, twelve pictures, and no other golden changed (all 546 board shots were run with photos merged in).
 
 ## Phone steps
 
@@ -79,4 +78,5 @@ On this branch, with Flutter 3.50.4 (CI's):
 - `flutter analyze`: no issues.
 - `flutter test test/core/widgets test/features/member test/features/event test/features/poll test/features/one_offs test/features/event_pay`: 1,502 passed.
 - A `reviewer` pass (`/design-check`) against the plan and the board's source: no must-fix. Its two should-fixes, the disabled choice (A7) and the button in its own file, are in.
-- `flutter test test/board_shots/board_shots_test.dart`: 470 run. The four goldens above differed, were made again and pass; the other 466 were untouched. The four were checked again after the last change to the row.
+- `flutter test test/board_shots/board_shots_test.dart`: 546 run with photos merged in. The twelve goldens above differed, were made again and pass; the other 534 were untouched.
+- `flutter test test/features/photos`: passed, with the two widget tests, 360 in all.
