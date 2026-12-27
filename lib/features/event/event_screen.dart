@@ -44,6 +44,11 @@ import '../one_offs/one_offs_providers.dart';
 import '../one_offs/round/make_round_sheet.dart';
 import '../one_offs/round/round_people.dart';
 import '../one_offs/web_guest_answers.dart';
+import '../events/event_navigation.dart';
+import '../photos/cover/event_cover_frame.dart';
+import '../photos/cover/event_cover_top.dart';
+import '../photos/cover/event_covers.dart';
+import '../photos/cover/pick_event_cover.dart';
 import '../photos/data/photo_reads.dart';
 import '../photos/data/photos_pass.dart';
 import '../photos/event/add_event_photos.dart';
@@ -117,6 +122,14 @@ import 'poll_host_menu.dart';
 /// every one-off, looks as it did before (`EventPhotosAccess`). With
 /// [onPhotos] it opens on Photos, when it has that page.
 ///
+/// With a cover (photos-2) the picture runs across its top, under the bar
+/// and the phone's status bar (V2EventCoverUpcoming, V2EventCover;
+/// `EventCoverFrame`, `EventCoverTop`), there from the first frame when the
+/// event is known to have one, and opening or folding as one comes or goes.
+/// Its host sets it from More, which a past event of theirs has for that.
+/// In a group that never had Rounds+ an event with a cover has its Details
+/// alone, before and after it (V2FreeEventCover, V2FreePastCover).
+///
 /// With [asTab] it is a one-off's Event tab (Sprint 17, V2OneOffInside):
 /// the group selector and the bell in the top bar in place of back, and
 /// More beside the bell while there is one; the event's people are the
@@ -164,6 +177,15 @@ class _EventScreenState extends ConsumerState<EventScreen>
   /// Where the event's two pages stand, once it has two.
   EventPagesController? _pages;
 
+  /// Whether the event has had a cover while it was open: its page keeps
+  /// the shape that has one, for the cover to fold out of.
+  bool _hadCover = false;
+
+  /// Whether it has shown as the one page an event with no cover and no
+  /// Photos page is. A cover from then on opens over it, and nothing rises
+  /// in a second time.
+  bool _shownPlain = false;
+
   /// The Photos page's scroll, so new photos can be shown at its top.
   final _photosScroll = ScrollController();
 
@@ -179,6 +201,29 @@ class _EventScreenState extends ConsumerState<EventScreen>
     _photosScroll.dispose();
     _sinceOpened.dispose();
     super.dispose();
+  }
+
+  /// The pages' controller, kept while the screen is up. One made before
+  /// the event was read, on Photos, is made again when the event turns out
+  /// to have no such page.
+  EventPagesController _pagesFor({
+    required bool covered,
+    required bool detailsAlone,
+  }) {
+    final had = _pages;
+    if (had != null) {
+      if (!detailsAlone || had.page.value == EventPagesController.details) {
+        return had;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) => had.dispose());
+    }
+    return _pages = EventPagesController(
+      vsync: this,
+      startOn: widget.onPhotos && !detailsAlone
+          ? EventPagesController.photos
+          : EventPagesController.details,
+      covered: covered && !_shownPlain,
+    );
   }
 
   @override
@@ -230,7 +275,15 @@ class _EventScreenState extends ConsumerState<EventScreen>
         photos.hasValue ||
         photos.hasError ||
         !EventPhotosAccess.needsCount(event: event, pass: pass?.value);
-    final access = event == null || widget.asTab
+    // Its cover is read for every event at once, so it is known before the
+    // event is. A one-off has none.
+    final cover = widget.asTab
+        ? const EventCover()
+        : ref.watch(eventCoverProvider(eventId));
+    final coverKnown = widget.asTab || ref.watch(eventCoversKnownProvider);
+    final covered = cover.onEvent && !(failed && event == null);
+    _hadCover = _hadCover || covered;
+    final offered = event == null || widget.asTab
         ? null
         : EventPhotosAccess.of(
             event: event,
@@ -238,14 +291,18 @@ class _EventScreenState extends ConsumerState<EventScreen>
             pass: pass?.value,
             photoCount: photos?.value?.length,
           );
-    final pages = access == null
+    // A group without Rounds+ is told nothing of it on an event with a
+    // cover: it is one page.
+    final access = _hadCover && offered?.page == EventPhotosKind.locked
         ? null
-        : _pages ??= EventPagesController(
-            vsync: this,
-            startOn: widget.onPhotos
-                ? EventPagesController.photos
-                : EventPagesController.details,
+        : offered;
+    final pages = access == null && !_hadCover
+        ? null
+        : _pagesFor(
+            covered: covered,
+            detailsAlone: event != null && access == null,
           );
+    pages?.coverIs(covered: covered, still: ReduceMotion.isOn(context));
     final adding = access?.page == EventPhotosKind.photos
         ? ref.watch(eventPhotoAddingProvider(eventId))
         : null;
@@ -261,51 +318,70 @@ class _EventScreenState extends ConsumerState<EventScreen>
         access != null &&
         access.canAdd &&
         read.length < EventPagesAmounts.eventHolds;
-    final photosWaiting = !passKnown || !countKnown;
+    final photosWaiting = !passKnown || !countKnown || !coverKnown;
 
     final polling = event?.isPolling ?? false;
     final hostsPoll = polling && event!.isHostedBy(personId);
-    final more =
-        event != null && !event.isCancelled && !past && (!polling || hostsPoll)
-        ? AppIconButton(
+    final VoidCallback? onMore;
+    if (event == null || event.isCancelled) {
+      onMore = null;
+    } else if (past) {
+      // Only its host has anything to do with it: its cover.
+      onMore = event.groupId != null && event.isHostedBy(personId)
+          ? () => _openPastMenu(
+              event,
+              hasPhotos:
+                  access?.page == EventPhotosKind.photos && photoCount > 0,
+            )
+          : null;
+    } else {
+      onMore = !polling || hostsPoll
+          ? () => _openMenu(event, personId: personId)
+          : null;
+    }
+    final more = onMore == null
+        ? null
+        : AppIconButton(
             icon: AppIcons.more,
             semanticLabel: strings.eventMoreOptions,
-            onPressed: () => _openMenu(event, personId: personId),
+            onPressed: onMore,
+          );
+    final bar = widget.asTab
+        ? AppTopBar.home(
+            actions: [const BellButton(), ?more, const AccountButton()],
+            selector: groupSelectorOf(ref),
           )
-        : null;
+        : RiseIn(
+            order: 1,
+            after: AppDurations.durationFast,
+            rises: false,
+            play: widget.opening,
+            child: pages == null
+                ? AppTopBar.pushed(
+                    parentTitle: tab.title(strings),
+                    onBack: () => _back(tab),
+                    actions: [?more],
+                  )
+                : EventPagesBar(
+                    controller: pages,
+                    parentTitle: tab.title(strings),
+                    onBack: () => _back(tab),
+                    title: event?.title,
+                    onMore: onMore,
+                    onAdd: canAddPhotos ? () => _addPhotos(event!) : null,
+                  ),
+          );
+    Widget framed(Widget body) => widget.asTab
+        ? AppScreen(topBar: bar, body: body)
+        : EventCoverFrame(controller: pages, bar: bar, body: body);
     return WhileShown(
       listen: liveEventAnswersProvider(eventId),
       child: PollShownAgain(
         onShownAgain: polling
             ? () => ref.invalidate(eventDetailProvider(eventId))
             : null,
-        child: AppScreen(
-          topBar: widget.asTab
-              ? AppTopBar.home(
-                  actions: [const BellButton(), ?more, const AccountButton()],
-                  selector: groupSelectorOf(ref),
-                )
-              : RiseIn(
-                  order: 1,
-                  after: AppDurations.durationFast,
-                  rises: false,
-                  play: widget.opening,
-                  child: pages == null
-                      ? AppTopBar.pushed(
-                          parentTitle: tab.title(strings),
-                          onBack: () => _back(tab),
-                          actions: [?more],
-                        )
-                      : EventPagesBar(
-                          controller: pages,
-                          parentTitle: tab.title(strings),
-                          onBack: () => _back(tab),
-                          title: event?.title,
-                          more: more,
-                          onAdd: canAddPhotos ? () => _addPhotos(event!) : null,
-                        ),
-                ),
-          body: LoadView(
+        child: framed(
+          LoadView(
             hasContent:
                 detail.hasValue &&
                 (crew?.hasValue ?? false) &&
@@ -320,6 +396,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                       (crew?.isLoading ?? false) ||
                       photosWaiting,
             onRefresh: () => _refresh(groupId, oneOffId),
+            refreshUnder: covered ? MediaQuery.paddingOf(context).top : 0,
             content: (context) {
               // Inside a one-off, its web guests are on it too.
               final shown = oneOffId == eventId
@@ -349,6 +426,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
                     );
               final riseAfter = _riseAfter ??=
                   AppDurations.durationFast * (1 - _sinceOpened.value);
+              final opening = widget.opening && (pages == null || !_shownPlain);
+              if (pages == null) _shownPlain = true;
               String pastLine() => strings.pastEventLine(
                 view.event,
                 zone,
@@ -376,7 +455,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                   // Its guests don't repeat a one-off (Sprint 17).
                   doItAgain: oneOffId != eventId,
                   line: pastLine(),
-                  opening: widget.opening,
+                  opening: opening,
                   riseAfter: riseAfter,
                 );
               }
@@ -390,19 +469,18 @@ class _EventScreenState extends ConsumerState<EventScreen>
                 crew: crew.requireValue,
                 personId: personId,
                 landing: pick.picked,
+                opening: opening,
                 riseAfter: riseAfter,
                 top: top,
               );
-              if (pages == null || access == null) {
-                return past ? pastPage() : page();
-              }
+              if (pages == null) return past ? pastPage() : page();
               return EventPages(
                 controller: pages,
                 heading: past
                     ? PastEventHeading(
                         view: view,
                         line: pastLine(),
-                        opening: widget.opening,
+                        opening: opening,
                         riseAfter: riseAfter,
                       )
                     : EventPageHeading(
@@ -410,33 +488,41 @@ class _EventScreenState extends ConsumerState<EventScreen>
                         landing:
                             !view.event.isPolling &&
                             _landsInPlace(context, pick.picked),
-                        opening: widget.opening,
+                        opening: opening,
                         riseAfter: riseAfter,
                       ),
-                pageSwitch: RiseIn(
-                  order: 2,
-                  after: riseAfter,
-                  play: widget.opening,
-                  child: EventPagesSwitch(
-                    controller: pages,
-                    photoCount: photoCount,
-                    adding: adding?.share,
-                  ),
-                ),
+                cover: EventCoverTop(eventId: eventId),
+                pageSwitch: access == null
+                    ? null
+                    : RiseIn(
+                        order: 2,
+                        after: riseAfter,
+                        play: opening,
+                        child: EventPagesSwitch(
+                          controller: pages,
+                          photoCount: photoCount,
+                          adding: adding?.share,
+                        ),
+                      ),
                 details: (context, top) => past ? pastPage(top) : page(top),
-                photos: (context, top) => EventPhotosPage(
-                  eventId: eventId,
-                  access: access,
-                  past: past,
-                  top: top,
-                  scroll: _photosScroll,
-                  personId: personId,
-                  nameOf: (id) => crew.requireValue.member(id)?.firstName,
-                  onAdd: () => _addPhotos(view.event),
-                ),
+                photos: access == null
+                    ? null
+                    : (context, top) => EventPhotosPage(
+                        eventId: eventId,
+                        access: access,
+                        past: past,
+                        top: top,
+                        scroll: _photosScroll,
+                        personId: personId,
+                        nameOf: (id) => crew.requireValue.member(id)?.firstName,
+                        onAdd: () => _addPhotos(view.event),
+                      ),
               );
             },
-            loading: (context) => EventSkeleton(onPhotos: widget.onPhotos),
+            loading: (context) => EventSkeleton(
+              onPhotos: widget.onPhotos,
+              cover: covered ? EventCoverTop(eventId: eventId) : null,
+            ),
             failure: (context, {required onRetry, required retrying}) =>
                 AppCenteredBody(
                   child: _isNotFound(detail.error)
@@ -470,6 +556,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
               }
               if (!passKnown) ref.invalidate(photosPassProvider(passGroup!));
               if (!countKnown) ref.invalidate(eventPhotosProvider(eventId));
+              if (!coverKnown) ref.invalidate(eventCoversProvider);
             },
           ),
         ),
@@ -491,6 +578,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
     required CrewGroup crew,
     required String personId,
     required bool landing,
+    required bool opening,
     required Duration riseAfter,
     EventPagesTop? top,
   }) {
@@ -525,7 +613,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
             )
           : null,
       landing: inPlace && !event.isPolling,
-      opening: widget.opening,
+      opening: opening,
       riseAfter: riseAfter,
       top: top,
     );
@@ -559,6 +647,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
   /// fails, so the toast says so and what shows stays; and its Secret
   /// Santa, when it has one, and its Chat card.
   Future<void> _refresh(String? groupId, String? oneOffId) async {
+    ref.invalidate(eventCoversProvider);
     // The Secret Santa card reads its own; it loads again beside the page,
     // and keeps what it shows if that fails.
     if (ref
@@ -635,6 +724,32 @@ class _EventScreenState extends ConsumerState<EventScreen>
     } else {
       context.go(tab.root);
     }
+  }
+
+  /// The event's cover, picked or changed from its menu. What came of it
+  /// is said here, once the menu has gone.
+  void _pickCover(String eventId) =>
+      unawaited(pickEventCover(context, eventId: eventId));
+
+  /// The host's More menu once it is over (V2EventMenuPast).
+  void _openPastMenu(Event event, {required bool hasPhotos}) {
+    final day = event.datedStart.dayIn(ref.read(phoneTimeZoneProvider));
+    unawaited(
+      showPastEventHostMenu(
+        context,
+        title: event.title,
+        subtitle: AppLocalizations.of(
+          context,
+        ).eventCoverPastMenuLine(day.toDateTime()),
+        onCover: () => _pickCover(event.id),
+        onCollage: hasPhotos
+            ? () => unawaited(
+                GoRouter.of(context).push<void>(AppRoutes.collage(event.id)),
+              )
+            : null,
+        onAgain: () => openEventAgain(context, event),
+      ),
+    );
   }
 
   /// The More menu: the host's, or a member's. Edit event opens the
@@ -717,6 +832,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
         title: event.title,
         subtitle: strings.eventMenuLine(event.datedStart, zone),
         onEdit: () => unawaited(router.push(AppRoutes.editEvent(event.id))),
+        onCover: oneOff ? null : () => _pickCover(event.id),
         onCopyInviteLink: oneOff ? copyOwnLink : copyGroupLink,
         onAddToCalendar: addToCalendar,
         onAddExpense: addExpense,

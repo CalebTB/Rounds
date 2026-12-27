@@ -272,7 +272,8 @@ void main() {
     });
 
     testWidgets('the host sees More; its sheet has the title, "Sat, Nov 28 · '
-        'You\'re hosting", Edit event, Copy invite link, Add to calendar, '
+        'You\'re hosting", Edit event, Event cover (photos-2), Copy invite '
+        'link, Add to calendar, '
         'Add expense, then Cancel event in danger', (tester) async {
       final semantics = tester.ensureSemantics();
       final world = EventWorld(jordan);
@@ -305,15 +306,17 @@ void main() {
         [for (final action in actions.actions) action.label],
         [
           strings.eventMenuEdit,
+          strings.eventCoverTitle,
           strings.eventMenuCopyInviteLink,
           strings.eventMenuAddToCalendar,
           strings.costsMenuAddExpense,
           strings.eventCancel,
         ],
       );
-      expect(actions.actions[1].icon, AppIcons.link);
-      expect(actions.actions[3].icon, AppIcons.money);
-      expect(actions.actions[3].destructive, isFalse);
+      expect(actions.actions[1].icon, AppIcons.photo);
+      expect(actions.actions[2].icon, AppIcons.link);
+      expect(actions.actions[4].icon, AppIcons.money);
+      expect(actions.actions[4].destructive, isFalse);
       expect(actions.actions.first.icon, AppIcons.edit);
       expect(actions.actions.first.destructive, isFalse);
       expect(actions.actions.last.icon, AppIcons.close);

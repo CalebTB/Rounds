@@ -4,6 +4,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/top_bar/top_bar_back_arrow.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../cover/cover_bar.dart';
 import 'event_pages_controller.dart';
 import 'event_pages_layout.dart';
 
@@ -16,6 +17,10 @@ import 'event_pages_layout.dart';
 /// that adds photos, with More still beside it. The two bars change with
 /// the fast crossfade, and the bar is always as tall as the taller of
 /// them.
+///
+/// Over a cover (photos-2; V2EventCoverUpcoming) it has no ground: back and
+/// More are round `surface` buttons on the picture, until the cover has
+/// folded away and the bar above is the folded one.
 class EventPagesBar extends StatelessWidget {
   const EventPagesBar({
     super.key,
@@ -23,7 +28,7 @@ class EventPagesBar extends StatelessWidget {
     required this.parentTitle,
     required this.onBack,
     required this.title,
-    this.more,
+    this.onMore,
     this.onAdd,
   });
 
@@ -36,8 +41,8 @@ class EventPagesBar extends StatelessWidget {
   /// The event's name; null until the event is read.
   final String? title;
 
-  /// The More button, while the event has one.
-  final Widget? more;
+  /// What More opens, while the event has it.
+  final VoidCallback? onMore;
 
   /// Opens Add photos; null while this person can't add any.
   final VoidCallback? onAdd;
@@ -45,45 +50,73 @@ class EventPagesBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final plan = MotionPlan.fade;
-    return ValueListenableBuilder(
-      valueListenable: controller.folded,
-      builder: (context, folded, _) => KeptTween<double>(
-        tween: Tween(end: folded ? 1 : 0),
-        duration: plan.duration,
-        curve: plan.curve,
-        // Both faces are always laid out, so the bar is as tall as the
-        // taller one and the page under it never jumps as they change.
-        builder: (context, shown, _) => ColoredBox(
-          color: context.colors.bg,
-          child: Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              EventPagesSlot(
-                shown: shown < 1,
-                child: Opacity(
-                  opacity: 1 - shown,
-                  child: AppTopBar.pushed(
-                    parentTitle: parentTitle,
-                    onBack: onBack,
-                    actions: [?more],
+    final onMore = this.onMore;
+    final more = onMore == null
+        ? null
+        : AppIconButton(
+            icon: AppIcons.more,
+            semanticLabel: AppLocalizations.of(context).eventMoreOptions,
+            onPressed: onMore,
+          );
+    Widget fading(double to, Widget Function(double shown) builder) =>
+        KeptTween<double>(
+          tween: Tween(end: to),
+          duration: plan.duration,
+          curve: plan.curve,
+          builder: (context, shown, _) => builder(shown),
+        );
+    return ListenableBuilder(
+      listenable: Listenable.merge([controller.folded, controller]),
+      builder: (context, _) => fading(
+        controller.folded.value ? 1 : 0,
+        (shown) => fading(
+          controller.covered ? 1 : 0,
+          // The faces are always laid out, so the bar is as tall as the
+          // tallest one and the page under it never jumps as they change.
+          (cover) => ColoredBox(
+            color: context.colors.bg.withValues(alpha: 1 - (1 - shown) * cover),
+            child: Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                EventPagesSlot(
+                  shown: shown < 1 && cover < 1,
+                  child: Opacity(
+                    opacity: (1 - shown) * (1 - cover),
+                    child: AppTopBar.pushed(
+                      parentTitle: parentTitle,
+                      onBack: onBack,
+                      actions: [?more],
+                    ),
                   ),
                 ),
-              ),
-              EventPagesSlot(
-                shown: shown > 0,
-                child: Opacity(
-                  opacity: shown,
-                  child: _FoldedBar(
-                    controller: controller,
-                    parentTitle: parentTitle,
-                    onBack: onBack,
-                    title: title ?? '',
-                    more: more,
-                    onAdd: onAdd,
+                if (cover > 0)
+                  EventPagesSlot(
+                    shown: shown < 1,
+                    child: Opacity(
+                      opacity: (1 - shown) * cover,
+                      child: CoverBar(
+                        parentTitle: parentTitle,
+                        onBack: onBack,
+                        onMore: onMore,
+                      ),
+                    ),
+                  ),
+                EventPagesSlot(
+                  shown: shown > 0,
+                  child: Opacity(
+                    opacity: shown,
+                    child: _FoldedBar(
+                      controller: controller,
+                      parentTitle: parentTitle,
+                      onBack: onBack,
+                      title: title ?? '',
+                      more: more,
+                      onAdd: onAdd,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

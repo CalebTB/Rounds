@@ -54,14 +54,14 @@ class EventCoverPicture extends ConsumerWidget {
         .value;
     final preview = newOne ? cover.uploadPreview : cover.photoPreview;
     return CoverLayers(
-      layers: [
+      layers: {
         if (preview != null) MemoryImage(preview),
         // Under one that is still being made smaller, the one before it.
         if (photoId != null && (!newOne || preview == null)) ...[
           ?picture(photoId, small: true),
           if (!small) ?picture(photoId, small: false),
         ],
-      ],
+      }.toList(),
     );
   }
 }
@@ -73,7 +73,7 @@ class EventCoverPicture extends ConsumerWidget {
 class CoverLayers extends StatefulWidget {
   const CoverLayers({super.key, required this.layers});
 
-  /// Bottom to top.
+  /// Bottom to top, each once.
   final List<ImageProvider> layers;
 
   @override

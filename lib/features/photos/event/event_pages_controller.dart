@@ -20,19 +20,34 @@ import 'event_pages_layout.dart';
 /// ends on. "A quick flick or half way across turns the page. Less, and
 /// it goes back." Past either end it gives a little.
 ///
+/// An event with a cover has it over the heading, folding away first
+/// (photos-2; V2EventCoverScrolled), and an event with a cover and Details
+/// alone stands on that page for good.
+///
 /// Each page keeps its own place. The heading folds by as much as the page
 /// showing has scrolled, up to its own height, and between two pages by a
 /// blend of both, so it never jumps as the pages turn.
 class EventPagesController extends ChangeNotifier {
-  EventPagesController({required TickerProvider vsync, int startOn = details})
-    : page = ValueNotifier(startOn),
-      _turn = AnimationController.unbounded(
-        vsync: vsync,
-        value: startOn.toDouble(),
-        // Timed at its full length with the phone's own Reduce Motion on.
-        animationBehavior: ReduceMotion.behavior,
-      ) {
+  EventPagesController({
+    required TickerProvider vsync,
+    int startOn = details,
+    bool covered = false,
+  }) : _covered = covered,
+       page = ValueNotifier(startOn),
+       _turn = AnimationController.unbounded(
+         vsync: vsync,
+         value: startOn.toDouble(),
+         // Timed at its full length with the phone's own Reduce Motion on.
+         animationBehavior: ReduceMotion.behavior,
+       ),
+       _cover = AnimationController(
+         vsync: vsync,
+         value: covered ? 1 : 0,
+         duration: AppDurations.durationBase,
+         animationBehavior: ReduceMotion.behavior,
+       ) {
     _turn.addListener(_tell);
+    _cover.addListener(_tell);
     topRoom.addListener(_tell);
   }
 
@@ -41,6 +56,13 @@ class EventPagesController extends ChangeNotifier {
   static const int photos = 1;
 
   final AnimationController _turn;
+
+  /// The cover coming and going, from none (0) to all of it (1).
+  final AnimationController _cover;
+  bool _covered;
+  bool _coverStill = false;
+  double _coverRoom = 0;
+  double _bar = 0;
   final _scrolled = [0.0, 0.0];
   double _heading = 0;
   double _pageHeight = 0;
@@ -60,6 +82,52 @@ class EventPagesController extends ChangeNotifier {
   /// event's name (Motion 60).
   final ValueNotifier<bool> folded = ValueNotifier(false);
 
+  /// Whether the event has a cover over its pages, or one is on its way in.
+  bool get covered => _covered;
+
+  /// How much of the room the cover asks for it has now, from 0 to 1: it
+  /// opens and folds on Settle (Motion 59), and with Reduce Motion on is
+  /// there at once.
+  double get coverOpen => _coverStill
+      ? (_cover.value > 0 ? 1 : 0)
+      : AppEasing.easeSettle.transform(_cover.value);
+
+  /// How much of the cover's picture shows: it fades in `durationFast`.
+  double get coverShown => _coverStill
+      ? _cover.value
+      : (_cover.value *
+                AppDurations.durationBase.inMicroseconds /
+                AppDurations.durationFast.inMicroseconds)
+            .clamp(0.0, 1.0);
+
+  /// Opens the room for a cover, or folds it away, when [covered] is new.
+  void coverIs({required bool covered, required bool still}) {
+    if (covered == _covered) return;
+    _covered = covered;
+    _coverStill = still;
+    unawaited(
+      _cover.animateTo(
+        covered ? 1 : 0,
+        duration: still ? MotionPlan.fade.duration : AppDurations.durationBase,
+      ),
+    );
+  }
+
+  /// How much of the heading's height is the cover's room, told as it is
+  /// built.
+  void coverRoomIs(double height) => _coverRoom = height;
+
+  /// The top bar's height, told as it is laid out: it lies over the pages'
+  /// top while the event has a cover.
+  void barIs(double height) {
+    if (height == _bar) return;
+    _bar = height;
+    _tell();
+  }
+
+  /// How much of the pages' top the bar lies over.
+  double get _under => _bar * coverOpen;
+
   /// How far the pages have turned: 0 on Details, 1 on Photos, and a
   /// little past either while a drag pulls at an end.
   double get at => _turn.value;
@@ -71,14 +139,17 @@ class EventPagesController extends ChangeNotifier {
   /// away. At the largest text on a small phone it would cover too much of
   /// the page, so there it goes with the heading, and comes back with it.
   bool get _switchStays =>
+      topRoom.height > _heading &&
       topRoom.height - _heading <=
-      _pageHeight * EventPagesAmounts.switchStaysUnder;
+          _pageHeight * EventPagesAmounts.switchStaysUnder;
 
   /// The furthest the top folds: all of the heading but the gap the
   /// switch keeps under the bar, or the switch too where it doesn't stay.
+  /// The cover, which runs up under the bar, folds away with it.
   double get _foldMost => math.max(
     0,
-    _switchStays ? _heading - EventPagesAmounts.pinnedGap : topRoom.height,
+    (_switchStays ? _heading - EventPagesAmounts.pinnedGap : topRoom.height) -
+        _under,
   );
 
   /// A page pulled down past its top takes the heading and the switch
@@ -95,6 +166,16 @@ class EventPagesController extends ChangeNotifier {
   /// [fold] as a share of all the way.
   double get foldShare =>
       _foldMost <= 0 ? 0 : (fold / _foldMost).clamp(0.0, 1.0);
+
+  /// How far the cover folds before its bottom edge meets the bar.
+  double get _coverFolds => math.max(0, _coverRoom - _under);
+
+  /// How far the heading under the cover has folded, as a share of its own
+  /// way: without a cover that is [foldShare].
+  double get headingShare {
+    final way = _foldMost - _coverFolds;
+    return way <= 0 ? 0 : ((fold - _coverFolds) / way).clamp(0.0, 1.0);
+  }
 
   /// How far down [page] is moved so its top stays under the switch while
   /// the pages turn between two that have scrolled differently.
@@ -202,7 +283,9 @@ class EventPagesController extends ChangeNotifier {
 
   void _told() {
     topRoom.stays = topRoom.height - _foldMost;
-    folded.value = foldShare > EventPagesAmounts.foldedPast;
+    // Under a cover the bar has no ground of its own: it takes one as soon
+    // as the cover has gone by, before the heading would run under it.
+    folded.value = headingShare > (_covered ? 0 : EventPagesAmounts.foldedPast);
     notifyListeners();
   }
 
@@ -210,6 +293,7 @@ class EventPagesController extends ChangeNotifier {
   void dispose() {
     _gone = true;
     _turn.dispose();
+    _cover.dispose();
     topRoom.dispose();
     page.dispose();
     folded.dispose();
