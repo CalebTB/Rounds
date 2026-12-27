@@ -198,7 +198,31 @@ enum AppIcons {
 
   /// Four panes: Collage on an event's photos (V2CollageStart; Photos
   /// piece 2).
-  collage('collage');
+  collage('collage'),
+
+  /// The magnifying glass: the Events tab's search button and the search
+  /// field (V2SearchFromEvents, V2SearchEmpty; Search piece 1).
+  search('search'),
+
+  /// A drop of paint: the group's theme (V2PlusBuy, V2PlusPass; Rounds+
+  /// piece 1).
+  theme('theme'),
+
+  /// A speech bubble with square corners: what Rounds+ does for chats
+  /// (V2PlusBuy, V2PlusPass; Rounds+ piece 1).
+  chatSquare('chat_square'),
+
+  /// A plus in a ring: Room for more (V2PlusBuy, V2PlusPass; Rounds+ piece
+  /// 1).
+  moreRoom('more_room'),
+
+  /// One four-pointed star: app icons and nudge voices (V2PlusBuy,
+  /// V2PlusPass; Rounds+ piece 1).
+  twinkle('twinkle'),
+
+  /// An arrow out of a box: a row that leaves Rounds, as Manage with Apple
+  /// does (V2PlusPass; Rounds+ piece 1).
+  leavesApp('leaves_app');
 
   const AppIcons(this._file, {this.hasGround = false});
 
