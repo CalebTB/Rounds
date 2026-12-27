@@ -5,13 +5,14 @@
 // signal, failed, refused, and the event full.
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Opacity;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/photos/photo_picker.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/photos/data/event_photo_failure.dart';
-import 'package:rounds/features/photos/event/event_pages_amounts.dart';
+import 'package:rounds/core/theme/event_pages_amounts.dart';
 import 'package:rounds/features/photos/event/event_pages_bar.dart';
 import 'package:rounds/features/photos/event/event_photo_entry_tile.dart';
 import 'package:rounds/features/photos/event/event_photos_states.dart';
@@ -31,6 +32,32 @@ List<String> _shown(WidgetTester tester) => [
   ))
     tile.photo.id,
 ];
+
+/// Draws frames, with no time passing, until the page shows [count]
+/// photos: a live change is read before the grid is built again.
+Future<void> _pumpUntilShown(WidgetTester tester, int count) async {
+  for (var i = 0; i < 10 && _shown(tester).length != count; i++) {
+    await tester.pump();
+  }
+  expect(_shown(tester), hasLength(count));
+}
+
+/// How much of a photo's tile shows in the grid, 0 to 1.
+double _showing(WidgetTester tester, String photoId) => tester
+    .widget<Opacity>(
+      find
+          .ancestor(
+            of: onEvent(
+              find.byWidgetPredicate(
+                (widget) =>
+                    widget is EventPhotoTile && widget.photo.id == photoId,
+              ),
+            ),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    )
+    .opacity;
 
 /// The rings on this phone's tiles, first to last: how full each is.
 List<double> _rings(WidgetTester tester) => [
@@ -597,6 +624,53 @@ void main() {
       expect(_shown(tester), ['p1', 'p2']);
       expect(addButton, findsNothing);
       expect(onEvent(find.byType(EventPhotosStatus)), findsNothing);
+    });
+  });
+
+  group('with Reduce Motion on', () {
+    // Motion 55 · Save, menu and remove: "Reduce Motion: the photo fades
+    // and the grid crossfades" (the close's review).
+    testWidgets('when a photo is removed the others fade into their new '
+        'places: nothing slides', (tester) async {
+      reduceMotion(tester);
+      final (world, id) = photosWorld(photos: (id) => photosFrom(id, 4, [sam]));
+      await pumpPhotos(tester, world);
+      await openEventPhotos(tester, id);
+      expect(_shown(tester), ['p1', 'p2', 'p3', 'p4']);
+      final firstPlace = tester.getTopLeft(tiles.at(0));
+      final secondPlace = tester.getTopLeft(tiles.at(1));
+
+      nowHas(world, id, photosFrom(id, 4, [sam]).sublist(1));
+      world.photos.heard(id);
+      await _pumpUntilShown(tester, 3);
+      await tester.pump(AppDurations.durationFast ~/ 2);
+      expect(_shown(tester), ['p2', 'p3', 'p4']);
+      // Each is already in its new place, part of the way to showing.
+      expect(tester.getTopLeft(tiles.at(0)), firstPlace);
+      expect(tester.getTopLeft(tiles.at(1)), secondPlace);
+      expect(_showing(tester, 'p2'), inExclusiveRange(0, 1));
+      expect(_showing(tester, 'p4'), inExclusiveRange(0, 1));
+
+      await tester.pumpAndSettle();
+      expect(_showing(tester, 'p2'), 1);
+      expect(_showing(tester, 'p4'), 1);
+      expect(tester.getTopLeft(tiles.at(0)), firstPlace);
+    });
+
+    testWidgets('a photo that keeps its place doesn’t fade', (tester) async {
+      reduceMotion(tester);
+      final (world, id) = photosWorld(photos: (id) => photosFrom(id, 4, [sam]));
+      await pumpPhotos(tester, world);
+      await openEventPhotos(tester, id);
+
+      nowHas(world, id, photosFrom(id, 4, [sam]).sublist(0, 3));
+      world.photos.heard(id);
+      await _pumpUntilShown(tester, 3);
+      await tester.pump(AppDurations.durationFast ~/ 2);
+      expect(_shown(tester), ['p1', 'p2', 'p3']);
+      expect(_showing(tester, 'p1'), 1);
+      expect(_showing(tester, 'p3'), 1);
+      await tester.pumpAndSettle();
     });
   });
 }

@@ -15,7 +15,7 @@ import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/photos/event/event_pages.dart';
-import 'package:rounds/features/photos/event/event_pages_amounts.dart';
+import 'package:rounds/core/theme/event_pages_amounts.dart';
 import 'package:rounds/features/photos/event/event_pages_bar.dart';
 import 'package:rounds/features/photos/event/event_photos_page.dart';
 import 'package:rounds/features/photos/event/event_photos_states.dart';

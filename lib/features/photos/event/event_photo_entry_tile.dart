@@ -8,7 +8,7 @@ import '../shared/event_photo_tile.dart';
 import '../shared/photo_tile.dart';
 import '../shared/photo_tile_veil.dart';
 import '../viewer/open_photo.dart';
-import 'event_pages_amounts.dart';
+import '../../../core/theme/event_pages_amounts.dart';
 import 'event_photo_adding.dart';
 import 'event_photo_entries.dart';
 import 'photo_ring.dart';
