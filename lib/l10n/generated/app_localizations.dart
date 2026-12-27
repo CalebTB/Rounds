@@ -12141,6 +12141,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See Rounds+'**
   String get photosLockedSeePlus;
+
+  /// Under the first six choices of a longer poll in a chat: opens the rest in place (V2PollCardTwelve). {count} is how many more there are. Limits piece 1, Part C: its words go under this one, all starting limits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more choice} other{and {count} more choices}}'**
+  String limitsPollMoreChoices(int count);
+
+  /// Under a longer poll's choices once the rest are open, and under your wishlist once all its links show: folds them away again (V2PollCardTwelveOpen, V2WishManyOpen). limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get limitsShowFewer;
+
+  /// Under the first ten links of your own wishlist when it holds more: opens the rest in place (V2WishMany, V2WishLapsed). {count} is every link on the list, always more than ten. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count} links'**
+  String limitsWishShowAll(int count);
+
+  /// The small line at the top of the crew chat of a group whose messages are kept, beside a tick (V2CrewChatKept). Other groups read crewChatNotice. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are kept'**
+  String get limitsChatKept;
+
+  /// The empty crew chat of a group whose messages are kept: the line under the title (V2CrewChatKeptEmpty). Other groups read crewChatEmptyMessage. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group can read this chat. Messages are kept.'**
+  String get limitsChatKeptEmpty;
+
+  /// The grey line in the crew chat of a group whose Rounds+ has ended, where its locked messages start; tapping it opens Rounds+ (V2CrewChatLocked). {day} is the day they are deleted, on this phone's calendar. Only such a group sees it. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Older messages are locked until Rounds+ is renewed. They’re deleted on {day}.'**
+  String limitsChatLocked(DateTime day);
+
+  /// The grey line the crew chat of a group whose Rounds+ has ended gets 14 days before its older messages are deleted (V2CrewChatClearing). {day} is that day, on this phone's calendar. Only such a group gets it, and it stays after a renewal. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Without Rounds+, messages over a year old are deleted on {day}.'**
+  String limitsChatClearing(DateTime day);
 }
 
 class _AppLocalizationsDelegate

@@ -56,6 +56,10 @@ extension ChatLineWords on AppLocalizations {
       ChatLineBirthdayToday(:final personName) => chatLineBirthdayToday(
         personName,
       ),
+      // The day they go, on this phone's calendar.
+      ChatLineClearing(:final clearsAt) => limitsChatClearing(
+        zone.wallClock(clearsAt),
+      ),
     };
   }
 

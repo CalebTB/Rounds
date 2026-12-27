@@ -9,9 +9,11 @@ import '../../core/clock/clock_provider.dart';
 import '../../core/clock/freshness.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../core/clock/time_zone_provider.dart';
+import '../../core/config/group_limits.dart';
 import '../../core/config/group_limits_providers.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/under_the_form.dart';
 import '../../core/pushes/chat_on_screen.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
@@ -33,6 +35,7 @@ import 'chat_draft_offers.dart';
 import 'chat_held_message.dart';
 import 'chat_jump.dart';
 import 'chat_jump_glow.dart';
+import 'chat_locked_line.dart';
 import 'chat_message.dart';
 import 'chat_notice_row.dart';
 import 'chat_outbox_controller.dart';
@@ -101,6 +104,20 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   /// the event reads as cancelled.
   bool _refusedAsCancelled = false;
 
+  /// The oldest message there is to read, once a read for the page before
+  /// it found none: where a lapsed group's locked messages start. And
+  /// whether such a read runs.
+  String? _oldestReadId;
+  bool _readingOlder = false;
+
+  /// The day the locked line last named, kept so the line can fade away
+  /// once nothing is locked; null until it has shown.
+  DateTime? _lockedUntil;
+
+  /// Whether a renewal unlocked this chat's older messages while it was
+  /// open: they fade in as they come.
+  bool _unlocked = false;
+
   ChatRoom get _room => widget.room;
 
   /// Words left for this chat's box from outside it, taken once as it
@@ -132,6 +149,11 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     // the year here, and its group's limits while it shows ([_onScreen]).
     if (_room is GroupChatRoom) ref.watch(crewChatKeepDaysProvider);
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    // What a crew chat's group keeps (limits-1); null for an event's chat
+    // and until it is read, when the chat looks as a free group's does.
+    final keep = _crewKeep(watch: true);
+    final kept = keep?.isKept ?? _remembersPlus();
+    _followLocks();
     final limits = ref.watch(chatLimitsProvider).value;
     final online = ref.watch(isOnlineProvider).value ?? true;
     final zone = ref.watch(phoneTimeZoneProvider);
@@ -189,9 +211,12 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                       if (eventId == null)
                         ChatNoticeRow(
                           notice: (
-                            words: words.crewChatNotice,
+                            words: kept
+                                ? words.limitsChatKept
+                                : words.crewChatNotice,
                             countingDown: false,
                           ),
+                          kept: kept,
                           muted: thread?.muted ?? false,
                         )
                       else if (event != null &&
@@ -223,6 +248,8 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                     context,
                     thread: thread!,
                     crew: crew!.requireValue,
+                    keep: keep,
+                    kept: kept,
                     zone: zone,
                     now: now,
                     readOnly: readOnly,
@@ -285,17 +312,128 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     ),
     GroupChatRoom(:final groupId) => WhileShown(
       listen: showingCrewChatProvider(groupId),
-      child: WhileShown(
-        listen: liveGroupLimitsProvider(groupId),
-        child: child,
-      ),
+      child: WhileShown(listen: liveGroupLimitsProvider(groupId), child: child),
     ),
   };
+
+  /// What this crew chat's group keeps, or null for an event's chat and
+  /// while its limits aren't read.
+  CrewChatKeep? _crewKeep({bool watch = false}) => switch (_room) {
+    EventChatRoom() => null,
+    GroupChatRoom(:final groupId) =>
+      (watch
+              ? ref.watch(groupLimitsProvider(groupId))
+              : ref.read(groupLimitsProvider(groupId)))
+          .value
+          ?.crewChat,
+  };
+
+  /// Whether this crew chat's group had Rounds+ when the phone last
+  /// asked: what the words go by until its limits are read, so a kept
+  /// chat opened offline doesn't say it clears (`groupHasPlusProvider`).
+  bool _remembersPlus() => switch (_room) {
+    EventChatRoom() => false,
+    GroupChatRoom(:final groupId) =>
+      ref.watch(groupHasPlusProvider(groupId)).value ?? false,
+  };
+
+  /// When a renewal unlocks a crew chat's older messages they can be read
+  /// again: the page before the oldest showing is asked for, and what
+  /// comes fades in (Motion 75 · Longer polls, older messages). What the
+  /// reader was reading doesn't move.
+  void _followLocks() {
+    final room = _room;
+    if (room is! GroupChatRoom) return;
+    ref.listen(groupLimitsProvider(room.groupId), (before, now) {
+      final wasLocked = before?.value?.crewChat.lockedBefore != null;
+      if (!wasLocked || now.value?.crewChat.lockedBefore != null) return;
+      setState(() {
+        _unlocked = true;
+        _oldestReadId = null;
+      });
+      // Once the thread has heard it too, and will read older again.
+      scheduleMicrotask(() {
+        if (mounted) unawaited(_older());
+      });
+    });
+  }
+
+  /// Reads the page before the oldest message showing, as the thread asks
+  /// when the reader nears it, and notes when there was none: that
+  /// message is then the oldest there is to read.
+  Future<bool> _older() async {
+    if (_readingOlder) return true;
+    final thread = ref.read(chatThreadProvider(_room).notifier);
+    // Only of a thread that has been read and isn't being read again.
+    String? oldest() {
+      final state = ref.read(chatThreadProvider(_room));
+      if (state.working || state.failed) return null;
+      return state.thread?.messages.firstOrNull?.id;
+    }
+
+    final before = oldest();
+    _readingOlder = true;
+    final bool read;
+    try {
+      read = await thread.loadOlder();
+    } finally {
+      _readingOlder = false;
+    }
+    if (!mounted || !read || before == null) return read;
+    if (oldest() == before && _oldestReadId != before) {
+      setState(() => _oldestReadId = before);
+    }
+    return read;
+  }
+
+  /// Rounds+ for this chat's group, from the locked line: the Buy screen
+  /// once `plus-1` builds it, and until then the group's Group settings,
+  /// where the pass will live, as "See Rounds+" opens them everywhere
+  /// (photos plan, Decided 12).
+  void _openRoundsPlus(String groupId) {
+    if (groupId == ref.read(currentGroupIdProvider)) {
+      context.go(AppRoutes.crewManage);
+      return;
+    }
+    final tab = UnderTheForm.tabRoot(GoRouter.of(context));
+    unawaited(context.push(AppRoutes.youGroupManageOn(tab, groupId)));
+  }
+
+  /// The line where a lapsed group's locked messages start
+  /// (V2CrewChatLocked), over the oldest message there is to read once the
+  /// reader has got to it; null in a chat that has never shown it. Once
+  /// nothing is locked it folds away.
+  Widget? _lockedLine({
+    required CrewChatKeep? keep,
+    required ChatThread thread,
+    required bool hidSome,
+    required PhoneTimeZone zone,
+  }) {
+    final room = _room;
+    if (room is! GroupChatRoom) return null;
+    final clearsAt = keep?.lockedBefore == null ? null : keep?.clearsAt;
+    final oldest = thread.messages.firstOrNull?.id;
+    final shows =
+        clearsAt != null &&
+        (hidSome || oldest == null || oldest == _oldestReadId);
+    if (shows) _lockedUntil = zone.wallClock(clearsAt);
+    final day = _lockedUntil;
+    if (day == null) return null;
+    return Unfold(
+      open: shows,
+      child: ChatLockedLine(
+        day: day,
+        onTap: () => _openRoundsPlus(room.groupId),
+      ),
+    );
+  }
 
   Widget _thread(
     BuildContext context, {
     required ChatThread thread,
     required CrewGroup crew,
+    required CrewChatKeep? keep,
+    required bool kept,
     required PhoneTimeZone zone,
     required DateTime now,
     required bool readOnly,
@@ -303,8 +441,41 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     final words = AppLocalizations.of(context);
     final viewerId = ref.watch(currentPersonProvider)?.id;
     final outbox = ref.watch(chatOutboxControllerProvider);
+    // A message the group has locked since it was read is not shown.
+    final messages = keep?.lockedBefore == null
+        ? thread.messages
+        : [
+            for (final message in thread.messages)
+              if (!keep!.locks(message.sentAt)) message,
+          ];
+    final lockedLine = _lockedLine(
+      keep: keep,
+      thread: thread,
+      hidSome: messages.length != thread.messages.length,
+      zone: zone,
+    );
+    final empty = _eventId == null
+        ? CrewChatEmpty(
+            groupName: crew.name,
+            kept: kept,
+            faces: [
+              for (final member in crew.members)
+                if (member.id != viewerId)
+                  (
+                    name: member.firstName,
+                    color: AvatarColor.forPerson(member.id),
+                    photo: null,
+                    id: member.id,
+                  ),
+            ],
+            onAskWhosFree: askWhosFree,
+          )
+        : EmptyState(
+            title: words.chatEmptyTitle,
+            message: words.chatEmptyMessage(crew.name),
+          );
     final rows = chatRows(
-      messages: thread.messages,
+      messages: messages,
       reported: thread.reported,
       firstUnreadId: thread.firstUnreadId,
       waiting: outbox.inChat(_room, viewerId),
@@ -326,27 +497,18 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       viewerId: viewerId,
       zone: zone,
       today: zone.dayOf(now),
-      empty: AppCenteredBody(
-        child: _eventId == null
-            ? CrewChatEmpty(
-                groupName: crew.name,
-                faces: [
-                  for (final member in crew.members)
-                    if (member.id != viewerId)
-                      (
-                        name: member.firstName,
-                        color: AvatarColor.forPerson(member.id),
-                        photo: null,
-                        id: member.id,
-                      ),
-                ],
-                onAskWhosFree: askWhosFree,
-              )
-            : EmptyState(
-                title: words.chatEmptyTitle,
-                message: words.chatEmptyMessage(crew.name),
-              ),
-      ),
+      // With every message locked, the line sits over the empty chat.
+      empty: lockedLine == null
+          ? AppCenteredBody(child: empty)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ContentMargins(child: lockedLine),
+                Expanded(child: AppCenteredBody(child: empty)),
+              ],
+            ),
+      top: lockedLine,
+      olderFadeIn: _unlocked,
       wrap: (row, bubble) {
         final message = row.message;
         if (message == null) return bubble;
@@ -383,8 +545,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
         toNewest: () => unawaited(_scroll.toNewest(context)),
       ),
       onRetry: _retry,
-      onNearOldest: () =>
-          ref.read(chatThreadProvider(_room).notifier).loadOlder(),
+      onNearOldest: _older,
       jump: _jump,
       // A chat nothing can be posted to has nothing to reply with.
       onReply: readOnly ? null : onReply,
@@ -419,14 +580,13 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   /// Takes the thread to a quote's original, reading back to it first
   /// when it is older than what is loaded.
   void _jumpTo(String messageId) {
-    final thread = ref.read(chatThreadProvider(_room).notifier);
     List<ChatMessage> messages() =>
         ref.read(chatThreadProvider(_room)).thread?.messages ?? const [];
     unawaited(
       _jump.go(
         messageId,
         loaded: (id) => messages().any((message) => message.id == id),
-        loadOlder: thread.loadOlder,
+        loadOlder: _older,
         oldestId: () => messages().firstOrNull?.id,
       ),
     );

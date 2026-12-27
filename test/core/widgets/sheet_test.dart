@@ -146,6 +146,108 @@ void main() {
     expect(inkOf(tester, 'Cancel event'), colors.danger);
   });
 
+  group('a long sheet', () {
+    // Thirty rows: more than the sheet may show.
+    Widget rows() => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [for (var i = 1; i <= 30; i++) AppListRow(title: 'Row $i')],
+    );
+
+    Future<void> openLong(
+      WidgetTester tester, {
+      required bool pinnedHeader,
+      double width = 390,
+      double textScale = 1,
+    }) async {
+      await pumpComponent(
+        tester,
+        Builder(
+          builder: (context) => AppButton(
+            label: 'More',
+            onPressed: () => showAppSheet<void>(
+              context: context,
+              title: 'New poll',
+              pinnedHeader: pinnedHeader,
+              builder: (_) =>
+                  pinnedHeader ? SingleChildScrollView(child: rows()) : rows(),
+            ),
+          ),
+        ),
+        width: width,
+        textScale: textScale,
+      );
+      await tester.tap(find.byType(AppButton));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('scrolls its header away with its content', (tester) async {
+      await openLong(tester, pinnedHeader: false);
+      final before = tester.getTopLeft(find.text('New poll')).dy;
+      final row = tester.getTopLeft(find.text('Row 5')).dy;
+
+      await tester.drag(find.text('Row 5'), const Offset(0, -AppSizes.rowMin));
+      await tester.pumpAndSettle();
+
+      final moved = row - tester.getTopLeft(find.text('Row 5')).dy;
+      expect(moved, greaterThan(0));
+      expect(tester.getTopLeft(find.text('New poll')).dy, before - moved);
+    });
+
+    testWidgets('with a pinned header keeps its title and close button put '
+        'while the content scrolls under them, inside the same margins', (
+      tester,
+    ) async {
+      await openLong(tester, pinnedHeader: true);
+      final title = tester.getTopLeft(find.text('New poll'));
+      final row = tester.getTopLeft(find.text('Row 5')).dy;
+      final panel = tester.getRect(find.byType(AppSheetPanel));
+
+      await tester.drag(find.text('Row 5'), const Offset(0, -AppSizes.rowMin));
+      await tester.pumpAndSettle();
+
+      expect(tester.getTopLeft(find.text('New poll')), title);
+      expect(tester.getTopLeft(find.text('Row 5')).dy, lessThan(row));
+      // As tall as any sheet may be, and the content keeps the sides.
+      expect(panel.height, 844 * ComponentAmounts.sheetMaxShare);
+      final content = tester.getRect(
+        find.descendant(
+          of: find.byType(AppSheetPanel),
+          matching: find.byType(SingleChildScrollView),
+        ),
+      );
+      expect(content.left, panel.left + AppSpacing.space6);
+      expect(content.right, panel.right - AppSpacing.space6);
+      expect(content.bottom, panel.bottom - AppSpacing.space6);
+
+      await tester.tap(find.bySemanticsLabel('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('New poll'), findsNothing);
+    });
+
+    testWidgets('with a pinned header still closes on a drag down from its '
+        'title', (tester) async {
+      await openLong(tester, pinnedHeader: true);
+      await tester.fling(
+        find.text('New poll'),
+        const Offset(0, AppSizes.contentMax),
+        AppSizes.contentMax * 2,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('New poll'), findsNothing);
+    });
+
+    testWidgets('with a pinned header holds on a small phone at the largest '
+        'text', (tester) async {
+      await openLong(
+        tester,
+        pinnedHeader: true,
+        width: smallPhone,
+        textScale: largestText,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   for (final width in [smallPhone, largePhone]) {
     testWidgets('nothing overflows at $width wide and the largest text', (
       tester,
