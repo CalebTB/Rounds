@@ -55,7 +55,10 @@ export type PushMessage = {
    * carries group_id and no event_id: the tap opens that group's crew chat
    * (chat-2). A birthday plan's push (bday-1) carries its plan_id and
    * group_id, and no event_id: the tap opens the plan, or for the card
-   * Home with the envelope up.
+   * Home with the envelope up. A push with buttons (act-1, buttons.ts)
+   * adds buttons (which ones), user_id (who it was sent to), subject (the
+   * plan's name or the headcount's question), when (a plan's start, as
+   * this phone's push writes it) and, for a headcount, its headcount_id.
    */
   data: {
     kind: string;
@@ -66,5 +69,10 @@ export type PushMessage = {
     group_id?: string;
     message_id?: string;
     plan_id?: string;
+    buttons?: string;
+    user_id?: string;
+    subject?: string;
+    when?: string;
+    headcount_id?: string;
   };
 };

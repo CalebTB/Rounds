@@ -34,4 +34,31 @@ class ImagePickerPhotoPicker implements PhotoPicker {
       return null;
     }
   }
+
+  @override
+  Future<List<ReadPhoto>> pickSeveral({required int limit}) async {
+    try {
+      final files = await _picker.pickMultiImage(
+        limit: limit,
+        requestFullMetadata: false,
+      );
+      // Older Androids' own picker doesn't know the limit.
+      return [for (final file in files.take(limit)) file.readAsBytes];
+    } on Exception {
+      return const [];
+    }
+  }
+
+  @override
+  Future<ReadPhoto?> take() async {
+    try {
+      final file = await _picker.pickImage(
+        source: ImageSource.camera,
+        requestFullMetadata: false,
+      );
+      return file?.readAsBytes;
+    } on Exception {
+      return null;
+    }
+  }
 }

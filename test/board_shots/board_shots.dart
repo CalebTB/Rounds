@@ -15,10 +15,16 @@ import 'chat_4_plan_shots.dart';
 import 'chat_5_cards_shots.dart';
 import 'chat_6_suggest_shots.dart';
 import 'chat_6_waiting_shots.dart';
+import 'limits_1_emoji_shots.dart';
+import 'limits_1_screens_shots.dart';
 import 'money_1_cost_shots.dart';
 import 'money_1_split_shots.dart';
 import 'nudges_1_who_shots.dart';
 import 'nudges_1_auto_shots.dart';
+import 'photos_1_album_shots.dart';
+import 'photos_1_event_shots.dart';
+import 'photos_1_viewer_shots.dart';
+import 'plus_2_app_icons_shots.dart';
 import 'sprint_01_crew_shots.dart';
 import 'sprint_02_events_shots.dart';
 import 'sprint_02_home_shots.dart';
@@ -38,6 +44,7 @@ import 'sprint_16_circles_shots.dart';
 import 'sprint_16_home_shots.dart';
 import 'sprint_16_santa_shots.dart';
 import 'sprint_16_tabs_shots.dart';
+import 'sprint_17_one_off_shots.dart';
 import 'tour_1_shots.dart';
 import 'whats_new_1_shots.dart';
 
@@ -61,6 +68,7 @@ final List<BoardShot> boardShots = [
   ...sprint16TabsShots,
   ...sprint16CirclesShots,
   ...sprint16SantaShots,
+  ...sprint17Shots,
   ...chat1ReactionsShots,
   ...chat1RepliesShots,
   ...chat2CrewShots,
@@ -80,4 +88,10 @@ final List<BoardShot> boardShots = [
   ...bday1Shots,
   ...bday2Shots,
   ...bday3Shots,
+  ...photos1EventShots,
+  ...photos1ViewerShots,
+  ...photos1AlbumShots,
+  ...plus2AppIconsShots,
+  ...limits1EmojiShots,
+  ...limits1ScreensShots,
 ];

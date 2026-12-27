@@ -39,7 +39,7 @@
 
 1. **"Rounds+ is on Sam"** in Group settings and on the thank-you moment.
 2. **Nudge voices:** the owner picks how the app's nudges are worded for the group, from three voices (today's, playful, dry).
-3. **App icons:** members of a Rounds+ group can pick from four icons, on iPhone. Android keeps its icon in 2.0.
+3. **App icons:** members of a Rounds+ group can pick from five icons, on iPhone: Coral, Mono, Party, Daylight and Midnight (Caleb, Dec 25, 8:22 PM; the theme-matched icons come in a later release). Android keeps its icon in 2.0.
 
 **Done when:** each matches its board; a free group sees them locked; a lapse returns nudges to today's voice and the icon to the standard one.
 
@@ -69,7 +69,7 @@ Caleb, Dec 25: in 2.0. He first said yes to it on Dec 16.
 4. Two members can't both buy for the same group: the Buy screen says the group already has it.
 5. Buying is Apple's in-app purchase, built directly with Flutter's in-app purchase package, with no outside billing service. Changeable if the `plus-1` Part A thread finds a strong reason.
 6. No free trial and no promo codes in 2.0.
-7. Three nudge voices and four app icons. The words and the icons are approved on their boards.
+7. Three nudge voices and five app icons (Caleb's pick of five, Dec 25, 8:22 PM). The words and the icons are approved on their boards.
 8. Splitting the pass: even shares by default, only the buyer can split, paying back never unlocks anything, and money is still settled outside Rounds as today.
 9. A member who joins after the split isn't added to it. The buyer can split again at the next renewal.
 10. If 2.0 runs long, `plus-3` leaves after search and before the bigger limits.

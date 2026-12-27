@@ -29,10 +29,12 @@ import '../../support/fake_events_repository.dart';
 import '../../support/fake_chat_poll_repository.dart';
 import '../../support/fake_headcount_repository.dart';
 import '../../support/fake_id_maker.dart';
+import '../../support/fake_group_limits_repository.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_online_status.dart';
 import '../../support/fake_pushes.dart';
 import '../../support/fake_time_zone.dart';
+import '../../support/memory_group_plus.dart';
 
 final sam = testPeople[0];
 final jordan = testPeople[1];
@@ -103,6 +105,13 @@ class ChatWorld {
   final copies = FakeChatThreadCopies();
   final limits = FakeLimitsRepository();
 
+  /// What the group has (limits-1): no Rounds+, unless a test says so.
+  final groupLimits = FakeGroupLimitsRepository();
+
+  /// What the phone remembers of each group's Rounds+: nothing, unless a
+  /// test says so.
+  final groupPlus = MemoryGroupPlus();
+
   /// Which of the hold menu's plan actions are offered (Chat piece 4):
   /// all four, as once every part of the piece is in, so the menus look
   /// the same before and after the piece's parts are joined.
@@ -165,6 +174,8 @@ class ChatWorld {
     crew: crew,
     events: events,
     limits: limits,
+    groupLimits: groupLimits,
+    groupPlus: groupPlus,
     chat: chat,
     headcounts: headcounts,
     chatPolls: chatPolls,
@@ -178,10 +189,7 @@ class ChatWorld {
     pushMessages: pushes,
     phone: phone,
     textScale: textScale,
-    overrides: [
-      planReadyProvider.overrideWithValue(planReady),
-      ...overrides,
-    ],
+    overrides: [planReadyProvider.overrideWithValue(planReady), ...overrides],
   );
 
   /// Opens the app, then [eventId]'s chat from Home, as the event page's

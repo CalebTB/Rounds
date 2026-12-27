@@ -38,10 +38,12 @@ void main() {
       await openManage(tester);
 
       final titles = manageRowTitles(tester);
-      expect(titles.take(5), [
+      expect(titles.take(6), [
         strings.manageGroupName,
         strings.manageGroupPhoto,
         strings.manageTransfer,
+        // The album's row (photos-1): the test group has Rounds+.
+        strings.photosAlbumTitle,
         strings.manageMuteTitle,
         strings.manageNudgesTitle,
       ]);
@@ -76,7 +78,7 @@ void main() {
         onManage(find.text(strings.crewMembersHeading.toUpperCase())),
         findsOneWidget,
       );
-      final titles = manageRowTitles(tester).skip(5).toList();
+      final titles = manageRowTitles(tester).skip(6).toList();
       expect(titles, [
         strings.crewYou,
         'Alex',
@@ -159,6 +161,7 @@ void main() {
       expect(manageRowTitles(tester), [
         strings.manageGroupName,
         strings.manageOwnerHeading,
+        strings.photosAlbumTitle,
         strings.manageMuteTitle,
         strings.manageNudgesTitle,
       ]);

@@ -9,6 +9,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
+import '../photos/data/photo_reads.dart';
 import 'manage_controller.dart';
 import 'manage_flows.dart';
 import 'manage_member_body.dart';
@@ -96,7 +97,12 @@ class _ManageLoad extends ConsumerWidget {
       failed: group.hasError && !group.hasValue,
       working: group.isLoading,
       onRefresh: () {
-        ref.invalidate(groupOwedProvider(groupId));
+        // The album's row reads again too, keeping what it shows
+        // meanwhile (photos-1).
+        ref
+          ..invalidate(groupOwedProvider(groupId))
+          ..invalidate(photoAlbumProvider(groupId))
+          ..invalidate(photosPassProvider(groupId));
         return ref.refresh(crewGroupProvider(groupId).future);
       },
       content: (context) =>

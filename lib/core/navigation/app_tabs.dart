@@ -5,6 +5,7 @@ import '../../features/birthday/chip_in/chip_in_route.dart';
 import '../../features/birthday/plan/birthday_plan_screen.dart';
 import '../../features/birthday/sign/birthday_sign_route.dart';
 import '../../features/birthday/wishlist/wishlist_route.dart';
+import '../../features/app_icon/app_icon_screen.dart';
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
@@ -22,6 +23,8 @@ import '../../features/manage/manage_screen.dart';
 import '../../features/expense/expense_screen.dart';
 import '../../features/member/member_screen.dart';
 import '../../features/money_tab/money_screen.dart';
+import '../../features/photos/album/photo_album_screen.dart';
+import '../../features/photos/event/event_photos_screen.dart';
 import '../../features/poll_answers/answers_screen.dart';
 import '../../features/bring/screen/bring_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
@@ -93,6 +96,7 @@ final appTabs = <AppTab>[
     root: (_) => const HomeScreen(),
     routes: [
       _eventPage(),
+      _eventPhotosPage(),
       _santaPage(),
       _bringPage(),
       _guestsPage(),
@@ -106,6 +110,7 @@ final appTabs = <AppTab>[
       ),
       ..._moneyPages(),
       _youPage(),
+      _albumPage(),
       _invitePage(),
       _birthdayPlanPage(),
     ],
@@ -120,6 +125,7 @@ final appTabs = <AppTab>[
     root: (_) => const EventsScreen(),
     routes: [
       _eventPage(),
+      _eventPhotosPage(),
       _santaPage(),
       _bringPage(),
       _guestsPage(),
@@ -129,6 +135,7 @@ final appTabs = <AppTab>[
       // A cost's Nudge opens Owed to you in the tab it is in.
       _owedPage(),
       _youPage(),
+      _albumPage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -171,6 +178,7 @@ final appTabs = <AppTab>[
         ),
       ),
       _eventPage(),
+      _eventPhotosPage(),
       _santaPage(),
       _bringPage(),
       _guestsPage(),
@@ -180,6 +188,7 @@ final appTabs = <AppTab>[
       _settlePage(),
       _owedPage(),
       _youPage(),
+      _albumPage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -190,7 +199,7 @@ final appTabs = <AppTab>[
     currentIcon: AppIcons.tabMoneyCurrent,
     around: (item) => TourAnchor(id: TourAnchorId.tabMoney, child: item),
     root: (_) => const MoneyScreen(),
-    routes: [..._moneyPages(), _youPage()],
+    routes: [..._moneyPages(), _youPage(), _albumPage()],
   ),
 ];
 
@@ -207,6 +216,7 @@ List<RouteBase> eventTabPages() => [
   _answersPage(),
   ..._moneyPages(),
   _youPage(),
+  _albumPage(),
   GoRoute(
     path: AppRoutes.notificationsSegment,
     pageBuilder: (context, state) => pushPage(state, const InboxScreen()),
@@ -218,7 +228,7 @@ List<RouteBase> eventCoveringPages(GlobalKey<NavigatorState> root) =>
     _chatPage(root);
 
 /// Your profile and what opens over it, for a one-off's tabs.
-List<RouteBase> youPages() => [_youPage()];
+List<RouteBase> youPages() => [_youPage(), _albumPage()];
 
 /// A cost's Expense screen, Settle up and Owed to you, for a one-off's
 /// Money tab.
@@ -274,6 +284,12 @@ GoRoute _youPage() => GoRoute(
           path: AppRoutes.calendarFeedSegment,
           pageBuilder: (context, state) =>
               pushPage(state, const CalendarFeedScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.appIconSegment,
+          pageBuilder: (context, state) =>
+              pushPage(state, const AppIconScreen()),
+          routes: [_groupSettingsPage(back: (s) => s.appIconTitle)],
         ),
         _groupSettingsPage(back: (s) => s.calendarFeedBack),
       ],
@@ -350,6 +366,32 @@ GoRoute _eventPage([GlobalKey<NavigatorState>? over]) => GoRoute(
     over,
     state,
     EventScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);
+
+/// An event opened on its Photos page (`AppRoutes.eventPhotosOn`,
+/// photos-1), wherever [_eventPage] opens one on its Details.
+GoRoute _eventPhotosPage([GlobalKey<NavigatorState>? over]) => GoRoute(
+  path: AppRoutes.eventPhotosPattern,
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
+    state,
+    EventPhotosScreen(
+      eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+    ),
+  ),
+);
+
+/// A group's album (`AppRoutes.albumOn`, photos-1), pushed inside every tab
+/// Group settings opens in, keeping the tab bar.
+GoRoute _albumPage() => GoRoute(
+  path: AppRoutes.albumPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    PhotoAlbumScreen(
+      groupId: state.pathParameters[AppRoutes.groupIdParameter]!,
+    ),
   ),
 );
 
@@ -499,6 +541,7 @@ Page<void> _pushOverEventChat(GoRouterState state, Widget child) => pushPage(
 /// growing into it (Motion 14); this one is for the router.
 List<RouteBase> _overCrewChat(GlobalKey<NavigatorState> root) => [
   _eventPage(root),
+  _eventPhotosPage(root),
   _guestsPage(root),
   _answersPage(root),
   _bringPage(root),

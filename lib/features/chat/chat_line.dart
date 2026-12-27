@@ -11,13 +11,16 @@ import '../events/event_start.dart';
 /// A screen tells the kinds apart with a switch:
 /// `switch (line) { ChatLineEdited() => …, ChatLinePicked() => …,
 /// ChatLineCancelled() => …, ChatLineMadeEvent() => …,
-/// ChatLineMade() => …, ChatLineBirthdayToday() => … }`.
+/// ChatLineMade() => …, ChatLineBirthdayToday() => …,
+/// ChatLineClearing() => … }`.
 ///
 /// From Chat piece 2 a crew chat has a line of its own: a headcount became
 /// an event ([ChatLineMadeEvent]). From Chat piece 4 either chat has a line
 /// for a plan made from a message ([ChatLineMade]), which the thread places
 /// under that message. From Birthday piece 1 a crew chat has a line on
-/// someone's birthday ([ChatLineBirthdayToday]).
+/// someone's birthday ([ChatLineBirthdayToday]). From Limits piece 1 the
+/// crew chat of a group whose Rounds+ ended has a line before its older
+/// messages are deleted ([ChatLineClearing]).
 @immutable
 sealed class ChatLine {
   const ChatLine({required this.actorId, required this.actorName});
@@ -90,6 +93,10 @@ sealed class ChatLine {
         'person_id': personId,
         'person_name': personName,
       },
+      ChatLineClearing(:final clearsAt) => {
+        'line': ChatLineClearing.lineName,
+        'clears_at': clearsAt.toUtc().toIso8601String(),
+      },
     },
   };
 
@@ -107,6 +114,11 @@ sealed class ChatLine {
       return ChatLineBirthdayToday(
         personId: _text(data['person_id']),
         personName: name,
+      );
+    }
+    if (data['line'] == ChatLineClearing.lineName) {
+      return ChatLineClearing(
+        clearsAt: DateTime.parse(data['clears_at'] as String).toUtc(),
       );
     }
     final made = ChatMade.fromLine(data['line']);
@@ -383,4 +395,31 @@ final class ChatLineBirthdayToday extends ChatLine {
 
   @override
   int get hashCode => Object.hash(personId, personName);
+}
+
+/// The older messages of a crew chat are about to be deleted (Limits
+/// piece 1, Builds 7): "Without Rounds+, messages over a year old are
+/// deleted on Thu, Jan 14." (V2CrewChatClearing), in the crew chat of a
+/// group whose Rounds+ ended, 14 days before they go. The server writes
+/// it as `data {line: 'chat_clearing', clears_at}`, the moment they are
+/// deleted, with no actor: nobody made it, so it counts as new for
+/// everyone. No other group gets one. It stays after a renewal, which is
+/// why its words start "Without Rounds+". An older build that doesn't
+/// know it leaves it out.
+final class ChatLineClearing extends ChatLine {
+  const ChatLineClearing({required this.clearsAt})
+    : super(actorId: null, actorName: null);
+
+  /// Its `data.line`.
+  static const lineName = 'chat_clearing';
+
+  /// The moment the messages are deleted, in UTC.
+  final DateTime clearsAt;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineClearing && other.clearsAt == clearsAt;
+
+  @override
+  int get hashCode => Object.hash(ChatLineClearing, clearsAt);
 }

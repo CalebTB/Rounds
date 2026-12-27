@@ -6,6 +6,7 @@
 // checks the filter again and skips it. So two overlapping wakes never
 // both send a row, with no SQL function of our own.
 
+import { type Headcount, PUSH_BUTTONS_MIN_VERSION_KEY } from "./buttons.ts";
 import type { Answer, CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
 import { BIRTHDAY_PLAN_MIN_VERSION_KEY, CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
@@ -113,6 +114,19 @@ export class PostgrestStore implements PushStore {
 
   birthdayPlanMinVersion(): Promise<string | null> {
     return this.configVersion(BIRTHDAY_PLAN_MIN_VERSION_KEY);
+  }
+
+  pushButtonsMinVersion(): Promise<string | null> {
+    return this.configVersion(PUSH_BUTTONS_MIN_VERSION_KEY);
+  }
+
+  async headcounts(messageIds: string[]): Promise<Map<string, Headcount>> {
+    const rows = await this.inList<{ id: string; message_id: string; closed_at: string | null }>(
+      "headcounts?select=id,message_id,closed_at",
+      "message_id",
+      messageIds,
+    );
+    return new Map(rows.map((row) => [row.message_id, { id: row.id, open: row.closed_at === null }]));
   }
 
   /** An app_config version: its value when it is a string, else null. */

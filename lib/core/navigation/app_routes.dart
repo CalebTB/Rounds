@@ -225,6 +225,55 @@ abstract final class AppRoutes {
   static String eventOn(String tabRoot, String eventId) =>
       '$tabRoot/$eventSegment/$eventId';
 
+  /// An event opened on its Photos page rather than its Details
+  /// (V2PhotosAll, photos-1), pushed inside [tabRoot] as [eventOn] is: from
+  /// the album and, in `photos-2`, Home and the chat's ask.
+  static String eventPhotosOn(String tabRoot, String eventId) =>
+      '$tabRoot/$photosSegment/$eventId';
+
+  /// The part of [eventPhotosOn] after the tab, before the event's id.
+  static const photosSegment = 'photos';
+
+  /// [eventPhotosOn]'s path under a tab, for the router.
+  static const eventPhotosPattern = '$photosSegment/:$eventIdParameter';
+
+  /// A group's album (V2Album, photos-1), pushed inside the tab it was
+  /// opened from, keeping the tab bar: from Crew and from Group settings,
+  /// which opens in every tab.
+  static String albumOn(String tabRoot, String groupId) =>
+      '$tabRoot/$albumSegment/$groupId';
+
+  /// The part of [albumOn] after the tab, before the group's id.
+  static const albumSegment = 'album';
+
+  /// [albumOn]'s path under a tab, for the router.
+  static const albumPattern = '$albumSegment/:$groupIdParameter';
+
+  /// One photo, full screen (V2PhotoOpen, photos-1), over everything, the
+  /// tab bar and a chat included. Open it with `openPhoto`.
+  static String photo({required String eventId, required String photoId}) =>
+      '$photoRoot/$eventId/$photoId';
+
+  /// What every [photo] starts with.
+  static const photoRoot = '/photo';
+
+  /// [photo]'s path, for the router.
+  static const photoPattern =
+      '$photoRoot/:$eventIdParameter/:$photoIdParameter';
+
+  /// The name of the photo's id in [photoPattern].
+  static const photoIdParameter = 'photoId';
+
+  /// Making a collage of an event's photos (V2CollagePick, photos-2): full
+  /// screen, outside the tabs, with no tab bar, as a form is.
+  static String collage(String eventId) => '$collageRoot/$eventId';
+
+  /// What every [collage] starts with.
+  static const collageRoot = '/collage';
+
+  /// [collage]'s path, for the router.
+  static const collagePattern = '$collageRoot/:$eventIdParameter';
+
   /// Your profile (MvpYou), pushed inside the tab it was opened from,
   /// keeping the tab bar: your initial in the top bar, or your own row on
   /// Crew (Sprint 11).
@@ -237,6 +286,12 @@ abstract final class AppRoutes {
   /// Calendar feed (MvpCalFeed), pushed over Settings in the same tab.
   static String calendarFeedOn(String tabRoot) =>
       '$tabRoot/$youSegment/$settingsSegment/$calendarFeedSegment';
+
+  /// App icon (V2AppIconPick; plus-2 Part B), pushed over Settings in the
+  /// same tab. See Rounds+ pushes the selected group's Group settings over
+  /// it, one [manageSegment] on.
+  static String appIconOn(String tabRoot) =>
+      '$tabRoot/$youSegment/$settingsSegment/$appIconSegment';
 
   /// Group settings (MvpManage) pushed over Your profile by its group card,
   /// in the same tab, so its back returns to Your profile.
@@ -273,6 +328,9 @@ abstract final class AppRoutes {
 
   /// The part of [calendarFeedOn] after Settings.
   static const calendarFeedSegment = 'calendar';
+
+  /// The part of [appIconOn] after Settings.
+  static const appIconSegment = 'app-icon';
 
   /// An event's Secret Santa, pushed inside the tab its event page is in,
   /// [home] or [events], keeping the tab bar (MvpSantaEvent's card opens

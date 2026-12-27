@@ -2,7 +2,7 @@
 // Builds 2). Apple posts its purchase, renewal and refund notices here, and
 // the phone hands over the signed transaction of a purchase. Neither is
 // trusted for itself: Apple's signature is checked back to Apple's root,
-// and record_plus_notice writes the pass. The gateway checks no JWT
+// and record_plus_transaction writes the pass and what Apple charged. The gateway checks no JWT
 // (verify_jwt = false): Apple has none. See README.md; settings in
 // config.ts.
 

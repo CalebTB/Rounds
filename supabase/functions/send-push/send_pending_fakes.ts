@@ -1,6 +1,7 @@
 // For the send_pending tests only: an in-memory database and a sender that
 // records what it was handed, with a few rows and phones the tests share.
 
+import type { Headcount } from "./buttons.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { Answer, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
@@ -81,6 +82,18 @@ export class FakeStore implements PushStore {
   birthdayPlanMinVersion() {
     this.askedForBirthdayVersion++;
     return Promise.resolve(this.birthdayMinVersion);
+  }
+  buttonsMinVersion: string | null = "2.0.0";
+  askedForButtonsVersion = 0;
+  pushButtonsMinVersion() {
+    this.askedForButtonsVersion++;
+    return Promise.resolve(this.buttonsMinVersion);
+  }
+  cards = new Map<string, Headcount>();
+  askedForHeadcounts: string[][] = [];
+  headcounts(messageIds: string[]) {
+    this.askedForHeadcounts.push(messageIds);
+    return Promise.resolve(new Map([...this.cards].filter(([id]) => messageIds.includes(id))));
   }
   forgetToken(token: string) {
     this.forgotten.push(token);

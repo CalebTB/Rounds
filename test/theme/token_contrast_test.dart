@@ -48,6 +48,11 @@ const List<_Pair> _pairs = [
   ('onCocoa', 'cocoa', _Kind.text),
   ('onSlate', 'slate', _Kind.text),
   ('onButter', 'butter', _Kind.text),
+  // A rose face's initial on the limits boards names mint's ink
+  // (DarkV2CrewChatKept, DarkV2Emoji*, DarkV2ReactMore*; limits-1). It is
+  // the same colour as rose's own ink in both themes, and is held here
+  // until the boards name `on-rose`.
+  ('onMint', 'rose', _Kind.text),
   // The three that keep the original plum, coral and lavender whatever
   // theme a group wears (themes-1, Part A), each with its ink.
   ('onPlum', 'memberPlum', _Kind.text),
@@ -236,7 +241,7 @@ void main() {
     // a chip, a badge) is a pair this test must hold. Text on a card's or
     // screen's ground is inherited and listed by hand above.
     final listed = {for (final (ink, ground, _) in _pairs) '$ink on $ground'};
-    final style = RegExp(r'style="([^"]*)"');
+    final style = RegExp(r'style="([^"]*)"(>\s*<img\b)?');
     final colour = RegExp(r'(?:^|;)\s*color:\s*var\(--([\w-]+)\)');
     final ground = RegExp(
       r'(?:^|;)\s*background(?:-color)?:\s*var\(--([\w-]+)\)',
@@ -250,6 +255,9 @@ void main() {
     for (final board in boards) {
       for (final m in style.allMatches(board.readAsStringSync())) {
         final s = m.group(1)!;
+        // A photo's tile (photos-1): the picture covers the tile's ground,
+        // and a mark over it sits on the photo's veil, not on the ground.
+        if (m.group(2) != null) continue;
         final ink = colour.allMatches(s).lastOrNull?.group(1);
         final back = ground.allMatches(s).lastOrNull?.group(1);
         if (ink == null || back == null || ink == back) continue;

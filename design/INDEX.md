@@ -600,6 +600,157 @@ During a birthday plan one friend starts a chip-in for one gift with a target. F
 | Motion 6 · Mark as paid → All square | `design/motion/MotionPaid.dc.html` |  |
 | Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
 
+## Rounds+ piece 2 · The small extras
+
+Members of a group with Rounds+ can pick the app’s icon on their own iPhone from five: Coral, Mono, Party, Daylight and Midnight (Caleb’s five, Dec 25, 2026; the icons that match a theme come in a later release). Everyone keeps today’s icon, called Standard. The picker is in Settings under Appearance; without Rounds+ the five show with a padlock. Android keeps its icon in 2.0. Boards approved by Caleb on Dec 25, 2026. The icons’ art is in `design/system/assets/AppIcons/`: each of the five as it looks by default, dark, and in gray for the iPhone’s tinted and clear styles. These icons are the one exception to the logo rule against recolouring the mark. The nudge voice picker’s boards (Part A) aren’t drawn yet.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Settings, the App icon row under Appearance | `design/screens/light/V2SettingsAppIcon.dc.html` | Dark: `design/screens/dark/DarkV2SettingsAppIcon.dc.html` |
+| Pick an icon, with Rounds+ | `design/screens/light/V2AppIconPick.dc.html` | Dark: `design/screens/dark/DarkV2AppIconPick.dc.html` |
+| Tap one, and the phone says it changed | `design/screens/light/V2AppIconChanged.dc.html` | Dark: `design/screens/dark/DarkV2AppIconChanged.dc.html`. The message is the iPhone’s own: not drawn by the app, and no golden. |
+| Picked | `design/screens/light/V2AppIconPicked.dc.html` | Dark: `design/screens/dark/DarkV2AppIconPicked.dc.html` |
+| Without Rounds+ | `design/screens/light/V2AppIconLocked.dc.html` | Dark: `design/screens/dark/DarkV2AppIconLocked.dc.html` |
+| The five on a Home Screen | `design/screens/light/V2AppIconHome.dc.html` | Dark: `design/screens/dark/DarkV2AppIconHome.dc.html`. The phone’s own screen, for the icons’ art. Not a screen of the app. |
+| The five in every iPhone style | `design/screens/light/V2AppIconStyles.dc.html` | Dark: `design/screens/dark/DarkV2AppIconStyles.dc.html`. Default, dark, tinted and clear, for the icons’ art (`design/system/assets/AppIcons/`). Not a screen of the app. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 63 · Picking an icon | `design/motion/MotionAppIcon.dc.html` | Approved Dec 25. The row darkens under your finger, the new check pops in as the old one fades to a ring, then the iPhone shows its own message. Back in Settings the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides. |
+
+## Limits piece 1 · Rounds+ opens the limits
+
+The limits the app has today stay for free groups, and a Rounds+ group gets more: any emoji on a message, 12 choices in a chat poll, 30 wishlist links, 10 days in Find a date, and a crew chat that is kept. A free group is never told what it doesn’t have: no line, lock, card or hint at a limit, and no seventh spot in the hold menu (Caleb, Dec 27, 2026). Only a group whose Rounds+ ended sees the two grey lines in the crew chat. Boards approved by Caleb on Dec 27, 2026; the plan is `docs/sprints/limits-search-plan.md`. Drawn on the Chat, Birthdays and Find a date canvases.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a message · any emoji | `design/screens/light/V2ReactMore.dc.html` | Dark: `design/screens/dark/DarkV2ReactMore.dc.html`. The seventh spot shows only with Rounds+. |
+| Hold your own message · any emoji | `design/screens/light/V2ReactMoreOwn.dc.html` | Dark: `design/screens/dark/DarkV2ReactMoreOwn.dc.html` |
+| Any emoji · iPhone | `design/screens/light/V2EmojiPick.dc.html` | Dark: `design/screens/dark/DarkV2EmojiPick.dc.html`. The keyboard is the iPhone’s own, drawn close, not exact. |
+| Any emoji · Android | `design/screens/light/V2EmojiPickDroid.dc.html` | Dark: `design/screens/dark/DarkV2EmojiPickDroid.dc.html`. The picker is Google’s own (`androidx.emoji2:emoji2-emojipicker`), drawn close, not exact. |
+| Only an emoji works here | `design/screens/light/V2EmojiLetters.dc.html` | Dark: `design/screens/dark/DarkV2EmojiLetters.dc.html`. Typing a letter shows the hint and sends nothing. |
+| Emoji reactions in the chat | `design/screens/light/V2EmojiReacted.dc.html` | Dark: `design/screens/dark/DarkV2EmojiReacted.dc.html` |
+| Hold again · your emoji is in the row | `design/screens/light/V2EmojiYours.dc.html` | Dark: `design/screens/dark/DarkV2EmojiYours.dc.html` |
+| Who reacted, with emoji | `design/screens/light/V2EmojiWho.dc.html` | Dark: `design/screens/dark/DarkV2EmojiWho.dc.html` |
+| New poll · Rounds+, past 6 | `design/screens/light/V2PollAskEight.dc.html` | Dark: `design/screens/dark/DarkV2PollAskEight.dc.html` |
+| New poll · Rounds+, all 12 | `design/screens/light/V2PollAskTwelve.dc.html` | Dark: `design/screens/dark/DarkV2PollAskTwelve.dc.html` |
+| New poll · all 12, largest text | `design/screens/light/V2PollAskTwelveLarge.dc.html` | Dark: `design/screens/dark/DarkV2PollAskTwelveLarge.dc.html` |
+| A poll with 12 choices | `design/screens/light/V2PollCardTwelve.dc.html` | Dark: `design/screens/dark/DarkV2PollCardTwelve.dc.html` |
+| A poll with 12 choices, opened | `design/screens/light/V2PollCardTwelveOpen.dc.html` | Dark: `design/screens/dark/DarkV2PollCardTwelveOpen.dc.html` |
+| A poll with 12 choices, largest text | `design/screens/light/V2PollCardTwelveLarge.dc.html` | Dark: `design/screens/dark/DarkV2PollCardTwelveLarge.dc.html` |
+| Crew chat · Rounds+ | `design/screens/light/V2CrewChatKept.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatKept.dc.html` |
+| Crew chat · Rounds+, nothing yet | `design/screens/light/V2CrewChatKeptEmpty.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatKeptEmpty.dc.html` |
+| Crew chat · scrolled to what’s locked | `design/screens/light/V2CrewChatLocked.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatLocked.dc.html`. Only a group whose Rounds+ ended sees the grey line. Tapping it opens the Buy screen. |
+| Crew chat · two weeks before they go | `design/screens/light/V2CrewChatClearing.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatClearing.dc.html`. Only a group whose Rounds+ ended sees the grey line, 14 days before the messages go. |
+| Your wishlist · Rounds+, 22 links | `design/screens/light/V2WishMany.dc.html` | Dark: `design/screens/dark/DarkV2WishMany.dc.html` |
+| Your wishlist · all 22 shown | `design/screens/light/V2WishManyOpen.dc.html` | Dark: `design/screens/dark/DarkV2WishManyOpen.dc.html` |
+| Your wishlist · after Rounds+ ends | `design/screens/light/V2WishLapsed.dc.html` | Dark: `design/screens/dark/DarkV2WishLapsed.dc.html`. After Rounds+ ends every link is kept. Add comes back under 10. Nothing says why. |
+| Find a date · free group, all 5 days, as today | `design/screens/light/V2DaysFull.dc.html` | Dark: `design/screens/dark/DarkV2DaysFull.dc.html`. A free group, as today. It is there to prove nothing was added. |
+| Find a date · Rounds+, 10 days | `design/screens/light/V2DaysTen.dc.html` | Dark: `design/screens/dark/DarkV2DaysTen.dc.html` |
+| Find a date · 10 days, largest text | `design/screens/light/V2DaysTenLarge.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenLarge.dc.html` |
+| Vote · 10 days | `design/screens/light/V2DaysTenVote.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenVote.dc.html` |
+| Vote · 10 days, largest text | `design/screens/light/V2DaysTenVoteLarge.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenVoteLarge.dc.html` |
+| Host picks · 10 days | `design/screens/light/V2DaysTenPick.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenPick.dc.html` |
+| Everyone’s answers · 10 days | `design/screens/light/V2DaysTenGrid.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenGrid.dc.html` |
+| Everyone’s answers · slid to the last days | `design/screens/light/V2DaysTenGridEnd.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenGridEnd.dc.html` |
+| Everyone’s answers · 10 days, largest text | `design/screens/light/V2DaysTenGridLarge.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenGridLarge.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 74 · Any emoji | `design/motion/MotionAnyEmoji.dc.html` | Approved Dec 27. The six and the seventh spot pop in as today (duration-fast, ease-pop). Tap the spot: the menu fades (duration-fast), the message and its row lift clear of the phone’s own emoji keyboard (duration-base, ease-settle), your emoji flies to its place as the blur clears, and the badge pops when it lands. Reduce Motion: nothing flies or lifts, each step crossfades. |
+| Motion 75 · Longer polls, older messages | `design/motion/MotionLimitChat.dc.html` | Approved Dec 27. One of Motion 75’s three boards; change all three together. A new choice opens above Add and Add moves down with it (duration-base, ease-settle); a long poll unfolds the rest under its first six; after a renewal the grey line fades and older messages fade in above (duration-fast). Reduce Motion: every change crossfades in place. |
+| Motion 75 · A longer wishlist | `design/motion/MotionLimitWish.dc.html` | Approved Dec 27. One of Motion 75’s three boards. A new link takes Add’s place and Add moves along (duration-base, ease-settle); Show all unfolds the rest and the list grows down, each new row fading in (duration-fast). Folded only past 10 links. Reduce Motion: every change crossfades in place. |
+| Motion 75 · Up to 10 days | `design/motion/MotionLimitDays.dc.html` | Approved Dec 27. One of Motion 75’s three boards. A new day pops into Add’s place and Add moves along (duration-base, ease-settle); at a free group’s fifth day Add fades out, as today (duration-fast); with Rounds+ Add starts a second row; in Everyone’s answers the days slide under your finger and the names stay put. Reduce Motion: every change crossfades in place. |
+
+## Search piece 1 · Search
+
+One search for a Rounds+ group’s chats, events and places, opened from a magnifying glass on the Events tab and in the crew chat. A free group has no search and nothing in its place (Caleb, Dec 27, 2026). Boards approved by Caleb on Dec 27, 2026; the plan is `docs/sprints/limits-search-plan.md`. Drawn on the canvas Rounds · Search.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| A free group · the Events tab, as today | `design/screens/light/V2SearchHiddenEvents.dc.html` | Dark: `design/screens/dark/DarkV2SearchHiddenEvents.dc.html`. A free group, as today: no magnifying glass and no gap where it would be. |
+| A free group · the crew chat, as today | `design/screens/light/V2SearchHiddenChat.dc.html` | Dark: `design/screens/dark/DarkV2SearchHiddenChat.dc.html`. A free group, as today: no magnifying glass and no gap where it would be. |
+| With Rounds+ · search on the Events tab | `design/screens/light/V2SearchFromEvents.dc.html` | Dark: `design/screens/dark/DarkV2SearchFromEvents.dc.html` |
+| With Rounds+ · search in the crew chat | `design/screens/light/V2SearchFromChat.dc.html` | Dark: `design/screens/dark/DarkV2SearchFromChat.dc.html`. Part C. |
+| Search · before you type | `design/screens/light/V2SearchEmpty.dc.html` | Dark: `design/screens/dark/DarkV2SearchEmpty.dc.html` |
+| Search · results while you type | `design/screens/light/V2SearchTyping.dc.html` | Dark: `design/screens/dark/DarkV2SearchTyping.dc.html` |
+| Search · a slow connection | `design/screens/light/V2SearchLoading.dc.html` | Dark: `design/screens/dark/DarkV2SearchLoading.dc.html` |
+| Search · results, grouped | `design/screens/light/V2SearchResults.dc.html` | Dark: `design/screens/dark/DarkV2SearchResults.dc.html` |
+| Search · opened from the crew chat | `design/screens/light/V2SearchResultsChat.dc.html` | Dark: `design/screens/dark/DarkV2SearchResultsChat.dc.html`. Part C. |
+| Search · all the messages | `design/screens/light/V2SearchAll.dc.html` | Dark: `design/screens/dark/DarkV2SearchAll.dc.html` |
+| Search · more than 20 found | `design/screens/light/V2SearchMore.dc.html` | Dark: `design/screens/dark/DarkV2SearchMore.dc.html` |
+| Search · nothing found | `design/screens/light/V2SearchNothing.dc.html` | Dark: `design/screens/dark/DarkV2SearchNothing.dc.html` |
+| Search · offline | `design/screens/light/V2SearchOffline.dc.html` | Dark: `design/screens/dark/DarkV2SearchOffline.dc.html` |
+| Search · didn’t load | `design/screens/light/V2SearchFailed.dc.html` | Dark: `design/screens/dark/DarkV2SearchFailed.dc.html` |
+| Search · largest text | `design/screens/light/V2SearchLarge.dc.html` | Dark: `design/screens/dark/DarkV2SearchLarge.dc.html` |
+| A message opens in the crew chat | `design/screens/light/V2SearchFoundCrew.dc.html` | Dark: `design/screens/dark/DarkV2SearchFoundCrew.dc.html`. Part C. |
+| A message opens in an event’s chat | `design/screens/light/V2SearchFoundEvent.dc.html` | Dark: `design/screens/dark/DarkV2SearchFoundEvent.dc.html`. Part C. “Chat clears 30 days after the event” is `photos-2`’s; until then the notice reads as today. |
+| A place opens a sheet | `design/screens/light/V2SearchPlace.dc.html` | Dark: `design/screens/dark/DarkV2SearchPlace.dc.html` |
+| A message that’s gone since | `design/screens/light/V2SearchGone.dc.html` | Dark: `design/screens/dark/DarkV2SearchGone.dc.html`. Part C. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 76 · Search opens | `design/motion/MotionSearchOpen.dc.html` | Approved Dec 27. When Rounds+ starts the magnifying glass pops in, once (duration-fast, ease-pop). Tapped, it grows into the field (duration-base, ease-settle), the page behind fades to search with Cancel (duration-fast), the keyboard rises, and results crossfade in place as you type. Cancel shrinks the field back to the glass. Reduce Motion: the search page crossfades in. |
+| Motion 77 · A result opens | `design/motion/MotionSearchFound.dc.html` | Approved Dec 27. The chat slides in already on that message, a ring grows around it and fades as in Motion 41 (duration-slow, twice), and the arrow to the newest messages pops in. Newest crossfades the chat to today; Back slides to the results where you left them. Reduce Motion: pages crossfade, and the ring fades in and out without growing. |
+
+## Photos piece 1 · Event photos and the album
+
+An event is two pages, Details and Photos, side by side under one switch. With Rounds+ everyone in the group adds photos to an event while it is on and after, opens one full screen, saves or shares it, and finds every event’s photos in the group album from the Crew tab. A group without Rounds+ sees a locked Photos page on its past events, and one whose Rounds+ ended keeps what it has and can’t add. The open photo is dark in light and dark. Approved by Caleb on Dec 25, 2026, with the whole Rounds · Photos canvas; the status pill sits on the title’s line (Caleb, Dec 25). The boards’ sample pictures stay on the canvas: the boards name them as `./photo-<name>.jpg`. The canvas’s other boards, for covers, the ask in the chat and the collage, come with the pieces that build them.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Past event, Details | `design/screens/light/V2EventDetails.dc.html` | Dark: `design/screens/dark/DarkV2EventDetails.dc.html` |
+| Photos, a full event | `design/screens/light/V2PhotosAll.dc.html` | Dark: `design/screens/dark/DarkV2PhotosAll.dc.html` |
+| Photos, scrolled down | `design/screens/light/V2PhotosScrolled.dc.html` | Dark: `design/screens/dark/DarkV2PhotosScrolled.dc.html` |
+| Photos, the first three | `design/screens/light/V2PhotosFew.dc.html` | Dark: `design/screens/dark/DarkV2PhotosFew.dc.html` |
+| Photos, none yet | `design/screens/light/V2PhotosEmpty.dc.html` | Dark: `design/screens/dark/DarkV2PhotosEmpty.dc.html` |
+| Photos, loading | `design/screens/light/V2PhotosLoading.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLoading.dc.html` |
+| Photos didn’t load | `design/screens/light/V2PhotosError.dc.html` | Dark: `design/screens/dark/DarkV2PhotosError.dc.html` |
+| While it’s on, Details | `design/screens/light/V2EventDetailsUpcoming.dc.html` | Dark: `design/screens/dark/DarkV2EventDetailsUpcoming.dc.html` |
+| While it’s on, no photos yet | `design/screens/light/V2PhotosLiveEmpty.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLiveEmpty.dc.html` |
+| While it’s on, Photos | `design/screens/light/V2PhotosUpcoming.dc.html` | Dark: `design/screens/dark/DarkV2PhotosUpcoming.dc.html` |
+| Add photos | `design/screens/light/V2PhotosAdd.dc.html` | Dark: `design/screens/dark/DarkV2PhotosAdd.dc.html` |
+| The phone’s own photo picker | `design/screens/light/V2PhotosPicker.dc.html` | Dark: `design/screens/dark/DarkV2PhotosPicker.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| The phone’s own camera | `design/screens/light/V2PhotosCamera.dc.html` | Dark: `design/screens/dark/DarkV2PhotosCamera.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| The phone’s own camera, use or retake | `design/screens/light/V2PhotosCameraUse.dc.html` | Dark: `design/screens/dark/DarkV2PhotosCameraUse.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| Photos uploading | `design/screens/light/V2PhotosUploading.dc.html` | Dark: `design/screens/dark/DarkV2PhotosUploading.dc.html` |
+| Uploads carry on while you’re on Details | `design/screens/light/V2PhotosUploadingEvent.dc.html` | Dark: `design/screens/dark/DarkV2PhotosUploadingEvent.dc.html` |
+| Two photos didn’t upload | `design/screens/light/V2PhotosFailed.dc.html` | Dark: `design/screens/dark/DarkV2PhotosFailed.dc.html` |
+| Adding with no connection | `design/screens/light/V2PhotosOffline.dc.html` | Dark: `design/screens/dark/DarkV2PhotosOffline.dc.html` |
+| An event that’s full | `design/screens/light/V2PhotosFull.dc.html` | Dark: `design/screens/dark/DarkV2PhotosFull.dc.html` |
+| One photo, full screen | `design/screens/light/V2PhotoOpen.dc.html` | Dark: `design/screens/dark/DarkV2PhotoOpen.dc.html` |
+| A wide photo, full screen | `design/screens/light/V2PhotoWide.dc.html` | Dark: `design/screens/dark/DarkV2PhotoWide.dc.html` |
+| Zoomed in, controls away | `design/screens/light/V2PhotoZoom.dc.html` | Dark: `design/screens/dark/DarkV2PhotoZoom.dc.html` |
+| The phone asks, the first save | `design/screens/light/V2PhotoSaveAsk.dc.html` | Dark: `design/screens/dark/DarkV2PhotoSaveAsk.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| Saved to your phone | `design/screens/light/V2PhotoSaved.dc.html` | Dark: `design/screens/dark/DarkV2PhotoSaved.dc.html` |
+| Saving is turned off | `design/screens/light/V2PhotoSaveOff.dc.html` | Dark: `design/screens/dark/DarkV2PhotoSaveOff.dc.html` |
+| The phone’s own share sheet | `design/screens/light/V2PhotoShare.dc.html` | Dark: `design/screens/dark/DarkV2PhotoShare.dc.html`. The phone’s own screen: drawn to show the step, nothing to build. |
+| Photo menu, your own photo | `design/screens/light/V2PhotoMenuOwn.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenuOwn.dc.html` |
+| Photo menu, for the host | `design/screens/light/V2PhotoMenu.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenu.dc.html` |
+| Photo menu, someone else’s photo | `design/screens/light/V2PhotoMenuOther.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenuOther.dc.html` |
+| Remove a photo | `design/screens/light/V2PhotoRemove.dc.html` | Dark: `design/screens/dark/DarkV2PhotoRemove.dc.html` |
+| After a photo is removed | `design/screens/light/V2PhotoRemoved.dc.html` | Dark: `design/screens/dark/DarkV2PhotoRemoved.dc.html` |
+| Report a photo | `design/screens/light/V2PhotoReport.dc.html` | Dark: `design/screens/dark/DarkV2PhotoReport.dc.html` |
+| After a photo is reported | `design/screens/light/V2PhotoReported.dc.html` | Dark: `design/screens/dark/DarkV2PhotoReported.dc.html` |
+| Someone removed it while you looked | `design/screens/light/V2PhotoGone.dc.html` | Dark: `design/screens/dark/DarkV2PhotoGone.dc.html` |
+| The album on the Crew tab | `design/screens/light/V2AlbumCrew.dc.html` | Dark: `design/screens/dark/DarkV2AlbumCrew.dc.html` |
+| The group album | `design/screens/light/V2Album.dc.html` | Dark: `design/screens/dark/DarkV2Album.dc.html` |
+| The album, jumped to 2026 | `design/screens/light/V2AlbumYear.dc.html` | Dark: `design/screens/dark/DarkV2AlbumYear.dc.html` |
+| The album, nothing in it yet | `design/screens/light/V2AlbumEmpty.dc.html` | Dark: `design/screens/dark/DarkV2AlbumEmpty.dc.html` |
+| The album, loading | `design/screens/light/V2AlbumLoading.dc.html` | Dark: `design/screens/dark/DarkV2AlbumLoading.dc.html` |
+| The album in Group settings | `design/screens/light/V2AlbumManage.dc.html` | Dark: `design/screens/dark/DarkV2AlbumManage.dc.html` |
+| Photos in a free group | `design/screens/light/V2PhotosLocked.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLocked.dc.html` |
+| Photos after Rounds+ ends | `design/screens/light/V2PhotosLapsed.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLapsed.dc.html` |
+| The album after Rounds+ ends | `design/screens/light/V2AlbumLapsed.dc.html` | Dark: `design/screens/dark/DarkV2AlbumLapsed.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 53 · A photo opens | `design/motion/MotionPhotoOpen.dc.html` | Approved Dec 25. A tile grows into the photo, full screen, and the photo goes back to its tile. Pulling down to close is one fluid motion, with no hold or swap between the drag and the return (Caleb, Dec 25). Reduce Motion gets the fast crossfade. |
+| Motion 54 · Photos arrive | `design/motion/MotionPhotosArrive.dc.html` | Approved Dec 25. Photos added on this phone take their places in the grid, dimmed under a ring that fills, and the dimming lifts as each one is up. |
+| Motion 55 · Save, menu and remove | `design/motion/MotionPhotoSave.dc.html` | Approved Dec 25. Save and Saved, the photo’s menu, and a removed photo’s place closing in the grid. |
+| Motion 56 · Through the album | `design/motion/MotionAlbum.dc.html` | Approved Dec 25. From the Crew tab’s card into the album, through its years and into an event’s photos. A picture fades in over its tile as it loads. |
+| Motion 60 · Swipe between Details and Photos | `design/motion/MotionEventPages.dc.html` | Approved Dec 25. An event’s two pages, Details and Photos, side by side under one switch: a swipe or a tap moves between them (Caleb, Dec 25). |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

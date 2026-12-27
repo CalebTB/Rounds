@@ -35,9 +35,24 @@
 // words that ask for an update. The card's push is on the always list; the
 // friends' pushes follow the group's mute. The birthday person's switch is
 // the database's: it writes no friends' rows with it off.
+//
+// Buttons (act-1, buttons.ts): a new plan, a nudge to answer and a crew
+// chat's headcount carry answer buttons on a phone at or above the buttons'
+// own minimum version. Whether a push goes out is decided above, as before;
+// the buttons only change how a phone that knows them is sent it. A phone
+// sent a push as an older phone's kind never gets them.
 
 import { isAlways, needsAnswer } from "./always.ts";
-import { aboutMessageId, chatPushes, isAboutOneMessage, isChatRow, messagePushes, sendingIds } from "./chat.ts";
+import { buttonsOf, drawsButtons, type Headcount, mayHaveButtons } from "./buttons.ts";
+import {
+  aboutMessageId,
+  chatPushes,
+  headcountSendingIds,
+  isAboutOneMessage,
+  isChatRow,
+  messagePushes,
+  sendingIds,
+} from "./chat.ts";
 import { inEventCircle, mutedFor, nudgesOffFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
@@ -93,8 +108,23 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   // or a cancel in it (notify-1).
   const answerEvents = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.event_id as string] : [])));
   const answerPeople = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.user_id] : [])));
-  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, crewMin, birthdayMin, answers] =
-    await Promise.all([
+  // A headcount's buttons need its id, and only an open one takes them (act-1).
+  const headcountCards = unique(rows.flatMap((row) => (row.kind === "crew_message" ? headcountSendingIds(row) : [])));
+  const [
+    devices,
+    prefs,
+    eventGroups,
+    eventCircles,
+    memberships,
+    bodies,
+    reach,
+    crewMin,
+    birthdayMin,
+    answers,
+    buttonsMin,
+    headcounts,
+  ] = await Promise.all([
+
       store.devices(people),
       store.prefs(people),
       store.eventGroups(events),
@@ -105,7 +135,10 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
       rows.some((row) => isBirthdayPlanKind(row.kind)) ? store.birthdayPlanMinVersion() : Promise.resolve(null),
       answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
+      rows.some(mayHaveButtons) ? store.pushButtonsMinVersion() : Promise.resolve(null),
+      headcountCards.length > 0 ? store.headcounts(headcountCards) : Promise.resolve(new Map<string, Headcount>()),
     ]);
+  const withButtons: WithButtons = { minVersion: buttonsMin, headcounts };
   const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
   const settings = new Map<string, Prefs>(prefs.map((p) => [p.user_id, p]));
@@ -135,11 +168,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     for (const push of pushes) {
       const mine = phones.get(row.user_id) ?? [];
       const minVersion = isBirthdayPlanKind(push.kind) ? birthdayMin : crewMin;
-      await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary);
+      await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary, withButtons);
       const asKind = legacyKind(push);
       if (asKind !== null) {
         const older = { asKind, wordsKey: olderWordsKey(push) ?? undefined };
-        await sendToPhones(push, olderPhones(push, mine, minVersion), dead, store, sender, summary, older);
+        await sendToPhones(push, olderPhones(push, mine, minVersion), dead, store, sender, summary, null, older);
       }
     }
   }
@@ -153,10 +186,15 @@ function mayNeedNewApp(row: Notification): boolean {
 /** How an older phone gets a push (versions.ts): the kind its data names, and its own words. */
 type Older = { asKind: string; wordsKey?: string };
 
+/** What deciding a push's buttons takes (buttons.ts): their minimum app version and the batch's headcounts. */
+type WithButtons = { minVersion: string | null; headcounts: Map<string, Headcount> };
+
 /**
- * One push to each of a person's phones, in that phone's zone. [older],
- * when given, is how an older phone gets it: the kind the push's data names
- * in place of the row's, and the words key in place of its own.
+ * One push to each of a person's phones, in that phone's zone. [withButtons]
+ * is what deciding its buttons takes, or null for a push that never has
+ * any. [older], when given, is how an older phone gets it: the kind the
+ * push's data names in place of the row's, and the words key in place of
+ * its own.
  */
 async function sendToPhones(
   row: Notification,
@@ -165,6 +203,7 @@ async function sendToPhones(
   store: PushStore,
   sender: PushSender,
   summary: Summary,
+  withButtons: WithButtons | null,
   older?: Older,
 ) {
   for (const phone of phones) {
@@ -174,7 +213,14 @@ async function sendToPhones(
       summary.skipped++;
       return;
     }
-    const data = { ...pushData(row), ...(older === undefined ? {} : { kind: older.asKind }) };
+    const buttons = withButtons !== null && drawsButtons(phone, withButtons.minVersion)
+      ? buttonsOf(row, withButtons.headcounts, phone.time_zone)
+      : null;
+    const data = {
+      ...pushData(row),
+      ...(older === undefined ? {} : { kind: older.asKind }),
+      ...(buttons ?? {}),
+    };
     const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
     summary[result]++;
     if (result === "gone") {

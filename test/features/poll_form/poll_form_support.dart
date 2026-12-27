@@ -8,6 +8,7 @@ import 'package:rounds/features/poll_form/offered_day_tile.dart';
 import 'package:rounds/features/poll_form/start_poll_screen.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/fake_group_limits_repository.dart';
 import '../../support/fake_polls_repository.dart';
 import '../../support/fake_time_zone.dart';
 import '../event_form/event_form_support.dart';
@@ -26,6 +27,10 @@ class PollWorld {
   late final FakePollsRepository polls;
   final zoneName = FakeZoneName();
 
+  /// What each group has: a free group's limits unless a test says
+  /// otherwise (limits-1).
+  final groupLimits = FakeGroupLimitsRepository();
+
   /// Pumps the app on the tabs, signed in, on [phone] at [textScale].
   Future<void> pump(
     WidgetTester tester, {
@@ -40,6 +45,7 @@ class PollWorld {
     events: form.events,
     polls: polls,
     limits: form.limits,
+    groupLimits: groupLimits,
     clock: form.clock,
     timeZone: timeZone,
     zoneName: zoneName,

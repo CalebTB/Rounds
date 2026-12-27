@@ -1,5 +1,13 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { aboutMessageId, chatPushes, messagePushes, PUSH_MESSAGE_MAX, sendingIds, shorten } from "./chat.ts";
+import {
+  aboutMessageId,
+  chatPushes,
+  headcountSendingIds,
+  messagePushes,
+  PUSH_MESSAGE_MAX,
+  sendingIds,
+  shorten,
+} from "./chat.ts";
 import type { Notification } from "./types.ts";
 
 function chatRow(data: Record<string, unknown>): Notification {
@@ -65,4 +73,22 @@ Deno.test("a reaction or a mention pushes once, with its message's words", () =>
   assertEquals(messagePushes(reaction, new Map([["m1", "Pie?"]])).map((p) => p.data["message"]), ["Pie?"]);
   assertEquals(messagePushes(reaction, new Map()), []);
   assertEquals(aboutMessageId(chatRow({ message_id: "m1" })), null);
+});
+
+Deno.test("each message's row names its message, and a row's headcount cards can be listed (act-1)", () => {
+  const row = chatRow({
+    sending: [
+      { message_id: "m1", actor_name: "Priya" },
+      { message_id: "m2", actor_name: "Jordan", card: "headcount" },
+      { message_id: "m3", actor_name: "Jordan", card: "poll" },
+    ],
+  });
+  const pushes = chatPushes(row, new Map([["m1", "Pie?"], ["m2", "Tacos tonight?"], ["m3", "Which pie?"]]));
+  assertEquals(pushes.map((p) => [p.data["message_id"], p.data["card"]]), [
+    ["m1", undefined],
+    ["m2", "headcount"],
+    ["m3", "poll"],
+  ]);
+  assertEquals(headcountSendingIds(row), ["m2"]);
+  assertEquals(headcountSendingIds(chatRow({})), []);
 });

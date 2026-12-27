@@ -56,16 +56,12 @@ class AutoNudgesChoices extends ConsumerWidget {
         Semantics(
           container: true,
           label: strings.autoNudgesAsksLabel(AppConfig.appName),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            spacing: AppSpacing.space1,
+          child: AppMenuList(
             children: [
               _SwitchTile(
                 title: strings.autoNudgesAnswers,
                 note: strings.autoNudgesAnswersNote,
                 value: nudges.answers,
-                first: true,
                 onChanged: (on) => change(nudges.copyWith(answers: on)),
               ),
               _SwitchTile(
@@ -78,7 +74,6 @@ class AutoNudgesChoices extends ConsumerWidget {
                 title: strings.autoNudgesBring,
                 note: strings.autoNudgesBringNote,
                 value: nudges.bring,
-                last: true,
                 onChanged: (on) => change(nudges.copyWith(bring: on)),
               ),
             ],
@@ -101,10 +96,7 @@ class AutoNudgesChoices extends ConsumerWidget {
                 ),
               ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              spacing: AppSpacing.space1,
+            AppMenuList(
               children: [
                 for (final pace in AutoNudgePace.values)
                   _PaceTile(
@@ -154,30 +146,24 @@ class _SwitchTile extends StatelessWidget {
     required this.note,
     required this.value,
     required this.onChanged,
-    this.first = false,
-    this.last = false,
   });
 
   final String title;
   final String note;
   final bool value;
   final ValueChanged<bool> onChanged;
-  final bool first;
-  final bool last;
 
   @override
   Widget build(BuildContext context) {
     return AutoNudgesTile(
       title: title,
       note: note,
-      first: first,
-      last: last,
       end: AppSwitch(value: value, semanticLabel: title, onChanged: onChanged),
     );
   }
 }
 
-/// One pace: the whole tile is the target, and the one [picked] ends in a
+/// One pace: the whole row is the target, and the one [picked] ends in a
 /// `text` tick. A screen reader hears it as one of a radio group.
 class _PaceTile extends StatelessWidget {
   const _PaceTile({
@@ -193,28 +179,23 @@ class _PaceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final c = context.colors;
-    return Pressable(
+    return AutoNudgesTile(
+      title: strings.autoNudgesPaceName(pace),
+      note: strings.autoNudgesPaceNote(pace),
       onTap: onTap,
-      selected: picked,
-      child: AutoNudgesTile(
-        title: strings.autoNudgesPaceName(pace),
-        note: strings.autoNudgesPaceNote(pace),
-        first: pace == AutoNudgePace.values.first,
-        last: pace == AutoNudgePace.values.last,
-        end: picked
-            ? Semantics(
-                label: strings.autoNudgesPicked,
-                child: ExcludeSemantics(
-                  child: AppIcon(
-                    AppIcons.check,
-                    color: c.text,
-                    size: AutoNudgesAmounts.tickIcon,
-                  ),
+      picked: picked,
+      end: picked
+          ? Semantics(
+              label: strings.autoNudgesPicked,
+              child: ExcludeSemantics(
+                child: AppIcon(
+                  AppIcons.check,
+                  color: context.colors.text,
+                  size: AutoNudgesAmounts.tickIcon,
                 ),
-              )
-            : null,
-      ),
+              ),
+            )
+          : null,
     );
   }
 }

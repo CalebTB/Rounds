@@ -20,6 +20,7 @@ Future<T?> showAppSheet<T>({
   required String title,
   String? subtitle,
   bool onBg = false,
+  bool pinnedHeader = false,
   required WidgetBuilder builder,
 }) {
   // The root navigator, so the sheet and its scrim cover the tab bar too.
@@ -29,6 +30,7 @@ Future<T?> showAppSheet<T>({
       title: title,
       subtitle: subtitle,
       onBg: onBg,
+      pinnedHeader: pinnedHeader,
       builder: builder,
       reduceMotion: ReduceMotion.isOn(context),
       scrim: context.colors.scrim,
@@ -45,6 +47,7 @@ class AppSheetRoute<T> extends PopupRoute<T>
     required this.title,
     required this.subtitle,
     this.onBg = false,
+    this.pinnedHeader = false,
     required this.builder,
     required this.reduceMotion,
     required Color scrim,
@@ -59,6 +62,10 @@ class AppSheetRoute<T> extends PopupRoute<T>
 
   /// Whether the panel is on `bg` (AppSheetPanel.onBg).
   final bool onBg;
+
+  /// Whether the header stays put over content that scrolls itself
+  /// (AppSheetPanel.pinnedHeader).
+  final bool pinnedHeader;
   final WidgetBuilder builder;
   final bool reduceMotion;
   final String dismissLabel;
@@ -120,6 +127,7 @@ class AppSheetRoute<T> extends PopupRoute<T>
       title: title,
       subtitle: subtitle,
       onBg: onBg,
+      pinnedHeader: pinnedHeader,
       onClose: () => Navigator.of(context).maybePop(),
       onDragUpdate: _dragUpdate,
       onDragEnd: _dragEnd,
@@ -167,7 +175,11 @@ class AppSheetRoute<T> extends PopupRoute<T>
         ),
       ),
     );
-    return watchScrim(themes?.wrap(page) ?? page);
+    // Inside the opener's own themes, so a sheet over a screen that keeps
+    // its own theme, as the open photo keeps dark, dims with that theme's
+    // scrim and not the phone's.
+    final watched = watchScrim(page);
+    return themes?.wrap(watched) ?? watched;
   }
 
   @override

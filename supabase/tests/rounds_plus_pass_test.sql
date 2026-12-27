@@ -131,8 +131,8 @@ as $$ select public.group_plus(pg_temp.id(group_name)) ->> field $$;
 
 select is((select value #>> '{}' from public.app_config where key = 'plus_test_switch'), 'false',
   'the test switch is off from the migration');
-select is((select value #>> '{}' from public.app_config where key = 'plus_slots'), '3',
-  'one person can hold three passes');
+select is((select value #>> '{}' from public.app_config where key = 'plus_slots'), '9',
+  'one person can hold nine passes');
 select is(pg_temp.passes(), 0, 'no group has a pass to begin with');
 select is(
   (select array_agg(c.relname::text order by c.relname) from pg_class c
@@ -436,7 +436,7 @@ set local role authenticated;
 select throws_ok($$ select public.start_plus_purchase(pg_temp.id('roommates')) $$,
   'RD095', 'plus_no_slot', 'with one slot, Sam, still paying for The Usuals, has none left');
 reset role;
-update public.app_config set value = '3' where key = 'plus_slots';
+update public.app_config set value = '9' where key = 'plus_slots';
 set local role authenticated;
 
 -- The grace days run out: a lapse (Builds 7).

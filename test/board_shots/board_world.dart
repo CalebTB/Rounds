@@ -2,6 +2,7 @@
 // tabs around them: Sam signed in, in The Usuals with all seven test
 // people, on a clock at noon on Saturday, Nov 28, 2026, in Central, with
 // the boards' events, Casey's birthday and the boards' money.
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/clock_time.dart';
@@ -17,6 +18,7 @@ import '../features/events/events_support.dart';
 import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney, paidBy;
 import '../support/app_harness.dart';
+import '../support/fake_group_limits_repository.dart';
 import '../support/fake_auth.dart';
 import '../support/fake_birthday_repository.dart';
 import '../support/fake_chat_repository.dart';
@@ -28,6 +30,7 @@ import '../support/fake_inbox_repository.dart';
 import '../support/fake_link_opener.dart';
 import '../support/fake_pushes.dart';
 import '../support/fake_crew_repository.dart';
+import '../support/fake_event_photos.dart';
 import '../support/fake_events_repository.dart';
 import '../support/fake_groups_repository.dart';
 import '../support/fake_online_status.dart';
@@ -127,6 +130,10 @@ class BoardWorld {
     now: clock.now,
   );
 
+  /// What each group has: a free group's limits unless a shot says
+  /// otherwise (limits-1).
+  final groupLimits = FakeGroupLimitsRepository();
+
   /// Wishlists and their claims: none unless a shot puts its own in
   /// (bday-2).
   late final wishlists = FakeWishlistRepository(caller: () => auth.current?.id);
@@ -143,6 +150,13 @@ class BoardWorld {
   /// The group's chats: the app's own empty ones unless a shot puts its
   /// own here before [pump].
   FakeChatRepository? chat;
+
+  /// The events' photos and the groups' Rounds+ (photos-1). No group has
+  /// ever had Rounds+ unless a shot says so (`photos.passes`), so the
+  /// screens built before photos are drawn as a free group has them: no
+  /// Photos page on an event that isn't over, no Album in Group settings.
+  /// The photo screens' own shots give The Usuals Rounds+.
+  final photos = FakeEventPhotos.free();
 
   /// Sam's split offers: none unless a shot puts one in (money-1).
   final splits = FakeSplitRepository();
@@ -366,6 +380,7 @@ class BoardWorld {
     PushPermissionState? pushes,
     double textScale = 1,
     Phone phone = everydayPhone,
+    List<Override> overrides = const [],
   }) => pumpApp(
     tester,
     auth: auth,
@@ -382,8 +397,10 @@ class BoardWorld {
     links: links,
     inbox: inbox,
     splits: splits,
+    eventPhotos: photos,
     birthdays: birthdays,
     wishlists: wishlists,
+    groupLimits: groupLimits,
     chipIns: chipIns,
     you: you,
     savedGroups: withGroups ? savedGroups : null,
@@ -392,5 +409,6 @@ class BoardWorld {
     settle: settle,
     phone: phone,
     chat: chat,
+    overrides: overrides,
   );
 }

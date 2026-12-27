@@ -1,7 +1,7 @@
 // A poll's motion: Motion 22 · Poll becomes the event on the host's phone
-// (the sheet leaves; "Picking a day" folds away above the title, Settle
-// 450 ms; the day line takes the day, 200 ms; the choices give way to
-// Who's coming, 60 ms stagger), the plain fast crossfade on a friend's
+// (the sheet leaves; "Picking a day" fades out after the title, 200 ms,
+// and keeps its room; the day line takes the day, 200 ms; the choices give
+// way to Who's coming, 60 ms stagger), the plain fast crossfade on a friend's
 // phone the next time it loads and with Reduce Motion on; and Motion 5 on
 // Can and Can't (the plum fills in under a first answer, the count
 // ticks). Text never changes size.
@@ -48,18 +48,40 @@ RiseIn? whosComingRise(WidgetTester tester) {
   return landed.isEmpty ? null : landed.first;
 }
 
-/// The chip's fold as drawn now: how much of its height shows.
-double chipFold(WidgetTester tester) {
+/// How much of "Picking a day" shows now: 1 in full, 0 once it is gone.
+double chipOpacity(WidgetTester tester) {
   final chip = onEvent(find.text(strings.pollPickingChip));
   if (chip.evaluate().isEmpty) return 0;
-  final unfold = find.ancestor(of: chip, matching: find.byType(Unfold));
   return tester
-      .widgetList<Align>(
-        find.descendant(of: unfold, matching: find.byType(Align)),
+      .widget<Opacity>(
+        find.ancestor(of: chip, matching: find.byType(Opacity)).first,
       )
-      .first
-      .heightFactor!;
+      .opacity;
 }
+
+/// A title that takes more than one line beside the chip.
+const longTitle = 'Board games and a very long walk round the lake';
+
+/// The sizes the page's heading and the title in it are laid out at: one
+/// pair, however many copies of the heading the event's two pages keep,
+/// on stage or not. The details start where the heading ends.
+Set<({Size heading, Size title})> headings(WidgetTester tester) => {
+  for (final heading
+      in find.byType(EventPageHeading, skipOffstage: false).evaluate())
+    (
+      heading: heading.size!,
+      title: tester.getSize(
+        find.descendant(
+          of: find.byElementPredicate(
+            (element) => element == heading,
+            skipOffstage: false,
+          ),
+          matching: find.text(longTitle, skipOffstage: false),
+          skipOffstage: false,
+        ),
+      ),
+    ),
+};
 
 /// Whether, over the next second, frame by frame, the poll's page and the
 /// event's crossfade, two pages at once, with nothing rising.
@@ -92,12 +114,12 @@ Future<void> setTheDate(WidgetTester tester) async {
 
 void main() {
   testWidgets('Motion 22 on the host\'s phone: the page turns into the event '
-      'in place, the chip folding, the day ticking in, Who\'s coming and the '
+      'in place, the chip fading, the day ticking in, Who\'s coming and the '
       'RSVP rising a stagger apart', (tester) async {
     final (:world, :id) = samsPoll(sam);
     await world.pump(tester);
     await openEvent(tester, id);
-    expect(chipFold(tester), 1);
+    expect(chipOpacity(tester), 1);
 
     await setTheDate(tester);
     // In place: one page, no crossfade.
@@ -118,15 +140,55 @@ void main() {
         .single;
     expect(rsvpRise.order, 2);
 
-    // Part way through the fold, the chip is still there and closing.
+    // Part way through the fade, the chip is still there and leaving.
+    await tester.pump(AppDurations.durationFast ~/ 4);
+    expect(chipOpacity(tester), greaterThan(0));
+    expect(chipOpacity(tester), lessThan(1));
+
+    // Gone in `durationFast`.
     await tester.pump(AppDurations.durationFast);
-    final folding = chipFold(tester);
-    expect(folding, greaterThan(0));
-    expect(folding, lessThan(1));
+    expect(chipOpacity(tester), 0);
 
     await tester.pumpAndSettle();
     expect(onEvent(find.text(strings.pollPickingChip)), findsNothing);
     expect(onEvent(find.byType(EventPage)), findsOneWidget);
+  });
+
+  testWidgets('Motion 22: the chip keeps its room as it fades, so a long '
+      'title keeps its lines and the details under it never move', (
+    tester,
+  ) async {
+    final world = PollWorld(sam);
+    final id = world.gameNight(title: longTitle);
+    await world.pump(tester);
+    await openEvent(tester, id);
+    final before = headings(tester);
+
+    await setTheDate(tester);
+    for (var i = 0; i < 12; i++) {
+      expect(headings(tester), before);
+      await tester.pump(AppDurations.durationFast ~/ 6);
+    }
+    await tester.pumpAndSettle();
+    expect(onEvent(find.text(strings.pollPickingChip)), findsNothing);
+    expect(headings(tester), before);
+  });
+
+  testWidgets('on a friend\'s phone the event has the whole line for its '
+      'title once the page has swapped, above both pages', (tester) async {
+    final world = PollWorld(alex);
+    final id = world.gameNight(title: longTitle);
+    await world.pump(tester);
+    await openEvent(tester, id);
+    final before = headings(tester).single;
+
+    world.events.putPick(id, '$id-day-2');
+    // From the title: with this one the page's middle is the switch
+    // between its two pages, which doesn't pull.
+    await tester.flingFrom(const Offset(200, 200), const Offset(0, 500), 1000);
+    await tester.pumpAndSettle();
+    final after = headings(tester).single;
+    expect(after.title.width, greaterThan(before.title.width));
   });
 
   testWidgets('the choices give way to Who\'s coming in place: the poll\'s '
@@ -195,7 +257,7 @@ void main() {
   });
 
   testWidgets('with Reduce Motion on the host\'s page crossfades, fast, and '
-      'nothing rises or folds', (tester) async {
+      'nothing rises', (tester) async {
     reduceMotion(tester);
     final (:world, :id) = samsPoll(sam);
     await world.pump(tester);

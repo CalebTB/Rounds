@@ -36,10 +36,25 @@ Start from the code and its goldens, not the board. The golden test fails until 
 
 After a release with the screen reaches the App Store or Google Play, a thread runs `/board-shots`: the screenshots on the Mac, each board's content on its feature canvas swapped for its screenshot, and `shipped` and `canvas` filled in. The board HTML in `design/` stays as it is, as history. The tests that read it (the contrast test and the boards index test) keep reading it.
 
+A shipped screen whose look the release changed is taken again too: compare the new pictures with the last release's, and swap the boards that differ. A board on its canvas's Planned page moves to In the app once it ships.
+
+What a run on the Mac needs:
+
+- **A simulator of its own.** Make one for the run (`xcrun simctl create`) and delete it after. On a shared one, another job can install its own build over the app halfway through.
+- **A 12-hour clock.** A new simulator can show 24-hour times, which the boards don't. Set its region to the US first, and look at a picture with a time in it before running the rest.
+- **The release's website.** The script builds with `WEB_BASE` as `https://roundsapp.net`, so links and Settings' website rows show as they do on a phone. The goldens are made without it.
+- **A small phone for `V2TourLarge`.** Its board is 375x667 points: run it alone with `BOARD_SHOTS_DEVICE="iPhone SE (3rd generation)" BOARD_SHOTS_ONLY=V2TourLarge,DarkV2TourLarge`. `BOARD_SHOTS_ONLY` also takes a few boards again without the rest. Each run empties `build/board_shots/` first, so copy the pictures out before the next.
+
+### Taken so far
+
+- **v1.5.0** (Dec 12, 2026): 138 boards, Sprints 1 to 16.6.
+- **v1.6.0** (Dec 25, 2026, while it was in App Review, on Caleb's word): 95 more boards, and 47 of the 138 taken again because 1.6.0 changed them. `V2RoundGroup` waits for the release after 1.6.0, which carries its fix (pull request 161).
+
 ## What keeps its mock
 
 - Motion boards: a still can't show motion. They stay the source for curves and timing.
-- Boards of the phone's own screens (date picker, share sheet, permission prompts). A test can't draw them.
+- Boards of the phone's own screens (date picker, share sheet, permission prompts, a notification on the lock screen). A test can't draw them.
+- Boards of the website's pages (a guest's page, a cost on the web). They aren't in the app.
 - A board whose screen is only partly built, until all of it is.
 
 ## Which wins

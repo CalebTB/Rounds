@@ -1,6 +1,7 @@
 // What send-push reads and writes in the database. One interface, so the
 // sending loop can be tested without one.
 
+import type { Headcount } from "./buttons.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
 
 /**
@@ -84,6 +85,19 @@ export interface PushStore {
    * version that opens the birthday plan's pushes. Null when it isn't set.
    */
   birthdayPlanMinVersion(): Promise<string | null>;
+
+  /**
+   * app_config's push_buttons_min_app_version (act-1): the first app
+   * version that draws buttons on a push. Null when it isn't set.
+   */
+  pushButtonsMinVersion(): Promise<string | null>;
+
+  /**
+   * The headcounts whose cards are [messageIds] (act-1): message id to the
+   * headcount's id and whether it is open. Asked only for a batch with a
+   * headcount's push in it.
+   */
+  headcounts(messageIds: string[]): Promise<Map<string, Headcount>>;
 
   /** Deletes a phone's token that FCM says is dead. */
   forgetToken(token: string): Promise<void>;

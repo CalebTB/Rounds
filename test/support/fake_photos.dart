@@ -22,6 +22,25 @@ class FakePhotoPicker implements PhotoPicker {
     maxSideAsked = maxSide;
     return photo;
   }
+
+  /// What [pickSeveral] answers with, up to its limit, and the limit asked
+  /// for.
+  List<Uint8List> several = const [];
+  int? limitAsked;
+
+  @override
+  Future<List<ReadPhoto>> pickSeveral({required int limit}) async {
+    asked.add(PhotoSource.library);
+    limitAsked = limit;
+    return [for (final photo in several.take(limit)) () async => photo];
+  }
+
+  @override
+  Future<ReadPhoto?> take() async {
+    asked.add(PhotoSource.camera);
+    final taken = photo;
+    return taken == null ? null : () async => taken;
+  }
 }
 
 /// A tiny JPEG-ish photo for tests: the bytes are never decoded.

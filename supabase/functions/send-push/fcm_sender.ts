@@ -1,15 +1,15 @@
 // Sends a push through the FCM HTTP v1 API (iPhone through APNs, by FCM).
 // A token FCM calls UNREGISTERED (the app was removed, or the token
-// replaced) or INVALID_ARGUMENT (not a token FCM can send to) comes back
-// "gone", and send-push deletes it. Anything else is "failed" and the token
-// is kept. Logs say what went wrong, never a token, key or secret.
+// replaced) comes back "gone", and send-push deletes it. So does
+// INVALID_ARGUMENT, but only when FCM says it is the token that isn't
+// valid: FCM gives the same code for a push it can't take, which says
+// nothing about the phone. Anything else is "failed" and the token is kept.
+// Logs say what went wrong, never a token, key or secret.
 
 import type { AccessTokens } from "./google_auth.ts";
 import { fcmMessage } from "./fcm_message.ts";
 import { type PushSender, type SendResult, tokenTail } from "./sender.ts";
 import type { PushMessage } from "./types.ts";
-
-const GONE = new Set(["UNREGISTERED", "INVALID_ARGUMENT"]);
 
 export class FcmSender implements PushSender {
   readonly name = "fcm";
@@ -44,10 +44,22 @@ export class FcmSender implements PushSender {
       await response.body?.cancel();
       return "sent";
     }
-    const code = errorCode(await response.json().catch(() => null));
-    this.log(`send-push: FCM answered ${response.status} ${code ?? "?"} for ${tokenTail(message.token)}`);
-    return code !== null && GONE.has(code) ? "gone" : "failed";
+    const error = await response.json().catch(() => null);
+    this.log(`send-push: FCM answered ${response.status} ${errorCode(error) ?? "?"} for ${tokenTail(message.token)}`);
+    return tokenGone(error) ? "gone" : "failed";
   }
+}
+
+/**
+ * Whether an error body says the token is dead: UNREGISTERED, or an
+ * INVALID_ARGUMENT whose message names the registration token ("The
+ * registration token is not a valid FCM registration token").
+ */
+export function tokenGone(body: unknown): boolean {
+  const code = errorCode(body);
+  if (code === "UNREGISTERED") return true;
+  const message = (body as { error?: { message?: unknown } } | null)?.error?.message;
+  return code === "INVALID_ARGUMENT" && typeof message === "string" && /registration token/i.test(message);
 }
 
 /**

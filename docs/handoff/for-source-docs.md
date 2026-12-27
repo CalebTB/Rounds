@@ -2,6 +2,22 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Menus piece 1:
+
+- **Design system** (the claude.ai copy of `design/system/`): the Sheet rules and two lines of the system rules changed with Part A (the plan's "The design rules" table), and the Tile grid paragraph, three more lines of the system rules and the Sheet's preview page with the close (`docs/sprints/menus-1.md`, Z2; Caleb's yes, Dec 27). Carry both sets back together. One line the close left as it found it: the system rules say the remove badge on a tile is `raised`, and the app draws it `fill` (`lib/core/widgets/tile/app_link_tile.dart`).
+- **Build notes** (`docs/plan/screen-build-notes.md`, set 3, and the v2 notes wherever a picker is described): "the same stack" of tiles is now one bordered list, and the side-by-side boxes' tick sits beside the title, not in the corner. The behavior is unchanged.
+- **`design/tokens.json`:** the `outline` note still lists "an action tile in a sheet". Drop the four words when `themes-1/engine`'s change to that file lands.
+- **The canvases:** the 19 changed screens' boards are 1.6.0's screenshots and show the old boxes until `/board-shots` runs after 2.0. Motion 19 on the Motion page is the old draw; `MotionTileLook` beside it is the new one.
+- **Notion:** done by this close. The piece's calls are in 5 Decisions, its open questions in 6 Open questions, and its rows in 3 Features and 7 Sprints read as built.
+
+From Photos piece 1:
+
+- **Spec:** the rows for `event_photos` and `event_photo_trash`, the two `reports` columns and the three `app_config` keys are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with the errors RD100 to RD104 and the `clear-photos` function.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for the photo screens. The behavior is in the part notes: the event's two pages and who gets a Photos page (B2 to B5), adding and its states, the open photo (C1 to C21), the album (D1 to D13), locked and lapsed (E1 to E10).
+- **The plan** (`photos-plan.md`, committed, so not edited): Builds 3's "say so if one fails" is met on the Photos page only; Decided 12's Group settings stand-in is in place; Done when 7's size is 0.5 MB, from sample pictures.
+- **The canvas** Rounds · Photos: the app differs from six boards in small ways (`photos-1-join.md`). Redraw them, or leave them until the boards become the app's screenshots. The boards for `photos-2` are approved on the canvas and not yet in `design/`.
+- **Notion:** done by this close. Photos piece 1's calls are in 5 Decisions, its open questions in 6 Open questions, and the Features and Sprints rows read as built. The Rounds+ deep dive stays on the hub until the last 2.0 piece closes.
+
 From the write limits (Dec 24, after the 1.6.0 audit):
 
 - **Spec:** `app_config` gains `rate_event_edits_max_count` (30), `rate_groups_max_count` (10), `rate_links_max_count` (20), `web_guests_per_event_max` (200), `guest_answer_pushes_max_count` (10), `email_codes_target_max_count` (5) and `email_codes_all_max_count` (30); `rate_counts` gains the kinds `event_edits`, `groups`, `links`, `email_codes_target` and `email_codes_all`; RD080 `too_many_guests`. A poll now counts as an event and an RSVP as an answer. `known_time_zone` is new. Other people's photos open by name but don't list.

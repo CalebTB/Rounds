@@ -1,14 +1,18 @@
 import 'dart:math' as math;
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
+import '../../core/config/limits_providers.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'answers_cells.dart';
 import 'answers_name.dart';
+import 'answers_grid_row.dart';
+import 'answers_sliding_grid.dart';
 import 'answers_table.dart';
 
 /// Everyone's answers' grid (MvpPollGrid, MvpPollGridFive): a `surface`
@@ -23,27 +27,47 @@ import 'answers_table.dart';
 /// room the card has (the boards' `min(var(--date-tile), (100% - 2 ×
 /// date-tile - n × space-2) / n)`), so five days fit on the smallest phone
 /// with no sideways scrolling. A name is one line and ends in "…".
-class AnswersGrid extends StatelessWidget {
+///
+/// A poll with more days than a free group's can have (`app_config`'s
+/// `poll_max_days`, five) slides instead (V2DaysTenGrid, V2DaysTenGridEnd;
+/// limits-1, Builds 5): its day columns are as wide as five days' would
+/// be, the names keep the room five days leave them and stay put, and the
+/// days slide sideways under a finger, stopping on a whole day
+/// (`AnswersSlide`). The days run to the card's end edge and fade out
+/// over the last column's width wherever more of them wait that way. At
+/// the larger text sizes the columns grow with the text, and the names
+/// take up to half the card, without their faces once they no longer fit
+/// beside one, under "7 PM" and over "Can" (V2DaysTenGridLarge).
+class AnswersGrid extends ConsumerWidget {
   const AnswersGrid({
     super.key,
     required this.table,
     required this.timeLine,
     required this.today,
     required this.zone,
+    this.timeAlone,
   });
 
   final AnswersTable table;
 
   /// "All 7 PM" above the names, or null for a poll with no time.
   final String? timeLine;
+
+  /// "7 PM", for where the names have little room, or null as [timeLine].
+  final String? timeAlone;
   final CalendarDay today;
   final PhoneTimeZone zone;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final days = table.days;
+    // The most days that fit without sliding: a free group's most.
+    final fits = ref.watch(pollLimitsProvider).value?.maxDays;
+    if (fits != null && fits > 0 && days.length > fits) {
+      return SlidingAnswersGrid(grid: this, fits: fits);
+    }
     final c = context.colors;
     final strings = AppLocalizations.of(context);
-    final days = table.days;
     final time = timeLine;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -84,7 +108,7 @@ class AnswersGrid extends StatelessWidget {
               List<Widget> cells, {
               bool line = true,
               bool head = false,
-            }) => _GridRow(
+            }) => AnswersGridRow(
               lead: lead,
               cells: cells,
               column: column,
@@ -105,23 +129,16 @@ class AnswersGrid extends StatelessWidget {
                             ),
                           ),
                         ),
-                  [
-                    for (final day in days)
-                      AnswersDayTile(
-                        day: day.start.dayIn(zone),
-                        today: today,
-                        best: table.best.contains(day.id),
-                        spoken: _spoken(strings, day.start.dayIn(zone), day.id),
-                      ),
-                  ],
+                  dayTiles(strings),
                   line: false,
                   head: true,
                 ),
                 for (final (i, person) in table.people.indexed)
-                  row(AnswersName(person: person, scaler: names), [
-                    for (final day in days)
-                      AnswerMark(vote: table.voteOf(person.member.id, day)),
-                  ], line: i > 0),
+                  row(
+                    AnswersName(person: person, scaler: names),
+                    marks(person),
+                    line: i > 0,
+                  ),
                 row(
                   WidestWordFits(
                     child: Text(
@@ -131,13 +148,7 @@ class AnswersGrid extends StatelessWidget {
                       ),
                     ),
                   ),
-                  [
-                    for (final day in days)
-                      AnswersTotal(
-                        count: table.totals[day.id] ?? 0,
-                        best: table.best.contains(day.id),
-                      ),
-                  ],
+                  totals(),
                 ),
               ],
             );
@@ -147,69 +158,34 @@ class AnswersGrid extends StatelessWidget {
     );
   }
 
+  /// The days across the top, each as a tile.
+  List<Widget> dayTiles(AppLocalizations strings) => [
+    for (final day in table.days)
+      AnswersDayTile(
+        day: day.start.dayIn(zone),
+        today: today,
+        best: table.best.contains(day.id),
+        spoken: _spoken(strings, day.start.dayIn(zone), day.id),
+      ),
+  ];
+
+  /// [person]'s answer to each day.
+  List<Widget> marks(AnswersPerson person) => [
+    for (final day in table.days)
+      AnswerMark(vote: table.voteOf(person.member.id, day)),
+  ];
+
+  /// How many can make each day.
+  List<Widget> totals() => [
+    for (final day in table.days)
+      AnswersTotal(
+        count: table.totals[day.id] ?? 0,
+        best: table.best.contains(day.id),
+      ),
+  ];
+
   String _spoken(AppLocalizations strings, CalendarDay day, String id) {
     final date = strings.pollAnswersDaySpoken(day.toDateTime());
     return table.best.contains(id) ? strings.pollAnswersBestSpoken(date) : date;
-  }
-}
-
-/// One line of the grid: [lead] in the name column, which takes what the
-/// day columns leave, then each of [cells] centred in a column [column]
-/// wide, `space-2` before it.
-///
-/// [head] is the days' line: `space-2` under it and no minimum height. The
-/// rest are at least `tap-min` tall with `space-1` above and below, and,
-/// with [line], the `border` hairline along their top.
-class _GridRow extends StatelessWidget {
-  const _GridRow({
-    required this.lead,
-    required this.cells,
-    required this.column,
-    required this.line,
-    required this.head,
-  });
-
-  final Widget lead;
-  final List<Widget> cells;
-  final double column;
-  final bool line;
-  final bool head;
-
-  @override
-  Widget build(BuildContext context) {
-    final content = Row(
-      children: [
-        Expanded(child: lead),
-        for (final cell in cells)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: AppSpacing.space2),
-            child: SizedBox(
-              width: column,
-              child: head ? cell : Center(child: cell),
-            ),
-          ),
-      ],
-    );
-    if (head) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.space2),
-        child: content,
-      );
-    }
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: line
-            ? Border(top: BorderSide(color: context.colors.border))
-            : null,
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.tapMin),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.space1),
-          // Heard as one line: the name, then each day's answer.
-          child: MergeSemantics(child: content),
-        ),
-      ),
-    );
   }
 }

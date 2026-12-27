@@ -14,12 +14,17 @@ import 'crew_chat_faces.dart';
 ///
 /// With no [onAskWhosFree] the button is left out, as the board's Before
 /// headcount state draws it, rather than shown doing nothing.
+///
+/// The line says what the chat keeps: "Messages clear after a year.", or
+/// for a group whose messages are kept ([kept]) "Messages are kept."
+/// (V2CrewChatKeptEmpty; limits-1, Builds 6).
 class CrewChatEmpty extends StatelessWidget {
   const CrewChatEmpty({
     super.key,
     required this.groupName,
     required this.faces,
     this.onAskWhosFree,
+    this.kept = false,
   });
 
   final String groupName;
@@ -30,6 +35,9 @@ class CrewChatEmpty extends StatelessWidget {
   /// Opens Ask who's free (Chat piece 2, Part D), or null while there is
   /// nothing to open.
   final VoidCallback? onAskWhosFree;
+
+  /// Whether the group's messages are kept, not cleared after a year.
+  final bool kept;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +68,7 @@ class CrewChatEmpty extends StatelessWidget {
             ),
           ),
           Text(
-            words.crewChatEmptyMessage,
+            kept ? words.limitsChatKeptEmpty : words.crewChatEmptyMessage,
             textAlign: TextAlign.center,
             style: AppTextStyles.callout.copyWith(color: c.textMuted),
           ),

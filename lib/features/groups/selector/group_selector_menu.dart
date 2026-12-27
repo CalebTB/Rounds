@@ -14,11 +14,12 @@ import 'group_selector_row.dart';
 import 'one_off_selector_row.dart';
 
 /// The group selector's menu card (V2SelectorOpen): `surface`, `radius-xl`,
-/// `shadow-float`, `space-4` in. "Your groups" over a row for each of the
-/// person's groups, oldest joined first, the current one marked
-/// (`GroupSelectorRow`), then, with any, "One-offs" over a row for each
-/// one-off by name (`OneOffSelectorRow`, Sprint 17), then Start or join a
-/// group. Offline the saved list shows, as `myGroupsProvider` serves it.
+/// `shadow-float`, `space-4` in. "Your groups" over one bordered list
+/// (`AppMenuList`; Menus piece 1) with a row for each of the person's
+/// groups, oldest joined first, the current one marked
+/// (`GroupSelectorRow`), then, with any, "One-offs" over a list with a row
+/// for each one-off by name (`OneOffSelectorRow`, Sprint 17), then Start or
+/// join a group. Offline the saved list shows, as `myGroupsProvider` serves it.
 /// Past the room it scrolls.
 ///
 /// Picking another group closes the menu at once and selects it
@@ -55,15 +56,12 @@ class GroupSelectorMenu extends ConsumerWidget {
             children: [
               if (groups.isNotEmpty) ...[
                 _MenuHeading(strings.groupSelectorYourGroups),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppSpacing.space1,
+                AppMenuList(
                   children: [
                     for (final (place, group) in groups.indexed)
                       GroupSelectorRow(
                         group: group,
                         place: place,
-                        count: groups.length,
                         current: group.groupId == current,
                         onPick: () => _pick(context, ref, group.groupId),
                       ),
@@ -72,15 +70,11 @@ class GroupSelectorMenu extends ConsumerWidget {
               ],
               if (oneOffs.isNotEmpty) ...[
                 _MenuHeading(strings.groupSelectorOneOffs),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppSpacing.space1,
+                AppMenuList(
                   children: [
-                    for (final (place, oneOff) in oneOffs.indexed)
+                    for (final oneOff in oneOffs)
                       OneOffSelectorRow(
                         oneOff: oneOff,
-                        place: place,
-                        count: oneOffs.length,
                         current: oneOff.eventId == inOneOff,
                         onPick: () => _pickOneOff(context, ref, oneOff.eventId),
                       ),
