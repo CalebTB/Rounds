@@ -1,7 +1,8 @@
 # apple-notices
 
-How the server learns that a group has Rounds+ (plus-1, `docs/sprints/plus-plan.md`, Builds 2). The phone never decides:
-a pass is written only from something Apple signed.
+How the server learns that a group has Rounds+ (plus-1, `docs/sprints/plus-plan.md`, Builds 2), and what Apple charged
+for it (plus-3, Builds 5). The phone never decides: a pass is written only from something Apple signed, and so is the
+amount its buyer may share with the group.
 
 Two callers post here, and neither is trusted for itself:
 
@@ -12,9 +13,11 @@ Two callers post here, and neither is trusted for itself:
 
 What counts is Apple's signature. Everything Apple signs is a JWS carrying its certificate chain. The function checks the
 chain back to Apple Root CA - G3, which it holds itself (`apple_root.ts`), checks the signature, and checks the purchase
-is this app's (`com.calebbyers.rounds`). Then it hands what Apple signed to the SQL function `record_plus_notice` through
-PostgREST with the service key. That function holds every rule about what a transaction does to a pass
-(`supabase/migrations/20261225210000_rounds_plus_pass.sql`) and is granted to the service role alone.
+is this app's (`com.calebbyers.rounds`). Then it hands what Apple signed to the SQL function `record_plus_transaction`
+through PostgREST with the service key. That function is granted to the service role alone. It passes the pass on to
+`record_plus_notice`, which holds every rule about what a transaction does to a pass
+(`supabase/migrations/20261225210000_rounds_plus_pass.sql`), and keeps the transaction's charge in `pass_charges`
+(`supabase/migrations/20261226060000_group_cost.sql`).
 
 The gateway checks no JWT (`verify_jwt = false` in `supabase/config.toml`): Apple has none.
 
@@ -27,6 +30,15 @@ The gateway checks no JWT (`verify_jwt = false` in `supabase/config.toml`): Appl
 
 The type of a notification decides nothing. The transaction's own dates and the renewal information say what the pass is
 now: when the paid period ends, whether Apple will renew it, Apple's grace days, a refund.
+
+What Apple charged is read from the same signed transaction: its own `transactionId`, `purchaseDate`, `price` (Apple
+signs the price times 1000, a whole number) and `currency` (ISO 4217). The server keeps the price to the cent in that
+currency, and that amount is the most a buyer can share out. A transaction Apple signed no price for, or a price of
+nothing, is still a pass; it just leaves nothing to split. Apple's price is what the product is priced at in the buyer's
+storefront. Where Apple adds sales tax on top of that price, the tax isn't in it.
+
+`record_plus_transaction` arrives with its migration. If this function is deployed before the migration is in the
+database it answers `store_failed` (the database has no such function yet) and Apple sends the notice again.
 
 Which group and which buyer a purchase is for comes from its `appAccountToken`: the id `start_plus_purchase` gave the
 phone before Apple's sheet opened. A purchase made without one can't be placed and is left alone (`unknown_token`).
@@ -83,19 +95,36 @@ certificate is public and is in the code.
 Agents don't deploy functions. A merge into `dev` deploys this to staging, and a release into `main` to live. In App
 Store Connect, once the Paid Apps agreement is done:
 
-1. **Subscriptions.** Three subscription groups, one per pass a person can hold (`plus_slots` in `app_config`, 3), each
-   with a yearly and a monthly product. Apple allows one live subscription per subscription group, so each pass a person
-   buys needs a group of its own. Six products in all:
+1. **Subscriptions.** Nine subscription groups, one per pass a person can hold at once (`plus_slots` in `app_config`,
+   9), each with a yearly and a monthly product. Apple allows one live subscription per subscription group, so each
+   pass a person buys needs a group of its own. Nobody is told there is a limit (Caleb, Dec 27, 2026): nine is the
+   ceiling the tables were built for, and someone paying for nine groups at once has no slot for a tenth
+   (`RD095 plus_no_slot`). 18 products in all:
 
-   | Subscription group | Yearly, $39.99 | Monthly, $4.99 |
+   | Subscription group | Yearly, $24.99 | Monthly, $2.99 |
    | --- | --- | --- |
    | Rounds+ pass 1 | `com.calebbyers.rounds.plus.1.yearly` | `com.calebbyers.rounds.plus.1.monthly` |
    | Rounds+ pass 2 | `com.calebbyers.rounds.plus.2.yearly` | `com.calebbyers.rounds.plus.2.monthly` |
    | Rounds+ pass 3 | `com.calebbyers.rounds.plus.3.yearly` | `com.calebbyers.rounds.plus.3.monthly` |
+   | Rounds+ pass 4 | `com.calebbyers.rounds.plus.4.yearly` | `com.calebbyers.rounds.plus.4.monthly` |
+   | Rounds+ pass 5 | `com.calebbyers.rounds.plus.5.yearly` | `com.calebbyers.rounds.plus.5.monthly` |
+   | Rounds+ pass 6 | `com.calebbyers.rounds.plus.6.yearly` | `com.calebbyers.rounds.plus.6.monthly` |
+   | Rounds+ pass 7 | `com.calebbyers.rounds.plus.7.yearly` | `com.calebbyers.rounds.plus.7.monthly` |
+   | Rounds+ pass 8 | `com.calebbyers.rounds.plus.8.yearly` | `com.calebbyers.rounds.plus.8.monthly` |
+   | Rounds+ pass 9 | `com.calebbyers.rounds.plus.9.yearly` | `com.calebbyers.rounds.plus.9.monthly` |
+
+   The product ids must be exactly these: the server reads the pass number and the plan out of the id. A group's
+   reference name is only seen in App Store Connect and can be anything, as long as each number has a group to itself.
+   The names people see (each group's and each product's display name) are yours to word.
 
    In each group give the yearly and the monthly product the **same level** (Apple's advice for the same thing at two
    lengths), or put yearly above monthly. Never monthly above yearly: the server orders a subscription's periods by
-   when they end. Leave **Family Sharing off** on all six: a shared pass is ignored.
+   when they end. Leave **Family Sharing off** on all 18: a shared pass is ignored.
+
+   All nine groups should exist before a build with Rounds+ goes to TestFlight or App Review. A person is always given
+   the lowest pass number Apple isn't still charging them for, so pass 1 is what nearly everyone buys, and a missing
+   higher one only shows when someone buys for that many groups: Apple then has nothing to sell and the purchase
+   fails on the phone.
 
 2. **Billing Grace Period**, on, under the app's Subscriptions. Without it Apple gives no grace days and a failed
    renewal lapses at once.
@@ -120,6 +149,6 @@ Nothing calls out. The tests make a certificate chain in Apple's shape and sign 
 - `handler.ts` turns a request into a response.
 - `jws.ts` proves a JWS; `chain.ts` its certificate chain; `x509.ts` and `der.ts` read a certificate.
 - `apple_root.ts` is Apple Root CA - G3. Changing it changes who can say a group has Rounds+.
-- `notice.ts` turns Apple's payload into `record_plus_notice`'s arguments.
+- `notice.ts` turns Apple's payload into `record_plus_transaction`'s arguments.
 - `pass_store.ts` is the `PassStore` interface and its PostgREST call.
 - `config.ts` holds the settings; `index.ts` wires it all to `Deno.serve`.

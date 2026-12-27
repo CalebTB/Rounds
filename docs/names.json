@@ -85,7 +85,8 @@
   "group_passes",
   "pass_tokens",
   "event_photos",
-  "event_photo_trash"
+  "event_photo_trash",
+  "pass_charges"
  ],
  "server_functions": [
   "is_group_member",
@@ -346,7 +347,15 @@
   "my_locked_crew_chats",
   "crew_chat_clears_at",
   "refuse_locked_crew_message",
-  "answer_from_push"
+  "answer_from_push",
+  "record_plus_transaction",
+  "pass_charge_state",
+  "drop_refunded_split",
+  "pass_cost",
+  "pass_split_asks",
+  "split_pass_cost",
+  "unsplit_pass_cost",
+  "close_pass_split_ask"
  ],
  "notification_kinds": [
   "event_new",
