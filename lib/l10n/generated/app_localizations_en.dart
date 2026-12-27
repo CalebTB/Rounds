@@ -9115,4 +9115,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Without Rounds+, messages over a year old are deleted on $dayString.';
   }
+
+  @override
+  String pushPassSplitTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPassSplitBody(String name, String count, String share) {
+    return '$name split Rounds+ among $count of you. Your share is $share.';
+  }
 }

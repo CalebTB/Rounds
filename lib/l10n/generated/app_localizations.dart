@@ -12837,6 +12837,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without Rounds+, messages over a year old are deleted on {day}.'**
   String limitsChatClearing(DateTime day);
+
+  /// Push, the group's Rounds+ pass was split and you're in it (pass_split): the push's title, the group's name (data.group_name) (V2PlusSplitPush). Sent to everyone in the split but the buyer, unless their balance reminders are off or the group is muted, and not to a phone older than pass_split_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPassSplitTitle(String title);
+
+  /// Push, the group's Rounds+ pass was split and you're in it: the buyer's first name, how many people are in the split, the buyer too when they are, and your own share. send-push writes the amount from cents as the money screens do: $3.57, or $3 for whole dollars (V2PlusSplitPush). Tapping it opens Settle up with the buyer. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} split Rounds+ among {count} of you. Your share is {share}.'**
+  String pushPassSplitBody(String name, String count, String share);
 }
 
 class _AppLocalizationsDelegate
