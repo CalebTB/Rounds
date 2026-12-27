@@ -22,13 +22,10 @@ class PayWay {
   final VoidCallback? onTap;
 }
 
-/// The pay sheet's ways to pay (V2CostPay): a stack of outlined `bg`
-/// tiles `space-1` apart, `radius-md` on the outside of the stack and
-/// `radius-xs` where two meet, as a sheet's action tiles are
-/// (`AppSheetActions`); each at least `row-min` tall, `space-2` by
-/// `space-3` in, the pay app's letter on a `surface` tile as wide as a row
-/// avatar, then its title in `body-strong` over its line in `footnote` and
-/// `text-muted`. Each presses as every tile does (Motion 11).
+/// The pay sheet's ways to pay (V2CostPay), as rows in one bordered group
+/// (`AppMenuList`; Menus piece 1): each the pay app's letter on its small
+/// tile, then its title in `body-strong` over its line in `footnote` and
+/// `text-muted`. Each presses as every row does (Motion 11).
 class PayWayTiles extends StatelessWidget {
   const PayWayTiles({super.key, required this.label, required this.ways});
 
@@ -41,97 +38,62 @@ class PayWayTiles extends StatelessWidget {
     return Semantics(
       container: true,
       label: label,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.space1,
-        children: [
-          for (var i = 0; i < ways.length; i++)
-            _WayTile(
-              way: ways[i],
-              first: i == 0,
-              last: i == ways.length - 1,
-            ),
-        ],
-      ),
+      child: AppMenuList(children: [for (final way in ways) _WayRow(way: way)]),
     );
   }
 }
 
-class _WayTile extends StatelessWidget {
-  const _WayTile({required this.way, required this.first, required this.last});
+class _WayRow extends StatelessWidget {
+  const _WayRow({required this.way});
 
   final PayWay way;
-  final bool first;
-  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppMenuRow(
+      mark: _LetterTile(way.mark),
+      title: way.title,
+      detail: way.detail,
+      onTap: way.onTap,
+      // A way that can't be used now is still heard as a button, one
+      // that is off, as it was when each way was a tile of its own.
+      disabled: way.onTap == null,
+    );
+  }
+}
+
+/// The pay app's letter (V, C, Z), drawn as it is on "How do friends pay
+/// you back?" (MvpPay): at least `avatar-sm` square, `radius-xs`, on `bg`,
+/// in `body-strong`. It grows with the text. Screen readers skip it; the
+/// row's title names the app.
+class _LetterTile extends StatelessWidget {
+  const _LetterTile(this.letter);
+
+  final String letter;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Pressable(
-      onTap: way.onTap,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.bg,
-          border: Border.all(color: c.outline),
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(first ? AppRadii.radiusMd : AppRadii.radiusXs),
-            bottom: Radius.circular(
-              last ? AppRadii.radiusMd : AppRadii.radiusXs,
-            ),
-          ),
+    return ExcludeSemantics(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: AppSizes.avatarSm,
+          minHeight: AppSizes.avatarSm,
         ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.space3,
-              vertical: AppSpacing.space2,
-            ),
-            child: Row(
-              spacing: AppSpacing.space3,
-              children: [
-                ExcludeSemantics(
-                  child: SizedBox.fromSize(
-                    size: const Size.square(AppSizes.avatarSm),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: c.surface,
-                        borderRadius: BorderRadius.circular(AppRadii.radiusXs),
-                      ),
-                      child: Center(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            way.mark,
-                            style: AppTextStyles.label.copyWith(color: c.text),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        way.title,
-                        style: AppTextStyles.bodyStrong.copyWith(
-                          color: c.text,
-                        ),
-                      ),
-                      Text(
-                        way.detail,
-                        style: AppTextStyles.footnote.copyWith(
-                          color: c.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.bg,
+            borderRadius: BorderRadius.circular(AppRadii.radiusXs),
+          ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.space1),
+              child: Text(
+                letter,
+                style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+              ),
             ),
           ),
         ),
