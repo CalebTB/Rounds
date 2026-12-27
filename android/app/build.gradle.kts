@@ -36,7 +36,9 @@ android {
     defaultConfig {
         // The same id as iPhone's bundle id (Caleb, Dec 2). It never changes
         // once the app is on Google Play.
-        applicationId = "com.calebbyers.rounds"
+        // limits-1 Part T, the emoji test: its own id, so it installs
+        // beside Rounds and never replaces it. This branch is never merged.
+        applicationId = "com.calebbyers.rounds.emojitest"
         minSdk = flutter.minSdkVersion
         // Google Play takes new apps and updates only when they target
         // Android 16 (API 36) or later, from Aug 31, 2026 (Sprint 17.5).
