@@ -22,6 +22,7 @@ export 'crew_chat_amounts.dart';
 export 'gesture_amounts.dart';
 export 'hairlines.dart';
 export 'live_card_amounts.dart';
+export 'menu_amounts.dart';
 export 'motion_amounts.dart';
 export 'nudge_amounts.dart';
 export 'one_off_amounts.dart';
