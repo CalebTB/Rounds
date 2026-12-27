@@ -59,6 +59,7 @@ select results_eq(
             ('rate_links_max_count', '20'::jsonb),
             ('rate_messages_max_count', '300'::jsonb),
             ('rate_photos_max_count', '300'::jsonb),
+            ('rate_place_searches_max_count', '100'::jsonb),
             ('rate_reactions_max_count', '300'::jsonb),
             ('rate_reports_max_count', '10'::jsonb),
             ('rate_window_minutes', '60'::jsonb) $$,
