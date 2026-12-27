@@ -2,11 +2,11 @@
    named once, and the top bar's line once the page scrolls. The home page's
    store buttons and the invite page (/join) read the store links.
 
-   - APP_STORE_URL: fill in once Rounds is on the App Store
-     (https://apps.apple.com/app/id<the Apple ID>). Until then it isn't a
-     link, and no page shows the App Store button.
-   - PLAY_STORE_URL: Rounds' page on Google Play. The invite page offers it on
-     an Android phone now, for the closed test's testers.
+   - APP_STORE_URL: Rounds' page on the App Store. Anything that isn't an
+     https link hides the App Store button on every page.
+   - PLAY_STORE_URL: Rounds' page on Google Play. Until PLAY_PUBLIC, only the
+     invite page offers it, and only on an Android phone, for the closed
+     test's testers.
    - PLAY_PUBLIC: set to true once Rounds reaches production on Google Play.
      Until then the Google Play badge, and Google's trademark line with it,
      stay hidden.
@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  var APP_STORE_URL = 'APP_STORE_URL';
+  var APP_STORE_URL = 'https://apps.apple.com/app/id6843744265';
   var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.calebbyers.rounds';
   var PLAY_PUBLIC = false;
 
