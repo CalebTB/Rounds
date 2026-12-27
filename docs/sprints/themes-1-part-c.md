@@ -1,6 +1,6 @@
 # Themes piece 1 · Part C · The theme picker
 
-Built Dec 27, 2026 on `themes-1/picker`, cut from `themes-1/engine` at `882a267` with `dev` at `0ff411a` merged in. No pull request of its own: the Join starts from this branch, which holds Part B, and opens the one pull request "Themes 1 · Four themes". From `docs/sprints/themes-plan.md`, piece `themes-1`, Part C, and the hand-out in `hidden-plan.md` ("`themes-1` Part C · The picker, ready to hand out"), both approved by Caleb. `hidden-1` commits that file and the amended themes plan.
+Built Dec 27, 2026 on `themes-1/picker`, cut from `themes-1/engine` at `882a267` with `dev` at `79a7dd8` merged in, so `hidden-1` is in it. No pull request of its own: the Join starts from this branch, which holds Part B, and opens the one pull request "Themes 1 · Four themes". From `docs/sprints/themes-plan.md`, piece `themes-1`, Part C, and the hand-out in `hidden-plan.md` ("`themes-1` Part C · The picker, ready to hand out"), both approved by Caleb.
 
 The close folds this note into `docs/sprints/themes-1.md`.
 
@@ -12,11 +12,11 @@ The close folds this note into `docs/sprints/themes-1.md`.
 - **The picker** (`V2ThemePick`, `V2ThemePicked`, `V2ThemePickedForest`, `V2ThemePickedSunset`, `V2ThemePickedMono`, `V2ThemeFailed`): Original and the four, each row wearing its own theme on the phone's light or dark side. A tap changes the look at once (Motion 72). A failed save puts it back with "Couldn’t change the theme. Try again."
 - **The server:** `group_themes` and `set_group_theme`.
 - **The source** behind `groupThemeSourceProvider`: `wornGroupThemesProvider`. The app opens in the theme the phone kept, before the server has answered, and follows a pick live while it is in front. A group without Rounds+ wears Original.
+- **The way in:** the picker is a page under Group settings, from each of the places Group settings opens from (`app_routes.dart`, `app_tabs.dart`). It was added after `hidden-1` merged, as the plan says.
 - **"Try a theme" is gone** from development builds (C4), with its file, its test, its two strings and its two providers.
 
 ## What was left out, and why
 
-- **The way from the row to the picker.** `app_routes.dart` and `app_tabs.dart` wait for `hidden-1` to be in `dev`, as the plan says. **Until then the owner's Theme row leads to a page the app doesn't have**, so this branch must not ship as it is. The change is written and tested on this branch with `hidden-1/free-groups` (`ee8adcf`) merged in, which merges without a conflict. It is the patch `sprints/v2/themes-1-picker/after-hidden-1.patch` in the project files. Apply it once `dev` with `hidden-1` is merged here.
 - **Goldens, board shots and `docs/built-boards.json`** are the Join's.
 
 ## Schema changes
@@ -47,7 +47,8 @@ In `docs/names.json`: the table `group_themes` and the function `set_group_theme
 
 ## For the other parts
 
-- **The Join** applies the patch above if it isn't in yet. It puts the picker under all of the ways into Group settings, adds `groupThemeFoot` to the list in `test/l10n/rounds_plus_words_test.dart` (the note under the themes says Rounds+, and only a group with it reads it), looks for the Theme row in the free group's test, and moves this part's tests onto the app's own routes.
+- **The Join** has the goldens, the board shots and the pull request left to do.
+- **Words:** `groupThemeFoot` says Rounds+, and only a group with it reads it, so it is on the list in `test/l10n/rounds_plus_words_test.dart`. The free group's test looks for the Theme row.
 - **Board shots:** `ThemeWorld` in `test/features/group_theme/group_theme_kit.dart` opens Group settings with Rounds+ and a pick. To see any screen in a theme, override `wornGroupThemesProvider` with a `WornGroupThemes`, as `test/core/appearance/group_theme_app_test.dart` does. `groupThemeSourceProvider` is already overridden in `pumpApp`, and Riverpod refuses a second override of it.
 - **Any existing board shot of Group settings in a group with Rounds+** now has the Theme row. None changed on this branch.
 - **Outside what this part owns:** `test/support/app_harness.dart` (`groupThemes`, `groupThemeMemory`), `supabase/tests/crew_access_test.sql` (its list of definer functions gains one; the plan named `definer_search_path_test.sql`, which didn't need to change), and `docs/spec/v1-feature-spec.md` (C7).
@@ -80,10 +81,9 @@ On staging, with the test switch on, after the Join is merged. Give The Usuals R
 
 ## Checks
 
-Run on Dec 27, 2026, on this branch's app code as pushed:
+Run on Dec 27, 2026, on this branch with `hidden-1` merged in:
 
-- The whole Flutter suite: 8,745 passed, 25 skipped, none failed. It holds the board shots, and no golden changed.
-- The database tests: all 116 files passed.
-- `flutter analyze`: nothing found. `scripts/check_all.py`: clean. `scripts/selftest.py`: 174 of 174.
-- With `hidden-1/free-groups` and the patch, on a trial copy: `flutter analyze` and `check_all.py` clean, and the tests for this feature, the words and Rounds+ passed (67). The whole suite was **not run** there.
+- The whole Flutter suite: 8,735 passed, 25 skipped, none failed. It holds the board shots, and no golden changed.
+- The database tests: all 116 files passed. They ran before `hidden-1` was merged in, which changed nothing under `supabase/`.
+- `flutter analyze`: nothing found. `scripts/check_all.py`: clean. `scripts/selftest.py`: every check fails when its rule is broken.
 - **Not run:** anything on a phone, and anything against a real Supabase server, live updates included.
