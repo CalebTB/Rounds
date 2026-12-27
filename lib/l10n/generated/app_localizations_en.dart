@@ -9242,5 +9242,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventCoverMark => 'Cover';
+
+  @override
   String get eventCoverOnNow => 'On now';
 }

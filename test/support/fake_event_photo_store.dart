@@ -5,13 +5,23 @@ import 'package:rounds/features/photos/data/event_photo_failure.dart';
 import 'package:rounds/features/photos/data/event_photo_store.dart';
 import 'package:rounds/features/photos/data/photo_shrinker.dart';
 
+import 'fake_event_photos.dart';
+
 /// An [EventPhotoStore] that writes down each step it is asked for in
 /// [steps], such as `start a` or `upload a small`, with a photo's id as the
 /// test's id maker gave it.
 ///
 /// A step in [fails] fails once with each kind listed for it, in order. A
 /// step in [holds] waits for its completer first.
+///
+/// With [photos] a photo that is removed, and a cover that is set, taken
+/// off or up, shows in what they have, as on the server.
 class FakeEventPhotoStore implements EventPhotoStore {
+  FakeEventPhotoStore([this.photos]);
+
+  final FakeEventPhotos? photos;
+  final _covers = <String, String>{};
+
   final steps = <String>[];
   final fails = <String, List<EventPhotoFailureKind>>{};
   final holds = <String, Completer<void>>{};
@@ -23,7 +33,10 @@ class FakeEventPhotoStore implements EventPhotoStore {
     required int width,
     required int height,
     required bool forCover,
-  }) => _step('start $photoId${forCover ? ' as cover' : ''}');
+  }) async {
+    await _step('start $photoId${forCover ? ' as cover' : ''}');
+    if (forCover) _covers[photoId] = eventId;
+  }
 
   @override
   Future<void> upload({
@@ -34,14 +47,26 @@ class FakeEventPhotoStore implements EventPhotoStore {
   }) => _step('upload $photoId ${small ? 'small' : 'photo'}');
 
   @override
-  Future<void> finish(String photoId) => _step('finish $photoId');
+  Future<void> finish(String photoId) async {
+    await _step('finish $photoId');
+    final eventId = _covers.remove(photoId);
+    if (eventId != null) photos?.cover(eventId, photoId, add: true);
+  }
 
   @override
-  Future<void> remove(String photoId) => _step('remove $photoId');
+  Future<void> remove(String photoId) async {
+    await _step('remove $photoId');
+    photos?.drop(photoId);
+  }
 
   @override
-  Future<void> setCover({required String eventId, required String? photoId}) =>
-      _step('cover $eventId ${photoId ?? 'off'}');
+  Future<void> setCover({
+    required String eventId,
+    required String? photoId,
+  }) async {
+    await _step('cover $eventId ${photoId ?? 'off'}');
+    photos?.cover(eventId, photoId);
+  }
 
   @override
   Future<void> report(String photoId) => _step('report $photoId');

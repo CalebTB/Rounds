@@ -67,6 +67,7 @@ class PhotoViewerScreen extends ConsumerWidget {
                 listed: read.hasValue,
                 startId: photoId,
                 places: opening?.places,
+                coverPlace: opening?.coverPlace,
                 tileGround: tileGround,
               ),
       ),

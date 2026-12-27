@@ -45,6 +45,7 @@ import '../one_offs/round/make_round_sheet.dart';
 import '../one_offs/round/round_people.dart';
 import '../one_offs/web_guest_answers.dart';
 import '../events/event_navigation.dart';
+import '../photos/cover/cover_place.dart';
 import '../photos/cover/event_cover_frame.dart';
 import '../photos/cover/event_cover_top.dart';
 import '../photos/cover/event_covers.dart';
@@ -159,7 +160,8 @@ class EventScreen extends ConsumerStatefulWidget {
 }
 
 class _EventScreenState extends ConsumerState<EventScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin
+    implements CoverPlace {
   /// How far the open has run, on the frame clock the motions run on, so
   /// content that lands part way waits only for the rest.
   late final AnimationController _sinceOpened = AnimationController(
@@ -186,6 +188,12 @@ class _EventScreenState extends ConsumerState<EventScreen>
   /// in a second time.
   bool _shownPlain = false;
 
+  /// Whether a photo is on its way from full screen to be the cover (Motion
+  /// 59): the cover's room is there at once under it, and the bar over the
+  /// cover fades in once it has landed.
+  bool _coverLands = false;
+  Timer? _landing;
+
   /// The Photos page's scroll, so new photos can be shown at its top.
   final _photosScroll = ScrollController();
 
@@ -198,9 +206,24 @@ class _EventScreenState extends ConsumerState<EventScreen>
   @override
   void dispose() {
     _pages?.dispose();
+    _landing?.cancel();
     _photosScroll.dispose();
     _sinceOpened.dispose();
     super.dispose();
+  }
+
+  @override
+  Rect? makeReady() {
+    final box = context.findRenderObject();
+    if (!mounted || box is! RenderBox || !box.hasSize) return null;
+    setState(() => _coverLands = true);
+    if (_photosScroll.hasClients) _photosScroll.jumpTo(0);
+    _landing?.cancel();
+    _landing = Timer(AppDurations.durationBase, () {
+      if (mounted) setState(() => _coverLands = false);
+    });
+    return box.localToGlobal(Offset.zero) &
+        Size(box.size.width, EventPages.coverHeightOf(context));
   }
 
   /// The pages' controller, kept while the screen is up. One made before
@@ -302,7 +325,11 @@ class _EventScreenState extends ConsumerState<EventScreen>
             covered: covered,
             detailsAlone: event != null && access == null,
           );
-    pages?.coverIs(covered: covered, still: ReduceMotion.isOn(context));
+    pages?.coverIs(
+      covered: covered,
+      still: ReduceMotion.isOn(context),
+      atOnce: _coverLands,
+    );
     final adding = access?.page == EventPhotosKind.photos
         ? ref.watch(eventPhotoAddingProvider(eventId))
         : null;
@@ -373,7 +400,19 @@ class _EventScreenState extends ConsumerState<EventScreen>
           );
     Widget framed(Widget body) => widget.asTab
         ? AppScreen(topBar: bar, body: body)
-        : EventCoverFrame(controller: pages, bar: bar, body: body);
+        : CoverPlaceScope(
+            place: this,
+            child: EventCoverFrame(
+              controller: pages,
+              bar: KeptOpacity(
+                opacity: _coverLands ? 0 : 1,
+                duration: MotionPlan.fade.duration,
+                curve: MotionPlan.fade.curve,
+                child: bar,
+              ),
+              body: body,
+            ),
+          );
     return WhileShown(
       listen: liveEventAnswersProvider(eventId),
       child: PollShownAgain(

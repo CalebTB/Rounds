@@ -50,6 +50,34 @@ class FakeEventPhotos implements EventPhotosRepository {
   /// As a photo on [eventId] changing does, or any with null.
   void heard(String? eventId) => _changes.add(eventId);
 
+  /// Makes [photoId] the cover of [eventId], or takes the cover off with
+  /// null. With [add] the photo is a new one, Sam's.
+  void cover(String eventId, String? photoId, {bool add = false}) => byEvent = {
+    ...byEvent,
+    eventId: [
+      if (add) photoOf(photoId!, eventId: eventId, isCover: true),
+      for (final photo in byEvent[eventId] ?? const <EventPhoto>[])
+        EventPhoto(
+          id: photo.id,
+          eventId: photo.eventId,
+          userId: photo.userId,
+          width: photo.width,
+          height: photo.height,
+          addedAt: photo.addedAt,
+          isCover: photo.id == photoId,
+        ),
+    ],
+  };
+
+  /// Takes the photo [photoId] away, and the cover with it when it is one.
+  void drop(String photoId) => byEvent = {
+    for (final MapEntry(key: eventId, value: photos) in byEvent.entries)
+      eventId: [
+        for (final photo in photos)
+          if (photo.id != photoId) photo,
+      ],
+  };
+
   Future<void> _ready() async {
     await hold?.future;
     final kind = failure;

@@ -13054,6 +13054,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
   String eventCoverPhotoCount(int count);
 
+  /// On the tile of the photo that is the event's cover, on its Photos page before the event is over (V2EventCoverUpcomingPhotos). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get eventCoverMark;
+
   /// In place of Up next on Home while the event is on (V2HomeOnNow). Photos piece 2, Part C.
   ///
   /// In en, this message translates to:

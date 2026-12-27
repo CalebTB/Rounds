@@ -23,7 +23,7 @@ enum PhotoSaved {
   failed,
 }
 
-/// How removing or reporting the open photo went.
+/// How removing or reporting the open photo went, or making it the cover.
 enum PhotoTaken {
   /// Done: it is gone, for everyone or for this person.
   done,
@@ -97,6 +97,17 @@ Future<PhotoTaken> removePhoto(WidgetRef ref, EventPhoto photo) =>
 /// Reports [photo], which hides it for this person.
 Future<PhotoTaken> reportPhoto(WidgetRef ref, EventPhoto photo) =>
     _take(() => ref.read(eventPhotoStoreProvider).report(photo.id));
+
+/// Makes [photo] its event's cover, or with [off] stops using it as one.
+Future<PhotoTaken> setPhotoAsCover(
+  WidgetRef ref,
+  EventPhoto photo, {
+  bool off = false,
+}) => _take(
+  () => ref
+      .read(eventCoversProvider.notifier)
+      .choose(photo.eventId, off ? null : photo.id),
+);
 
 Future<PhotoTaken> _take(Future<void> Function() work) async {
   try {

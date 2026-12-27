@@ -101,10 +101,20 @@ class EventPagesController extends ChangeNotifier {
             .clamp(0.0, 1.0);
 
   /// Opens the room for a cover, or folds it away, when [covered] is new.
-  void coverIs({required bool covered, required bool still}) {
+  /// With [atOnce] all of it is there, for a photo on its way to it from
+  /// full screen.
+  void coverIs({
+    required bool covered,
+    required bool still,
+    bool atOnce = false,
+  }) {
     if (covered == _covered) return;
     _covered = covered;
     _coverStill = still;
+    if (atOnce) {
+      _cover.value = covered ? 1 : 0;
+      return;
+    }
     unawaited(
       _cover.animateTo(
         covered ? 1 : 0,

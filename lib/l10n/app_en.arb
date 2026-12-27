@@ -14513,6 +14513,10 @@
       }
     }
   },
+  "eventCoverMark": "Cover",
+  "@eventCoverMark": {
+    "description": "On the tile of the photo that is the event's cover, on its Photos page before the event is over (V2EventCoverUpcomingPhotos). Photos piece 2, Part C."
+  },
   "eventCoverOnNow": "On now",
   "@eventCoverOnNow": {
     "description": "In place of Up next on Home while the event is on (V2HomeOnNow). Photos piece 2, Part C."

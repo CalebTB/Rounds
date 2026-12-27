@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
-import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/events/event_start.dart';
 
 import '../../support/app_harness.dart';
@@ -262,17 +261,17 @@ void main() {
     await openCreate(tester);
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
+    final send = find.text(strings.eventFormSendTo(name));
     // This tall, the button gives way and comes after the fields
     // (`PinnedActionBody`), scrolled to.
-    if (mainButton.evaluate().isEmpty) {
+    if (send.evaluate().isEmpty) {
       await tester.dragUntilVisible(
-        find.byType(AppButton),
+        send,
         find.byType(Scrollable).first,
         const Offset(0, -100),
       );
       await tester.pumpAndSettle();
     }
-    final send = find.text(strings.eventFormSendTo(name));
     expect(send, findsOneWidget);
     // About 490 pt tall here, against about 400 under the top bar: it is
     // read, its top and its end each scrolled into view, and tapped.
