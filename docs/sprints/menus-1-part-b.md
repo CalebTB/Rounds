@@ -1,8 +1,8 @@
 # Menus piece 1 · Part B · The pickers
 
-Built Dec 27, 2026 on `menus-1/pickers`, its pull request into `dev` not opened yet (it waits on the line fix in B6). From `docs/sprints/menus-1-plan.md`, Part B.
+Built Dec 27, 2026 on `menus-1/pickers`, pull request PRNUM into `dev`. From `docs/sprints/menus-1-plan.md`, Part B.
 
-It builds on Part A's branch, `menus-1/list`, at `8569e0b` (the shared list, the ··· menus, the design rules), which was not merged when this was pushed. Its pull request goes in after Part A's.
+It builds on Part A's branch, `menus-1/list`, at `28aa9e7` (the shared list, the ··· menus, the design rules; pull request 180), which was not merged when this was pushed. Its pull request goes in after Part A's, and until then it shows Part A's changes too.
 
 The close folds this note into `docs/sprints/menus-1.md`.
 
@@ -36,7 +36,7 @@ None.
 - **B3, the date tile on Which event? keeps `space-2` above and below it** (default, waiting on Caleb). The tile is taller than a row's words, and the shared row pads only its words, so without this the tiles sat 2 points from each line. The rows are as tall as they were. For the lines to stay on each row's top edge with a mark this tall, Part A made the line's box as tall as the row (B6).
 - **B4, Motion 18's fill is the row's whole ground,** from the edge's inside to its inside, fading in from nothing over `durationPress` on `ease-settle`. The row's content presses over it (Motion 11). The plan's Motions line says "now inside the group's edge".
 - **B5, what a screen reader hears is kept exactly, oddities included.** Make it a round's one choice is still heard as one of a group, not selected, as it was when it borrowed Who's it for's row. A group's row still carries its "selected" on a node around the button. Done when 4 says to keep it; changing either is a separate call.
-- **B6, Part A changed the shared row three times for this part,** on request, so no file outside Part B's was touched here: `wordsFit`, for Which event?, where a word wider than its line shrinks the line whole rather than break inside itself, as it did before; `disabled`, for a way to pay while offline, which is still heard as a button that is off (both in `8569e0b`); and the line on the row's top edge when what leads the row is taller than its words (asked for on Dec 27, not in yet: until it is, one check in `test/done_when/menus_1_pickers_test.dart` fails for Which event?, and its two goldens show the lines 6 points low).
+- **B6, Part A changed the shared row three times for this part,** on request, so no file outside Part B's was touched here: `wordsFit`, for Which event?, where a word wider than its line shrinks the line whole rather than break inside itself, as it did before; `disabled`, for a way to pay while offline, which is still heard as a button that is off (both in `8569e0b`); and the line on the row's top edge when what leads the row is taller than its words (`28aa9e7`).
 - **B7, the parameters that placed corners are gone:** `first` and `last` on `WhosItForRow`, `ExpenseEventRow` and `AutoNudgesTile`, `count` on `GroupSelectorRow`, and `place` and `count` on `OneOffSelectorRow`. The list places the lines and the corners now.
 
 ## Names added or changed
@@ -83,11 +83,12 @@ Sign in as Sam, in The Usuals. Do each once in light and once in dark.
 
 ## Checks
 
-On `10d2a81`, with Flutter 3.50.4, CI's version:
+On the branch with Part A's `28aa9e7` merged in, with Flutter 3.50.4, CI's version:
 
 - `python3 scripts/check_all.py`: clean.
 - `flutter analyze`: no issues.
-- `test/done_when/menus_1_pickers_test.dart`: 24 of 25 pass. The one that fails is Which event?'s line on its row's top edge, which waits on Part A (B6).
-- The pickers' own tests and the golden tests: pass.
-- The whole `flutter test`: still running when this was written. No failure so far.
+- `test/done_when/menus_1_pickers_test.dart`: 25 of 25 pass.
+- Every test near the pickers (`test/done_when`, `test/core/widgets`, and the features' own: event form, expense form, groups, one-offs, waiting, event pay, chip-in): 1,496 pass.
+- The golden tests, all 238 boards: pass, after the 20 pictures above were made again.
+- The whole `flutter test`: left to the pull request's checks, which run it in eight parts. An earlier run here, before Part A's line fix, was stopped at 3,578 tests with none failed.
 - No database tests: nothing on the server changes.
