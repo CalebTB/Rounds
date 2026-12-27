@@ -618,6 +618,81 @@ Members of a group with Rounds+ can pick the app’s icon on their own iPhone fr
 | --- | --- | --- |
 | Motion 63 · Picking an icon | `design/motion/MotionAppIcon.dc.html` | Approved Dec 25. The row darkens under your finger, the new check pops in as the old one fades to a ring, then the iPhone shows its own message. Back in Settings the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides. |
 
+## Limits piece 1 · Rounds+ opens the limits
+
+The limits the app has today stay for free groups, and a Rounds+ group gets more: any emoji on a message, 12 choices in a chat poll, 30 wishlist links, 10 days in Find a date, and a crew chat that is kept. A free group is never told what it doesn’t have: no line, lock, card or hint at a limit, and no seventh spot in the hold menu (Caleb, Dec 27, 2026). Only a group whose Rounds+ ended sees the two grey lines in the crew chat. Boards approved by Caleb on Dec 27, 2026; the plan is `docs/sprints/limits-search-plan.md`. Drawn on the Chat, Birthdays and Find a date canvases.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a message · any emoji | `design/screens/light/V2ReactMore.dc.html` | Dark: `design/screens/dark/DarkV2ReactMore.dc.html`. The seventh spot shows only with Rounds+. |
+| Hold your own message · any emoji | `design/screens/light/V2ReactMoreOwn.dc.html` | Dark: `design/screens/dark/DarkV2ReactMoreOwn.dc.html` |
+| Any emoji · iPhone | `design/screens/light/V2EmojiPick.dc.html` | Dark: `design/screens/dark/DarkV2EmojiPick.dc.html`. The keyboard is the iPhone’s own, drawn close, not exact. |
+| Any emoji · Android | `design/screens/light/V2EmojiPickDroid.dc.html` | Dark: `design/screens/dark/DarkV2EmojiPickDroid.dc.html`. The picker is Google’s own (`androidx.emoji2:emoji2-emojipicker`), drawn close, not exact. |
+| Only an emoji works here | `design/screens/light/V2EmojiLetters.dc.html` | Dark: `design/screens/dark/DarkV2EmojiLetters.dc.html`. Typing a letter shows the hint and sends nothing. |
+| Emoji reactions in the chat | `design/screens/light/V2EmojiReacted.dc.html` | Dark: `design/screens/dark/DarkV2EmojiReacted.dc.html` |
+| Hold again · your emoji is in the row | `design/screens/light/V2EmojiYours.dc.html` | Dark: `design/screens/dark/DarkV2EmojiYours.dc.html` |
+| Who reacted, with emoji | `design/screens/light/V2EmojiWho.dc.html` | Dark: `design/screens/dark/DarkV2EmojiWho.dc.html` |
+| New poll · Rounds+, past 6 | `design/screens/light/V2PollAskEight.dc.html` | Dark: `design/screens/dark/DarkV2PollAskEight.dc.html` |
+| New poll · Rounds+, all 12 | `design/screens/light/V2PollAskTwelve.dc.html` | Dark: `design/screens/dark/DarkV2PollAskTwelve.dc.html` |
+| New poll · all 12, largest text | `design/screens/light/V2PollAskTwelveLarge.dc.html` | Dark: `design/screens/dark/DarkV2PollAskTwelveLarge.dc.html` |
+| A poll with 12 choices | `design/screens/light/V2PollCardTwelve.dc.html` | Dark: `design/screens/dark/DarkV2PollCardTwelve.dc.html` |
+| A poll with 12 choices, opened | `design/screens/light/V2PollCardTwelveOpen.dc.html` | Dark: `design/screens/dark/DarkV2PollCardTwelveOpen.dc.html` |
+| A poll with 12 choices, largest text | `design/screens/light/V2PollCardTwelveLarge.dc.html` | Dark: `design/screens/dark/DarkV2PollCardTwelveLarge.dc.html` |
+| Crew chat · Rounds+ | `design/screens/light/V2CrewChatKept.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatKept.dc.html` |
+| Crew chat · Rounds+, nothing yet | `design/screens/light/V2CrewChatKeptEmpty.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatKeptEmpty.dc.html` |
+| Crew chat · scrolled to what’s locked | `design/screens/light/V2CrewChatLocked.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatLocked.dc.html`. Only a group whose Rounds+ ended sees the grey line. Tapping it opens the Buy screen. |
+| Crew chat · two weeks before they go | `design/screens/light/V2CrewChatClearing.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatClearing.dc.html`. Only a group whose Rounds+ ended sees the grey line, 14 days before the messages go. |
+| Your wishlist · Rounds+, 22 links | `design/screens/light/V2WishMany.dc.html` | Dark: `design/screens/dark/DarkV2WishMany.dc.html` |
+| Your wishlist · all 22 shown | `design/screens/light/V2WishManyOpen.dc.html` | Dark: `design/screens/dark/DarkV2WishManyOpen.dc.html` |
+| Your wishlist · after Rounds+ ends | `design/screens/light/V2WishLapsed.dc.html` | Dark: `design/screens/dark/DarkV2WishLapsed.dc.html`. After Rounds+ ends every link is kept. Add comes back under 10. Nothing says why. |
+| Find a date · free group, all 5 days, as today | `design/screens/light/V2DaysFull.dc.html` | Dark: `design/screens/dark/DarkV2DaysFull.dc.html`. A free group, as today. It is there to prove nothing was added. |
+| Find a date · Rounds+, 10 days | `design/screens/light/V2DaysTen.dc.html` | Dark: `design/screens/dark/DarkV2DaysTen.dc.html` |
+| Find a date · 10 days, largest text | `design/screens/light/V2DaysTenLarge.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenLarge.dc.html` |
+| Vote · 10 days | `design/screens/light/V2DaysTenVote.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenVote.dc.html` |
+| Vote · 10 days, largest text | `design/screens/light/V2DaysTenVoteLarge.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenVoteLarge.dc.html` |
+| Host picks · 10 days | `design/screens/light/V2DaysTenPick.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenPick.dc.html` |
+| Everyone’s answers · 10 days | `design/screens/light/V2DaysTenGrid.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenGrid.dc.html` |
+| Everyone’s answers · slid to the last days | `design/screens/light/V2DaysTenGridEnd.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenGridEnd.dc.html` |
+| Everyone’s answers · 10 days, largest text | `design/screens/light/V2DaysTenGridLarge.dc.html` | Dark: `design/screens/dark/DarkV2DaysTenGridLarge.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 74 · Any emoji | `design/motion/MotionAnyEmoji.dc.html` | Approved Dec 27. The six and the seventh spot pop in as today (duration-fast, ease-pop). Tap the spot: the menu fades (duration-fast), the message and its row lift clear of the phone’s own emoji keyboard (duration-base, ease-settle), your emoji flies to its place as the blur clears, and the badge pops when it lands. Reduce Motion: nothing flies or lifts, each step crossfades. |
+| Motion 75 · Longer polls, older messages | `design/motion/MotionLimitChat.dc.html` | Approved Dec 27. One of Motion 75’s three boards; change all three together. A new choice opens above Add and Add moves down with it (duration-base, ease-settle); a long poll unfolds the rest under its first six; after a renewal the grey line fades and older messages fade in above (duration-fast). Reduce Motion: every change crossfades in place. |
+| Motion 75 · A longer wishlist | `design/motion/MotionLimitWish.dc.html` | Approved Dec 27. One of Motion 75’s three boards. A new link takes Add’s place and Add moves along (duration-base, ease-settle); Show all unfolds the rest and the list grows down, each new row fading in (duration-fast). Folded only past 10 links. Reduce Motion: every change crossfades in place. |
+| Motion 75 · Up to 10 days | `design/motion/MotionLimitDays.dc.html` | Approved Dec 27. One of Motion 75’s three boards. A new day pops into Add’s place and Add moves along (duration-base, ease-settle); at a free group’s fifth day Add fades out, as today (duration-fast); with Rounds+ Add starts a second row; in Everyone’s answers the days slide under your finger and the names stay put. Reduce Motion: every change crossfades in place. |
+
+## Search piece 1 · Search
+
+One search for a Rounds+ group’s chats, events and places, opened from a magnifying glass on the Events tab and in the crew chat. A free group has no search and nothing in its place (Caleb, Dec 27, 2026). Boards approved by Caleb on Dec 27, 2026; the plan is `docs/sprints/limits-search-plan.md`. Drawn on the canvas Rounds · Search.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| A free group · the Events tab, as today | `design/screens/light/V2SearchHiddenEvents.dc.html` | Dark: `design/screens/dark/DarkV2SearchHiddenEvents.dc.html`. A free group, as today: no magnifying glass and no gap where it would be. |
+| A free group · the crew chat, as today | `design/screens/light/V2SearchHiddenChat.dc.html` | Dark: `design/screens/dark/DarkV2SearchHiddenChat.dc.html`. A free group, as today: no magnifying glass and no gap where it would be. |
+| With Rounds+ · search on the Events tab | `design/screens/light/V2SearchFromEvents.dc.html` | Dark: `design/screens/dark/DarkV2SearchFromEvents.dc.html` |
+| With Rounds+ · search in the crew chat | `design/screens/light/V2SearchFromChat.dc.html` | Dark: `design/screens/dark/DarkV2SearchFromChat.dc.html`. Part C. |
+| Search · before you type | `design/screens/light/V2SearchEmpty.dc.html` | Dark: `design/screens/dark/DarkV2SearchEmpty.dc.html` |
+| Search · results while you type | `design/screens/light/V2SearchTyping.dc.html` | Dark: `design/screens/dark/DarkV2SearchTyping.dc.html` |
+| Search · a slow connection | `design/screens/light/V2SearchLoading.dc.html` | Dark: `design/screens/dark/DarkV2SearchLoading.dc.html` |
+| Search · results, grouped | `design/screens/light/V2SearchResults.dc.html` | Dark: `design/screens/dark/DarkV2SearchResults.dc.html` |
+| Search · opened from the crew chat | `design/screens/light/V2SearchResultsChat.dc.html` | Dark: `design/screens/dark/DarkV2SearchResultsChat.dc.html`. Part C. |
+| Search · all the messages | `design/screens/light/V2SearchAll.dc.html` | Dark: `design/screens/dark/DarkV2SearchAll.dc.html` |
+| Search · more than 20 found | `design/screens/light/V2SearchMore.dc.html` | Dark: `design/screens/dark/DarkV2SearchMore.dc.html` |
+| Search · nothing found | `design/screens/light/V2SearchNothing.dc.html` | Dark: `design/screens/dark/DarkV2SearchNothing.dc.html` |
+| Search · offline | `design/screens/light/V2SearchOffline.dc.html` | Dark: `design/screens/dark/DarkV2SearchOffline.dc.html` |
+| Search · didn’t load | `design/screens/light/V2SearchFailed.dc.html` | Dark: `design/screens/dark/DarkV2SearchFailed.dc.html` |
+| Search · largest text | `design/screens/light/V2SearchLarge.dc.html` | Dark: `design/screens/dark/DarkV2SearchLarge.dc.html` |
+| A message opens in the crew chat | `design/screens/light/V2SearchFoundCrew.dc.html` | Dark: `design/screens/dark/DarkV2SearchFoundCrew.dc.html`. Part C. |
+| A message opens in an event’s chat | `design/screens/light/V2SearchFoundEvent.dc.html` | Dark: `design/screens/dark/DarkV2SearchFoundEvent.dc.html`. Part C. “Chat clears 30 days after the event” is `photos-2`’s; until then the notice reads as today. |
+| A place opens a sheet | `design/screens/light/V2SearchPlace.dc.html` | Dark: `design/screens/dark/DarkV2SearchPlace.dc.html` |
+| A message that’s gone since | `design/screens/light/V2SearchGone.dc.html` | Dark: `design/screens/dark/DarkV2SearchGone.dc.html`. Part C. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 76 · Search opens | `design/motion/MotionSearchOpen.dc.html` | Approved Dec 27. When Rounds+ starts the magnifying glass pops in, once (duration-fast, ease-pop). Tapped, it grows into the field (duration-base, ease-settle), the page behind fades to search with Cancel (duration-fast), the keyboard rises, and results crossfade in place as you type. Cancel shrinks the field back to the glass. Reduce Motion: the search page crossfades in. |
+| Motion 77 · A result opens | `design/motion/MotionSearchFound.dc.html` | Approved Dec 27. The chat slides in already on that message, a ring grows around it and fades as in Motion 41 (duration-slow, twice), and the arrow to the newest messages pops in. Newest crossfades the chat to today; Back slides to the results where you left them. Reduce Motion: pages crossfade, and the ring fades in and out without growing. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.
