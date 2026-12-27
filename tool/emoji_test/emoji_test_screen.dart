@@ -93,6 +93,18 @@ class _EmojiTestScreenState extends State<EmojiTestScreen> {
   void initState() {
     super.initState();
     _phone.onEvent = _heard;
+    // For a first look on a simulator, where nothing can tap: with
+    // --dart-define=EMOJI_TEST_AUTO=true the last spot is tapped two
+    // seconds in and the keyboard closed four seconds later, so one
+    // picture shows what opened and the next shows what was written.
+    if (const bool.fromEnvironment('EMOJI_TEST_AUTO')) {
+      Future<void>.delayed(const Duration(seconds: 2), () {
+        if (mounted) _ask();
+      });
+      Future<void>.delayed(const Duration(seconds: 6), () {
+        if (mounted) _close();
+      });
+    }
     _phone.info().then(
       (info) {
         if (mounted) setState(() => _info = info);
