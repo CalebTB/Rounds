@@ -23,7 +23,7 @@ Write the way a friend texts: short, plain and specific.
 ## Colour
 
 - The screen is `bg`. Content sits on `surface` cards. Inside a card, group things on a `bg` inset. Never put a card in a card.
-- Every neutral shape with a job carries the `outline` edge: a card, a list group, a plain tile, a control's track, a friend's chat bubble. Draw it always; the token is clear in light and a light line in dark. Not on a coloured fill, and not on the small inset behind an icon or a date.
+- Every neutral shape with a job carries the `outline` edge: a card, a list group, a plain tile, a control's track, a friend's chat bubble. Draw it always; the token is clear in light and a light line in dark. Not on a coloured fill, and not on the small inset behind an icon or a date. A sheet's choices and its tiles take the text field's 2px `fill` edge instead.
 - `plum` is the default primary action. `coral` is the accent: use it for the single thing a screen most wants from the person, the Up next date tile, and unread dots. If two things on a screen are coral, one of them is wrong.
 - Status has a fixed language. Positive (going, paid) is `mint-tint` with `mint-ink`. Pending (maybe, birthday) is `sunny-tint` with `sunny-ink`. Needs you (reply, you owe) is `coral-tint` with `coral-ink`. Neutral (can't go, past) is `fill` with `text-muted`. The word always carries the meaning; colour backs it up.
 - Text on a brand fill uses the matching `on-` token. `on-coral`, `on-sunny` and `on-mint` are dark ink in both themes, not white: white fails contrast on all three.
@@ -38,8 +38,8 @@ Write the way a friend texts: short, plain and specific.
 - In dark, the layers get lighter as they come forward: `bg`, then `surface`, then `fill`, then `raised`. Shadows barely show and `bg` and `surface` sit close in tone, so the `outline` edge is what separates a card from the screen.
 - `plum` is a brighter violet in dark so primary buttons, picked tiles and your own chat bubbles still stand out. Text on it is `on-plum`, which is white in both themes. `coral`, `sunny` and `mint` are the same in both.
 - The three status tints go deep in dark and their inks go light. The pairs never change: `mint-tint` with `mint-ink`, and so on.
-- `border` and `outline` share one colour in dark, lighter than the card. `border` is the line between rows in a list; `outline` is the edge around a card or a tile. In light `border` is soft and `outline` is clear.
-- The thumb of a segmented control, a round stepper button and the remove badge on a tile are `raised`: white in light, lighter than `fill` in dark.
+- `border` and `outline` share one colour in dark, lighter than the card. `border` is the line between rows in a list; `outline` is the edge around a card or a tile on a screen. In light `border` is soft and `outline` is clear.
+- The thumb of a segmented control and the remove badge on a tile are `raised`: white in light, lighter than `fill` in dark. A stepper's round buttons are `fill`.
 - Three things keep their light values in dark: the launch and Welcome screens, the QR code tile (scanners need dark on light), and photos. In Flutter, wrap them in the light theme instead of naming colours.
 
 ## Type
