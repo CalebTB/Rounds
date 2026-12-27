@@ -1932,6 +1932,62 @@
       "sprint": "photos-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2ReactMore",
+      "dark": "DarkV2ReactMore",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ReactMoreOwn",
+      "dark": "DarkV2ReactMoreOwn",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EmojiPick",
+      "dark": "DarkV2EmojiPick",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EmojiPickDroid",
+      "dark": "DarkV2EmojiPickDroid",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EmojiLetters",
+      "dark": "DarkV2EmojiLetters",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EmojiReacted",
+      "dark": "DarkV2EmojiReacted",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EmojiYours",
+      "dark": "DarkV2EmojiYours",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EmojiWho",
+      "dark": "DarkV2EmojiWho",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }
