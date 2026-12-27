@@ -74,7 +74,7 @@ The push's data is `kind`, `notification_id`, `group_id`, `expense_id` and `acto
 
 **On the local stack,** `set_test_plus` makes a yearly pass only, so the monthly rule can't be walked by hand. The database tests cover it.
 
-**`hidden-1` (pull request 194).** Its test `test/l10n/rounds_plus_words_test.dart` lists every sentence that says Rounds+ and the one file in `lib/` that shows it. `pushPassSplitBody` says Rounds+ and no file in `lib/` shows it: the server sends it, to a group that has Rounds+. Whichever of the two merges second adds it to that test.
+**`hidden-1` (pull request 194).** Its test `test/l10n/rounds_plus_words_test.dart` lists every sentence that says Rounds+ and the one file in `lib/` that shows it. `pushPassSplitBody` says Rounds+ and no file in `lib/` shows it: the server sends it, to a group that has Rounds+. It merged first, so the push is on that test's list here, among the ones that are only sent: no file in `lib/` may show it.
 
 ## Known bugs and rough edges
 
