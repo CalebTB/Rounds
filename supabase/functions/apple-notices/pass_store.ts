@@ -1,18 +1,20 @@
-// The one write: record_plus_notice, called through the database's REST
-// API (PostgREST) as the service role, with plain fetch. The key is only
-// ever sent to SUPABASE_URL. The SQL function is granted to the service
-// role alone, and holds every rule about what a transaction does to a pass.
+// The one write: record_plus_transaction, called through the database's
+// REST API (PostgREST) as the service role, with plain fetch. The key is
+// only ever sent to SUPABASE_URL. The SQL function is granted to the
+// service role alone. It hands the pass to record_plus_notice, which holds
+// every rule about what a transaction does to a pass, answers what that
+// answered, and keeps what Apple charged (plus-3).
 
 import type { PassNotice } from "./notice.ts";
 
-/** What record_plus_notice returns. */
+/** What record_plus_transaction returns: record_plus_notice's own answer. */
 export type Recorded = "recorded" | "noted" | "stale" | "unknown_token" | "unknown_product";
 const RECORDED: readonly string[] = ["recorded", "noted", "stale", "unknown_token", "unknown_product"];
 
 /** The database refused or couldn't be reached. status is PostgREST's, or 0. */
 export class StoreError extends Error {
   constructor(readonly status: number, readonly code: string | null) {
-    super(`rpc record_plus_notice answered ${status}${code ? ` ${code}` : ""}`);
+    super(`rpc record_plus_transaction answered ${status}${code ? ` ${code}` : ""}`);
   }
 }
 
@@ -25,7 +27,7 @@ export class PostgrestPassStore implements PassStore {
   private readonly headers: Record<string, string>;
 
   constructor(supabaseUrl: string, serviceRoleKey: string, private readonly fetcher: typeof fetch = fetch) {
-    this.url = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/record_plus_notice`;
+    this.url = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/record_plus_transaction`;
     this.headers = { apikey: serviceRoleKey, "Content-Type": "application/json", Accept: "application/json" };
     // A legacy service_role JWT also goes as the bearer; a new secret key
     // (sb_secret_...) goes as apikey alone, as the guest function sends it.

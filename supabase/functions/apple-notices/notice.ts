@@ -1,4 +1,4 @@
-// Turns what Apple signed into the one row record_plus_notice takes. Two
+// Turns what Apple signed into the one row record_plus_transaction takes. Two
 // things arrive: an App Store Server Notification (version 2), whose
 // payload carries a signed transaction and, usually, signed renewal
 // information; and a signed transaction on its own, handed over by the
@@ -7,7 +7,11 @@
 
 import { type Payload, payloadOf } from "./jws.ts";
 
-/** The arguments of the SQL function record_plus_notice. */
+/**
+ * The arguments of the SQL function record_plus_transaction: the pass, as
+ * record_plus_notice took it (plus-1), and what Apple charged for this
+ * transaction (plus-3), which the buyer may share with the group.
+ */
 export type PassNotice = {
   environment: "Production" | "Sandbox";
   original_transaction_id: string;
@@ -19,6 +23,14 @@ export type PassNotice = {
   has_renewal: boolean;
   renews: boolean | null;
   grace_until: string | null;
+  /** This transaction's own id: a renewal has a new one. */
+  transaction_id: string | null;
+  /** When Apple charged for it. */
+  purchased_at: string | null;
+  /** Apple's price times 1000, in currency. Null when Apple signed none. */
+  price_milli: number | null;
+  /** ISO 4217, in capitals. */
+  currency: string | null;
 };
 
 /**
@@ -48,6 +60,16 @@ function time(value: unknown): string | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+/** Apple's price: a whole number, the price times 1000. */
+function milli(value: unknown): number | null {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+/** A currency as ISO 4217 writes it: three letters. */
+function currencyCode(value: unknown): string | null {
+  return typeof value === "string" && /^[A-Za-z]{3}$/.test(value) ? value.toUpperCase() : null;
 }
 
 /** A notification type as a short word for the log: letters and underscores only. */
@@ -92,6 +114,10 @@ function fromTransactionPayload(
       has_renewal: renewal !== null,
       renews: renewal ? renewal.renews : null,
       grace_until: renewal ? renewal.grace_until : null,
+      transaction_id: text(transaction.transactionId),
+      purchased_at: time(transaction.purchaseDate),
+      price_milli: milli(transaction.price),
+      currency: currencyCode(transaction.currency),
     },
   };
 }

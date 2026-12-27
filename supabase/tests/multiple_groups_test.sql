@@ -311,15 +311,16 @@ select is(
                   'public.notify_people(uuid[], text, uuid, uuid, jsonb, uuid)'::regprocedure,
                   'public.create_poll(uuid, uuid, text, date[], time, text, text, text, text)'::regprocedure,
                   'public.create_poll(uuid, text, date[], time, text, text, text, text)'::regprocedure,
-                  'public.money_balances(uuid, uuid)'::regprocedure, 'public.money_activity(uuid, uuid)'::regprocedure,
-                  'public.balance_items(uuid, uuid, uuid)'::regprocedure,
-                  'public.mark_paid(uuid, text, uuid, uuid)'::regprocedure,
-                  'public.undo_mark_paid(uuid, text, timestamptz, uuid, uuid)'::regprocedure,
-                  'public.send_balance_nudge(uuid, uuid, uuid)'::regprocedure)
+                  'public.money_balances(uuid, uuid, boolean)'::regprocedure,
+                  'public.money_activity(uuid, uuid, boolean)'::regprocedure,
+                  'public.balance_items(uuid, uuid, uuid, boolean)'::regprocedure,
+                  'public.mark_paid(uuid, text, uuid, uuid, boolean)'::regprocedure,
+                  'public.undo_mark_paid(uuid, text, timestamptz, uuid, uuid, boolean)'::regprocedure,
+                  'public.send_balance_nudge(uuid, uuid, uuid, boolean)'::regprocedure)
       and prosecdef
       and proconfig = array['search_path=pg_catalog, pg_temp']),
   13,
-  'Sprint 16''s thirteen new and replaced server functions (the six money ones with Sprint 17''s target_event_id) run as their owner with search_path pinned to pg_catalog, pg_temp last'
+  'Sprint 16''s thirteen new and replaced server functions (the six money ones with Sprint 17''s target_event_id and plus-3''s with_group_costs) run as their owner with search_path pinned to pg_catalog, pg_temp last'
 );
 
 select * from finish();
