@@ -8995,34 +8995,6 @@
   "@settingsAppearanceNote": {
     "description": "Settings, Appearance: the footnote under the switch."
   },
-  "settingsTryTheme": "Try a theme",
-  "@settingsTryTheme": {
-    "description": "Development builds only. Settings, under Appearance: the row that shows the selected group in the next theme (themes-1)."
-  },
-  "settingsTryThemeDetail": "Development builds only. Tap to see this group in the next theme, on this phone.",
-  "@settingsTryThemeDetail": {
-    "description": "Development builds only. Settings, Try a theme: the line under the row's title."
-  },
-  "groupThemeOriginal": "Original",
-  "@groupThemeOriginal": {
-    "description": "Development builds only, until the theme picker has its boards: the app's own look, as Try a theme names it."
-  },
-  "groupThemeOcean": "Ocean",
-  "@groupThemeOcean": {
-    "description": "A theme a group can wear (themes-1): deep blue on a sky blue page."
-  },
-  "groupThemeForest": "Forest",
-  "@groupThemeForest": {
-    "description": "A theme a group can wear (themes-1): dark green on a sage page."
-  },
-  "groupThemeSunset": "Sunset",
-  "@groupThemeSunset": {
-    "description": "A theme a group can wear (themes-1): burnt orange on a peach page."
-  },
-  "groupThemeMono": "Mono",
-  "@groupThemeMono": {
-    "description": "A theme a group can wear (themes-1): black, white and gray."
-  },
   "settingsAppIcon": "App icon",
   "@settingsAppIcon": {
     "description": "Settings: the row under Appearance that opens the app icon picker, over the name of the icon on now (V2SettingsAppIcon). Only on iPhone. Rounds+ piece 2, Part B: the picker's own words go under this one, all starting appIcon."
@@ -14374,5 +14346,81 @@
         "example": "Thu, Jan 14"
       }
     }
+  },
+  "groupThemeTitle": "Theme",
+  "@groupThemeTitle": {
+    "description": "Group settings' Theme row, and the title of the picker it opens (V2ThemeSettings, V2ThemePick). Only a group with Rounds+ has either."
+  },
+  "groupThemeOriginal": "Original",
+  "@groupThemeOriginal": {
+    "description": "The app's own look, as Group settings and the theme picker name it (V2ThemePick)."
+  },
+  "groupThemeOcean": "Ocean",
+  "@groupThemeOcean": {
+    "description": "A theme a group can wear (themes-1): deep blue on a sky blue page."
+  },
+  "groupThemeForest": "Forest",
+  "@groupThemeForest": {
+    "description": "A theme a group can wear (themes-1): dark green on a sage page."
+  },
+  "groupThemeSunset": "Sunset",
+  "@groupThemeSunset": {
+    "description": "A theme a group can wear (themes-1): burnt orange on a peach page."
+  },
+  "groupThemeMono": "Mono",
+  "@groupThemeMono": {
+    "description": "A theme a group can wear (themes-1): black, white and gray."
+  },
+  "groupThemeIntro": "How Rounds looks for everyone in {group}.",
+  "@groupThemeIntro": {
+    "description": "Theme picker: the line under the title (V2ThemePick).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "groupThemeOriginalDetail": "The look everyone has",
+  "@groupThemeOriginalDetail": {
+    "description": "Theme picker: the line under Original (V2ThemePick)."
+  },
+  "groupThemeOceanDetail": "Deep blue with a sandy accent",
+  "@groupThemeOceanDetail": {
+    "description": "Theme picker: the line under Ocean (V2ThemePick)."
+  },
+  "groupThemeForestDetail": "Dark green with a clay accent",
+  "@groupThemeForestDetail": {
+    "description": "Theme picker: the line under Forest (V2ThemePick)."
+  },
+  "groupThemeSunsetDetail": "Burnt orange with soft pink",
+  "@groupThemeSunsetDetail": {
+    "description": "Theme picker: the line under Sunset (V2ThemePick)."
+  },
+  "groupThemeMonoDetail": "Black, white and gray",
+  "@groupThemeMonoDetail": {
+    "description": "Theme picker: the line under Mono (V2ThemePick)."
+  },
+  "groupThemeOnNow": "{theme}, on now",
+  "@groupThemeOnNow": {
+    "description": "Theme picker, screen readers: the row of the theme the group wears now.",
+    "placeholders": {
+      "theme": {
+        "type": "String",
+        "example": "Ocean"
+      }
+    }
+  },
+  "groupThemeFoot": "Themes come with Rounds+. If it ends, the group goes back to Original.",
+  "@groupThemeFoot": {
+    "description": "Theme picker: the note under the themes (V2ThemePick). Only a group with Rounds+ reads it."
+  },
+  "groupThemeFailed": "Couldn’t change the theme. Try again.",
+  "@groupThemeFailed": {
+    "description": "Theme picker: the toast when a pick couldn't be saved and the look has gone back (V2ThemeFailed)."
+  },
+  "groupThemeOnlyOwner": "Only the owner can rename the group, change its photo or theme, or remove members.",
+  "@groupThemeOnlyOwner": {
+    "description": "Group settings, member, in a group with Rounds+: the note under the group's rows (V2ThemeMember). Without Rounds+ it is manageOnlyOwner."
   }
 }

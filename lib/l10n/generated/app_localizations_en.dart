@@ -5604,28 +5604,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearanceNote => 'Automatic matches your phone.';
 
   @override
-  String get settingsTryTheme => 'Try a theme';
-
-  @override
-  String get settingsTryThemeDetail =>
-      'Development builds only. Tap to see this group in the next theme, on this phone.';
-
-  @override
-  String get groupThemeOriginal => 'Original';
-
-  @override
-  String get groupThemeOcean => 'Ocean';
-
-  @override
-  String get groupThemeForest => 'Forest';
-
-  @override
-  String get groupThemeSunset => 'Sunset';
-
-  @override
-  String get groupThemeMono => 'Mono';
-
-  @override
   String get settingsAppIcon => 'App icon';
 
   @override
@@ -9137,4 +9115,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Without Rounds+, messages over a year old are deleted on $dayString.';
   }
+
+  @override
+  String get groupThemeTitle => 'Theme';
+
+  @override
+  String get groupThemeOriginal => 'Original';
+
+  @override
+  String get groupThemeOcean => 'Ocean';
+
+  @override
+  String get groupThemeForest => 'Forest';
+
+  @override
+  String get groupThemeSunset => 'Sunset';
+
+  @override
+  String get groupThemeMono => 'Mono';
+
+  @override
+  String groupThemeIntro(String group) {
+    return 'How Rounds looks for everyone in $group.';
+  }
+
+  @override
+  String get groupThemeOriginalDetail => 'The look everyone has';
+
+  @override
+  String get groupThemeOceanDetail => 'Deep blue with a sandy accent';
+
+  @override
+  String get groupThemeForestDetail => 'Dark green with a clay accent';
+
+  @override
+  String get groupThemeSunsetDetail => 'Burnt orange with soft pink';
+
+  @override
+  String get groupThemeMonoDetail => 'Black, white and gray';
+
+  @override
+  String groupThemeOnNow(String theme) {
+    return '$theme, on now';
+  }
+
+  @override
+  String get groupThemeFoot =>
+      'Themes come with Rounds+. If it ends, the group goes back to Original.';
+
+  @override
+  String get groupThemeFailed => 'Couldn’t change the theme. Try again.';
+
+  @override
+  String get groupThemeOnlyOwner =>
+      'Only the owner can rename the group, change its photo or theme, or remove members.';
 }

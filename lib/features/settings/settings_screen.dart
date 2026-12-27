@@ -15,7 +15,6 @@ import 'settings_appearance_section.dart';
 import 'settings_account_actions.dart';
 import 'settings_more_rows.dart';
 import 'settings_prefs_section.dart';
-import 'settings_try_theme.dart';
 
 /// Settings (MvpSettings, MvpSettingsEnd, MvpSettingsOff), pushed over
 /// Your profile inside the tab it was opened from, keeping the tab bar,
@@ -76,7 +75,6 @@ class SettingsScreen extends ConsumerWidget {
                           padding: EdgeInsets.only(top: AppSpacing.space5),
                           child: SettingsAppearanceSection(),
                         ),
-                        const SettingsTryTheme(),
                         SettingsAppIconRow(
                           onOpen: () =>
                               context.push(AppRoutes.appIconOn(tabRoot)),

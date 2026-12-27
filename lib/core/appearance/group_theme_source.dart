@@ -15,8 +15,7 @@ abstract interface class GroupThemeSource {
   GroupTheme themeOf(String groupId);
 }
 
-/// Every group in the app's own look: the source until a group's pick is
-/// kept somewhere.
+/// Every group in the app's own look: the source where nothing fills it.
 class NoGroupThemes implements GroupThemeSource {
   const NoGroupThemes();
 

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../state/while_shown.dart';
 import '../theme/theme.dart';
 import '../widgets/motion/reduce_motion.dart';
 import 'group_theme_providers.dart';
@@ -17,6 +18,10 @@ import 'group_theme_providers.dart';
 /// Light and dark still switch at once (Appearance, Sprint 14): the look
 /// is read for the brightness around it on every build, and a fade that is
 /// running when the brightness changes ends there.
+///
+/// It keeps the themes live while the app is in front
+/// (`liveGroupThemesProvider`), so a friend's phone follows the owner's
+/// pick without being opened again.
 ///
 /// [theme] makes the app's theme for a look, light or dark, as the app
 /// root gives its own to `MaterialApp`: the app's own look comes out as
@@ -109,7 +114,7 @@ class _GroupThemeFadeState extends ConsumerState<GroupThemeFade>
       animation: _eased,
       builder: (context, child) =>
           Theme(data: _shown(brightness), child: child!),
-      child: widget.child,
+      child: WhileShown(listen: liveGroupThemesProvider, child: widget.child),
     );
   }
 }

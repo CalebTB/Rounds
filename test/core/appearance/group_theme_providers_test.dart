@@ -32,7 +32,6 @@ ProviderContainer _phone({
   RouteGate gate = _inTabs,
   String? groupId = 'usuals',
   GroupThemeSource? source,
-  bool tryOffered = false,
 }) {
   final container = ProviderContainer(
     overrides: [
@@ -45,7 +44,6 @@ ProviderContainer _phone({
               'climbers': GroupTheme.forest,
             }),
       ),
-      tryGroupThemeOfferedProvider.overrideWithValue(tryOffered),
     ],
   );
   addTearDown(container.dispose);
@@ -53,8 +51,8 @@ ProviderContainer _phone({
 }
 
 void main() {
-  test('until a group\'s pick is kept somewhere, every group wears the '
-      'app\'s own look', () {
+  test('with nothing filling the source, every group wears the app\'s own '
+      'look', () {
     final container = ProviderContainer(
       overrides: [
         routeGateProvider.overrideWithValue(_inTabs),
@@ -67,7 +65,6 @@ void main() {
       GroupTheme.original,
     );
     expect(container.read(shownGroupThemeProvider), GroupTheme.original);
-    expect(container.read(tryGroupThemeOfferedProvider), isFalse);
   });
 
   test('the app shows the selected group\'s theme', () {
@@ -164,29 +161,5 @@ void main() {
     container.invalidate(source);
     expect(container.read(shownGroupThemeProvider), GroupTheme.sunset);
     expect(seen, [GroupTheme.ocean, GroupTheme.sunset]);
-  });
-
-  group('Try a theme', () {
-    test('a tried theme shows for its group only, over what the group '
-        'wears', () {
-      final container = _phone(tryOffered: true);
-      container
-          .read(triedGroupThemesProvider.notifier)
-          .wear('usuals', GroupTheme.mono);
-      expect(container.read(shownGroupThemeProvider), GroupTheme.mono);
-      expect(container.read(groupThemeProvider('climbers')), GroupTheme.forest);
-      container
-          .read(triedGroupThemesProvider.notifier)
-          .wear('usuals', GroupTheme.original);
-      expect(container.read(shownGroupThemeProvider), GroupTheme.original);
-    });
-
-    test('where it isn\'t offered, nothing tried shows', () {
-      final container = _phone();
-      container
-          .read(triedGroupThemesProvider.notifier)
-          .wear('usuals', GroupTheme.mono);
-      expect(container.read(shownGroupThemeProvider), GroupTheme.ocean);
-    });
   });
 }

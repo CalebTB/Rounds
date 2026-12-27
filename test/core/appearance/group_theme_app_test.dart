@@ -4,11 +4,12 @@
 // the app's own look, and nothing outside a group is themed.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rounds/core/appearance/group_theme_providers.dart';
 import 'package:rounds/core/navigation/app_shell.dart';
 import 'package:rounds/core/navigation/group_landing.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/group_theme/group_theme_providers.dart';
+import 'package:rounds/features/group_theme/worn_group_themes.dart';
 import 'package:rounds/features/settings/settings_screen.dart';
 import 'package:rounds/features/sign_in/welcome_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,7 +20,6 @@ import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../navigation/group_switch_test.dart'
     show TwoGroups, containerOf, jordan, sam;
-import 'group_theme_providers_test.dart' show FixedGroupThemes;
 
 /// The Usuals in Ocean, Climbers in Forest, and a third group with no
 /// theme, as a free group has none.
@@ -41,11 +41,11 @@ class _Themed {
     events: world.events,
     lastGroup: world.lastGroup,
     overrides: [
-      groupThemeSourceProvider.overrideWithValue(
-        FixedGroupThemes({
+      wornGroupThemesProvider.overrideWithValue(
+        WornGroupThemes({
           world.usuals: GroupTheme.ocean,
           world.climbers: GroupTheme.forest,
-        }),
+        }, settled: false),
       ),
     ],
   );
@@ -167,7 +167,7 @@ void main() {
       tester,
       auth: FakeAuth.signedOut(),
       overrides: [
-        groupThemeSourceProvider.overrideWithValue(
+        wornGroupThemesProvider.overrideWithValue(
           const _Everywhere(GroupTheme.mono),
         ),
       ],
@@ -175,7 +175,7 @@ void main() {
     expect(_on(tester, find.byType(WelcomeScreen)), same(AppColors.light));
   });
 
-  testWidgets('with no themes kept anywhere yet, the app looks as it did', (
+  testWidgets('with no theme picked for any group, the app looks as it did', (
     tester,
   ) async {
     final world = TwoGroups();
@@ -190,8 +190,8 @@ void main() {
 }
 
 /// Every group in one theme.
-class _Everywhere extends FixedGroupThemes {
-  const _Everywhere(this.theme) : super(const {});
+class _Everywhere extends WornGroupThemes {
+  const _Everywhere(this.theme) : super(const {}, settled: false);
 
   final GroupTheme theme;
 

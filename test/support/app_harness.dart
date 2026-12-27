@@ -51,6 +51,7 @@ import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
+import 'package:rounds/features/group_theme/group_theme_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
 import 'package:rounds/features/one_offs/claim/pending_guest_claim.dart';
 import 'package:rounds/features/one_offs/one_offs_providers.dart';
@@ -92,6 +93,7 @@ import 'fake_polls_repository.dart';
 import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_group_limits_repository.dart';
+import 'fake_group_theme_repository.dart';
 import 'fake_limits_repository.dart';
 import 'fake_calendar_adder.dart';
 import 'fake_calendar_feed_repository.dart';
@@ -229,7 +231,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// A group's limits are [groupLimits] (`FakeGroupLimitsRepository`, a
 /// group without Rounds+ by default), and whether a group had Rounds+ is
 /// remembered in [groupPlus] (`MemoryGroupPlus`, nothing remembered;
-/// limits-1).
+/// limits-1). The themes the owners picked are [groupThemes]
+/// (`FakeGroupThemeRepository`, none by default), and what the phone kept
+/// of them before it started is [groupThemeMemory] (nothing by default;
+/// themes-1).
 ///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
@@ -256,6 +261,8 @@ Future<void> pumpApp(
   FakeLimitsRepository? limits,
   FakeGroupLimitsRepository? groupLimits,
   GroupPlusMemory? groupPlus,
+  FakeGroupThemeRepository? groupThemes,
+  MemoryGroupThemes? groupThemeMemory,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -336,6 +343,8 @@ Future<void> pumpApp(
       limits: limits,
       groupLimits: groupLimits,
       groupPlus: groupPlus,
+      groupThemes: groupThemes,
+      groupThemeMemory: groupThemeMemory,
       share: share,
       santa: santa,
       nudges: nudges,
@@ -434,6 +443,8 @@ Widget appOnFakes({
   FakeLimitsRepository? limits,
   FakeGroupLimitsRepository? groupLimits,
   GroupPlusMemory? groupPlus,
+  FakeGroupThemeRepository? groupThemes,
+  MemoryGroupThemes? groupThemeMemory,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -543,6 +554,15 @@ Widget appOnFakes({
         groupLimits ?? FakeGroupLimitsRepository(),
       ),
       groupPlusMemoryProvider.overrideWithValue(groupPlus ?? MemoryGroupPlus()),
+      ...groupThemeOverrides,
+      groupThemeRepositoryProvider.overrideWithValue(
+        groupThemes ?? FakeGroupThemeRepository(),
+      ),
+      groupThemeMemoryProvider.overrideWithValue(
+        groupThemeMemory ?? MemoryGroupThemes(),
+      ),
+      if (groupThemeMemory != null)
+        groupThemesAtStartProvider.overrideWithValue(groupThemeMemory.kept),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
       nudgeRepositoryProvider.overrideWithValue(

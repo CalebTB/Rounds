@@ -20,6 +20,7 @@ export 'chat_reply_amounts.dart';
 export 'component_amounts.dart';
 export 'crew_chat_amounts.dart';
 export 'gesture_amounts.dart';
+export 'group_theme_amounts.dart';
 export 'hairlines.dart';
 export 'live_card_amounts.dart';
 export 'menu_amounts.dart';
