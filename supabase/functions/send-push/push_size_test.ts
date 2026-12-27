@@ -63,8 +63,9 @@ Deno.test("every push's words, each at its longest, make a push well under FCM's
   // The longest the database lets each be (app_config), in characters as it
   // counts them, at most 4 bytes each: event_title_max_length 60;
   // display_name_max_length, group_name_max_length and guest_name_max_length
-  // 40; expense_note_max_length 60; slot_label_max_length 40. A new word
-  // with no value here fails this test until its limit is added.
+  // 40; expense_note_max_length 60; slot_label_max_length 40; an emoji
+  // reaction 24 (is_emoji, limits-1). A new word with no value here fails
+  // this test until its limit is added.
   const longest = (ofCharacters: number) => "😀".repeat(ofCharacters);
   const values: Record<string, string> = {
     title: longest(60),
@@ -74,6 +75,7 @@ Deno.test("every push's words, each at its longest, make a push well under FCM's
     label: longest(40),
     label2: longest(40),
     message: shorten(longest(1000)),
+    emoji: longest(24),
     amount: "$1,000,000.00",
     share: "$1,000,000.00",
     when: "Wed, Sep 30 · 12:30 PM (11:30 AM in Chicago)",

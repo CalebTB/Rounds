@@ -14252,5 +14252,45 @@
   "photosLockedRenew": "Renew",
   "@photosLockedRenew": {
     "description": "The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
+  },
+  "chatReactMoreLabel": "React with another emoji",
+  "@chatReactMoreLabel": {
+    "description": "Chat: what a screen reader hears for the seventh spot at the end of the hold menu's reaction row, a face with a plus, which opens the phone's emoji keyboard or picker (V2ReactMore). Only shown where the chat's group has Rounds+; nothing is said without it. limits-1, Part B."
+  },
+  "chatEmojiPickLabel": "Pick an emoji",
+  "@chatEmojiPickLabel": {
+    "description": "Chat: what a screen reader hears for the seventh spot while the phone's emoji keyboard or picker is open from it, a ring with a caret waiting for an emoji (V2EmojiPick, V2EmojiPickDroid). limits-1, Part B."
+  },
+  "chatEmojiLetterHint": "That’s a letter. Tap ☺ on your keyboard for emoji.",
+  "@chatEmojiLetterHint": {
+    "description": "Chat: the line under the held message after a letter was typed where an emoji was wanted, when the keyboard was switched to letters. Nothing is sent (V2EmojiLetters; limits-1, Decided 10). limits-1, Part B."
+  },
+  "pushChatReactionEmojiTitle": "{title}",
+  "@pushChatReactionEmojiTitle": {
+    "description": "Push, an emoji reaction to your message in a chat (chat_reaction, reaction an emoji, from a group with Rounds+): the push's title, the event's title, or the group's name for a crew chat. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionEmojiBody": "{name} reacted {emoji}: {message}",
+  "@pushChatReactionEmojiBody": {
+    "description": "Push, an emoji reaction to your message: the reactor's first name, the emoji itself, and the start of your message, cut to 200 characters with an ellipsis (limits-1, Decided 19). No board draws it. Tapping it opens the chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "emoji": {
+        "type": "String",
+        "example": "🥧"
+      },
+      "message": {
+        "type": "String",
+        "example": "I’ll bring the pie."
+      }
+    }
   }
 }
