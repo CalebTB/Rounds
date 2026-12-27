@@ -12,6 +12,7 @@ import 'package:rounds/features/santa/models/wish_list.dart';
 import '../features/event/event_test_kit.dart' show openEvent;
 import '../features/santa/screen/santa_screen_kit.dart';
 import '../support/app_harness.dart';
+import '../support/fake_event_photos.dart';
 import 'board_shot.dart';
 
 /// The swap as [me] sees it, with a $30 limit and [joined] in.
@@ -24,7 +25,7 @@ SantaWorld _swap(TestPerson me, List<TestPerson> joined) => SantaWorld(me)
 Future<void> _hostSetup(WidgetTester tester) async {
   final world = _swap(sam, [sam, jordan, alex]);
   world.santa.pairs.add(SantaPair(jordan.id, alex.id));
-  await world.pump(tester);
+  await world.pump(tester, eventPhotos: FakeEventPhotos.free());
   await world.open(tester);
 }
 
@@ -32,7 +33,7 @@ Future<void> _hostSetup(WidgetTester tester) async {
 Future<SantaWorld> _signedUp(WidgetTester tester) async {
   final world = _swap(jordan, [sam, riley, jordan]);
   world.santa.wishes[jordan.id] = const WishList(note: 'Wool socks, size M');
-  await world.pump(tester);
+  await world.pump(tester, eventPhotos: FakeEventPhotos.free());
   await world.open(tester);
   return world;
 }
@@ -49,7 +50,7 @@ Future<void> _drawn(WidgetTester tester) async {
         WishLink(url: 'https://example.org/sauce', name: 'Hot sauce set'),
       ],
     );
-  await world.pump(tester);
+  await world.pump(tester, eventPhotos: FakeEventPhotos.free());
   await world.open(tester, settle: false);
   await _frames(tester);
 }
@@ -67,7 +68,7 @@ final sprint03Shots = [
     dark: 'DarkSantaEvent',
     open: (tester) async {
       final world = _swap(alex, testPeople);
-      await world.pump(tester);
+      await world.pump(tester, eventPhotos: FakeEventPhotos.free());
       await openEvent(tester, world.eventId);
     },
   ),
@@ -76,7 +77,7 @@ final sprint03Shots = [
     dark: 'DarkSanta',
     open: (tester) async {
       final world = _swap(jordan, [sam, riley, casey, morgan, taylor]);
-      await world.pump(tester);
+      await world.pump(tester, eventPhotos: FakeEventPhotos.free());
       await world.open(tester);
     },
   ),

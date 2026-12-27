@@ -4,6 +4,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../photos/album/album_manage_row.dart';
 import 'manage_header.dart';
 import 'manage_leave_row.dart';
 import 'manage_mute_row.dart';
@@ -13,7 +14,9 @@ import 'manage_nudges_row.dart';
 /// this group · 8 members"; the group's name, to read only; the Owner row
 /// with their face at `avatar-xs` and first name; under them, `space-2`
 /// down and `space-4` in, "Only the owner can rename the group, change its
-/// photo or remove members."; then, `space-5` under it, Mute this group
+/// photo or remove members."; then, `space-5` under it, Album, for a group
+/// that has or has had Rounds+ (`AlbumManageRow`, V2AlbumManage,
+/// photos-1), Mute this group
 /// (`ManageMuteRow`, V2ManageMute), Nudges (`ManageNudgesRow`,
 /// V2NudgeDown) and Leave group in
 /// `danger` with its icon (`ManageLeaveRow`), which asks first.
@@ -88,7 +91,13 @@ class ManageMemberBody extends StatelessWidget {
                     padding: const EdgeInsets.only(top: AppSpacing.space5),
                     child: AppListGroup(
                       children: [
-                        ManageMuteRow(groupId: group.id, groupName: group.name),
+                        AlbumManageRow(
+                          groupId: group.id,
+                          then: ManageMuteRow(
+                            groupId: group.id,
+                            groupName: group.name,
+                          ),
+                        ),
                         ManageNudgesRow(groupId: group.id),
                         ManageLeaveRow(onTap: onLeave, leaving: leaving),
                       ],

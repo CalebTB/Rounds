@@ -5,6 +5,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/event_page.dart';
 import 'package:rounds/features/event/past_event_page.dart';
@@ -67,6 +68,18 @@ void main() {
     expect(onEvent(find.text(strings.pastEventChip)), findsOneWidget);
     expect(onEvent(find.text('Bonfire night')), findsOneWidget);
     expect(onEvent(find.text('Sat, Oct 17 · Sam’s backyard')), findsOneWidget);
+    // The chip is on the title's line, after it, in the middle of the
+    // line, and the day and place are under both (Caleb, Dec 25, 2026).
+    final chip = tester.getRect(
+      onEvent(find.widgetWithText(AppChip, strings.pastEventChip)),
+    );
+    final title = tester.getRect(onEvent(find.text('Bonfire night')));
+    expect(chip.left, closeTo(title.right + AppSpacing.space3, 0.5));
+    expect(chip.center.dy, closeTo(title.center.dy, 0.5));
+    expect(
+      tester.getRect(onEvent(find.text('Sat, Oct 17 · Sam’s backyard'))).top,
+      greaterThanOrEqualTo(title.bottom),
+    );
     // Five members and Casey's three guests.
     expect(onEvent(find.text('8')), findsOneWidget);
     expect(onEvent(find.text(strings.pastEventWent)), findsOneWidget);
