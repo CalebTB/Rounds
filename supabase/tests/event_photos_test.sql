@@ -2,7 +2,8 @@
 -- photo, its row and its two files, as the test people and signed out; the
 -- cover; what takes a photo away; and what becomes of its files
 -- (docs/sprints/photos-plan.md, photos-1 Done when 1, 2, 3 and 5 on the
--- server; photos-1 Builds 1, 3, 8 and 9; Decided 1, 3, 5, 6 and 9).
+-- server; photos-1 Builds 1, 3, 8 and 9; Decided 1, 3, 5, 6 and 9), and the
+-- cover any group's host adds without Rounds+ (photos-2 Part C, Decided 10).
 --
 -- The storage API runs each request as the signed-in role with the
 -- caller's claims, and says which call it is making, so writing and
@@ -22,7 +23,7 @@
 -- Photos are numbered: pg_temp.photo(n).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(178);
+select plan(250);
 
 select set_config('storage.allow_delete_query', 'true', true);
 delete from vault.secrets where name in ('send_push_url', 'send_push_secret');
@@ -167,7 +168,7 @@ select table_privs_are('public', 'event_photo_trash', 'anon', array[]::text[],
 select is(
   (select count(*)::int
      from (values ('my_photo_event_ids()'), ('event_photo_path(uuid,uuid,boolean)'), ('event_photo_id(text)'),
-                  ('event_photo_may_upload(text)'), ('start_event_photo(uuid,uuid,integer,integer)'),
+                  ('event_photo_may_upload(text)'), ('start_event_photo(uuid,uuid,integer,integer,boolean)'),
                   ('finish_event_photo(uuid)'), ('remove_event_photo(uuid)'), ('set_event_cover(uuid,uuid)'),
                   ('report_event_photo(uuid)')) as f(name)
     where has_function_privilege('authenticated', 'public.' || f.name, 'execute')
@@ -197,7 +198,7 @@ select results_eq(
       where schemaname = 'storage' and tablename = 'objects'
         and coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''event-photos''::text'
       order by policyname $$,
-  $$ values ('Members of a Rounds+ group add an event photo''s files', 'INSERT', '{authenticated}'),
+  $$ values ('Whoever kept a place for an event photo adds its files', 'INSERT', '{authenticated}'),
             ('Whoever sees an event photo opens its files', 'SELECT', '{authenticated}') $$,
   'its files are opened and added, never changed or deleted, from the phone');
 
@@ -544,9 +545,11 @@ select throws_ok($$ select pg_temp.upload('cabin', 12, false) $$, '42501', null,
 select is(pg_temp.sees('cabin'), 2, 'but photos are still seen');
 select is(pg_temp.opens(), 8, 'and opened, so they can be saved');
 select pg_temp.act_as(2);
-select throws_ok($$ select public.set_event_cover(pg_temp.id('cabin'), pg_temp.photo(3)) $$,
-  'RD100', 'photos_need_plus', 'no cover is picked');
+select lives_ok($$ select public.set_event_cover(pg_temp.id('cabin'), pg_temp.photo(3)) $$,
+  'a cover is still picked: covers are free for everyone (Caleb, Dec 25)');
 select lives_ok($$ select public.set_event_cover(pg_temp.id('cabin'), null) $$, 'one can be cleared');
+select is((select count(*)::int from public.event_photos where id = pg_temp.photo(3) and not is_cover), 1,
+  'which keeps a photo added with Rounds+');
 select lives_ok($$ select public.remove_event_photo(pg_temp.photo(4)) $$, 'and photos removed');
 select lives_ok($$ select public.set_test_plus(pg_temp.id('usuals'), 'active') $$, 'the pass comes back');
 
@@ -603,6 +606,180 @@ select throws_ok($$ select pg_temp.start('cabin', 2025) $$, 'RD047', 'too_many_w
 select lives_ok($$ select pg_temp.start('cabin', 2024) $$, 'the last one can be sent again');
 reset role;
 rollback to savepoint before_limits;
+
+-- A cover without Rounds+ (Caleb, Dec 25: "covers free for everyone"; photos-plan.md Decided 10) -------------------------------
+
+reset role;
+savepoint before_free_covers;
+create function pg_temp.start_cover(event text, n integer) returns void language sql
+as $$ select public.start_event_photo(pg_temp.id(event), pg_temp.photo(n), 2048, 1536, true) $$;
+create function pg_temp.add_cover(event text, n integer) returns void language plpgsql
+as $$
+begin
+  perform pg_temp.start_cover(event, n);
+  perform pg_temp.upload(event, n, false);
+  perform pg_temp.upload(event, n, true);
+  perform public.finish_event_photo(pg_temp.photo(n));
+end;
+$$;
+create function pg_temp.cover(event text) returns uuid language sql
+as $$ select id from public.event_photos where event_id = pg_temp.id(event) and is_cover $$;
+create function pg_temp.trashed(n integer) returns integer language sql
+as $$ select count(*)::integer from public.event_photo_trash where path like '%' || pg_temp.photo(n)::text || '%' $$;
+update public.app_config set value = '1000' where key = 'event_photos_max_count';
+
+set local role authenticated;
+select pg_temp.act_as(5);
+select throws_ok($$ select pg_temp.start_cover('chapter_one', 3001) $$, 'RD056', 'not_host',
+  'a free group: a member who isn''t the host adds no cover');
+select pg_temp.act_as(7);
+select throws_ok($$ select pg_temp.start('chapter_one', 3001) $$, 'RD100', 'photos_need_plus',
+  'nor does the host add a photo that isn''t for the cover');
+select lives_ok($$ select pg_temp.add_cover('chapter_one', 3001) $$, 'but the host adds a cover');
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3001), 'which is the cover once it is up');
+select results_eq(
+  $$ select for_cover, free from public.event_photos where id = pg_temp.photo(3001) $$,
+  $$ values (true, true) $$, 'marked as added for the cover, without Rounds+');
+select pg_temp.act_as(5);
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3001), 'and every member sees it');
+select is(pg_temp.opens(), 2, 'and opens its two files');
+select pg_temp.act_as(4);
+select is(pg_temp.sees('chapter_one'), 0, 'nobody outside the group does');
+select pg_temp.act_as(7);
+select lives_ok($$ select pg_temp.start_cover('chapter_one', 3002) $$, 'the host picks another');
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3001), 'the first stays until the new one is up');
+select lives_ok(
+  $$ select pg_temp.upload('chapter_one', 3002, false), pg_temp.upload('chapter_one', 3002, true) $$, 'it uploads');
+select lives_ok($$ select public.finish_event_photo(pg_temp.photo(3002)) $$, 'and is finished');
+select results_eq(
+  $$ select id, is_cover from public.event_photos where event_id = pg_temp.id('chapter_one') $$,
+  $$ values (pg_temp.photo(3002), true) $$,
+  'then it is the only picture the event holds');
+select lives_ok($$ select public.finish_event_photo(pg_temp.photo(3002)) $$, 'finishing again changes nothing');
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3002), 'it is still the cover');
+select throws_ok($$ select pg_temp.start_cover('one_off', 3003) $$, 'RD007', 'event_not_found',
+  'someone else''s one-off isn''t there');
+select pg_temp.act_as(1);
+select throws_ok($$ select pg_temp.start_cover('one_off', 3003) $$, 'RD100', 'photos_need_plus',
+  'and a one-off has no cover');
+select throws_ok($$ select pg_temp.start_cover('called_off', 3003) $$, 'RD056', 'not_host',
+  'the group''s owner isn''t the host');
+reset role;
+select is(pg_temp.trashed(3001), 2, 'the first one''s files are listed to be deleted');
+
+-- Who changes a free group's cover: its host, and nobody else.
+set local role authenticated;
+select pg_temp.act_as(5);
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), null) $$, 'RD056', 'not_host',
+  'a member who isn''t the host doesn''t clear the cover');
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), pg_temp.photo(3002)) $$,
+  'RD056', 'not_host', 'or pick one');
+select pg_temp.act_as(4);
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), null) $$, 'RD007', 'event_not_found',
+  'someone outside the group finds no event to clear a cover on');
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), pg_temp.photo(3002)) $$,
+  'RD007', 'event_not_found', 'or to pick one on');
+select throws_ok($$ select pg_temp.start_cover('chapter_one', 3003) $$, 'RD007', 'event_not_found',
+  'or to add one to');
+select pg_temp.act_as(6);
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), null) $$, 'RD007', 'event_not_found',
+  'nor does someone in no group');
+select set_config('request.jwt.claims', '{"role": "authenticated"}', true);
+select throws_ok($$ select pg_temp.start_cover('chapter_one', 3003) $$, 'RD001', 'not_signed_in',
+  'with no signed-in caller no cover is added');
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), null) $$, 'RD001', 'not_signed_in',
+  'and none is cleared');
+set local role anon;
+select set_config('request.jwt.claims', '{"role": "anon"}', true);
+select throws_ok(
+  $$ select public.start_event_photo(pg_temp.id('chapter_one'), pg_temp.photo(3003), 1, 1, true) $$,
+  '42501', null, 'signed out: adds no cover');
+select throws_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), null) $$,
+  '42501', null, 'signed out: clears no cover');
+set local role authenticated;
+select pg_temp.act_as(7);
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3002), 'after all of them the cover is as it was');
+
+-- In a free group the cover is the only picture: clearing it deletes the picture.
+select lives_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), pg_temp.photo(3002)) $$,
+  'the host picks the cover it has, without Rounds+');
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3002), 'which changes nothing');
+select lives_ok($$ select pg_temp.start_cover('chapter_one', 3004) $$, 'a next cover is started and not finished');
+select lives_ok($$ select public.set_event_cover(pg_temp.id('chapter_one'), null) $$, 'the host clears the cover');
+select is((select count(*)::int from public.event_photos where id = pg_temp.photo(3002)), 0,
+  'and the picture is gone with it');
+select results_eq(
+  $$ select id, uploaded_at is null, is_cover from public.event_photos where event_id = pg_temp.id('chapter_one') $$,
+  $$ values (pg_temp.photo(3004), true, false) $$,
+  'the one still uploading is left alone');
+select pg_temp.act_as(5);
+select is(pg_temp.sees('chapter_one'), 0, 'the other member sees no picture on the event');
+select is(pg_temp.opens(), 0, 'and opens no file');
+reset role;
+select is(pg_temp.trashed(3002), 2, 'its two files are listed to be deleted');
+select is(pg_temp.trashed(3004), 0, 'and none of the one still uploading');
+set local role authenticated;
+select pg_temp.act_as(7);
+select lives_ok(
+  $$ select pg_temp.upload('chapter_one', 3004, false), pg_temp.upload('chapter_one', 3004, true),
+            public.finish_event_photo(pg_temp.photo(3004)) $$, 'which is finished');
+select is(pg_temp.cover('chapter_one'), pg_temp.photo(3004), 'and is the cover');
+
+-- With Rounds+, and after it ends.
+select pg_temp.act_as(2);
+select set_config('test.cabin_photos', pg_temp.sees('cabin')::text, true);
+select lives_ok($$ select pg_temp.add_cover('cabin', 3010) $$, 'with Rounds+ a cover is added the same way');
+select is(pg_temp.cover('cabin'), pg_temp.photo(3010), 'and is the cover');
+select results_eq(
+  $$ select for_cover, free from public.event_photos where id = pg_temp.photo(3010) $$,
+  $$ values (true, false) $$, 'as an ordinary photo of the event');
+select lives_ok($$ select public.set_test_plus(pg_temp.id('usuals'), 'lapsed') $$, 'the pass lapses');
+select lives_ok($$ select pg_temp.add_cover('cabin', 3011) $$, 'the host still changes the cover');
+select lives_ok($$ select pg_temp.add_cover('cabin', 3012) $$, 'and changes it again');
+select is(pg_temp.cover('cabin'), pg_temp.photo(3012), 'to the last one');
+select is(pg_temp.sees('cabin'), current_setting('test.cabin_photos')::integer + 2,
+  'the photos from when it had Rounds+ all stay, and one free cover');
+select lives_ok($$ select public.set_event_cover(pg_temp.id('cabin'), pg_temp.photo(3010)) $$,
+  'an earlier photo can be the cover again');
+select is(pg_temp.cover('cabin'), pg_temp.photo(3010), 'and is');
+select is((select count(*)::int from public.event_photos where id = pg_temp.photo(3012)), 0,
+  'the free cover it took the place of is deleted');
+select is(pg_temp.sees('cabin'), current_setting('test.cabin_photos')::integer + 1,
+  'and the photos from when it had Rounds+ all stay');
+reset role;
+select is(pg_temp.trashed(3012), 2, 'the free cover''s files are listed to be deleted');
+select is(pg_temp.trashed(3010), 0, 'and none of a photo added with Rounds+');
+
+-- Rounds+ comes back while a free cover is on: it counts as a photo from then.
+set local role authenticated;
+select pg_temp.act_as(2);
+select lives_ok($$ select pg_temp.add_cover('cabin', 3013) $$, 'lapsed still, a free cover is added');
+select lives_ok($$ select public.set_test_plus(pg_temp.id('usuals'), 'active') $$, 'and the pass comes back');
+select results_eq(
+  $$ select is_cover, free from public.event_photos where id = pg_temp.photo(3013) $$,
+  $$ values (true, true) $$, 'nothing changes while it is the cover');
+select lives_ok($$ select public.set_event_cover(pg_temp.id('cabin'), null) $$, 'the host clears the cover');
+select results_eq(
+  $$ select is_cover, free, uploaded_at is not null from public.event_photos where id = pg_temp.photo(3013) $$,
+  $$ values (false, false, true) $$, 'with Rounds+ the photo stays, as an ordinary one');
+select is(pg_temp.sees('cabin'), current_setting('test.cabin_photos')::integer + 2, 'and no other photo went');
+select lives_ok($$ select public.set_test_plus(pg_temp.id('usuals'), 'lapsed') $$, 'the pass lapses again');
+select lives_ok($$ select pg_temp.add_cover('cabin', 3014) $$, 'and another free cover is added');
+select is((select count(*)::int from public.event_photos where id = pg_temp.photo(3013)), 1,
+  'the one that became an ordinary photo stays');
+select lives_ok($$ select public.set_test_plus(pg_temp.id('usuals'), 'active') $$, 'the pass comes back once more');
+select lives_ok($$ select pg_temp.add_cover('cabin', 3015) $$, 'and a new cover is finished with Rounds+');
+select is(pg_temp.cover('cabin'), pg_temp.photo(3015), 'it is the cover');
+select results_eq(
+  $$ select id, is_cover, free from public.event_photos
+      where id in (pg_temp.photo(3014), pg_temp.photo(3015)) order by id $$,
+  $$ values (pg_temp.photo(3014), false, false), (pg_temp.photo(3015), true, false) $$,
+  'and the free one before it stays as a photo');
+select is(pg_temp.sees('cabin'), current_setting('test.cabin_photos')::integer + 4,
+  'so the event holds them all');
+reset role;
+select is(pg_temp.trashed(3013) + pg_temp.trashed(3014), 0, 'none of their files are listed to be deleted');
+rollback to savepoint before_free_covers;
 
 -- What takes photos away, and waking clear-photos ---------------------------------------------------------------------
 
