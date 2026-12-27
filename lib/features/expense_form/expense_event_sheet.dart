@@ -34,7 +34,7 @@ Future<ExpenseEventChoice?> pickExpenseEvent(
   );
 }
 
-/// The sheet's events, as tiles `space-1` apart; skeleton rows while they
+/// The sheet's events, as rows in one bordered list (`AppMenuList`); skeleton rows while they
 /// load; a line and Try again when they couldn't be read; and a line when
 /// the group has none a cost can go on.
 class ExpenseEventList extends ConsumerWidget {
@@ -87,10 +87,7 @@ class ExpenseEventList extends ConsumerWidget {
       container: true,
       explicitChildNodes: true,
       role: SemanticsRole.radioGroup,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.space1,
+      child: AppMenuList(
         children: [
           for (var i = 0; i < choices.length; i++)
             ExpenseEventRow(
@@ -104,8 +101,6 @@ class ExpenseEventList extends ConsumerWidget {
               ),
               today: today,
               picked: choices[i].id == pickedId,
-              first: i == 0,
-              last: i == choices.length - 1,
               onTap: () => Navigator.of(context).pop(choices[i]),
             ),
         ],

@@ -11,31 +11,29 @@ import '../group_summary.dart';
 import 'group_next_line.dart';
 import 'group_selector_tile.dart';
 
-/// One group in the selector's menu (V2SelectorOpen): at least `row-min`
-/// tall on `bg` with an `outline` edge, the group's tile, its name in
-/// `body-strong` over its next event in `footnote` (`groupNextLine`), then
-/// a `coral-tint` count while something waits on the person there, and a
-/// tick on the current group. The rows join into one list: the first is
-/// rounded `radius-md` at the top, the last at the bottom, `radius-xs`
-/// between.
+/// One group in the selector's menu (V2SelectorOpen), as a row of the
+/// menu's bordered list (`AppMenuRow`; Menus piece 1): the group's tile,
+/// its name in `body-strong` over its next event in `footnote`
+/// (`groupNextLine`), then a `coral-tint` count while something waits on
+/// the person there, and a tick on the current group. The name and the
+/// line wrap rather than cut short, so a long name and the largest text
+/// still read whole.
 ///
-/// A tap turns the row `fill` over `durationPress` (Motion 18), then
-/// calls [onPick].
+/// A tap turns the row `fill` over `durationPress` (Motion 18), inside
+/// the list's edge, then calls [onPick].
 class GroupSelectorRow extends ConsumerStatefulWidget {
   const GroupSelectorRow({
     super.key,
     required this.group,
     required this.place,
-    required this.count,
     required this.current,
     required this.onPick,
   });
 
   final GroupSummary group;
 
-  /// Where it is among the person's groups, from 0, of [count].
+  /// Where it is among the person's groups, from 0.
   final int place;
-  final int count;
 
   /// Whether it is the group selected now.
   final bool current;
@@ -70,55 +68,27 @@ class _GroupSelectorRowState extends ConsumerState<GroupSelectorRow> {
       today: today,
       locale: Localizations.localeOf(context).toString(),
     );
-    const md = Radius.circular(AppRadii.radiusMd);
-    const xs = Radius.circular(AppRadii.radiusXs);
-    final first = widget.place == 0;
-    final last = widget.place == widget.count - 1;
-    final radius = BorderRadius.vertical(
-      top: first ? md : xs,
-      bottom: last ? md : xs,
-    );
     final waiting = group.waitingCount;
     return Semantics(
       selected: widget.current,
-      child: Pressable(
-        onTap: _tap,
-        semanticLabel: [
-          group.name,
-          next,
-          if (waiting > 0) strings.groupSelectorWaiting(waiting),
-          if (widget.current) strings.groupSelectorYouAreHere,
-        ].join(', '),
-        child: ExcludeSemantics(
-          child: KeptTween<Color?>(
-            tween: ColorTween(end: _picked ? c.fill : c.bg),
-            duration: AppDurations.durationPress,
-            curve: AppEasing.easeSettle,
-            builder: (context, ground, child) => DecoratedBox(
-              decoration: BoxDecoration(
-                color: ground,
-                borderRadius: radius,
-                border: Border.all(color: c.outline),
-              ),
-              child: child,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.space3,
-                  vertical: AppSpacing.space2,
-                ),
-                child: Row(
+      child: PickedRowGround(
+        picked: _picked,
+        child: AppMenuRow(
+          mark: GroupSelectorTile.row(name: group.name, place: widget.place),
+          title: group.name,
+          detail: next,
+          onTap: _tap,
+          semanticLabel: [
+            group.name,
+            next,
+            if (waiting > 0) strings.groupSelectorWaiting(waiting),
+            if (widget.current) strings.groupSelectorYouAreHere,
+          ].join(', '),
+          end: waiting > 0 || widget.current
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
                   spacing: AppSpacing.space3,
                   children: [
-                    GroupSelectorTile.row(
-                      name: group.name,
-                      place: widget.place,
-                    ),
-                    Expanded(
-                      child: _Words(name: group.name, next: next),
-                    ),
                     if (waiting > 0)
                       AppChip(
                         label: '$waiting',
@@ -132,35 +102,33 @@ class _GroupSelectorRowState extends ConsumerState<GroupSelectorRow> {
                         size: SelectorAmounts.tickIcon,
                       ),
                   ],
-                ),
-              ),
-            ),
-          ),
+                )
+              : null,
         ),
       ),
     );
   }
 }
 
-/// The group's name over its next event. The board keeps each to one
-/// line; here they wrap rather than cut short, so a long name and the
-/// largest text still read whole.
-class _Words extends StatelessWidget {
-  const _Words({required this.name, required this.next});
+/// The ground of a row in the selector's menu: none, until the row is
+/// [picked], when it turns `fill` over `durationPress` on `ease-settle`
+/// (Motion 18). The list's edge clips it.
+class PickedRowGround extends StatelessWidget {
+  const PickedRowGround({super.key, required this.picked, required this.child});
 
-  final String name;
-  final String next;
+  final bool picked;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(name, style: AppTextStyles.bodyStrong.copyWith(color: c.text)),
-        Text(next, style: AppTextStyles.footnote.copyWith(color: c.textMuted)),
-      ],
+    final fill = context.colors.fill;
+    return KeptTween<Color?>(
+      tween: ColorTween(end: picked ? fill : fill.withValues(alpha: 0)),
+      duration: AppDurations.durationPress,
+      curve: AppEasing.easeSettle,
+      builder: (context, ground, child) =>
+          ColoredBox(color: ground ?? fill.withValues(alpha: 0), child: child),
+      child: child,
     );
   }
 }
