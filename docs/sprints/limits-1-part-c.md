@@ -1,6 +1,6 @@
 # Raised limits piece 1 · Part C · The other limits
 
-Built Dec 27, 2026 on `limits-1/screens`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part C. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `97c875d`, which has Part G (pull request 178, merged), with `dev` at `1d7c7f3` merged in (the menus' new look, the photos' close, the pill beside the title). Pull request PR_NUMBER into `dev`: "Limits 1 · Part C: longer polls, wishlist, Find a date and the crew chat's lines".
+Built Dec 27, 2026 on `limits-1/screens`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part C. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `97c875d`, which has Part G (pull request 178, merged), with `dev` at `1d7c7f3` merged in (the menus' new look, the photos' close, the pill beside the title). Pull request 187 into `dev`: "Limits 1 · Part C: longer polls, wishlist, Find a date and the crew chat's lines".
 
 The close folds this note into the piece's own note.
 
