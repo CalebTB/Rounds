@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../photos/event/event_pages_layout.dart';
 import '../poll/poll_section.dart';
 import '../poll/poll_view.dart';
 import 'bring_event_card.dart';
@@ -70,9 +71,16 @@ class EventPage extends StatelessWidget {
     this.landing = false,
     this.opening = false,
     this.riseAfter = Duration.zero,
+    this.top,
   });
 
   final EventView view;
+
+  /// When the event has two pages (photos-1, `EventPages`), what the
+  /// scroll starts with: their shared heading and the switch's room, in
+  /// place of the page's own heading. Null for an event with Details
+  /// alone, which looks as it always has.
+  final EventPagesTop? top;
 
   /// The day and time line (`EventWhenWords`, or `PollWords.pollWhen`
   /// for a poll), or null for a poll cancelled with no day.
@@ -86,85 +94,66 @@ class EventPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final cancelled = view.event.isCancelled;
     final poll = this.poll;
     Widget rising(int order, Widget child) =>
         RiseIn(order: order, after: riseAfter, play: opening, child: child);
-    return ListView(
-      padding: const EdgeInsets.only(bottom: AppSpacing.space6),
-      children: [
-        ContentMargins(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              rising(
-                1,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Motion 22: "Picking a day" folds away above the
-                    // title once the day is picked.
-                    Unfold(
-                      open: view.event.isPolling,
-                      child: const _PickingChip(),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.space1,
-                        AppSpacing.space2,
-                        AppSpacing.space1,
-                        AppSpacing.space3,
-                      ),
-                      // A one-word title wider than the screen shrinks to
-                      // fit rather than break (Sprint 1, decision 28).
-                      // Its own node, so a screen reader hears the title as
-                      // the heading and the details apart from it.
-                      child: Semantics(
-                        container: true,
-                        header: true,
-                        child: OneWordFits(
-                          view.event.title,
-                          style: cancelled
-                              ? AppTextStyles.title1.copyWith(
-                                  color: c.textMuted,
-                                  decoration: TextDecoration.lineThrough,
-                                  decorationColor: c.textMuted,
-                                )
-                              : AppTextStyles.title1.copyWith(color: c.text),
-                        ),
-                      ),
-                    ),
-                  ],
+    final top = this.top;
+    final content = ContentMargins(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (top == null)
+            EventPageHeading(view: view, opening: opening, riseAfter: riseAfter)
+          else
+            // The details sit `space-4` under the switch
+            // (V2EventDetailsUpcoming), which keeps `space-3` itself.
+            const SizedBox(height: AppSpacing.space1),
+          rising(2, EventDetails(view: view, when: when)),
+          rising(
+            3,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _body(poll, cancelled),
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space3),
+                  child: EventChatCard(eventId: view.event.id),
                 ),
-              ),
-              rising(2, EventDetails(view: view, when: when)),
-              rising(
-                3,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _body(poll, cancelled),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space3),
-                      child: EventChatCard(eventId: view.event.id),
-                    ),
-                    EventCostsCard(
-                      eventId: view.event.id,
-                      costPerHeadCents: view.event.costPerHeadCents,
-                      hosting: view.hosting,
-                      hostName: view.host?.firstName,
-                    ),
-                  ],
+                EventCostsCard(
+                  eventId: view.event.id,
+                  costPerHeadCents: view.event.costPerHeadCents,
+                  hosting: view.hosting,
+                  hostName: view.host?.firstName,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    const under = EdgeInsets.only(bottom: AppSpacing.space6);
+    return top == null
+        ? ListView(padding: under, children: [content])
+        // One box under the sliver that says what stays over the scroll,
+        // so the page is all built even where the heading is taller than
+        // the screen.
+        : CustomScrollView(
+            slivers: [
+              top.stays,
+              SliverPadding(
+                padding: under,
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [top.room, content],
+                  ),
                 ),
               ),
             ],
-          ),
-        ),
-      ],
-    );
+          );
   }
 
   /// The poll's choices, or the event's own part. When the host's pick
@@ -255,6 +244,73 @@ class EventPage extends StatelessWidget {
             child: BringEventCard(eventId: view.event.id),
           ),
       ],
+    );
+  }
+}
+
+/// The top of an event's page (MvpEvent): "Picking a day" above the title
+/// while it is a poll, folding away once the day is picked (Motion 22),
+/// and the title in `title-1`, struck through in `text-muted` once the
+/// event is cancelled. It rises in first when the page opens from a card
+/// (Motion 14).
+///
+/// An event with two pages shows it once, above the switch, for both
+/// (photos-1, `EventPages`).
+class EventPageHeading extends StatelessWidget {
+  const EventPageHeading({
+    super.key,
+    required this.view,
+    this.opening = false,
+    this.riseAfter = Duration.zero,
+  });
+
+  final EventView view;
+  final bool opening;
+  final Duration riseAfter;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final cancelled = view.event.isCancelled;
+    return RiseIn(
+      order: 1,
+      after: riseAfter,
+      play: opening,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Motion 22: "Picking a day" folds away above the
+          // title once the day is picked.
+          Unfold(open: view.event.isPolling, child: const _PickingChip()),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space1,
+              AppSpacing.space2,
+              AppSpacing.space1,
+              AppSpacing.space3,
+            ),
+            // A one-word title wider than the screen shrinks to
+            // fit rather than break (Sprint 1, decision 28).
+            // Its own node, so a screen reader hears the title as
+            // the heading and the details apart from it.
+            child: Semantics(
+              container: true,
+              header: true,
+              child: OneWordFits(
+                view.event.title,
+                style: cancelled
+                    ? AppTextStyles.title1.copyWith(
+                        color: c.textMuted,
+                        decoration: TextDecoration.lineThrough,
+                        decorationColor: c.textMuted,
+                      )
+                    : AppTextStyles.title1.copyWith(color: c.text),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
