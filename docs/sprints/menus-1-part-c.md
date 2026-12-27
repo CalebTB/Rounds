@@ -1,6 +1,6 @@
 # Menus piece 1 · Part C · The side-by-side boxes
 
-Built Dec 27, 2026 on `menus-1/tiles`, pull request into `dev`. From `docs/sprints/menus-1-plan.md`, Part C. Cut from `dev` at 672fd95; it shares no file with Parts A and B and waits for neither.
+Built Dec 27, 2026 on `menus-1/tiles`, pull request 182 into `dev`. From `docs/sprints/menus-1-plan.md`, Part C. Cut from `dev` at 672fd95; it shares no file with Parts A and B and waits for neither.
 
 The close folds this note into `docs/sprints/menus-1.md`.
 
@@ -70,5 +70,5 @@ Signed in as someone who owns a group with a few members, once in light and once
 
 - `python3 scripts/check_all.py`: clean.
 - `flutter analyze` (Flutter 3.50.4, CI's): no issues.
-- `flutter test`: see the pull request.
+- `flutter test`: the tests round these widgets and sheets and the board shots pass. The whole suite runs on the pull request.
 - No database tests: nothing on the server changes.
