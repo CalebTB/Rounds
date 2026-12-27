@@ -231,9 +231,9 @@ void main() {
           );
           await expectReachable(tester, heading, tappable: false);
           await expectReachable(tester, line, tappable: false);
-          // The stack, scrolled through: with Add expense (Sprint 10) its
-          // four tiles are taller than the smallest phone at the largest
-          // text, so the sheet scrolls. Every tile is what is tapped, each
+          // The list, scrolled through: with Add expense (Sprint 10) its
+          // four rows are taller than the smallest phone at the largest
+          // text, so the sheet scrolls. Every row is what is tapped, each
           // reachable whole.
           await expectReachable(
             tester,
