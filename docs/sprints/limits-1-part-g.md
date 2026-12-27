@@ -39,6 +39,7 @@ Every file this part touched:
 | `test/support/fake_group_limits_repository.dart`, `memory_group_plus.dart` | New: the fakes |
 | `test/support/app_harness.dart`, `test/features/chat/chat_test_kit.dart` | The fakes wired in (see G8) |
 | `test/core/config/` (four files), `test/features/chat/crew_chat_copy_limits_test.dart` | New tests |
+| `test/theme/token_contrast_test.dart` | One colour pair the new boards draw (see G10) |
 | `docs/sprints/limits-1-part-g.md` | This note |
 
 ## What was left out, and why
@@ -65,6 +66,7 @@ All defaults, waiting on Caleb.
 - **G7: locked messages are left out when the copy is written,** and the copy is written again when the limits land or change.
 - **G8: the fakes are wired into the shared test harness.** `app_harness.dart` and `chat_test_kit.dart` are outside the files this part owns, but without them every test that opens a crew chat would reach for the real Supabase. Each gained a parameter and nothing else.
 - **G9: the limits are kept per person and group.** One person's answer is never shown to the next person on the same phone, even for a moment.
+- **G10: the contrast test holds one more pair, `onMint` on `rose`.** Nine of the new dark boards draw a rose face's initial with mint's ink where rose's own was meant. Both are the same colour in light and in dark, so nothing looks wrong, and the pair passes. The boards should name `on-rose`; that is a fix on the Chat canvas, then a fresh copy.
 
 ## Names added or changed
 
@@ -122,6 +124,7 @@ Nothing new shows on screen in this part. These two are worth doing once Part C 
 
 - `python3 scripts/check_all.py`: clean (names, references, Dart, release guards, push words, 238 built boards, 9 tour stops).
 - `flutter analyze`: no issues.
+- CI's first run failed one test, `test/theme/token_contrast_test.dart`: the new boards draw a pair it didn't list (G10). With the pair added it passes, here and with `test/docs` and `test/theme`.
 - `flutter test test/core/config test/features/chat`: all passed. The crew chat's other screens (`chat_plan`, `chat_suggest`, `chat_cards`, `chat_poll`, `headcount`, the crew card, the inbox row, friends pushes): all passed.
 - The whole suite and the board shots were left to CI on the pull request.
 - No database change, so no database tests.
