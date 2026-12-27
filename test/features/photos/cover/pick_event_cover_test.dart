@@ -1,6 +1,8 @@
 // The host picks an event's cover (V2EventMenuUpcoming, V2EventMenuPast,
 // V2CoverPhone, V2CoverChange, V2FreeCoverChange, V2CoverPick,
-// V2CoverPickNone, V2CoverFromEvent, V2CoverRemoved).
+// V2CoverFromEvent, V2CoverRemoved).
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/photos/photo_picker.dart';
 import 'package:rounds/core/widgets/toast/toast_view.dart';
@@ -9,6 +11,7 @@ import 'package:rounds/features/photos/collage/collage_screen.dart';
 import 'package:rounds/features/photos/cover/cover_pick_mark.dart';
 import 'package:rounds/features/photos/cover/cover_pick_screen.dart';
 import 'package:rounds/features/photos/cover/event_cover_card.dart';
+import 'package:rounds/features/photos/cover/pick_event_cover.dart';
 import 'package:rounds/features/photos/data/event_photo_failure.dart';
 
 import '../../../support/app_harness.dart';
@@ -52,6 +55,21 @@ void main() {
       ]);
       expectCovered(tester);
       expect(switchHalf('Photos · 1'), findsOneWidget);
+    });
+
+    testWidgets('an event that can\'t be read says so, with Retry', (
+      tester,
+    ) async {
+      final (world, id) = coverWorld(upcoming: true, count: 0, cover: null);
+      final picker = FakePhotoPicker(photo: testPhotoBytes);
+      await pumpPhotos(tester, world, picker: picker);
+      await openEvent(tester, id);
+      unawaited(
+        pickEventCover(tester.element(more), eventId: 'an event that is gone'),
+      );
+      await frames(tester, const Duration(milliseconds: 900));
+      expect(toastSaying(strings.eventCoverChangeFailed), findsOneWidget);
+      expect(picker.asked, isEmpty);
     });
 
     testWidgets('backing out of the phone\'s photos changes nothing', (
@@ -183,6 +201,13 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(strings.eventCoverPastMenuNote), findsOneWidget);
+      expect(
+        tester
+            .widget<AppSheetActions>(find.byType(AppSheetActions))
+            .actions
+            .map((action) => action.icon),
+        [AppIcons.star, AppIcons.collage, AppIcons.repeat],
+      );
       await tester.tap(find.text(strings.eventCoverMakeCollage));
       await tester.pumpAndSettle();
       expect(find.byType(CollageScreen), findsOneWidget);

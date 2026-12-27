@@ -47,7 +47,21 @@ Future<void> pickEventCover(
   final container = ProviderScope.containerOf(context, listen: false);
   final detail = await _read(container, eventDetailProvider(eventId).future);
   final groupId = detail?.event.groupId;
-  if (detail == null || groupId == null) return;
+  if (detail == null || groupId == null) {
+    if (context.mounted) {
+      ToastHost.maybeOf(context)?.show(
+        AppToastMessage.problem(
+          AppLocalizations.of(context).eventCoverChangeFailed,
+          onRetry: () {
+            if (context.mounted) {
+              unawaited(pickEventCover(context, eventId: eventId));
+            }
+          },
+        ),
+      );
+    }
+    return;
+  }
   final (pass, _) = await (
     _read(container, photosPassProvider(groupId).future),
     _read(container, eventCoversProvider.future),

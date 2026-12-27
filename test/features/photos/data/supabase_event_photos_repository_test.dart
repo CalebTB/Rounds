@@ -19,6 +19,7 @@ Map<String, Object?> _row(String id) => {
   'width': 2048,
   'height': 1536,
   'is_cover': false,
+  'free': false,
   'uploaded_at': '2026-10-17T21:42:00+00:00',
 };
 
@@ -61,6 +62,35 @@ void main() {
     expect(asked.query['event_id'], 'eq.$_event');
     expect(asked.query['uploaded_at'], 'not.is.null');
     expect(asked.query['order'], 'uploaded_at.desc.nullslast,id.asc.nullslast');
+  });
+
+  test('a cover added without Rounds+ is one of the event\'s photos only '
+      'while the group has it', () async {
+    for (final (state, expected) in [
+      ('none', ['a']),
+      ('lapsed', ['a']),
+      ('active', ['a', 'free']),
+      ('grace', ['a', 'free']),
+    ]) {
+      server.answer = (request) => (
+        status: 200,
+        body: switch (request.target) {
+          'reports' => const <Object>[],
+          'events' => {'group_id': _group},
+          'rpc/group_plus' => {'state': state, 'until': null},
+          _ => [
+            {..._row('a'), 'event_id': _event},
+            {..._row('free'), 'event_id': _event, 'free': true},
+          ],
+        },
+      );
+      final read = await photos.photos(_event);
+      expect([for (final photo in read) photo.id], expected, reason: state);
+    }
+    expect(
+      server.seen.lastWhere((one) => one.target == 'rpc/group_plus').body,
+      {'group_id': _group},
+    );
   });
 
   test('the covers are one call, each by its event, less a photo the person '

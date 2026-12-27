@@ -121,7 +121,7 @@ Future<void> showPastEventHostMenu(
           AppSheetAction(
             label: strings.eventCoverTitle,
             detail: strings.eventCoverPastMenuNote,
-            icon: AppIcons.photo,
+            icon: AppIcons.star,
             onTap: () => choose(onCover),
           ),
           if (onCollage != null)
