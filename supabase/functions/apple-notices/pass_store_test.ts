@@ -16,7 +16,7 @@ const NOTICE: PassNotice = {
   grace_until: null,
   transaction_id: "2000000000000002",
   purchased_at: "2026-12-24T21:00:00.000Z",
-  price_milli: 39990,
+  price_milli: 24990,
   currency: "USD",
 };
 

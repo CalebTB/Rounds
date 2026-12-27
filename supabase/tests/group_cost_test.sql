@@ -13,8 +13,8 @@
 --   Roommates: Riley (owner), Casey: the test switch's group.
 --   Morgan: no group.
 -- The subscriptions, by Apple's id, each transaction with its own:
---   T1  Sam's, slot 1, yearly, for The Usuals: T1-1 (3999), renewed as T1-2
---   T2  Sam's, slot 2, monthly, for Book Club: T2-1 (499), renewed as T2-2
+--   T1  Sam's, slot 1, yearly, for The Usuals: T1-1 (2499), renewed as T1-2
+--   T2  Sam's, slot 2, monthly, for Book Club: T2-1 (299), renewed as T2-2
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(197);
@@ -304,25 +304,25 @@ select throws_ok($$ select 1 from public.pass_charges $$, '42501', null,
 
 select is(
   pg_temp.apple('T0', 'T0-1', 'com.calebbyers.rounds.plus.1.yearly', gen_random_uuid(),
-    interval '365 days', interval '-1 minute', 39990),
+    interval '365 days', interval '-1 minute', 24990),
   'unknown_token', 'a purchase with a token nobody was given: unknown_token');
 select is(pg_temp.charges(), 0, 'and no charge');
 select is(
   pg_temp.apple('T1', 'T1-1', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '365 days', interval '-1 minute', 39990, 'usd'),
+    interval '365 days', interval '-1 minute', 24990, 'usd'),
   'recorded', 'Sam''s yearly purchase for The Usuals is recorded');
 select is(public.group_has_plus(pg_temp.id('usuals')), true, 'The Usuals has Rounds+');
 select is(
   (select row(c.amount_cents, c.currency, c.plan, c.buyer_id, c.group_id, c.environment,
               c.period_ends_at, c.charged_at, c.refunded_at, c.ask_closed_at)::text
      from pg_temp.charge('T1-1') c),
-  row(3999, 'USD', 'yearly', pg_temp.person(1), pg_temp.id('usuals'), 'sandbox',
+  row(2499, 'USD', 'yearly', pg_temp.person(1), pg_temp.id('usuals'), 'sandbox',
       now() + interval '365 days', now() - interval '1 minute', null::timestamptz,
       null::timestamptz)::text,
-  'with its charge: 39.99 to the cent, in USD, Sam''s, for The Usuals, to the end of the year');
+  'with its charge: 24.99 to the cent, in USD, Sam''s, for The Usuals, to the end of the year');
 select is(
   pg_temp.apple('T1', 'T1-1', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '365 days', interval '-1 minute', 39990),
+    interval '365 days', interval '-1 minute', 24990),
   'recorded', 'sent again, as the phone and Apple both send it');
 select is(pg_temp.charges(), 1, 'it is still one charge');
 
@@ -338,7 +338,7 @@ select is(
 select is(pg_temp.charges(), 1, 'still none');
 select is(
   pg_temp.apple('T2', 'T2-1', 'com.calebbyers.rounds.plus.2.monthly', pg_temp.id('sam_book_club'),
-    interval '30 days', interval '-1 minute', 4985, 'US'),
+    interval '30 days', interval '-1 minute', 2985, 'US'),
   'recorded', 'nor in a currency that isn''t three letters');
 select is(pg_temp.charges(), 1, 'still none');
 select is(
@@ -348,10 +348,10 @@ select is(
 select is(pg_temp.charges(), 1, 'still none');
 select is(
   pg_temp.apple('T2', 'T2-1', 'com.calebbyers.rounds.plus.2.monthly', pg_temp.id('sam_book_club'),
-    interval '30 days', interval '-1 minute', 4985),
+    interval '30 days', interval '-1 minute', 2985),
   'recorded', 'the same transaction with its price');
-select is((select c.amount_cents from pg_temp.charge('T2-1') c), 499,
-  'writes its charge: 4.985 is 4.99, a half rounding up');
+select is((select c.amount_cents from pg_temp.charge('T2-1') c), 299,
+  'writes its charge: 2.985 is 2.99, a half rounding up');
 select is((select c.plan from pg_temp.charge('T2-1') c), 'monthly', 'a monthly one');
 
 
@@ -361,14 +361,14 @@ select is(
   public.pass_cost(pg_temp.id('usuals')),
   jsonb_build_object(
     'charge_id', (select c.id from pg_temp.charge('T1-1') c), 'plan', 'yearly',
-    'amount_cents', 3999, 'currency', 'USD',
+    'amount_cents', 2499, 'currency', 'USD',
     'charged_at', now() - interval '1 minute', 'period_ends_at', now() + interval '365 days',
     'renewal', false, 'state', 'open', 'ask_open', true, 'test', false),
   'Sam reads his charge for The Usuals: open, the ask still to make');
 select results_eq(
   $$ select group_name, plan, amount_cents, currency, renewal from public.pass_split_asks() $$,
-  $$ values ('Book Club'::text, 'monthly'::text, 499, 'USD'::text, false),
-            ('The Usuals', 'yearly', 3999, 'USD', false) $$,
+  $$ values ('Book Club'::text, 'monthly'::text, 299, 'USD'::text, false),
+            ('The Usuals', 'yearly', 2499, 'USD', false) $$,
   'and both his asks, neither a renewal');
 select pg_temp.act_as(2);
 select is(public.pass_cost(pg_temp.id('usuals')), null,
@@ -389,17 +389,17 @@ select set_config('test.c2', (select c.id::text from pg_temp.charge('T2-1') c), 
 select pg_temp.act_as(2);
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(pg_temp.share(2, 2000), pg_temp.share(3, 1999))) $$,
+       jsonb_build_array(pg_temp.share(2, 1250), pg_temp.share(3, 1249))) $$,
   'RD106', 'pass_cost_not_found', 'Jordan cannot split the charge Sam paid (Builds 5)');
 select throws_ok($$ select public.close_pass_split_ask(pg_temp.id('c1')) $$,
   'RD106', 'pass_cost_not_found', 'nor close its ask');
 select pg_temp.act_as(6);
 select throws_ok(
-  $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(2, 3999))) $$,
+  $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(2, 2499))) $$,
   'RD106', 'pass_cost_not_found', 'nor can Morgan');
 select pg_temp.act_as(1);
 select throws_ok(
-  $$ select public.split_pass_cost(gen_random_uuid(), jsonb_build_array(pg_temp.share(2, 3999))) $$,
+  $$ select public.split_pass_cost(gen_random_uuid(), jsonb_build_array(pg_temp.share(2, 2499))) $$,
   'RD106', 'pass_cost_not_found', 'a charge that doesn''t exist reads the same');
 
 select throws_ok($$ select public.split_pass_cost(pg_temp.id('c1'), null) $$,
@@ -424,30 +424,30 @@ select throws_ok(
   '23514', 'shares must list each person once with a whole amount above zero', 'half a cent');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(jsonb_build_object('user_id', pg_temp.person(2), 'amount_cents', '3999'))) $$,
+       jsonb_build_array(jsonb_build_object('user_id', pg_temp.person(2), 'amount_cents', '2499'))) $$,
   '23514', 'shares must list each person once with a whole amount above zero', 'an amount in words');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(jsonb_build_object('user_id', 'Jordan', 'amount_cents', 3999))) $$,
+       jsonb_build_array(jsonb_build_object('user_id', 'Jordan', 'amount_cents', 2499))) $$,
   '23514', 'shares must list each person once with a whole amount above zero', 'a person who isn''t an id');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(pg_temp.share(2, 2000), pg_temp.share(2, 1999))) $$,
+       jsonb_build_array(pg_temp.share(2, 1250), pg_temp.share(2, 1249))) $$,
   '23514', 'shares must list each person once with a whole amount above zero', 'a person twice');
 select throws_ok(
-  $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(1, 3999))) $$,
+  $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(1, 2499))) $$,
   'RD035', 'nobody_to_split_with', 'nobody but the buyer in it');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(pg_temp.share(2, 2000), pg_temp.share(6, 1999))) $$,
+       jsonb_build_array(pg_temp.share(2, 1250), pg_temp.share(6, 1249))) $$,
   'RD023', 'member_not_found', 'Morgan isn''t in the group');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(pg_temp.share(2, 2000), pg_temp.share(5, 1999))) $$,
+       jsonb_build_array(pg_temp.share(2, 1250), pg_temp.share(5, 1249))) $$,
   'RD023', 'member_not_found', 'nor is Casey, who shares another group with Sam');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(pg_temp.share(2, 2000), pg_temp.share(3, 2000))) $$,
+       jsonb_build_array(pg_temp.share(2, 1250), pg_temp.share(3, 1250))) $$,
   '23514', 'the shares must add up to the charge', 'a cent more than Apple charged (Builds 5)');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
@@ -455,42 +455,42 @@ select throws_ok(
   '23514', 'the shares must add up to the charge', 'far less than Apple charged');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'),
-       jsonb_build_array(pg_temp.share(2, 1999), pg_temp.share(3, 1998))) $$,
+       jsonb_build_array(pg_temp.share(2, 1249), pg_temp.share(3, 1248))) $$,
   '23514', 'the shares must add up to the charge', 'two cents short between two people');
 select is(pg_temp.group_costs('usuals'), 0, 'none of that made a cost');
 
 -- Done when: a buyer splits a yearly pass among four people.
 select set_config('test.bell_before', pg_temp.bell_rows()::text, true) is not null as kept;
 select set_config('test.pass_cost', (public.split_pass_cost(pg_temp.id('c1'),
-  jsonb_build_array(pg_temp.share(1, 1000), pg_temp.share(2, 1000), pg_temp.share(3, 1000),
-                    pg_temp.share(4, 999)))).id::text, true) is not null as split;
+  jsonb_build_array(pg_temp.share(1, 625), pg_temp.share(2, 625), pg_temp.share(3, 625),
+                    pg_temp.share(4, 624)))).id::text, true) is not null as split;
 select results_eq(
   $$ select event_id, group_id, pass_charge_id, payer_id, amount_cents, note
        from public.expenses where id = pg_temp.id('pass_cost') $$,
-  $$ select null::uuid, pg_temp.id('usuals'), pg_temp.id('c1'), pg_temp.person(1), 3999,
+  $$ select null::uuid, pg_temp.id('usuals'), pg_temp.id('c1'), pg_temp.person(1), 2499,
             'Rounds+'::text $$,
   'the split is a cost of the group: no event, the charge''s whole amount, Sam as payer');
 select results_eq(
   $$ select user_id, amount_cents, paid_at is not null, marked_by
        from public.expense_shares where expense_id = pg_temp.id('pass_cost') order by user_id $$,
-  $$ values (pg_temp.person(1), 1000, true, pg_temp.person(1)),
-            (pg_temp.person(2), 1000, false, null::uuid),
-            (pg_temp.person(3), 1000, false, null),
-            (pg_temp.person(4), 999, false, null) $$,
+  $$ values (pg_temp.person(1), 625, true, pg_temp.person(1)),
+            (pg_temp.person(2), 625, false, null::uuid),
+            (pg_temp.person(3), 625, false, null),
+            (pg_temp.person(4), 624, false, null) $$,
   'each with the share Sam gave them; Sam''s own is born paid');
 select is(pg_temp.bell_rows(), current_setting('test.bell_before')::int,
   'nobody is told: no bell row is written');
 select throws_ok(
-  $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(2, 3999))) $$,
+  $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(2, 2499))) $$,
   'RD108', 'pass_cost_split', 'a charge is split once');
 select is(
   public.pass_cost(pg_temp.id('usuals')) - 'charge_id' - 'charged_at' - 'period_ends_at',
   jsonb_build_object(
-    'plan', 'yearly', 'amount_cents', 3999, 'currency', 'USD', 'renewal', false,
+    'plan', 'yearly', 'amount_cents', 2499, 'currency', 'USD', 'renewal', false,
     'state', 'split', 'ask_open', false, 'test', false,
-    'expense_id', pg_temp.id('pass_cost'), 'people_count', 4, 'unpaid_cents', 2999,
+    'expense_id', pg_temp.id('pass_cost'), 'people_count', 4, 'unpaid_cents', 1874,
     'can_unsplit', true),
-  'Sam reads it as split: four people, 29.99 still owed, and he can take it back');
+  'Sam reads it as split: four people, 18.74 still owed, and he can take it back');
 select results_eq(
   $$ select group_name from public.pass_split_asks() $$,
   $$ values ('Book Club'::text) $$,
@@ -510,8 +510,8 @@ select results_eq(
 select results_eq(
   $$ select person_id, display_name, i_owe_cents, they_owe_cents
        from public.money_balances(pg_temp.id('usuals'), with_group_costs => true) $$,
-  $$ values (pg_temp.person(1), 'Sam'::text, 2500::bigint, 0::bigint) $$,
-  'on one that asks: 2500, his share of the pass counted in his balance with Sam');
+  $$ values (pg_temp.person(1), 'Sam'::text, 2125::bigint, 0::bigint) $$,
+  'on one that asks: 2125, his share of the pass counted in his balance with Sam');
 select results_eq(
   $$ select i_owe_cents from public.money_balances() $$,
   $$ values (1500::bigint) $$,
@@ -531,7 +531,7 @@ select results_eq(
       order by kind $$,
   $$ values (pg_temp.id('trivia_cost'), pg_temp.id('trivia'), 'Trivia'::text, 'Trivia fee'::text,
              3000, 2, 1500, 'i_owe'::text, 'event'::text),
-            (pg_temp.id('pass_cost'), null, null, 'Rounds+', 3999, 4, 1000, 'i_owe', 'pass') $$,
+            (pg_temp.id('pass_cost'), null, null, 'Rounds+', 2499, 4, 625, 'i_owe', 'pass') $$,
   'asking: the pass too, with no event and kind pass');
 select is((select count(*)::int from public.balance_items(pg_temp.person(1))), 1,
   'the 1.5 balance_items never lists it');
@@ -543,9 +543,9 @@ select results_eq(
   $$ select expense_id, event_id, event_title, payer_id, payer_name, amount_cents, people_count,
             my_share_cents, my_paid_at, owed_to_me_cents, kind
        from public.money_activity(pg_temp.id('usuals'), with_group_costs => true) $$,
-  $$ values (pg_temp.id('pass_cost'), null::uuid, null::text, pg_temp.person(1), 'Sam'::text, 3999,
-             4, 1000, null::timestamptz, 0::bigint, 'pass'::text) $$,
-  'asking: the pass, his share 1000 of 3999, paid by Sam');
+  $$ values (pg_temp.id('pass_cost'), null::uuid, null::text, pg_temp.person(1), 'Sam'::text, 2499,
+             4, 625, null::timestamptz, 0::bigint, 'pass'::text) $$,
+  'asking: the pass, his share 625 of 2499, paid by Sam');
 select is((select count(*)::int from public.money_activity()), 0,
   'the 1.5 money_activity never lists it');
 select pg_temp.act_as(1);
@@ -553,7 +553,7 @@ select results_eq(
   $$ select kind, owed_to_me_cents, unpaid_user_ids
        from public.money_activity(pg_temp.id('usuals'), with_group_costs => true) order by kind $$,
   $$ values ('event'::text, 1500::bigint, array[pg_temp.person(2)]),
-            ('pass', 2999, array[pg_temp.person(2), pg_temp.person(3), pg_temp.person(4)]) $$,
+            ('pass', 1874, array[pg_temp.person(2), pg_temp.person(3), pg_temp.person(4)]) $$,
   'Sam, asking: Trivia and the pass, with who still owes him on each');
 
 -- Reading the rows themselves.
@@ -565,8 +565,8 @@ select is(
   'and its four shares');
 select results_eq(
   $$ select user_id, display_name, amount_cents from public.expense_people(pg_temp.id('pass_cost')) $$,
-  $$ values (pg_temp.person(1), 'Sam'::text, 1000), (pg_temp.person(3), 'Alex', 1000),
-            (pg_temp.person(2), 'Jordan', 1000), (pg_temp.person(4), 'Riley', 999) $$,
+  $$ values (pg_temp.person(1), 'Sam'::text, 625), (pg_temp.person(3), 'Alex', 625),
+            (pg_temp.person(2), 'Jordan', 625), (pg_temp.person(4), 'Riley', 624) $$,
   'expense_people names everyone in it, the payer first');
 select pg_temp.act_as(5);
 select is((select count(*)::int from public.expenses where id = pg_temp.id('pass_cost')), 0,
@@ -607,14 +607,14 @@ select lives_ok(
   $$ select public.send_balance_nudge(pg_temp.person(3), pg_temp.id('usuals'),
        with_group_costs => true) $$,
   'asking, Sam nudges Alex about his share of the pass');
-select is(pg_temp.told(3, 'balance_nudge') ->> 'amount_cents', '1000',
-  'Alex is told he owes 1000');
+select is(pg_temp.told(3, 'balance_nudge') ->> 'amount_cents', '625',
+  'Alex is told he owes 625');
 select lives_ok(
   $$ select public.send_balance_nudge(pg_temp.person(2), pg_temp.id('usuals'),
        with_group_costs => true) $$,
   'and Jordan, who owes for Trivia too');
-select is(pg_temp.told(2, 'balance_nudge') ->> 'amount_cents', '2500',
-  'Jordan is told 2500: both together');
+select is(pg_temp.told(2, 'balance_nudge') ->> 'amount_cents', '2125',
+  'Jordan is told 2125: both together');
 select throws_ok(
   $$ select public.send_balance_nudge(pg_temp.person(2), pg_temp.id('usuals'),
        with_group_costs => true) $$,
@@ -637,9 +637,9 @@ select is(
 select is(
   public.mark_paid(pg_temp.person(1), 'i_owe', pg_temp.id('usuals'), with_group_costs => true)
     - 'paid_at',
-  jsonb_build_object('person_id', pg_temp.person(1), 'direction', 'i_owe', 'amount_cents', 2500,
+  jsonb_build_object('person_id', pg_temp.person(1), 'direction', 'i_owe', 'amount_cents', 2125,
     'share_count', 2, 'event_titles', jsonb_build_array('Trivia'), 'pass_count', 1),
-  'asking, one mark settles both: 2500, two shares, one of them the pass');
+  'asking, one mark settles both: 2125, two shares, one of them the pass');
 select is(pg_temp.unpaid_on(pg_temp.id('pass_cost')), 2, 'Jordan''s share of the pass is paid');
 select is(pg_temp.told(1, 'balance_paid') ? 'expense_id', false,
   'Sam is told, and with two costs marked no one cost is named');
@@ -653,22 +653,22 @@ select pg_temp.act_as(3);
 select is(
   public.mark_paid(pg_temp.person(1), 'i_owe', pg_temp.id('usuals'), with_group_costs => true)
     - 'paid_at',
-  jsonb_build_object('person_id', pg_temp.person(1), 'direction', 'i_owe', 'amount_cents', 1000,
+  jsonb_build_object('person_id', pg_temp.person(1), 'direction', 'i_owe', 'amount_cents', 625,
     'share_count', 1, 'event_titles', '[]'::jsonb, 'pass_count', 1),
   'Alex marks his share of the pass paid: no event, one pass');
 select is(
   pg_temp.told(1, 'balance_paid') - 'actor_name' - 'paid_at',
   jsonb_build_object('side', 'debtor', 'debtor_id', pg_temp.person(3),
-    'creditor_id', pg_temp.person(1), 'amount_cents', 1000, 'share_count', 1,
+    'creditor_id', pg_temp.person(1), 'amount_cents', 625, 'share_count', 1,
     'expense_id', pg_temp.id('pass_cost'), 'group_cost', 'pass'),
   'Sam is told with the cost named as the group''s pass, and no event''s words');
 select pg_temp.act_as(1);
 select is(
   (public.mark_paid(pg_temp.person(4), 'they_owe', pg_temp.id('usuals'), with_group_costs => true)
-    ->> 'amount_cents')::int, 999,
-  'Sam, owed, marks Riley''s 999 paid himself');
-select is(public.pass_cost(pg_temp.id('usuals')) -> 'unpaid_cents', '1000'::jsonb,
-  'the pass has Jordan''s 1000 left');
+    ->> 'amount_cents')::int, 624,
+  'Sam, owed, marks Riley''s 624 paid himself');
+select is(public.pass_cost(pg_temp.id('usuals')) -> 'unpaid_cents', '625'::jsonb,
+  'the pass has Jordan''s 625 left');
 select is(public.pass_cost(pg_temp.id('usuals')) -> 'can_unsplit', 'false'::jsonb,
   'and can''t be taken back now someone has paid');
 select throws_ok($$ select public.unsplit_pass_cost(pg_temp.id('c1')) $$,
@@ -686,8 +686,8 @@ select throws_ok($$ select public.unsplit_pass_cost(pg_temp.id('c2')) $$,
   'RD109', 'pass_cost_not_split', 'Book Club''s charge isn''t split yet');
 select lives_ok(
   $$ select public.split_pass_cost(pg_temp.id('c2'),
-       jsonb_build_array(pg_temp.share(7, 249), pg_temp.share(5, 249))) $$,
-  'Sam splits 499 between Taylor and Casey, himself out: 249 each, a cent left over');
+       jsonb_build_array(pg_temp.share(7, 149), pg_temp.share(5, 149))) $$,
+  'Sam splits 299 between Taylor and Casey, himself out: 149 each, a cent left over');
 select is(
   (select count(*)::int from public.expense_shares s
      join public.expenses x on x.id = s.expense_id
@@ -706,7 +706,7 @@ select throws_ok($$ select public.unsplit_pass_cost(pg_temp.id('c2')) $$,
   'RD109', 'pass_cost_not_split', 'a second take-back finds no split');
 select lives_ok(
   $$ select public.split_pass_cost(pg_temp.id('c2'),
-       jsonb_build_array(pg_temp.share(1, 99), pg_temp.share(7, 300), pg_temp.share(5, 100))) $$,
+       jsonb_build_array(pg_temp.share(1, 49), pg_temp.share(7, 150), pg_temp.share(5, 100))) $$,
   'and splits it again his own way: uneven shares that add up (Builds 2)');
 select set_config('test.club_cost',
   (select x.id::text from public.expenses x where x.pass_charge_id = pg_temp.id('c2')), true)
@@ -717,12 +717,12 @@ select set_config('test.club_cost',
 
 select is(
   pg_temp.apple('T1', 'T1-2', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '730 days', interval '0', 39990),
+    interval '730 days', interval '0', 24990),
   'recorded', 'The Usuals'' pass renews');
 select is(pg_temp.charges(), 3, 'with a charge of its own');
 select is(
   public.pass_cost(pg_temp.id('usuals')) - 'charge_id' - 'charged_at',
-  jsonb_build_object('plan', 'yearly', 'amount_cents', 3999, 'currency', 'USD',
+  jsonb_build_object('plan', 'yearly', 'amount_cents', 2499, 'currency', 'USD',
     'period_ends_at', now() + interval '730 days', 'renewal', true, 'state', 'open',
     'ask_open', true, 'test', false),
   'Sam now reads the renewal''s: open, a renewal, the ask still to make');
@@ -746,17 +746,17 @@ select is(pg_temp.cost('usuals', 'state'), 'open',
 
 select is(
   pg_temp.apple('T2', 'T2-2', 'com.calebbyers.rounds.plus.2.monthly', pg_temp.id('sam_book_club'),
-    interval '60 days', interval '0', 4990),
+    interval '60 days', interval '0', 2990),
   'recorded', 'Book Club''s renews too');
 select lives_ok($$ select public.unsplit_pass_cost(pg_temp.id('c2')) $$,
   'Sam takes last month''s split back');
 select throws_ok(
-  $$ select public.split_pass_cost(pg_temp.id('c2'), jsonb_build_array(pg_temp.share(7, 499))) $$,
+  $$ select public.split_pass_cost(pg_temp.id('c2'), jsonb_build_array(pg_temp.share(7, 299))) $$,
   'RD107', 'pass_cost_closed', 'and can''t split last month''s charge again: its period isn''t the one the group has');
 select set_config('test.c2b', (select c.id::text from pg_temp.charge('T2-2') c), true) is not null as kept;
 select lives_ok(
   $$ select public.split_pass_cost(pg_temp.id('c2b'),
-       jsonb_build_array(pg_temp.share(7, 250), pg_temp.share(5, 249))) $$,
+       jsonb_build_array(pg_temp.share(7, 150), pg_temp.share(5, 149))) $$,
   'this month''s he can');
 select set_config('test.club_cost',
   (select x.id::text from public.expenses x where x.pass_charge_id = pg_temp.id('c2b')), true)
@@ -774,7 +774,7 @@ select pg_temp.act_as(7);
 select results_eq(
   $$ select person_id, display_name, i_owe_cents
        from public.money_balances(pg_temp.id('book_club'), with_group_costs => true) $$,
-  $$ values (pg_temp.person(1), 'Sam'::text, 250::bigint) $$,
+  $$ values (pg_temp.person(1), 'Sam'::text, 150::bigint) $$,
   'Taylor still owes Sam, who left: the shares stay on the books');
 select is(public.group_has_unpaid_shares(pg_temp.id('book_club')), true,
   'Taylor, the owner, is told the group has unpaid shares');
@@ -806,7 +806,7 @@ select is((select count(*)::int from public.expenses where id = pg_temp.id('club
 -- Jordan's not.
 select is(
   pg_temp.apple('T1', 'T1-1', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '365 days', interval '1 minute', 39990, 'USD', interval '0'),
+    interval '365 days', interval '1 minute', 24990, 'USD', interval '0'),
   'stale', 'Apple refunds last year''s period: nothing changes for the pass');
 select is((select c.refunded_at from pg_temp.charge('T1-1') c), now(), 'the charge is refunded');
 select pg_temp.act_as(4);
@@ -828,30 +828,30 @@ select throws_ok(
 select is(pg_temp.unpaid_on(pg_temp.id('pass_cost')), 0, 'nothing is owed on it');
 select is(
   pg_temp.apple('T1', 'T1-1', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '365 days', interval '-1 minute', 39990),
+    interval '365 days', interval '-1 minute', 24990),
   'stale', 'the purchase sent again, signed before the refund');
 select is((select c.refunded_at from pg_temp.charge('T1-1') c), now(), 'doesn''t undo it');
 select is(
   pg_temp.apple('T1', 'T1-1', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '365 days', interval '2 minutes', 39990),
+    interval '365 days', interval '2 minutes', 24990),
   'stale', 'Apple undoing the refund, signed after it');
 select is((select c.refunded_at from pg_temp.charge('T1-1') c), null, 'does');
 
 -- This year's, split with Jordan alone, nobody paid.
 select pg_temp.act_as(1);
 select lives_ok(
-  $$ select public.split_pass_cost(pg_temp.id('c1b'), jsonb_build_array(pg_temp.share(2, 3999))) $$,
+  $$ select public.split_pass_cost(pg_temp.id('c1b'), jsonb_build_array(pg_temp.share(2, 2499))) $$,
   'Sam splits the renewal after all: Jordan takes it');
 select is(pg_temp.group_costs('usuals'), 2, 'The Usuals has two costs of its own');
 select is(
   pg_temp.apple('T1', 'T1-2', 'com.calebbyers.rounds.plus.1.yearly', pg_temp.id('sam_usuals'),
-    interval '730 days', interval '3 minutes', 39990, 'USD', interval '0'),
+    interval '730 days', interval '3 minutes', 24990, 'USD', interval '0'),
   'recorded', 'Apple refunds this year''s');
 select is(public.group_has_plus(pg_temp.id('usuals')), false, 'the pass ends');
 select is(pg_temp.group_costs('usuals'), 1, 'and with nobody having paid, its split goes altogether');
 select is(pg_temp.cost('usuals', 'state'), 'closed', 'Sam reads the charge as closed');
 select throws_ok(
-  $$ select public.split_pass_cost(pg_temp.id('c1b'), jsonb_build_array(pg_temp.share(2, 3999))) $$,
+  $$ select public.split_pass_cost(pg_temp.id('c1b'), jsonb_build_array(pg_temp.share(2, 2499))) $$,
   'RD107', 'pass_cost_closed', 'a refunded charge can''t be split');
 select is((select count(*)::int from public.pass_split_asks()), 0, 'and is asked about no more');
 
@@ -866,20 +866,20 @@ select is(public.set_test_plus(pg_temp.id('roommates'), 'active') ->> 'state', '
   'Riley turns a test pass on for Roommates');
 select is(
   public.pass_cost(pg_temp.id('roommates')) - 'charge_id',
-  jsonb_build_object('plan', 'yearly', 'amount_cents', 3999, 'currency', 'USD',
+  jsonb_build_object('plan', 'yearly', 'amount_cents', 2499, 'currency', 'USD',
     'charged_at', now(), 'period_ends_at', now() + interval '30 days', 'renewal', false,
     'state', 'open', 'ask_open', true, 'test', true),
-  'it carries a test charge of 3999, open to split');
+  'it carries a test charge of 2499, open to split');
 select lives_ok(
   $$ select public.split_pass_cost((public.pass_cost(pg_temp.id('roommates')) ->> 'charge_id')::uuid,
-       jsonb_build_array(pg_temp.share(4, 2000), pg_temp.share(5, 1999))) $$,
+       jsonb_build_array(pg_temp.share(4, 1250), pg_temp.share(5, 1249))) $$,
   'Riley splits it with Casey');
 select is(public.set_test_plus(pg_temp.id('roommates'), 'active') ->> 'until',
   to_jsonb(now() + interval '60 days') #>> '{}',
   'active again is a renewal: the same pass, thirty days more');
 select is(
   public.pass_cost(pg_temp.id('roommates')) - 'charge_id',
-  jsonb_build_object('plan', 'yearly', 'amount_cents', 3999, 'currency', 'USD',
+  jsonb_build_object('plan', 'yearly', 'amount_cents', 2499, 'currency', 'USD',
     'charged_at', now(), 'period_ends_at', now() + interval '60 days', 'renewal', true,
     'state', 'open', 'ask_open', true, 'test', true),
   'with a new charge to ask about');
@@ -888,7 +888,7 @@ select pg_temp.act_as(5);
 select is(public.pass_cost(pg_temp.id('roommates')), null, 'Casey reads no charge');
 select results_eq(
   $$ select i_owe_cents from public.money_balances(pg_temp.id('roommates'), with_group_costs => true) $$,
-  $$ values (1999::bigint) $$, 'but owes Riley her share');
+  $$ values (1249::bigint) $$, 'but owes Riley her share');
 reset role;
 update public.app_config set value = 'false' where key = 'plus_test_switch';
 set local role authenticated;
@@ -897,7 +897,7 @@ select is(pg_temp.cost('roommates', 'state'), 'closed',
   'with the switch off the test charge is closed');
 select throws_ok(
   $$ select public.split_pass_cost((public.pass_cost(pg_temp.id('roommates')) ->> 'charge_id')::uuid,
-       jsonb_build_array(pg_temp.share(5, 3999))) $$,
+       jsonb_build_array(pg_temp.share(5, 2499))) $$,
   'RD107', 'pass_cost_closed', 'and can''t be split');
 reset role;
 update public.app_config set value = 'true' where key = 'plus_test_switch';

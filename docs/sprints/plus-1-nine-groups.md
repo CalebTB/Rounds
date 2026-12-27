@@ -20,7 +20,7 @@ So nobody is told there is a limit, and nine is the real ceiling.
 ## What was left out, and why
 
 - **No screen.** Someone paying for nine groups at once who tries a tenth gets RD095 from `start_plus_purchase`. There is no board for that, and Caleb's call is that nobody is told of a limit, so Part B shows its ordinary "didn't go through" line. That is Part B's.
-- **The spec's `app_config` row** (`docs/spec/v1-feature-spec.md`) still says `plus_slots` is 3. The spec is Caleb's to change, or to say yes to.
+- **The spec's `app_config` row** (`docs/spec/v1-feature-spec.md`) wasn't in pull request 176: the spec is Caleb's to change, or to say yes to. He said yes on Dec 27, 2026, and the row says 9 since the docs pull request that followed (`docs/spec-nine-groups`).
 - **Part A's migration header** still says 3. A committed migration isn't edited; the new one says what changed.
 
 ## Decisions made along the way
