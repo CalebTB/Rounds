@@ -60,10 +60,11 @@ class CoverPickMark extends StatelessWidget {
                           ),
                         ),
                       ),
-                      child: SizedBox.square(
-                        dimension:
-                            AppSizes.avatarXs +
-                            2 * EventCoverAmounts.pickedTickEdge,
+                      child: SizedBox.fromSize(
+                        size: const Size.square(
+                          AppSizes.avatarXs +
+                              2 * EventCoverAmounts.pickedTickEdge,
+                        ),
                         child: Center(
                           child: AppIcon(
                             AppIcons.check,
