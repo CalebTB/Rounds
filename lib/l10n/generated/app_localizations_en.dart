@@ -5644,24 +5644,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String appIconLockedLabel(String name) {
-    return '$name, part of Rounds+';
-  }
-
-  @override
   String appIconFoot(String group) {
     return 'All but Standard come with Rounds+ in $group. If it ends, your icon goes back to Standard.';
   }
-
-  @override
-  String get appIconPlusChip => 'Rounds+';
-
-  @override
-  String get appIconLockedBody =>
-      'With Rounds+, everyone in the group can pick their own icon.';
-
-  @override
-  String get appIconSeePlus => 'See Rounds+';
 
   @override
   String get appIconFailed => 'Couldn’t change your icon.';
@@ -9012,35 +8997,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your connection and try again. Nothing has been lost.';
 
   @override
-  String get photosLockedSeePlus => 'See Rounds+';
-
-  @override
-  String get photosLockedChip => 'Rounds+';
-
-  @override
-  String get photosLockedExamples => 'Example photos';
-
-  @override
-  String get photosLockedTitle => 'Keep this night’s photos';
-
-  @override
-  String photosLockedBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all $count of you.',
-      two:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.',
-      one:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
-      zero:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String photosLockedEndedOn(String date) {
     return 'Rounds+ ended on $date';
   }
@@ -9050,9 +9006,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLockedEndedKept => 'You can still see and save every photo.';
-
-  @override
-  String get photosLockedRenew => 'Renew';
 
   @override
   String get chatReactMoreLabel => 'React with another emoji';

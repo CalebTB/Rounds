@@ -2,6 +2,8 @@
 
 **Approved by Caleb on Dec 25, 2026** ("approved of all plans", project chat, 2:48 PM Central), with the Decided lists as written. Part of `2.0-plan.md`.
 
+**Amended Dec 27, 2026** (approved by Caleb, 4:27 PM Central): a free group never sees Rounds+ outside the Buy screen. See `hidden-plan.md`.
+
 **Amendment 1, approved by Caleb on Dec 27, 2026** (card "Approve it", 11:22 AM Central), with the Decided list as written. It follows his calls that morning and the boards he approved at 11:13 AM.
 
 **Depends on:** `plus-1` Part A in `dev` (done, PR 165).
@@ -148,7 +150,7 @@ The event chat's month is in the photos plan (`photos-2`), because it exists to 
 19. **An emoji reaction's notification** reads "Sam reacted 🥧: I'll bring the pie.", in the shape of today's "Sam loved: …".
 20. **The emoji test decides Part B.** If either phone can't do it as drawn, this plan comes back to Caleb with what was found, and nothing else waits for it.
 21. **If B is held up, the rest goes ahead.** The Join takes C alone, and B gets a pull request of its own later. It doesn't run beside `search-1` C, because both change the chat's files.
-22. The words for more Rounds+ things a free group sees elsewhere (the locked Photos page, the theme picker, the app icons) are not part of this plan.
+22. The same rule now covers the whole app (Caleb, Dec 27; `hidden-plan.md`). The two grey crew chat lines stay, for a group whose Rounds+ ended.
 
 ## What needs Caleb
 

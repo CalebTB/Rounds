@@ -1,6 +1,6 @@
 ### Steps on real phones · Photos piece 1
 
-Photos piece 1 ("Event photos and the group album") gives an event a second page, Photos, beside Details; lets everyone in a group with Rounds+ add photos to it before, during and after the event; opens any photo full screen to save, share, remove or report; and gathers every event's photos in one album for the group. A group that never had Rounds+ sees a locked Photos page on past events, and a group whose Rounds+ has ended keeps its photos and can't add more. The tests prove the rules and every screen has its goldens, light and dark. No line below has been run on a phone, and nothing here has touched the real Storage yet. These steps cover what only phones and the real server show: a photo straight off a camera, two people live, the files really going when a photo is removed, the phone's own picker, camera, save prompt and share sheet, and how the motions feel.
+Photos piece 1 ("Event photos and the group album") gives an event a second page, Photos, beside Details; lets everyone in a group with Rounds+ add photos to it before, during and after the event; opens any photo full screen to save, share, remove or report; and gathers every event's photos in one album for the group. A group that never had Rounds+ has no Photos page on any event (`hidden-1`, Dec 27), and a group whose Rounds+ has ended keeps its photos and can't add more. The tests prove the rules and every screen has its goldens, light and dark. No line below has been run on a phone, and nothing here has touched the real Storage yet. These steps cover what only phones and the real server show: a photo straight off a camera, two people live, the files really going when a photo is removed, the phone's own picker, camera, save prompt and share sheet, and how the motions feel.
 
 The steps come from each part's note (`photos-1-part-a.md` to `photos-1-part-e.md`) and the Join's (`photos-1-join.md`), in the order that is quickest to walk. The short list in pull request 171 is the same walk, cut down.
 
@@ -59,22 +59,22 @@ The steps come from each part's note (`photos-1-part-a.md` to `photos-1-part-e.m
 
 **7. A group without Rounds+ (Done when 3 and 8).**
 1. In the second group, open the upcoming event: no switch, exactly as it looks today.
-2. Open the past event and swipe to Photos: one card with the Rounds+ pill, three sample pictures under a padlock, "Keep this night's photos" and how many of you one pass covers, counted right. There is no Add anywhere.
-3. Tap See Rounds+: Group settings opens. (The Buy screen replaces this when it is built.)
+2. Open the past event: no switch there either, and swiping does nothing.
+3. Nothing on either event says Rounds+.
 4. Crew has no Album card and Group settings has no Album row.
 
 **8. After Rounds+ has ended.**
 1. In the first group, run `select public.set_test_plus('<group id>', 'lapsed');`. Open the past event's Photos and the album: a sunny line reads "Rounds+ ended on" and today's date, the photos still open and save, and there is no Add.
-2. Tap Renew: Group settings opens.
-3. Open a past event that has no photos: the locked card. Open an upcoming event with none: no Photos page.
+2. The line has no button, on the event and in the album.
+3. Open a past event that has no photos, then an upcoming one with none: no Photos page on either.
 4. Set it back with `'active'` when you are done.
 
 **9. Small phones, big text, Reduce Motion (Done when 6).**
-1. Set the text size to the largest, on the smallest phone you have. An event's two pages, the Photos page, the open photo (the bar, the name, Save and Share), the album and the locked card: nothing is cut. A date poll on an event with Photos can still be voted on. In the album the title scrolls away and the year pills stay.
+1. Set the text size to the largest, on the smallest phone you have. An event's two pages, the Photos page, the open photo (the bar, the name, Save and Share), the album and the line after Rounds+ has ended: nothing is cut. A date poll on an event with Photos can still be voted on. In the album the title scrolls away and the year pills stay.
 2. Turn on Reduce Motion (iPhone: Settings, Accessibility, Motion). Turn the event's pages: they fade. Open and close a photo: a quick fade, nothing flies; a pull down closes it without the photo following. Tap a year in the album: the list fades to it with no slide. Remove a photo: the grid closes the gap with a jump, which is known (the board wants a fade).
 
 **What to tell me afterwards**
 
 - Anything that looked wrong, by step number.
 - The sizes from step 4.6.
-- Which of the defaults in `docs/handoff/open-questions.md`, under Photos piece 1, you want changed. The ones you will have seen on the way: the ring fills in steps (2.1), an upload is lost if the app is closed (2.3), "Keep this night's photos" on a daytime event (7.2), See Rounds+ and Renew leaving the event for Group settings (7.3, 8.2).
+- Which of the defaults in `docs/handoff/open-questions.md`, under Photos piece 1, you want changed. The ones you will have seen on the way: the ring fills in steps (2.1), an upload is lost if the app is closed (2.3).

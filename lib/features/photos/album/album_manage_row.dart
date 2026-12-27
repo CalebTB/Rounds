@@ -18,10 +18,11 @@ import 'album_words.dart';
 /// nothing in the album yet it reads "No photos yet", and the album opens
 /// on its empty state (V2AlbumEmpty).
 ///
-/// It is there for a group that has Rounds+ or has had it
-/// (`photosPassProvider`): a group that never has gets no album. It reads
-/// the pass and the album itself, and opens under the rows above once
-/// both are in (`Unfold`).
+/// It is there for a group that has Rounds+ (`photosPassProvider`), and
+/// once that has ended for as long as there are photos: a group without
+/// it gets no row for an album nobody can add to (hidden-1). It reads the
+/// pass and the album itself, and opens under the rows above once both
+/// are in (`Unfold`).
 ///
 /// [then] is the row under it when the album's row would be its group's
 /// first, as on a member's Group settings: a group's first row has no
@@ -39,7 +40,9 @@ class AlbumManageRow extends ConsumerWidget {
     final pass = ref.watch(photosPassProvider(groupId)).value;
     final album = ref.watch(photoAlbumProvider(groupId)).value;
     final shows =
-        album != null && pass != null && pass.state != PhotosPassState.never;
+        album != null &&
+        pass != null &&
+        (pass.state == PhotosPassState.on || album.events.isNotEmpty);
     final row = Unfold(
       open: shows,
       child: album == null

@@ -1,23 +1,28 @@
-// The app icon picker (V2AppIconPick, V2AppIconPicked, V2AppIconLocked;
-// plus-2 Part B): a member of a group with Rounds+ picks from the five, a
-// person without it sees them locked, and Settings' row leads there on a
-// phone that can swap its icon.
+// The app icon picker (V2AppIconPick, V2AppIconPicked; plus-2 Part B) and
+// Settings' row to it: a member of a group with Rounds+ picks from the
+// five, on a phone that can swap its icon, and a person without it sees
+// neither the row nor the picker (hidden-1, Done when 2).
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/app_icon/app_icon_choice.dart';
-import 'package:rounds/features/app_icon/app_icon_locked_card.dart';
 import 'package:rounds/features/app_icon/app_icon_mark.dart';
+import 'package:rounds/features/app_icon/app_icon_row.dart';
 import 'package:rounds/features/app_icon/app_icon_screen.dart';
-import 'package:rounds/features/manage/manage_screen.dart';
+import 'package:rounds/features/home/home_screen.dart';
+import 'package:rounds/features/settings/settings_screen.dart';
 import 'package:rounds/features/settings/settings_app_icon_row.dart';
 
 import '../../board_shots/board_world.dart' show BoardWorld;
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
-import '../home/home_support.dart' show usuals;
+import '../../support/fake_group_limits_repository.dart';
+import '../../support/memory_group_plus.dart';
+import '../../support/router_path.dart';
+import '../home/home_support.dart' show HomeCrew, groupOf, usuals;
 import '../settings/settings_test_kit.dart' show onSettings, openSettings;
 import 'app_icon_kit.dart';
 
@@ -27,10 +32,15 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     FakePhoneAppIcon phone,
-    FakeAppIconRepository server,
-  ) => pumpApp(
+    FakeAppIconRepository server, {
+    MemoryGroupPlus? remembered,
+    HomeCrew? crew,
+  }) => pumpApp(
     tester,
     auth: FakeAuth.signedInAs(sam),
+    crew: crew,
+    groupLimits: server.limits,
+    groupPlus: remembered,
     overrides: appIconOn(phone, server),
   );
 
@@ -83,6 +93,80 @@ void main() {
       await openSettings(tester);
       expect(find.text(strings.settingsAppIcon), findsNothing);
     });
+
+    testWidgets('has no App icon row while none of the person’s groups has '
+        'Rounds+', (tester) async {
+      final server = FakeAppIconRepository();
+      await pump(tester, FakePhoneAppIcon(), server);
+      await openSettings(tester);
+      expect(find.text(strings.settingsAppIcon), findsNothing);
+      // It takes no room: Calendar feed sits where it did.
+      expect(tester.getSize(find.byType(SettingsAppIconRow)).height, 0);
+    });
+
+    testWidgets('the row comes by itself as Rounds+ starts, and goes as it '
+        'ends', (tester) async {
+      final server = FakeAppIconRepository();
+      await pump(tester, FakePhoneAppIcon(), server);
+      await openSettings(tester);
+      expect(find.text(strings.settingsAppIcon), findsNothing);
+
+      server.nowEvery(true);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.settingsAppIcon), findsOneWidget);
+
+      server.nowEvery(false);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.settingsAppIcon), findsNothing);
+    });
+
+    testWidgets('one group with Rounds+ is enough for the row, whichever is '
+        'selected', (tester) async {
+      final world = BoardWorld(moreGroups: true);
+      world.groupLimits.byGroup[world.workFriends!] = fakePlusGroupLimits;
+      await world.pump(
+        tester,
+        withGroups: true,
+        overrides: appIconOn(
+          FakePhoneAppIcon(),
+          FakeAppIconRepository(groups: {world.workFriends!}),
+        ),
+      );
+      await openSettings(tester);
+      expect(find.text(strings.settingsAppIcon), findsOneWidget);
+    });
+
+    testWidgets('the row is there from what the phone remembers, before the '
+        'server has answered', (tester) async {
+      final auth = FakeAuth.signedInAs(sam);
+      final (:crew, :groupId) = groupOf(auth, testPeople);
+      final server = FakeAppIconRepository(every: true);
+      server.limits.hold = Completer<void>();
+      await pump(
+        tester,
+        FakePhoneAppIcon(),
+        server,
+        crew: crew,
+        remembered: MemoryGroupPlus({
+          MemoryGroupPlus.keyFor(sam.id, groupId): true,
+        }),
+      );
+      await openSettings(tester);
+      expect(find.text(strings.settingsAppIcon), findsOneWidget);
+      server.limits.hold!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(strings.settingsAppIcon), findsOneWidget);
+    });
+
+    testWidgets('a phone that can’t swap its icon asks nothing for the row', (
+      tester,
+    ) async {
+      final server = FakeAppIconRepository(every: true);
+      await pump(tester, FakePhoneAppIcon(can: false), server);
+      final before = server.limits.reads.length;
+      await openSettings(tester);
+      expect(server.limits.reads, hasLength(before));
+    });
   });
 
   group('With Rounds+', () {
@@ -107,7 +191,6 @@ void main() {
         expect(markOf(tester, choice), AppIconMarkKind.off);
       }
       expect(onAppIcon(find.text(strings.appIconFoot(usuals))), findsOneWidget);
-      expect(find.byType(AppIconLockedCard), findsNothing);
     });
 
     testWidgets('a tap swaps the phone\'s icon and moves the check', (
@@ -237,86 +320,113 @@ void main() {
   });
 
   group('Without Rounds+', () {
-    testWidgets('the five show locked, under the Rounds+ card', (tester) async {
-      final handle = tester.ensureSemantics();
-      await pump(tester, FakePhoneAppIcon(), FakeAppIconRepository());
-      await openAppIcon(tester);
+    void expectInSettings(WidgetTester tester) {
+      expect(find.byType(AppIconScreen), findsNothing);
+      expect(find.byType(SettingsScreen).hitTestable(), findsOneWidget);
+      expect(find.text(strings.settingsAppIcon), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
 
-      expect(markOf(tester, AppIconChoice.standard), AppIconMarkKind.on);
-      for (final choice in AppIconChoice.values.skip(1)) {
-        expect(markOf(tester, choice), AppIconMarkKind.locked);
-        expect(
-          find.bySemanticsLabel(
-            strings.appIconLockedLabel(choice.label(strings)),
-          ),
-          findsOneWidget,
-        );
+    testWidgets('the picker opened anyway goes back to Settings, and shows '
+        'no icon on the way', (tester) async {
+      await pump(tester, FakePhoneAppIcon(), FakeAppIconRepository());
+      await openAppIcon(tester, settle: false);
+      while (tester.binding.hasScheduledFrame) {
+        expect(find.byType(AppIconRow), findsNothing);
+        await tester.pump(const Duration(milliseconds: 16));
       }
-      final card = find.byType(AppIconLockedCard);
-      expect(
-        find.descendant(of: card, matching: find.text(strings.appIconPlusChip)),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: card,
-          matching: find.text(strings.appIconLockedBody),
-        ),
-        findsOneWidget,
-      );
-      expect(find.text(strings.appIconFoot(usuals)), findsNothing);
-      handle.dispose();
+      expectInSettings(tester);
     });
 
-    testWidgets('a locked icon can\'t be picked: it leads where See Rounds+ '
-        'does', (tester) async {
+    testWidgets('Rounds+ ends while the picker is open: it goes back to '
+        'Settings, showing what it did until it has gone', (tester) async {
       final phone = FakePhoneAppIcon();
-      await pump(tester, phone, FakeAppIconRepository());
-      await openAppIcon(tester);
-
-      await tester.ensureVisible(iconRow(AppIconChoice.party));
-      await tester.pumpAndSettle();
-      await tester.tap(iconRow(AppIconChoice.party));
-      await tester.pumpAndSettle();
-      expect(phone.changes, isEmpty);
-      expect(find.byType(ManageScreen), findsOneWidget);
-    });
-
-    testWidgets('See Rounds+ opens Group settings, and back returns here', (
-      tester,
-    ) async {
-      await pump(tester, FakePhoneAppIcon(), FakeAppIconRepository());
-      await openAppIcon(tester);
-
-      final see = find.widgetWithText(AppButton, strings.appIconSeePlus).first;
-      await tester.ensureVisible(see);
-      await tester.pumpAndSettle();
-      await tester.tap(see);
-      await tester.pumpAndSettle();
-      expect(find.byType(ManageScreen), findsOneWidget);
-
-      await tester.tap(topBarText(strings.appIconTitle));
-      await tester.pumpAndSettle();
-      expect(find.byType(ManageScreen), findsNothing);
-      expect(find.byType(AppIconScreen), findsOneWidget);
-    });
-
-    testWidgets('an icon picked while Rounds+ was on keeps its check, and '
-        'Standard can still be picked', (tester) async {
-      // The return to Standard is the app's on its next open; a phone
-      // that is already open shows what it wears.
-      final phone = FakePhoneAppIcon(name: AppIconChoice.coral.phoneName);
       final server = FakeAppIconRepository(every: true);
       await pump(tester, phone, server);
-      server.every = false;
       await openAppIcon(tester);
+      await tapIcon(tester, AppIconChoice.coral);
 
+      server.nowEvery(false);
+      // As it starts to leave.
+      while (ModalRoute.of(
+        tester.element(find.byType(AppIconScreen)),
+      )!.isCurrent) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await tester.pump(const Duration(milliseconds: 16));
       expect(markOf(tester, AppIconChoice.coral), AppIconMarkKind.on);
-      expect(markOf(tester, AppIconChoice.mono), AppIconMarkKind.locked);
-      await tapIcon(tester, AppIconChoice.standard);
-      expect(phone.changes, [null]);
+      expect(onAppIcon(find.text(strings.appIconFoot(usuals))), findsOneWidget);
       await tester.pumpAndSettle();
-      expect(markOf(tester, AppIconChoice.coral), AppIconMarkKind.locked);
+      expectInSettings(tester);
+      // The icon goes back as Rounds next opens (`AppIconReturnCheck`).
+      expect(phone.changes, ['AppIconCoral']);
+    });
+
+    testWidgets('a pull down that finds Rounds+ over goes back too', (
+      tester,
+    ) async {
+      final server = FakeAppIconRepository(every: true);
+      await pump(tester, FakePhoneAppIcon(), server);
+      await openAppIcon(tester);
+      // It ran out by time: nothing was sent.
+      server.every = false;
+      await tester.fling(
+        onAppIcon(find.text(strings.appIconTitle)),
+        const Offset(0, 400),
+        1000,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AppIconScreen), findsNothing);
+      expect(find.byType(SettingsScreen).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('ends behind another tab: the page in front stays, and the '
+        'picker has gone when its tab is back', (tester) async {
+      final server = FakeAppIconRepository(every: true);
+      await pump(tester, FakePhoneAppIcon(), server);
+      await openAppIcon(tester);
+      Finder tab(String label) => find.descendant(
+        of: find.byType(AppTabBar),
+        matching: find.text(label),
+      );
+      await tester.tap(tab(strings.tabCrew));
+      await tester.pumpAndSettle();
+      final path = routerPath(tester);
+      server.nowEvery(false);
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), path);
+
+      // A tab left on Your profile or a page over it comes back on its root.
+      await tester.tap(tab(strings.tabHome));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppIconScreen), findsNothing);
+      expect(find.byType(HomeScreen).hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('it ends in the group the line names while another still '
+        'has it: the picker stays, and names that one', (tester) async {
+      final world = BoardWorld(moreGroups: true);
+      final both = {world.groupId, world.workFriends!};
+      for (final id in both) {
+        world.groupLimits.byGroup[id] = fakePlusGroupLimits;
+      }
+      final server = FakeAppIconRepository(groups: {...both});
+      await world.pump(
+        tester,
+        withGroups: true,
+        overrides: appIconOn(FakePhoneAppIcon(), server),
+      );
+      await openAppIcon(tester);
+      expect(onAppIcon(find.text(strings.appIconFoot(usuals))), findsOneWidget);
+
+      server.groups.remove(world.groupId);
+      world.groupLimits.change(world.groupId, fakeFreeGroupLimits);
+      await tester.pumpAndSettle();
+      expect(
+        onAppIcon(find.text(strings.appIconFoot('Work Friends'))),
+        findsOneWidget,
+      );
     });
   });
 
@@ -345,10 +455,9 @@ void main() {
 
       await tester.tap(topBarText(strings.appIconBack));
       await tester.pumpAndSettle();
-      server.every = false;
       await openAppIcon(tester);
       expect(server.asked, greaterThan(first));
-      expect(markOf(tester, AppIconChoice.coral), AppIconMarkKind.locked);
+      expect(markOf(tester, AppIconChoice.coral), AppIconMarkKind.off);
     });
   });
 }
