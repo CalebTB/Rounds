@@ -73,6 +73,7 @@ export 'refresh/app_refresh.dart';
 export 'sheet/app_confirm_sheet.dart';
 export 'sheet/app_menu_list.dart';
 export 'sheet/app_menu_row.dart';
+export 'sheet/app_menu_row_button.dart';
 export 'sheet/app_sheet_actions.dart';
 export 'sheet/app_sheet_route.dart' show showAppSheet;
 export 'sheet/themed_scrim.dart';

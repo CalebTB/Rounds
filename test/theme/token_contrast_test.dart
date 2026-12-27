@@ -41,6 +41,11 @@ const List<_Pair> _pairs = [
   ('onCocoa', 'cocoa', _Kind.text),
   ('onSlate', 'slate', _Kind.text),
   ('onButter', 'butter', _Kind.text),
+  // A rose face's initial on the limits boards names mint's ink
+  // (DarkV2CrewChatKept, DarkV2Emoji*, DarkV2ReactMore*; limits-1). It is
+  // the same colour as rose's own ink in both themes, and is held here
+  // until the boards name `on-rose`.
+  ('onMint', 'rose', _Kind.text),
   // The three that keep the original plum, coral and lavender whatever
   // theme a group wears (themes-1, Part A), each with its ink.
   ('onPlum', 'memberPlum', _Kind.text),

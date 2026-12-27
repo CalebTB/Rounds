@@ -11,6 +11,8 @@ import 'package:rounds/core/clock/clock.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
 import 'package:rounds/core/clock/time_zone_provider.dart';
+import 'package:rounds/core/config/group_limits_providers.dart';
+import 'package:rounds/core/config/group_plus_memory.dart';
 import 'package:rounds/core/config/limits_providers.dart';
 import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
@@ -78,6 +80,7 @@ import 'fake_circles_repository.dart';
 import 'fake_crew_repository.dart';
 import 'fake_groups_repository.dart';
 import 'fake_one_offs_repository.dart';
+import 'memory_group_plus.dart';
 import 'memory_guest_claim_store.dart';
 import 'fake_last_group_store.dart';
 import 'fake_apple_revoke.dart';
@@ -87,6 +90,7 @@ import 'fake_events_repository.dart';
 import 'fake_polls_repository.dart';
 import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
+import 'fake_group_limits_repository.dart';
 import 'fake_limits_repository.dart';
 import 'fake_calendar_adder.dart';
 import 'fake_calendar_feed_repository.dart';
@@ -218,6 +222,11 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// ([settingsLinks]; otherwise the app config's: the help address, and no
 /// terms page while `WEB_BASE` is unset).
 ///
+/// A group's limits are [groupLimits] (`FakeGroupLimitsRepository`, a
+/// group without Rounds+ by default), and whether a group had Rounds+ is
+/// remembered in [groupPlus] (`MemoryGroupPlus`, nothing remembered;
+/// limits-1).
+///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
 /// default) and what the phone keeps of them is [placesMemory]
@@ -241,6 +250,8 @@ Future<void> pumpApp(
   FakeCirclesRepository? circles,
   FakePollsRepository? polls,
   FakeLimitsRepository? limits,
+  FakeGroupLimitsRepository? groupLimits,
+  GroupPlusMemory? groupPlus,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -317,6 +328,8 @@ Future<void> pumpApp(
       circles: circles,
       polls: polls,
       limits: limits,
+      groupLimits: groupLimits,
+      groupPlus: groupPlus,
       share: share,
       santa: santa,
       nudges: nudges,
@@ -411,6 +424,8 @@ Widget appOnFakes({
   FakeCirclesRepository? circles,
   FakePollsRepository? polls,
   FakeLimitsRepository? limits,
+  FakeGroupLimitsRepository? groupLimits,
+  GroupPlusMemory? groupPlus,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -514,6 +529,10 @@ Widget appOnFakes({
       limitsRepositoryProvider.overrideWithValue(
         limits ?? FakeLimitsRepository(),
       ),
+      groupLimitsRepositoryProvider.overrideWithValue(
+        groupLimits ?? FakeGroupLimitsRepository(),
+      ),
+      groupPlusMemoryProvider.overrideWithValue(groupPlus ?? MemoryGroupPlus()),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
       nudgeRepositoryProvider.overrideWithValue(

@@ -48,10 +48,16 @@ final chatLimitsProvider = FutureProvider<ChatLimits>(
   retry: noAutomaticRetry,
 );
 
-/// How many days a crew chat keeps a message after it was sent
-/// (`crew_chat_keep_days`, a year), read once, for when the phone's copy
-/// of a crew chat clears (`ChatThreadController`). While it loads, or if
-/// it couldn't be read, the copy says no clearing moment.
+/// How many days a crew chat keeps a message after it was sent in a group
+/// without Rounds+ (`crew_chat_keep_days`, a year), read once, for when
+/// the phone's copy of a crew chat clears (`ChatThreadController`). While
+/// it loads, or if it couldn't be read, the copy says no clearing moment.
+///
+/// What one group's crew chat keeps is in its limits
+/// (`groupLimitsProvider`, `GroupLimits.crewChat`): a group with Rounds+
+/// keeps every message, and one whose Rounds+ ended has some locked. This
+/// is the year the copy of a kept chat goes by, and what a crew chat goes
+/// by until its group's limits are read.
 final crewChatKeepDaysProvider = FutureProvider<int>(
   (ref) => ref.watch(limitsRepositoryProvider).crewChatKeepDays(),
   retry: noAutomaticRetry,

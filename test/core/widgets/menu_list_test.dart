@@ -300,6 +300,48 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('a choice that can\'t be picked now stays, takes no tap and '
+      'is heard as a disabled button', (tester) async {
+    final handle = tester.ensureSemantics();
+    var taps = 0;
+    await pumpComponent(
+      tester,
+      AppMenuList(
+        children: [
+          AppMenuRow(
+            title: 'Pay with Venmo',
+            detail: '@jordan',
+            mark: _mark,
+            onTap: () => taps++,
+            disabled: true,
+          ),
+          const AppMenuRow(
+            title: 'Copy the Zelle handle',
+            detail: 'jordan@example.com',
+            mark: _mark,
+            disabled: true,
+          ),
+        ],
+      ),
+    );
+    await tester.tap(find.text('Pay with Venmo'));
+    await tester.pumpAndSettle();
+    expect(taps, 0);
+    for (final (title, label) in [
+      ('Pay with Venmo', 'Pay with Venmo\n@jordan'),
+      ('Copy the Zelle handle', 'Copy the Zelle handle\njordan@example.com'),
+    ]) {
+      expect(
+        tester.getSemantics(
+          find.descendant(of: rowOf(title), matching: find.byType(Pressable)),
+        ),
+        matchesSemantics(label: label, isButton: true, hasEnabledState: true),
+      );
+      expect(inkOf(tester, title), colors.text);
+    }
+    handle.dispose();
+  });
+
   testWidgets('a row with no tap leaves its switch to do the work', (
     tester,
   ) async {
@@ -538,6 +580,60 @@ void main() {
     final cut = tester.getRect(find.byType(AppMenuRow).last).height;
     expect(cut, AppSizes.rowMin);
     expect(whole, greaterThan(cut));
+  });
+
+  testWidgets('with wordsFit a word wider than its line shrinks whole', (
+    tester,
+  ) async {
+    Widget rows({required bool wordsFit}) => AppMenuList(
+      children: [
+        AppMenuRow(
+          title: 'Friendsgiving',
+          detail: 'Thanksgiving-weekend',
+          mark: _mark,
+          onTap: _none,
+          end: const AppIcon(AppIcons.check),
+          wordsFit: wordsFit,
+        ),
+      ],
+    );
+    Iterable<double> scales() => tester
+        .renderObjectList<RenderWidestWordFits>(find.byType(WidestWordFits))
+        .map((fit) => fit.scale);
+
+    await pumpComponent(
+      tester,
+      rows(wordsFit: true),
+      width: smallPhone,
+      textScale: 3.1,
+    );
+    expect(tester.takeException(), isNull);
+    expect(scales(), hasLength(2), reason: 'each line fits on its own');
+    expect(scales().first, lessThan(1));
+    expect(
+      tester.getSize(find.text('Friendsgiving')).height,
+      lessThan(tester.getSize(find.byType(AppMenuRow)).height),
+    );
+    // One line at its own height: the word didn't break in two.
+    final oneLine = TextPainter(
+      text: TextSpan(
+        text: 'Friendsgiving',
+        style: tester.widget<Text>(find.text('Friendsgiving')).style,
+      ),
+      textDirection: TextDirection.ltr,
+      textScaler: const TextScaler.linear(3.1),
+    )..layout();
+    addTearDown(oneLine.dispose);
+    expect(
+      tester.getSize(find.text('Friendsgiving')).height,
+      moreOrLessEquals(oneLine.height, epsilon: 1),
+    );
+
+    await pumpComponent(tester, rows(wordsFit: true));
+    expect(scales(), everyElement(1), reason: 'with room, nothing shrinks');
+
+    await pumpComponent(tester, rows(wordsFit: false));
+    expect(find.byType(WidestWordFits), findsNothing);
   });
 
   for (final width in [smallPhone, largePhone]) {
