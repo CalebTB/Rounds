@@ -3,17 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 
-/// One of the New event sheet's two choices (MvpNew): a tile on `bg` with
-/// the `outline` edge and `radius-md` corners, `space-4` inside and at
-/// least two large buttons and `space-6` tall. At its top an `avatar-md`
-/// circle on `surface` holds the [icon] in `text`, `space-2` over [title]
-/// in `body-strong` and [detail] in `footnote`, `text-muted`, `space-1`
-/// apart. The whole tile is [onTap]'s target.
+/// One of the New event sheet's two choices in the new sheet look
+/// (V2LookNew): a `surface` tile with the text boxes' 2px `fill` edge and
+/// `radius-md` corners, `space-3` inside and at least `row-min` tall. A
+/// plain `icon-sm` [icon] in `text-muted` sits beside the [title] in
+/// `body-strong`, `space-2` apart, and the [detail] goes under them in
+/// `footnote`, `text-muted`, `space-1` down, at the full width. The whole
+/// tile is [onTap]'s target, and it only squeezes: a tap opens the next
+/// screen (Motion 19).
 ///
 /// It sits in an `AppTileGrid`, two to a row, or one each once a word
-/// wouldn't fit half the sheet.
-///
-/// The board's icon is 20 points; the nearest icon token is `icon-sm`.
+/// wouldn't fit half the sheet. On a narrow phone the title wraps beside
+/// the icon.
 class NewEventWayTile extends StatelessWidget {
   const NewEventWayTile({
     super.key,
@@ -36,45 +37,33 @@ class NewEventWayTile extends StatelessWidget {
       semanticLabel: '$title\n$detail',
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.bg,
+          color: c.surface,
           borderRadius: BorderRadius.circular(AppRadii.radiusMd),
-          border: Border.all(color: c.outline),
+          border: Border.all(color: c.fill, width: Hairlines.ring),
         ),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppSizes.buttonLg * 2 + AppSpacing.space6,
-          ),
+          constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.space4),
+            padding: const EdgeInsets.all(AppSpacing.space3),
             child: ExcludeSemantics(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 spacing: AppSpacing.space1,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.space2),
-                    child: SizedBox(
-                      width: AppSizes.avatarMd,
-                      height: AppSizes.avatarMd,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: c.surface,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Center(
-                          child: AppIcon(
-                            icon,
-                            size: AppSizes.iconSm,
+                  Row(
+                    spacing: AppSpacing.space2,
+                    children: [
+                      AppIcon(icon, size: AppSizes.iconSm, color: c.textMuted),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: AppTextStyles.bodyStrong.copyWith(
                             color: c.text,
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                  Text(
-                    title,
-                    style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+                    ],
                   ),
                   Text(
                     detail,

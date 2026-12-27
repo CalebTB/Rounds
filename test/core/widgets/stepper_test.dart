@@ -1,9 +1,12 @@
-// AppStepper (MvpCreateRepeatsCustom's Every): one step at a time, held
+// AppStepper (V2LookRepeatsCustom's Every): one step at a time, held
 // between its bounds, heard as one adjustable control, and holding at the
-// smallest phone and the largest text.
+// smallest phone and the largest text. On a sheet it is surface with the
+// text boxes' 2px fill edge and fill buttons; on a page it keeps the
+// hairline outline edge.
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 
 import '../../support/reachable.dart';
@@ -68,7 +71,62 @@ void main() {
       ),
     );
     expect(minus.onPressed, isNull);
-    expect(minus.raised, isTrue);
+  });
+
+  BoxDecoration boxOf(WidgetTester tester) =>
+      tester
+              .widget<DecoratedBox>(
+                find
+                    .descendant(
+                      of: find.byType(AppStepper),
+                      matching: find.byType(DecoratedBox),
+                    )
+                    .first,
+              )
+              .decoration
+          as BoxDecoration;
+
+  Iterable<AppIconButton> buttonsOf(WidgetTester tester) =>
+      tester.widgetList<AppIconButton>(
+        find.descendant(
+          of: find.byType(AppStepper),
+          matching: find.byType(AppIconButton),
+        ),
+      );
+
+  testWidgets('on a sheet it is surface with the 2px fill edge, and its '
+      'buttons are fill', (tester) async {
+    await pumpComponent(tester, const _Held(max: 4));
+    final box = boxOf(tester);
+    expect(box.color, colors.surface);
+    final edge = (box.border! as Border).top;
+    expect(edge.color, colors.fill);
+    expect(edge.width, Hairlines.ring);
+    expect(box.borderRadius, BorderRadius.circular(AppRadii.radiusMd));
+    expect(buttonsOf(tester), hasLength(2));
+    expect(buttonsOf(tester).every((button) => !button.raised), isTrue);
+  });
+
+  testWidgets('on a page it keeps the hairline outline edge, as the event '
+      "page's Bringing anyone? has it", (tester) async {
+    await pumpComponent(
+      tester,
+      AppStepper(
+        onPage: true,
+        label: 'Bringing anyone?',
+        value: 0,
+        min: 0,
+        fewerLabel: 'One fewer',
+        moreLabel: 'One more',
+        onChanged: (_) {},
+      ),
+    );
+    final box = boxOf(tester);
+    expect(box.color, colors.surface);
+    final edge = (box.border! as Border).top;
+    expect(edge.color, colors.outline);
+    expect(edge.width, const BorderSide().width);
+    expect(buttonsOf(tester).every((button) => !button.raised), isTrue);
   });
 
   testWidgets('with no top, plus always can', (tester) async {

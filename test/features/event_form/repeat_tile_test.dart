@@ -1,7 +1,7 @@
-// A Repeats tile is the board's size (MvpCreateRepeats: `space-3` by
-// `space-4` in, at least `button-lg` and `space-6` tall), and its title
-// keeps clear of the tick by keeping room at its end, at every text size,
-// without a word breaking.
+// A Repeats tile is the board's size (V2LookRepeats: `space-3` in all
+// round, at least `row-min` tall, the words centred up and down), its tick
+// ends the title's own row and keeps its room while hidden, and the title
+// keeps clear of it at every text size, without a word breaking.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -25,19 +25,69 @@ void main() {
   );
 
   testWidgets('at the default size it is the board\'s height, with the words '
-      'space-3 above the bottom', (tester) async {
+      'space-3 in and centred up and down', (tester) async {
     await pumpComponent(
       tester,
       grid([('Every week', 'On Thursdays'), ('Never', 'Just this once')]),
     );
     final tile = tester.getRect(find.byType(RepeatTile).first);
-    expect(tile.height, closeTo(AppSizes.buttonLg + AppSpacing.space6, 0.5));
+    final title = tester.getRect(find.text('Every week'));
     final note = tester.getRect(find.text('On Thursdays'));
-    expect(tile.bottom - note.bottom, closeTo(AppSpacing.space3, 0.5));
+    // The board's 64: its two lines and `space-3` above and below.
     expect(
-      tester.getRect(find.text('Every week')).left - tile.left,
-      closeTo(AppSpacing.space4, 0.5),
+      tile.height,
+      closeTo(title.height + note.height + AppSpacing.space3 * 2, 0.5),
     );
+    expect(tile.height, greaterThanOrEqualTo(AppSizes.rowMin));
+    expect(title.top - tile.top, closeTo(tile.bottom - note.bottom, 0.5));
+    expect(title.left - tile.left, closeTo(AppSpacing.space3, 0.5));
+    expect(note.left - tile.left, closeTo(AppSpacing.space3, 0.5));
+  });
+
+  testWidgets('the tick ends the title\'s row, space-1 after it and space-3 '
+      'from the edge, and the second line has the full width', (tester) async {
+    await pumpComponent(
+      tester,
+      grid([('Every week', 'On Thursdays'), ('Never', 'Just this once')]),
+    );
+    final tile = tester.getRect(find.byType(RepeatTile).first);
+    final title = tester.getRect(find.text('Every week'));
+    final note = tester.getRect(find.text('On Thursdays'));
+    final tick = tester.getRect(find.byType(TileTick).first);
+    expect(tick.width, closeTo(AppSizes.iconSm, 0.5));
+    expect(tile.right - tick.right, closeTo(AppSpacing.space3, 0.5));
+    expect(tick.left - title.right, closeTo(AppSpacing.space1, 0.5));
+    expect(tick.center.dy, closeTo(title.center.dy, 0.5));
+    expect(tile.right - note.right, closeTo(AppSpacing.space3, 0.5));
+  });
+
+  testWidgets('the tick keeps its room while hidden, so a pick never moves '
+      'the words or changes the tile\'s size', (tester) async {
+    var picked = 0;
+    await pumpComponent(
+      tester,
+      StatefulBuilder(
+        builder: (context, setState) => AppTileGrid(
+          exclusive: true,
+          tiles: [
+            for (final (i, title) in ['Every week', 'Never'].indexed)
+              RepeatTile(
+                title: title,
+                note: 'Just this once',
+                picked: i == picked,
+                onTap: () => setState(() => picked = i),
+              ),
+          ],
+        ),
+      ),
+    );
+    final tile = tester.getRect(find.byType(RepeatTile).last);
+    final words = tester.getRect(find.text('Never'));
+    await tester.tap(find.text('Never'));
+    await tester.pumpAndSettle();
+    expect(picked, 1);
+    expect(tester.getRect(find.byType(RepeatTile).last), tile);
+    expect(tester.getRect(find.text('Never')), words);
   });
 
   for (final width in [smallPhone, largePhone]) {
