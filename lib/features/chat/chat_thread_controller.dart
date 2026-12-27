@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
+import '../../core/config/group_limits.dart';
+import '../../core/config/group_limits_providers.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../chat_cards/chat_cards_providers.dart';
 import '../chat_cards/chat_room_cards.dart';
@@ -62,7 +64,9 @@ final chatThreadProvider = NotifierProvider.autoDispose
 ///
 /// Each read that lands is kept on the phone (`ChatThreadCopies`), with
 /// when the server clears the chat, once the event and the limits are
-/// known. A read
+/// known. A crew chat's copy goes by its group's limits
+/// (`groupLimitsProvider`), and is kept again when they land or change.
+/// A read
 /// that fails never takes away a thread that shows: offline, the thread
 /// and its box stay, and sends wait. With nothing showing yet, the chat
 /// opens from the phone's copy, with no New line, and fails only with no
@@ -127,6 +131,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
         .listen(_landed);
     // Holds the chat's cards for as long as it is open.
     ref.listen(chatRoomCardsProvider(room), (_, _) {});
+    if (room case GroupChatRoom(:final groupId)) _keepCopyByLimits(groupId);
     ref.onDispose(() {
       unawaited(landed.cancel());
       if (!_opened) return;
@@ -377,38 +382,94 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
   /// Keeps [thread] on the phone, in place of the copy before, best
   /// effort: when the phone can't write it, the chat still works online.
+  /// A crew chat's locked messages are left out ([_unlocked]).
   Future<void> _keepCopy(ChatThread thread) async {
     final personId = ref.read(currentPersonProvider)?.id;
     if (personId == null) return;
     final copies = ref.read(chatThreadCopiesProvider);
+    final kept = _unlocked(thread);
     try {
       await copies.keep(
         personId: personId,
         room: room,
-        copy: ChatThreadCopy.of(thread, clearsAt: _clearsAt(thread)),
+        copy: ChatThreadCopy.of(kept, clearsAt: _clearsAt(kept)),
       );
     } on Exception {
       return;
     }
   }
 
+  /// A crew chat's copy says when it clears from its group's limits and
+  /// the year in `app_config`, which may land after the thread does, and
+  /// change while the chat is open (Rounds+ starts or ends): the copy is
+  /// written again then, so it never stays without a clearing moment,
+  /// which start-up would drop it for, and never keeps a locked message.
+  void _keepCopyByLimits(String groupId) {
+    void keepAgain() {
+      final thread = state.thread;
+      if (thread != null) unawaited(_keepCopy(thread));
+    }
+
+    ref.listen(groupLimitsProvider(groupId), (before, now) {
+      if (now.value?.crewChat != before?.value?.crewChat) keepAgain();
+    });
+    ref.listen(crewChatKeepDaysProvider, (before, now) {
+      if (now.value != before?.value) keepAgain();
+    });
+  }
+
+  /// What a crew chat's group keeps, or null for an event's chat, and
+  /// while the group's limits aren't read yet.
+  CrewChatKeep? get _crewKeep => switch (room) {
+    EventChatRoom() => null,
+    GroupChatRoom(:final groupId) =>
+      ref.read(groupLimitsProvider(groupId)).value?.crewChat,
+  };
+
+  /// [thread] without the messages its group has locked: a group whose
+  /// Rounds+ ended locks its crew messages over a year old, and the phone
+  /// may still show some it read before (limits-1, Builds 7).
+  ChatThread _unlocked(ChatThread thread) {
+    final keep = _crewKeep;
+    if (keep?.lockedBefore == null) return thread;
+    return thread.copyWith(
+      messages: [
+        for (final message in thread.messages)
+          if (!keep!.locks(message.sentAt)) message,
+      ],
+    );
+  }
+
   /// When the server clears this chat, from what the screen has already,
   /// or null while it doesn't have it. An event's chat clears all at once,
   /// from the event and the chat's limits. A crew chat's messages clear
-  /// one by one, `crew_chat_keep_days` after each was sent, so its copy
-  /// holds nothing once its newest message has cleared: [thread]'s newest
-  /// message plus the year, or for a chat with none, now plus the year.
+  /// one by one ([_crewClearsAt]).
   DateTime? _clearsAt(ChatThread thread) => switch (room) {
     EventChatRoom(:final eventId) => _eventClearsAt(eventId),
     GroupChatRoom() => _crewClearsAt(thread),
   };
 
+  /// A crew chat's messages clear one by one, the group's keep days after
+  /// each was sent (`CrewChatKeep.keepDays`; `crew_chat_keep_days` while
+  /// the group's limits aren't read yet), so its copy holds nothing once
+  /// its newest message has cleared: [thread]'s newest message plus those
+  /// days, or for a chat with none, now plus them.
+  ///
+  /// A group with Rounds+ keeps every message, so its copy has no such
+  /// moment, and a copy that names none is dropped at start-up. It gets
+  /// now plus the year instead, however old its newest message is: the
+  /// copy stays for as long as an empty chat's would, and each read
+  /// online moves the moment on.
   DateTime? _crewClearsAt(ChatThread thread) {
-    final keepDays = ref.read(crewChatKeepDaysProvider).value;
+    final year = ref.read(crewChatKeepDaysProvider).value;
+    final keep = _crewKeep;
+    final keepDays = keep?.keepDays ?? year;
     if (keepDays == null) return null;
-    final newest =
-        thread.messages.lastOrNull?.sentAt ?? ref.read(clockProvider).now();
-    return newest.toUtc().add(Duration(days: keepDays));
+    final now = ref.read(clockProvider).now();
+    final from = (keep?.isKept ?? false)
+        ? now
+        : thread.messages.lastOrNull?.sentAt ?? now;
+    return from.toUtc().add(Duration(days: keepDays));
   }
 
   DateTime? _eventClearsAt(String eventId) {

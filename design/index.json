@@ -1716,6 +1716,315 @@
    "piece": "plus-2",
    "dark": "design/screens/dark/DarkV2AppIconStyles.dc.html",
    "note": "Default, dark, tinted and clear, for the icons’ art (`design/system/assets/AppIcons/`). Not a screen of the app."
+  },
+  {
+   "title": "Hold a message · any emoji",
+   "file": "design/screens/light/V2ReactMore.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2ReactMore.dc.html",
+   "note": "The seventh spot shows only with Rounds+."
+  },
+  {
+   "title": "Hold your own message · any emoji",
+   "file": "design/screens/light/V2ReactMoreOwn.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2ReactMoreOwn.dc.html"
+  },
+  {
+   "title": "Any emoji · iPhone",
+   "file": "design/screens/light/V2EmojiPick.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2EmojiPick.dc.html",
+   "note": "The keyboard is the iPhone’s own, drawn close, not exact."
+  },
+  {
+   "title": "Any emoji · Android",
+   "file": "design/screens/light/V2EmojiPickDroid.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2EmojiPickDroid.dc.html",
+   "note": "The picker is Google’s own (`androidx.emoji2:emoji2-emojipicker`), drawn close, not exact."
+  },
+  {
+   "title": "Only an emoji works here",
+   "file": "design/screens/light/V2EmojiLetters.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2EmojiLetters.dc.html",
+   "note": "Typing a letter shows the hint and sends nothing."
+  },
+  {
+   "title": "Emoji reactions in the chat",
+   "file": "design/screens/light/V2EmojiReacted.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2EmojiReacted.dc.html"
+  },
+  {
+   "title": "Hold again · your emoji is in the row",
+   "file": "design/screens/light/V2EmojiYours.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2EmojiYours.dc.html"
+  },
+  {
+   "title": "Who reacted, with emoji",
+   "file": "design/screens/light/V2EmojiWho.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2EmojiWho.dc.html"
+  },
+  {
+   "title": "New poll · Rounds+, past 6",
+   "file": "design/screens/light/V2PollAskEight.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2PollAskEight.dc.html"
+  },
+  {
+   "title": "New poll · Rounds+, all 12",
+   "file": "design/screens/light/V2PollAskTwelve.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2PollAskTwelve.dc.html"
+  },
+  {
+   "title": "New poll · all 12, largest text",
+   "file": "design/screens/light/V2PollAskTwelveLarge.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2PollAskTwelveLarge.dc.html"
+  },
+  {
+   "title": "A poll with 12 choices",
+   "file": "design/screens/light/V2PollCardTwelve.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2PollCardTwelve.dc.html"
+  },
+  {
+   "title": "A poll with 12 choices, opened",
+   "file": "design/screens/light/V2PollCardTwelveOpen.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2PollCardTwelveOpen.dc.html"
+  },
+  {
+   "title": "A poll with 12 choices, largest text",
+   "file": "design/screens/light/V2PollCardTwelveLarge.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2PollCardTwelveLarge.dc.html"
+  },
+  {
+   "title": "Crew chat · Rounds+",
+   "file": "design/screens/light/V2CrewChatKept.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2CrewChatKept.dc.html"
+  },
+  {
+   "title": "Crew chat · Rounds+, nothing yet",
+   "file": "design/screens/light/V2CrewChatKeptEmpty.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2CrewChatKeptEmpty.dc.html"
+  },
+  {
+   "title": "Crew chat · scrolled to what’s locked",
+   "file": "design/screens/light/V2CrewChatLocked.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2CrewChatLocked.dc.html",
+   "note": "Only a group whose Rounds+ ended sees the grey line. Tapping it opens the Buy screen."
+  },
+  {
+   "title": "Crew chat · two weeks before they go",
+   "file": "design/screens/light/V2CrewChatClearing.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2CrewChatClearing.dc.html",
+   "note": "Only a group whose Rounds+ ended sees the grey line, 14 days before the messages go."
+  },
+  {
+   "title": "Your wishlist · Rounds+, 22 links",
+   "file": "design/screens/light/V2WishMany.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2WishMany.dc.html"
+  },
+  {
+   "title": "Your wishlist · all 22 shown",
+   "file": "design/screens/light/V2WishManyOpen.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2WishManyOpen.dc.html"
+  },
+  {
+   "title": "Your wishlist · after Rounds+ ends",
+   "file": "design/screens/light/V2WishLapsed.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2WishLapsed.dc.html",
+   "note": "After Rounds+ ends every link is kept. Add comes back under 10. Nothing says why."
+  },
+  {
+   "title": "Find a date · free group, all 5 days, as today",
+   "file": "design/screens/light/V2DaysFull.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysFull.dc.html",
+   "note": "A free group, as today. It is there to prove nothing was added."
+  },
+  {
+   "title": "Find a date · Rounds+, 10 days",
+   "file": "design/screens/light/V2DaysTen.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTen.dc.html"
+  },
+  {
+   "title": "Find a date · 10 days, largest text",
+   "file": "design/screens/light/V2DaysTenLarge.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenLarge.dc.html"
+  },
+  {
+   "title": "Vote · 10 days",
+   "file": "design/screens/light/V2DaysTenVote.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenVote.dc.html"
+  },
+  {
+   "title": "Vote · 10 days, largest text",
+   "file": "design/screens/light/V2DaysTenVoteLarge.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenVoteLarge.dc.html"
+  },
+  {
+   "title": "Host picks · 10 days",
+   "file": "design/screens/light/V2DaysTenPick.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenPick.dc.html"
+  },
+  {
+   "title": "Everyone’s answers · 10 days",
+   "file": "design/screens/light/V2DaysTenGrid.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenGrid.dc.html"
+  },
+  {
+   "title": "Everyone’s answers · slid to the last days",
+   "file": "design/screens/light/V2DaysTenGridEnd.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenGridEnd.dc.html"
+  },
+  {
+   "title": "Everyone’s answers · 10 days, largest text",
+   "file": "design/screens/light/V2DaysTenGridLarge.dc.html",
+   "piece": "limits-1",
+   "dark": "design/screens/dark/DarkV2DaysTenGridLarge.dc.html"
+  },
+  {
+   "title": "A free group · the Events tab, as today",
+   "file": "design/screens/light/V2SearchHiddenEvents.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchHiddenEvents.dc.html",
+   "note": "A free group, as today: no magnifying glass and no gap where it would be."
+  },
+  {
+   "title": "A free group · the crew chat, as today",
+   "file": "design/screens/light/V2SearchHiddenChat.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchHiddenChat.dc.html",
+   "note": "A free group, as today: no magnifying glass and no gap where it would be."
+  },
+  {
+   "title": "With Rounds+ · search on the Events tab",
+   "file": "design/screens/light/V2SearchFromEvents.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchFromEvents.dc.html"
+  },
+  {
+   "title": "With Rounds+ · search in the crew chat",
+   "file": "design/screens/light/V2SearchFromChat.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchFromChat.dc.html",
+   "note": "Part C."
+  },
+  {
+   "title": "Search · before you type",
+   "file": "design/screens/light/V2SearchEmpty.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchEmpty.dc.html"
+  },
+  {
+   "title": "Search · results while you type",
+   "file": "design/screens/light/V2SearchTyping.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchTyping.dc.html"
+  },
+  {
+   "title": "Search · a slow connection",
+   "file": "design/screens/light/V2SearchLoading.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchLoading.dc.html"
+  },
+  {
+   "title": "Search · results, grouped",
+   "file": "design/screens/light/V2SearchResults.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchResults.dc.html"
+  },
+  {
+   "title": "Search · opened from the crew chat",
+   "file": "design/screens/light/V2SearchResultsChat.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchResultsChat.dc.html",
+   "note": "Part C."
+  },
+  {
+   "title": "Search · all the messages",
+   "file": "design/screens/light/V2SearchAll.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchAll.dc.html"
+  },
+  {
+   "title": "Search · more than 20 found",
+   "file": "design/screens/light/V2SearchMore.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchMore.dc.html"
+  },
+  {
+   "title": "Search · nothing found",
+   "file": "design/screens/light/V2SearchNothing.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchNothing.dc.html"
+  },
+  {
+   "title": "Search · offline",
+   "file": "design/screens/light/V2SearchOffline.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchOffline.dc.html"
+  },
+  {
+   "title": "Search · didn’t load",
+   "file": "design/screens/light/V2SearchFailed.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchFailed.dc.html"
+  },
+  {
+   "title": "Search · largest text",
+   "file": "design/screens/light/V2SearchLarge.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchLarge.dc.html"
+  },
+  {
+   "title": "A message opens in the crew chat",
+   "file": "design/screens/light/V2SearchFoundCrew.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchFoundCrew.dc.html",
+   "note": "Part C."
+  },
+  {
+   "title": "A message opens in an event’s chat",
+   "file": "design/screens/light/V2SearchFoundEvent.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchFoundEvent.dc.html",
+   "note": "Part C. “Chat clears 30 days after the event” is `photos-2`’s; until then the notice reads as today."
+  },
+  {
+   "title": "A place opens a sheet",
+   "file": "design/screens/light/V2SearchPlace.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchPlace.dc.html"
+  },
+  {
+   "title": "A message that’s gone since",
+   "file": "design/screens/light/V2SearchGone.dc.html",
+   "piece": "search-1",
+   "dark": "design/screens/dark/DarkV2SearchGone.dc.html",
+   "note": "Part C."
   }
  ],
  "motion": [
@@ -2148,6 +2457,60 @@
     "plus-2"
    ],
    "note": "Approved Dec 25. The row darkens under your finger (duration-press), the new check pops in (duration-fast, ease-pop) as the old one fades to a ring (duration-fast), then the iPhone shows its own message. Back to Settings as in Motion 9, where the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides."
+  },
+  {
+   "number": 74,
+   "title": "Any emoji",
+   "file": "design/motion/MotionAnyEmoji.dc.html",
+   "pieces": [
+    "limits-1"
+   ],
+   "note": "Approved Dec 27. The six and the seventh spot pop in as today (duration-fast, ease-pop). Tap the spot: the menu fades (duration-fast), the message and its row lift clear of the phone’s own emoji keyboard (duration-base, ease-settle), your emoji flies to its place as the blur clears, and the badge pops when it lands. Reduce Motion: nothing flies or lifts, each step crossfades."
+  },
+  {
+   "number": 75,
+   "title": "Longer polls, older messages",
+   "file": "design/motion/MotionLimitChat.dc.html",
+   "pieces": [
+    "limits-1"
+   ],
+   "note": "Approved Dec 27. One of Motion 75’s three boards; change all three together. A new choice opens above Add and Add moves down with it (duration-base, ease-settle); a long poll unfolds the rest under its first six; after a renewal the grey line fades and older messages fade in above (duration-fast). Reduce Motion: every change crossfades in place."
+  },
+  {
+   "number": 75,
+   "title": "A longer wishlist",
+   "file": "design/motion/MotionLimitWish.dc.html",
+   "pieces": [
+    "limits-1"
+   ],
+   "note": "Approved Dec 27. One of Motion 75’s three boards. A new link takes Add’s place and Add moves along (duration-base, ease-settle); Show all unfolds the rest and the list grows down, each new row fading in (duration-fast). Folded only past 10 links. Reduce Motion: every change crossfades in place."
+  },
+  {
+   "number": 75,
+   "title": "Up to 10 days",
+   "file": "design/motion/MotionLimitDays.dc.html",
+   "pieces": [
+    "limits-1"
+   ],
+   "note": "Approved Dec 27. One of Motion 75’s three boards. A new day pops into Add’s place and Add moves along (duration-base, ease-settle); at a free group’s fifth day Add fades out, as today (duration-fast); with Rounds+ Add starts a second row; in Everyone’s answers the days slide under your finger and the names stay put. Reduce Motion: every change crossfades in place."
+  },
+  {
+   "number": 76,
+   "title": "Search opens",
+   "file": "design/motion/MotionSearchOpen.dc.html",
+   "pieces": [
+    "search-1"
+   ],
+   "note": "Approved Dec 27. When Rounds+ starts the magnifying glass pops in, once (duration-fast, ease-pop). Tapped, it grows into the field (duration-base, ease-settle), the page behind fades to search with Cancel (duration-fast), the keyboard rises, and results crossfade in place as you type. Cancel shrinks the field back to the glass. Reduce Motion: the search page crossfades in."
+  },
+  {
+   "number": 77,
+   "title": "A result opens",
+   "file": "design/motion/MotionSearchFound.dc.html",
+   "pieces": [
+    "search-1"
+   ],
+   "note": "Approved Dec 27. The chat slides in already on that message, a ring grows around it and fades as in Motion 41 (duration-slow, twice), and the arrow to the newest messages pops in. Newest crossfades the chat to today; Back slides to the results where you left them. Reduce Motion: pages crossfade, and the ring fades in and out without growing."
   }
  ],
  "dark_only": [
@@ -2165,6 +2528,8 @@
   "bday-1": "Birthday piece 1: the card",
   "bday-2": "Birthday piece 2: the wishlist",
   "bday-3": "Birthday piece 3: the gift chip-in",
-  "plus-2": "Rounds+ piece 2: the small extras"
+  "plus-2": "Rounds+ piece 2: the small extras",
+  "limits-1": "Limits piece 1: Rounds+ opens the limits",
+  "search-1": "Search piece 1: search"
  }
 }
