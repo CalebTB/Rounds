@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -12,6 +13,7 @@ import 'package:rounds/features/chat/chat_composer.dart';
 import 'package:rounds/features/chat/chat_new_below_pill.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
+import 'package:rounds/features/chat/chat_thread_controller.dart';
 import 'package:rounds/features/chat/chat_top_bar.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/search/found_event_row.dart';
@@ -377,6 +379,38 @@ void main() {
       expect(ids, stored.sublist(from, from + ids.length));
     });
 
+    testWidgets('a message deleted from a long stretch of the past goes too', (
+      tester,
+    ) async {
+      final world = FoundWorld(since: 1500);
+      await world.findLake(tester);
+      await openResult(tester, lakeDayWords);
+      final thread = ProviderScope.containerOf(
+        tester.element(topChat),
+      ).read(chatThreadProvider(world.crewRoom).notifier);
+      for (var i = 0; i < 6; i++) {
+        expect(await thread.loadNewer(), isTrue);
+      }
+      final shown = threadOf(tester, world.crewRoom).thread!.messages;
+      expect(shown.length, greaterThan(600));
+      final mine = shown.lastWhere((m) => m.body == 'Same dock too.');
+      await world.chat.delete(world.crewRoom, mine.id);
+      await thread.refresh();
+      await tester.pumpAndSettle();
+
+      final now = threadOf(tester, world.crewRoom);
+      expect(now.past, isTrue);
+      final ids = [for (final message in now.thread!.messages) message.id];
+      expect(ids, isNot(contains(mine.id)));
+      expect(
+        ids,
+        containsAll([
+          for (final m in shown)
+            if (m != mine) m.id,
+        ]),
+      );
+    });
+
     testWidgets('when today can\'t be read the arrow says so and the past '
         'stays; Try again goes', (tester) async {
       final world = FoundWorld();
@@ -536,6 +570,23 @@ void main() {
       await tester.pumpAndSettle();
       expect(bubbleOf(lakeDayWords), findsOneWidget);
     });
+  });
+
+  testWidgets('a message slow to read doesn\'t open over an event opened '
+      'meanwhile', (tester) async {
+    final world = FoundWorld();
+    await world.findLake(tester);
+    final hold = world.chat.messagesHold = Completer<void>();
+    await tester.tap(resultOf(lakeDayWords));
+    await tester.pump();
+    await tester.tap(find.byType(FoundEventRow).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(EventScreen), findsOneWidget);
+    world.chat.messagesHold = null;
+    hold.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatScreen), findsNothing);
+    expect(find.byType(EventScreen), findsOneWidget);
   });
 
   testWidgets('two taps open one chat', (tester) async {

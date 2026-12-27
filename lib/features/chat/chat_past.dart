@@ -10,15 +10,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'chat_message.dart';
 import 'chat_pages.dart';
+import 'chat_repository.dart';
 
 /// How many messages a chat opened on an old message reads on each side
 /// of it: half a page before and half after, the message between them.
 const chatAroundEach = 50;
-
-/// The most messages a stretch of the past is read again in one go, after
-/// a Delete or a Report in it. A longer one keeps its messages as they
-/// show and reads only the reports again.
-const chatPastReadAgainMost = 500;
 
 /// What opening a chat on a message came to.
 enum ChatFound {
@@ -47,6 +43,59 @@ List<ChatMessage> appendNewerPage(
     for (final message in newer)
       if (compareChatOrder(message, last) > 0) message,
   ]);
+}
+
+/// Reads one chat's past, a page at a time.
+class ChatPastReader {
+  const ChatPastReader(this._repository, this._room);
+
+  final ChatRepository _repository;
+  final ChatRoom _room;
+
+  /// The messages around [found]: up to [chatAroundEach] either side, and
+  /// whether there may be more each way. Null when [found] itself has gone.
+  Future<({List<ChatMessage> messages, bool hasOlder, bool hasNewer})?> around(
+    ChatMessage found,
+  ) async {
+    final (older, onward) = await (
+      _repository.messages(_room, before: found, limit: chatAroundEach),
+      _repository.messagesFrom(_room, found, limit: chatAroundEach + 1),
+    ).wait;
+    if (onward.firstOrNull?.id != found.id) return null;
+    return (
+      messages: List<ChatMessage>.unmodifiable([...older, ...onward]),
+      hasOlder: older.length == chatAroundEach,
+      hasNewer: onward.length > chatAroundEach,
+    );
+  }
+
+  /// The page from [last] on, itself first while it is there, and whether
+  /// there may be more after it.
+  Future<({List<ChatMessage> messages, bool hasNewer})> pageAfter(
+    ChatMessage last,
+  ) async {
+    final page = await _repository.messagesFrom(
+      _room,
+      last,
+      limit: chatPageSize + 1,
+    );
+    return (messages: page, hasNewer: page.length > chatPageSize);
+  }
+
+  /// The stretch from [first] to [last] as it is now, and whether there
+  /// may be more after it. Either may have gone since.
+  Future<({List<ChatMessage> messages, bool hasNewer})> stretch(
+    ChatMessage first,
+    ChatMessage last,
+  ) async {
+    var read = await pageAfter(first);
+    var messages = read.messages;
+    while (read.hasNewer && compareChatOrder(messages.last, last) < 0) {
+      read = await pageAfter(messages.last);
+      messages = appendNewerPage(messages, read.messages);
+    }
+    return (messages: messages, hasNewer: read.hasNewer);
+  }
 }
 
 /// The chats about to open on an old message, each named for just as long

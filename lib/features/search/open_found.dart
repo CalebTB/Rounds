@@ -79,7 +79,11 @@ class FoundMessageOpener {
       if (found == ChatFound.shown && eventId != null) {
         await _read(container.read(eventDetailProvider(eventId).future));
       }
-      if (!context.mounted) return _letGo(held);
+      // Gone on to something else meanwhile, an event or a place: nothing
+      // opens over it.
+      if (!context.mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+        return _letGo(held);
+      }
       switch (found) {
         case ChatFound.shown:
           FocusManager.instance.primaryFocus?.unfocus();

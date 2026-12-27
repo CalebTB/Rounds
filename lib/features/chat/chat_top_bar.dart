@@ -101,14 +101,16 @@ class ChatTopBar extends StatelessWidget {
                     children: [glass, bell],
                   ),
                 };
-                // A group's long name is cut rather than push the sides
+                // A crew chat's title, and a group's long name, are cut
+                // rather than push the sides
                 // out: the middle takes up to half the row. It is held to
                 // that, not given a flex share, so the two sides still
                 // share what it leaves and it stays in the middle, the
                 // bell at the right edge, as in the event chat.
                 const two = AppSizes.tapMin * 2;
                 final half = bar.maxWidth / 2;
-                final most = subtitle == null
+                final held = title != null || subtitle != null;
+                final most = !held
                     ? double.infinity
                     : glass == null
                     ? half
@@ -137,7 +139,7 @@ class ChatTopBar extends StatelessWidget {
                               ),
                       ),
                     ),
-                    if (subtitle == null)
+                    if (!held)
                       middle
                     else
                       ConstrainedBox(
