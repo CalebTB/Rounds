@@ -130,9 +130,8 @@ void main() {
     expect(copy.clearsAt, noonInCentral.toUtc().add(year));
   });
 
-  testWidgets('an event\'s chat never asks for a group\'s limits', (
-    tester,
-  ) async {
+  testWidgets('opening an event\'s chat asks for no group\'s limits: it '
+      'asks only once its hold menu opens', (tester) async {
     final world = ChatWorld(sam);
     final id = world.friendsgiving();
     world.say(id, jordan, 'Door’s open.', central(11, 28, 11));
