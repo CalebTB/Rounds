@@ -138,6 +138,83 @@ void main() {
     },
   );
 
+  testWidgets('under a mark taller than the words, the line stays on the '
+      'row\'s top edge and both sit in its middle', (tester) async {
+    const tall = AppSizes.rowMin + AppSpacing.space4;
+    Widget rows({Widget? endButton}) => AppMenuList(
+      children: [
+        const AppMenuRow(title: 'Game night', detail: 'Fri', onTap: _none),
+        AppMenuRow(
+          title: 'Friendsgiving',
+          detail: 'Sat, Nov 28',
+          mark: const SizedBox(
+            key: Key('date'),
+            width: AppSizes.tapMin,
+            height: tall,
+          ),
+          onTap: _none,
+          end: const AppIcon(AppIcons.check, key: Key('tick')),
+          endButton: endButton,
+        ),
+        const AppMenuRow(title: 'Brunch', detail: 'Sun', onTap: _none),
+      ],
+    );
+    for (final endButton in <Widget?>[
+      null,
+      const AppMenuRowButton(
+        icon: AppIcons.close,
+        semanticLabel: 'Remove',
+        onTap: _none,
+      ),
+    ]) {
+      await pumpComponent(tester, rows(endButton: endButton));
+      final row = tester.getRect(rowOf('Friendsgiving'));
+      expect(row.height, tall);
+      for (final line in lineOf('Friendsgiving').evaluate()) {
+        expect(tester.getRect(find.byWidget(line.widget)).top, row.top);
+      }
+      expect(tester.getRect(lineOf('Brunch')).top, row.bottom);
+      final date = tester.getRect(find.byKey(const Key('date')));
+      expect(date.top, row.top);
+      expect(date.left, row.left + AppSpacing.space3);
+      expect(
+        tester.getTopLeft(find.text('Friendsgiving')).dx,
+        date.right + AppSpacing.space3,
+      );
+      final words = tester
+          .getRect(find.text('Friendsgiving'))
+          .expandToInclude(tester.getRect(find.text('Sat, Nov 28')));
+      expect(words.center.dy, moreOrLessEquals(row.center.dy));
+      expect(
+        tester.getRect(find.byKey(const Key('tick'))).center.dy,
+        row.center.dy,
+      );
+    }
+  });
+
+  testWidgets('a mark leads from the right where the words read that way', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const Directionality(
+        textDirection: TextDirection.rtl,
+        child: AppMenuList(
+          children: [
+            AppMenuRow(title: 'The Usuals', mark: _mark, onTap: _none),
+          ],
+        ),
+      ),
+    );
+    final row = tester.getRect(find.byType(AppMenuRow));
+    final mark = tester.getRect(find.byKey(const Key('mark')));
+    expect(mark.right, row.right - AppSpacing.space3);
+    expect(
+      tester.getRect(find.text('The Usuals')).right,
+      mark.left - AppSpacing.space3,
+    );
+  });
+
   testWidgets('a group of one row has the edge and no line', (tester) async {
     await pumpComponent(
       tester,

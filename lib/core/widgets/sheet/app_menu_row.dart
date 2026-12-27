@@ -6,6 +6,7 @@ import '../icons/app_icons.dart';
 import '../layout/widest_word_fits.dart';
 import '../list_row/row_hairline.dart';
 import '../motion/pressable.dart';
+import 'menu_row_layout.dart';
 
 /// One row of an `AppMenuList` (Sheet README, Choices; V2LookMenu): at
 /// least `row-min` tall, `space-3` in at the start and `space-4` at the
@@ -147,36 +148,35 @@ class AppMenuRow extends StatelessWidget {
               ),
             ),
           );
+    // The words' box carries the row's line, so it is as tall as the row
+    // whatever leads it (`MenuRowLayout`).
+    final wordsAndEnd = _Lined(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.space2),
+          child: Row(
+            spacing: AppSpacing.space3,
+            children: [
+              Expanded(child: words),
+              ?end,
+            ],
+          ),
+        ),
+      ),
+    );
     final content = Padding(
       padding: EdgeInsetsDirectional.only(
         start: AppSpacing.space3,
         end: button == null ? AppSpacing.space4 : 0,
       ),
-      child: Row(
-        spacing: AppSpacing.space3,
-        children: [
-          ?lead,
-          Expanded(
-            child: _Lined(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AppSpacing.space2,
-                  ),
-                  child: Row(
-                    spacing: AppSpacing.space3,
-                    children: [
-                      Expanded(child: words),
-                      ?end,
-                    ],
-                  ),
-                ),
-              ),
+      child: lead == null
+          ? wordsAndEnd
+          : MenuRowLayout(
+              lead: lead,
+              body: wordsAndEnd,
+              gap: AppSpacing.space3,
             ),
-          ),
-        ],
-      ),
     );
     final row = onTap == null && !disabled
         ? content
@@ -219,7 +219,10 @@ class _Lined extends StatelessWidget {
   Widget build(BuildContext context) {
     final line = RowHairline.lineFor(context);
     if (line == null) return child;
+    // The child takes the height the row gives it, so its own words stay
+    // in the row's middle.
     return Stack(
+      fit: StackFit.passthrough,
       children: [
         child,
         PositionedDirectional(top: 0, start: 0, end: endInset, child: line),
