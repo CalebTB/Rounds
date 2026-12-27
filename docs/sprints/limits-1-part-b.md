@@ -1,6 +1,6 @@
 # Raised limits piece 1 · Part B · Any emoji
 
-Built Dec 27, 2026 on `limits-1/reactions`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part B. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `5640960`, after Part G (pull request 178) and the emoji test (Part T). One pull request into `dev`: "Limits 1 · Part B: any emoji".
+Built Dec 27, 2026 on `limits-1/reactions`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part B. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `5640960`, after Part G (pull request 178) and the emoji test (Part T). Pull request 188 into `dev`: "Limits 1 · Part B: any emoji".
 
 The close folds this note into the piece's own note.
 
@@ -67,6 +67,7 @@ No table and no server function. New strings: `chatReactMoreLabel`, `chatEmojiPi
 ## For the other parts
 
 - **Part C** also edited `lib/features/chat/chat_thread_controller.dart`. This part changed only its reactions section (`_setMine`, one import). Whichever merges second takes both.
+- **Part C (pull request 187) and this part both add lines at the end of** `lib/l10n/app_en.arb`, `docs/built-boards.json` and `test/board_shots/board_shots.dart`. Git can't join those by itself. Whichever merges second keeps both sets, then runs `flutter gen-l10n`.
 - **Goldens to remake at the Join.** The eight boards here are shot in the crew chat. Once Part C's "Messages are kept" is in, remake them: `flutter test --no-pub --update-goldens test/board_shots/board_shots_test.dart --plain-name Emoji`, and again with `--plain-name ReactMore`.
 - **`act-1` B and C** also change the Xcode project, `MainActivity.kt` and `android/app/build.gradle.kts`. Keep both sides. This part's lines: four entries for `EmojiKeyboard.swift` in the project file, three lines in `AppDelegate.swift`, `configureFlutterEngine` in `MainActivity.kt`, and one `dependencies` block in the Gradle file.
 - **Files touched outside what the part owns**, each the smallest change that would do:
