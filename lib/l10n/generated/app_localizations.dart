@@ -2770,6 +2770,30 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get eventFormWhereDone;
 
+  /// The Where sheet: the heading over the places the group has used before (V2Where). Places piece 1, Part A: its words go under this one, all starting places.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent places'**
+  String get placesRecentHeading;
+
+  /// The Where sheet: beside the Recent places heading for five seconds after a place is removed; it puts the place back (V2WhereRemoved).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get placesUndo;
+
+  /// The Where sheet: what a screen reader says for the × at the end of a recent place (V2Where).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {place} from recent places'**
+  String placesRemove(String place);
+
+  /// The Where sheet: the first row under the place name while it is typed. It keeps the words typed as the place's name and goes on to the address (V2WhereMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Use “{words}”'**
+  String placesUseOwn(String words);
+
   /// Create and Edit event: the note field's label (MvpCreate). Optional, several lines.
   ///
   /// In en, this message translates to:

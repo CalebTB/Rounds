@@ -306,12 +306,21 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     );
   }
 
-  /// The Where sheet. Its address's next key goes on to the note.
+  /// The Where sheet, with the recent places of the group the event is
+  /// for (places-1). Its address's next key goes on to the note.
   Future<void> _openWhere() async {
     FocusManager.instance.primaryFocus?.unfocus();
-    final onward = await showWhereSheet(context, _form);
+    final onward = await showWhereSheet(context, _form, groupId: _groupId);
     if (onward && mounted) _noteFocus.requestFocus();
   }
+
+  /// The group the event is for: Create's, unless it is just a guest
+  /// list, which has none; Edit's event's own, once it is read.
+  String? get _groupId => switch (widget.target) {
+    NewEventIn(:final groupId) => _form.makesOneOff ? null : groupId,
+    ChangesTo(:final eventId) =>
+      ref.read(eventDetailProvider(eventId)).value?.event.groupId,
+  };
 
   /// The Repeats sheet, its Every stepper up to `repeat_every_max`.
   Future<void> _openRepeats() async {
