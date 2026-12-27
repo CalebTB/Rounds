@@ -95,19 +95,36 @@ certificate is public and is in the code.
 Agents don't deploy functions. A merge into `dev` deploys this to staging, and a release into `main` to live. In App
 Store Connect, once the Paid Apps agreement is done:
 
-1. **Subscriptions.** Three subscription groups, one per pass a person can hold (`plus_slots` in `app_config`, 3), each
-   with a yearly and a monthly product. Apple allows one live subscription per subscription group, so each pass a person
-   buys needs a group of its own. Six products in all:
+1. **Subscriptions.** Nine subscription groups, one per pass a person can hold at once (`plus_slots` in `app_config`,
+   9), each with a yearly and a monthly product. Apple allows one live subscription per subscription group, so each
+   pass a person buys needs a group of its own. Nobody is told there is a limit (Caleb, Dec 27, 2026): nine is the
+   ceiling the tables were built for, and someone paying for nine groups at once has no slot for a tenth
+   (`RD095 plus_no_slot`). 18 products in all:
 
    | Subscription group | Yearly, $24.99 | Monthly, $2.99 |
    | --- | --- | --- |
    | Rounds+ pass 1 | `com.calebbyers.rounds.plus.1.yearly` | `com.calebbyers.rounds.plus.1.monthly` |
    | Rounds+ pass 2 | `com.calebbyers.rounds.plus.2.yearly` | `com.calebbyers.rounds.plus.2.monthly` |
    | Rounds+ pass 3 | `com.calebbyers.rounds.plus.3.yearly` | `com.calebbyers.rounds.plus.3.monthly` |
+   | Rounds+ pass 4 | `com.calebbyers.rounds.plus.4.yearly` | `com.calebbyers.rounds.plus.4.monthly` |
+   | Rounds+ pass 5 | `com.calebbyers.rounds.plus.5.yearly` | `com.calebbyers.rounds.plus.5.monthly` |
+   | Rounds+ pass 6 | `com.calebbyers.rounds.plus.6.yearly` | `com.calebbyers.rounds.plus.6.monthly` |
+   | Rounds+ pass 7 | `com.calebbyers.rounds.plus.7.yearly` | `com.calebbyers.rounds.plus.7.monthly` |
+   | Rounds+ pass 8 | `com.calebbyers.rounds.plus.8.yearly` | `com.calebbyers.rounds.plus.8.monthly` |
+   | Rounds+ pass 9 | `com.calebbyers.rounds.plus.9.yearly` | `com.calebbyers.rounds.plus.9.monthly` |
+
+   The product ids must be exactly these: the server reads the pass number and the plan out of the id. A group's
+   reference name is only seen in App Store Connect and can be anything, as long as each number has a group to itself.
+   The names people see (each group's and each product's display name) are yours to word.
 
    In each group give the yearly and the monthly product the **same level** (Apple's advice for the same thing at two
    lengths), or put yearly above monthly. Never monthly above yearly: the server orders a subscription's periods by
-   when they end. Leave **Family Sharing off** on all six: a shared pass is ignored.
+   when they end. Leave **Family Sharing off** on all 18: a shared pass is ignored.
+
+   All nine groups should exist before a build with Rounds+ goes to TestFlight or App Review. A person is always given
+   the lowest pass number Apple isn't still charging them for, so pass 1 is what nearly everyone buys, and a missing
+   higher one only shows when someone buys for that many groups: Apple then has nothing to sell and the purchase
+   fails on the phone.
 
 2. **Billing Grace Period**, on, under the app's Subscriptions. Without it Apple gives no grace days and a failed
    renewal lapses at once.
