@@ -199,9 +199,9 @@ void main() {
           expect(name.bottom, lessThanOrEqualTo(keyboardTop));
           // Pinned above the keyboard, or, with no room for it there, after
           // the fields (`PinnedActionBody`), scrolled to.
-          if (find.byType(AppButton).evaluate().isEmpty) {
+          if (mainButton.evaluate().isEmpty) {
             await tester.dragUntilVisible(
-              find.byType(AppButton),
+              mainButton,
               find.byType(Scrollable).first,
               const Offset(0, -100),
             );
@@ -264,7 +264,7 @@ void main() {
     await tester.pumpAndSettle();
     // This tall, the button gives way and comes after the fields
     // (`PinnedActionBody`), scrolled to.
-    if (find.byType(AppButton).evaluate().isEmpty) {
+    if (mainButton.evaluate().isEmpty) {
       await tester.dragUntilVisible(
         find.byType(AppButton),
         find.byType(Scrollable).first,

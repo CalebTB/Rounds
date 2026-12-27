@@ -237,7 +237,7 @@ void main() {
     // This tall, the button gives way and comes after the fields
     // (`PinnedActionBody`), scrolled to.
     await tester.dragUntilVisible(
-      find.byType(AppButton),
+      find.widgetWithText(AppButton, strings.whosItForSendTo('Book club')),
       find.byType(Scrollable).first,
       const Offset(0, -100),
     );

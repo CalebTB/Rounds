@@ -9,6 +9,7 @@ import '../../core/clock/time_zone_provider.dart';
 import '../../core/config/limits_providers.dart';
 import '../../core/ids/id_maker_provider.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/photos/photo_providers.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -16,9 +17,13 @@ import '../events/event_copy.dart';
 import '../events/event_draft.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../photos/cover/event_cover_picture.dart';
+import '../photos/cover/pick_event_cover.dart';
+import '../photos/data/photo_uploads.dart';
 import 'close_event_form.dart';
 import 'cost_per_person_sheet.dart';
 import 'discard_sheet.dart';
+import 'event_cover_row.dart';
 import 'event_form.dart';
 import 'event_form_action.dart';
 import 'event_form_view.dart';
@@ -332,6 +337,58 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     );
   }
 
+  /// The Event cover row's Add and Change (photos-2). Create picks one
+  /// from the phone, held until the event is made. Edit's changes the
+  /// event's own cover there and then, with the host's menu once it has
+  /// one.
+  Future<void> _chooseCover() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    if (widget.target case ChangesTo(:final eventId)) {
+      return pickEventCover(
+        // Inside the form's own toasts.
+        _toastArea.currentContext ?? context,
+        eventId: eventId,
+      );
+    }
+    final photo = await pickCoverFromPhone(ref.read(photoPickerProvider));
+    if (photo == null) return;
+    final jpeg = await photo();
+    if (mounted) _form.pickCover(jpeg);
+  }
+
+  /// That row, or null for a one-off's Edit.
+  Widget? _coverRow() {
+    switch (widget.target) {
+      case NewEventIn():
+        return ListenableBuilder(
+          listenable: _form,
+          builder: (context, _) {
+            final jpeg = _form.cover;
+            return EventCoverRow(
+              picture: CoverLayers(
+                layers: [if (jpeg != null) MemoryImage(jpeg)],
+              ),
+              picked: jpeg != null,
+              onChoose: _chooseCover,
+            );
+          },
+        );
+      case ChangesTo(:final eventId):
+        final groupId = ref.watch(
+          eventDetailProvider(
+            eventId,
+          ).select((detail) => detail.value?.event.groupId),
+        );
+        return groupId == null
+            ? null
+            : EditedEventCoverRow(
+                eventId: eventId,
+                groupId: groupId,
+                onChoose: _chooseCover,
+              );
+    }
+  }
+
   /// The Cost per person sheet (money-1).
   Future<void> _openCost() async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -358,6 +415,13 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     FocusManager.instance.primaryFocus?.unfocus();
     final outcome = await _form.save();
     if (!mounted) return;
+    // The event is there for its cover to go up to. It carries on in the
+    // app's own queue, and the event opens with it on top (Motion 62).
+    if ((outcome, _form.cover) case (EventSaved(:final eventId), final jpeg?)) {
+      ref
+          .read(photoUploadsProvider.notifier)
+          .addCover(eventId, () async => jpeg);
+    }
     switch (outcome) {
       case EventSaved(:final eventId)
           when _form.makesOneOff && widget.onOneOffSaved != null:
@@ -455,6 +519,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               // host adds one on Edit event.
               onOpenCost: widget.maker == null ? _openCost : null,
               onCancelEvent: widget.onCancelEvent,
+              cover: _coverRow(),
               who: switch (widget.whosItFor) {
                 final choices? when _form.isNew && choices.offersChoice =>
                   ListenableBuilder(
