@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../shared/photo_grid.dart';
-import 'event_pages_amounts.dart';
+import '../../../core/theme/event_pages_amounts.dart';
 import 'event_photo_entries.dart';
 import 'event_photo_entry_tile.dart';
 
@@ -15,7 +15,9 @@ import 'event_photo_entry_tile.dart';
 /// on Settle in `durationBase`, each sliding from where it was, and "each
 /// new one pops in" on Pop in `durationFast`, one after another a
 /// `durationStagger` apart, in the order [fresh] gives them. With Reduce
-/// Motion on nothing slides or pops: the new ones fade in.
+/// Motion on nothing slides or pops: the new ones fade in, and a photo
+/// whose place changed fades in there (Motion 55 · Save, menu and remove,
+/// "the grid crossfades").
 class EventPhotosGrid extends StatelessWidget {
   const EventPhotosGrid({
     super.key,
@@ -89,6 +91,15 @@ class _PlacedState extends State<_Placed> with TickerProviderStateMixin {
   late final AnimationController _pop;
   late final Animation<double> _popped;
 
+  /// With Reduce Motion on, a tile that changed place fades in there over
+  /// the fast crossfade instead of sliding.
+  late final AnimationController _fade = AnimationController(
+    vsync: this,
+    duration: MotionPlan.fade.duration,
+    value: 1,
+    animationBehavior: ReduceMotion.behavior,
+  );
+
   /// Where the slide starts, in tiles across and down from its place.
   Offset _from = Offset.zero;
 
@@ -121,7 +132,10 @@ class _PlacedState extends State<_Placed> with TickerProviderStateMixin {
   void didUpdateWidget(_Placed old) {
     super.didUpdateWidget(old);
     if (old.index == widget.index) return;
-    if (ReduceMotion.isOn(context)) return;
+    if (ReduceMotion.isOn(context)) {
+      _fade.forward(from: 0);
+      return;
+    }
     const columns = PhotoAmounts.columns;
     final moved = Offset(
       (old.index % columns - widget.index % columns).toDouble(),
@@ -135,6 +149,7 @@ class _PlacedState extends State<_Placed> with TickerProviderStateMixin {
   void dispose() {
     _move.dispose();
     _pop.dispose();
+    _fade.dispose();
     super.dispose();
   }
 
@@ -145,14 +160,15 @@ class _PlacedState extends State<_Placed> with TickerProviderStateMixin {
       builder: (context, constraints) {
         final step = constraints.maxWidth + PhotoAmounts.pageGap;
         return AnimatedBuilder(
-          animation: Listenable.merge([_move, _popped]),
+          animation: Listenable.merge([_move, _popped, _fade]),
           child: widget.child,
           builder: (context, child) {
             final popped = _popped.value;
+            final faded = MotionPlan.fade.curve.transform(_fade.value);
             return Transform.translate(
               offset: _from * _left * step,
               child: Opacity(
-                opacity: popped.clamp(0.0, 1.0),
+                opacity: (popped * faded).clamp(0.0, 1.0),
                 child: Transform.scale(
                   scale: still
                       ? 1

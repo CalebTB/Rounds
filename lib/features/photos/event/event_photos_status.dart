@@ -4,7 +4,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/event_photo_failure.dart';
-import 'event_pages_amounts.dart';
+import '../../../core/theme/event_pages_amounts.dart';
 import 'event_photo_adding.dart';
 
 /// The card over the photos that says what this phone's photos are doing

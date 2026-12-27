@@ -11,7 +11,7 @@ import '../data/photo_reads.dart';
 import '../locked/photos_lapsed_line.dart';
 import '../locked/photos_locked_page.dart';
 import '../shared/photo_places.dart';
-import 'event_pages_amounts.dart';
+import '../../../core/theme/event_pages_amounts.dart';
 import 'event_pages_layout.dart';
 import 'event_photo_adding.dart';
 import 'event_photo_entries.dart';
