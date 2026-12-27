@@ -619,7 +619,6 @@ void main() {
       final line = tester.widget<PhotosLapsedLine>(
         onEvent(find.byType(PhotosLapsedLine)),
       );
-      expect(line.groupId, world.groupId);
       expect(line.endedAt, lapsedPlus.endedAt);
       expect(_shown(tester), ['p1', 'p2']);
       expect(addButton, findsNothing);

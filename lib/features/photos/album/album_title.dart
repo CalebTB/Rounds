@@ -16,14 +16,7 @@ import '../locked/photos_lapsed_line.dart';
 /// The title is one word on one line: at the largest text on a small phone
 /// it shrinks to fit rather than break. The subtitle wraps.
 class AlbumTitle extends StatelessWidget {
-  const AlbumTitle({
-    super.key,
-    required this.groupId,
-    required this.subtitle,
-    this.pass,
-  });
-
-  final String groupId;
+  const AlbumTitle({super.key, required this.subtitle, this.pass});
 
   /// Null while there is nothing to say yet: the line is left out.
   final String? subtitle;
@@ -83,7 +76,7 @@ class AlbumTitle extends StatelessWidget {
         if (pass != null && pass.state == PhotosPassState.lapsed)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.space3),
-            child: PhotosLapsedLine(groupId: groupId, endedAt: pass.endedAt),
+            child: PhotosLapsedLine(endedAt: pass.endedAt),
           ),
       ],
     );

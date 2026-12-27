@@ -1,6 +1,5 @@
-// Which events have a Photos page beside their Details, what that page is
-// and who may add to it (photos-1 Part B; the plan's "Done when" 8: "a
-// free group's upcoming event looks as it does today").
+// Which events have a Photos page beside their Details, and who may add to
+// it (photos-1 Part B; hidden-1: a group without Rounds+ has none).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/features/events/event.dart';
 import 'package:rounds/features/events/event_start.dart';
@@ -27,28 +26,21 @@ Event _event({String? groupId = 'usuals', bool cancelled = false}) => Event(
 
 EventPhotosAccess? _access(
   PhotosPass? pass, {
-  bool past = true,
   int? photos = 0,
   String? groupId = 'usuals',
   bool cancelled = false,
 }) => EventPhotosAccess.of(
   event: _event(groupId: groupId, cancelled: cancelled),
-  past: past,
   pass: pass,
   photoCount: photos,
 );
 
 void main() {
   group('with Rounds+', () {
-    test('every event has the Photos page and takes photos: before, during '
-        'and after', () {
-      for (final past in [true, false]) {
-        final access = _access(_on, past: past)!;
-        expect(access.page, EventPhotosKind.photos);
-        expect(access.canAdd, isTrue);
-        expect(access.lapsed, isFalse);
-        expect(access.groupId, 'usuals');
-      }
+    test('every event has the Photos page and takes photos', () {
+      final access = _access(_on)!;
+      expect(access.canAdd, isTrue);
+      expect(access.lapsed, isFalse);
     });
 
     test('a cancelled event keeps the page only while it has photos, and '
@@ -56,41 +48,31 @@ void main() {
       expect(_access(_on, cancelled: true, photos: 0), isNull);
       expect(_access(_on, cancelled: true, photos: null), isNull);
       final access = _access(_on, cancelled: true, photos: 2)!;
-      expect(access.page, EventPhotosKind.photos);
       expect(access.canAdd, isFalse);
     });
   });
 
   group('a group that has never had Rounds+', () {
-    test('sees the page that offers it on its past events', () {
-      final access = _access(_never)!;
-      expect(access.page, EventPhotosKind.locked);
-      expect(access.canAdd, isFalse);
-    });
-
-    test('and nothing new on an event that isn’t over', () {
-      expect(_access(_never, past: false), isNull);
+    test('has no Photos page on any event, past or not (hidden-1, Done '
+        'when 1)', () {
+      for (final photos in [null, 0, 3]) {
+        expect(_access(_never, photos: photos), isNull);
+      }
     });
   });
 
   group('once Rounds+ has ended', () {
     test('the photos stay, under the line that says when, and no more can '
         'be added', () {
-      for (final past in [true, false]) {
-        final access = _access(_lapsed, past: past, photos: 3)!;
-        expect(access.page, EventPhotosKind.photos);
-        expect(access.lapsed, isTrue);
-        expect(access.endedAt, _ended);
-        expect(access.canAdd, isFalse);
-      }
+      final access = _access(_lapsed, photos: 3)!;
+      expect(access.lapsed, isTrue);
+      expect(access.endedAt, _ended);
+      expect(access.canAdd, isFalse);
     });
 
-    test('a past event with no photos offers Rounds+ again', () {
-      expect(_access(_lapsed, photos: 0)!.page, EventPhotosKind.locked);
-    });
-
-    test('an event that isn’t over, with none, has only its Details', () {
-      expect(_access(_lapsed, past: false, photos: 0), isNull);
+    test('an event with no photos has only its Details', () {
+      expect(_access(_lapsed, photos: 0), isNull);
+      expect(_access(_lapsed, photos: null), isNull);
     });
   });
 
