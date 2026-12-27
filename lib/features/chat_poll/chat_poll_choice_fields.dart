@@ -20,7 +20,12 @@ typedef ChatPollChoiceDraft = ({
 /// ([onRemove], null while only two are left), and the last row is "Add a
 /// choice" in `coral-ink` ([onAdd], null once there are as many as a poll
 /// takes).
-class ChatPollChoiceFields extends StatelessWidget {
+///
+/// A choice added after the sheet opened unfolds above "Add a choice",
+/// with its line (Motion 75 · Longer polls: "the new row opens above
+/// Add"; the shared `Unfold`, which crossfades with Reduce Motion on).
+/// One taken away goes at once, as before.
+class ChatPollChoiceFields extends StatefulWidget {
   const ChatPollChoiceFields({
     super.key,
     required this.choices,
@@ -39,9 +44,27 @@ class ChatPollChoiceFields extends StatelessWidget {
   final VoidCallback onChanged;
 
   @override
+  State<ChatPollChoiceFields> createState() => _ChatPollChoiceFieldsState();
+}
+
+class _ChatPollChoiceFieldsState extends State<ChatPollChoiceFields> {
+  /// The choices the sheet opened with, which are simply there.
+  late final Set<Key> _first = {
+    for (final choice in widget.choices) choice.key,
+  };
+
+  @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final choices = widget.choices;
     final line = Divider(height: 0, color: c.border);
+    Widget row(int i) => _ChoiceRow(
+      key: choices[i].key,
+      draft: choices[i],
+      maxLength: widget.maxLength,
+      onRemove: widget.onRemove == null ? null : () => widget.onRemove!(i),
+      onChanged: widget.onChanged,
+    );
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -54,20 +77,45 @@ class ChatPollChoiceFields extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var i = 0; i < choices.length; i++) ...[
+            // A new row's line stays outside its unfold, which would clip
+            // it: until the row opens it lies on the next line.
             if (i > 0) line,
-            _ChoiceRow(
-              key: choices[i].key,
-              draft: choices[i],
-              maxLength: maxLength,
-              onRemove: onRemove == null ? null : () => onRemove!(i),
-              onChanged: onChanged,
-            ),
+            if (_first.contains(choices[i].key))
+              row(i)
+            else
+              _Opens(key: ObjectKey(choices[i].key), child: row(i)),
           ],
-          if (onAdd case final add?) ...[line, _AddRow(onTap: add)],
+          if (widget.onAdd case final add?) ...[line, _AddRow(onTap: add)],
         ],
       ),
     );
   }
+}
+
+/// A row that opens as it arrives.
+class _Opens extends StatefulWidget {
+  const _Opens({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Opens> createState() => _OpensState();
+}
+
+class _OpensState extends State<_Opens> {
+  bool _open = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _open = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Unfold(open: _open, child: widget.child);
 }
 
 class _ChoiceRow extends StatelessWidget {

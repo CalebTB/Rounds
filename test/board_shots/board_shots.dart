@@ -15,6 +15,8 @@ import 'chat_4_plan_shots.dart';
 import 'chat_5_cards_shots.dart';
 import 'chat_6_suggest_shots.dart';
 import 'chat_6_waiting_shots.dart';
+import 'limits_1_emoji_shots.dart';
+import 'limits_1_screens_shots.dart';
 import 'money_1_cost_shots.dart';
 import 'money_1_split_shots.dart';
 import 'nudges_1_who_shots.dart';
@@ -90,4 +92,6 @@ final List<BoardShot> boardShots = [
   ...photos1ViewerShots,
   ...photos1AlbumShots,
   ...plus2AppIconsShots,
+  ...limits1EmojiShots,
+  ...limits1ScreensShots,
 ];

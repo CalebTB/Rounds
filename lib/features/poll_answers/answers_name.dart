@@ -13,11 +13,20 @@ import 'answers_table.dart';
 ///
 /// Every name is drawn at [scaler], one text size for the whole column
 /// (`namesScaler`).
+///
+/// Without [face] it is the name alone, as in a grid that slides once the
+/// names no longer fit beside a face (V2DaysTenGridLarge).
 class AnswersName extends StatelessWidget {
-  const AnswersName({super.key, required this.person, required this.scaler});
+  const AnswersName({
+    super.key,
+    required this.person,
+    required this.scaler,
+    this.face = true,
+  });
 
   final AnswersPerson person;
   final TextScaler scaler;
+  final bool face;
 
   /// The words on [person]'s row: "You" for your own, or their first name.
   static String wordsFor(AppLocalizations strings, AnswersPerson person) =>
@@ -42,7 +51,10 @@ class AnswersName extends StatelessWidget {
     required double room,
   }) {
     final phone = MediaQuery.textScalerOf(context);
-    const style = AppTextStyles.callout;
+    // In the font the names are drawn in, so they are measured as drawn.
+    final style = DefaultTextStyle.of(context).style.merge(
+      AppTextStyles.callout,
+    );
     final size = style.fontSize!;
     final grown = phone.scale(size) / size;
     if (grown <= 1) return phone;
@@ -80,12 +92,13 @@ class AnswersName extends StatelessWidget {
     return Row(
       spacing: AppSpacing.space2,
       children: [
-        AppAvatar(
-          name: member.firstName,
-          color: AvatarColor.forPerson(member.id),
-          personId: member.id,
-          size: AvatarSize.xs,
-        ),
+        if (face)
+          AppAvatar(
+            name: member.firstName,
+            color: AvatarColor.forPerson(member.id),
+            personId: member.id,
+            size: AvatarSize.xs,
+          ),
         Flexible(
           child: Text(
             wordsFor(strings, person),

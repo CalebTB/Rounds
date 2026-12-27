@@ -2,6 +2,14 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Menus piece 1 (each is in `docs/sprints/menus-1.md` and its part notes):
+
+- **The defaults A1 to A10, B1 to B7 and C1 to C4** wait on Caleb. The ones a person sees: words wrap where the board ends them in "…" (A3); the pay letter is drawn as on the pay links screen and grows with the text (B1); Make it a round's people icon has no box (B2); the date tile on Which event? keeps its room above and below (B3); the Every row's plus button sits a little further in than the board draws it (C2); the tick keeps its room on every Repeats box (C3); New event's icon stays centred beside a wrapped title (C4). Keep them?
+- **Make it a round's one choice is heard as "not selected"** by a screen reader, as it was before (B5), though it is a single action. Drop the "selected" from it?
+- **Tiles that aren't menus kept their look,** as the plan's "Not yet" says, and a few sit close to one: the split-between pills on Add expense, the chip-in's share tiles and the Who hasn't tiles. Leave them, or draw them in the new look too?
+- **The pay letter tile is drawn in three places** (ways to pay, the pay links sheet, the pay links card on Settle up and Your profile), the third still a fixed square. Make it one shared tile?
+- **`PayWayTiles` and `AutoNudgesTile` draw rows now** and keep "tile" in their names. Rename them (`/change-name`), or leave them?
+
 From Photos piece 1 (each is in `docs/sprints/photos-1.md` and its part notes):
 
 - **Staging setup before the phone steps** (`docs/sprints/photos-1-phone-steps.md`, "Before you start"): the test switch on, so `set_test_plus` gives a group Rounds+ without buying, and the Vault secrets for pushes, so a removed photo's files are deleted there.

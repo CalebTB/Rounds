@@ -11,6 +11,7 @@ import '../../core/connectivity/connectivity_providers.dart';
 import '../chat_cards/chat_cards_providers.dart';
 import '../chat_cards/chat_room_cards.dart';
 import '../events/events_providers.dart';
+import 'chat_any_emoji.dart';
 import 'chat_clearing.dart';
 import 'chat_message.dart';
 import 'chat_outbox_controller.dart';
@@ -231,6 +232,10 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// once. False when it didn't go: offline ([chatCanReactProvider]),
   /// nothing to react to, or the server didn't take it, and then the
   /// message is back as it was, for the screen's toast.
+  ///
+  /// An emoji the server refuses because the group's Rounds+ has ended
+  /// (`ChatPlusOnly`) also puts the message back, but is true: there is
+  /// nothing to say or try again.
   Future<bool> react(String messageId, ChatReaction reaction) {
     final mine = _mineOn(messageId);
     return _setMine(messageId, mine == reaction ? null : reaction);
@@ -298,11 +303,15 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       }
       if (_reactCalls[messageId] == call) _settle(messageId);
       return true;
-    } on ChatFailure {
-      if (_reactCalls[messageId] != call || !ref.mounted) return false;
+    } on ChatFailure catch (failure) {
+      // An emoji where the group's Rounds+ has ended: the limits are read
+      // again, so the seventh spot goes, and nothing is said (limits-1).
+      final plusOnly = failure is ChatPlusOnly;
+      if (plusOnly && ref.mounted) unawaited(readChatLimitsAgain(ref, room));
+      if (_reactCalls[messageId] != call || !ref.mounted) return plusOnly;
       _settle(messageId);
       _applyMine(messageId, viewerId, before);
-      return false;
+      return plusOnly;
     }
   }
 
@@ -412,6 +421,12 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
     ref.listen(groupLimitsProvider(groupId), (before, now) {
       if (now.value?.crewChat != before?.value?.crewChat) keepAgain();
+      // Rounds+ is back and nothing is locked now: there may be messages
+      // before the oldest showing again (limits-1 Part C, Builds 7).
+      final wasLocked = before?.value?.crewChat.lockedBefore != null;
+      if (wasLocked && now.value?.crewChat.lockedBefore == null) {
+        _hasOlder = true;
+      }
     });
     ref.listen(crewChatKeepDaysProvider, (before, now) {
       if (now.value != before?.value) keepAgain();

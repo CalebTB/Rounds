@@ -53,4 +53,43 @@ abstract final class ChatReactionAmounts {
   /// `margin-top: calc(var(--space-1) * -1)` under the column's
   /// `calc(var(--space-1) * 0.5)` gap).
   static const double badgeOverlap = AppSpacing.space1 / 2;
+
+  /// An emoji's picture is this much of its box (V2EmojiReacted,
+  /// V2EmojiYours and V2EmojiWho: `font-size: 13.76px` in a 16 box, 25.8
+  /// in 30), so it sits in the box as Rounds' own art does.
+  static const double emojiGlyphShare = 0.86;
+
+  /// An emoji's line is as tall as its picture (the same boards,
+  /// `line-height: 1`).
+  static const double emojiLine = 1;
+
+  /// The icon in the hold row's seventh spot, a face with a plus, in
+  /// points (V2ReactMore, `width="22"`), between `icon-sm` and `icon-md`.
+  static const double moreIcon = 22;
+
+  /// The stroke of that icon in its 24-unit box (V2ReactMore,
+  /// `stroke-width="1.9"`).
+  static const double moreIconStroke = 1.9;
+
+  /// The caret in the open seventh spot, in points (V2EmojiPick,
+  /// `height: 18px`): `icon-sm`.
+  static const double slotCaret = AppSizes.iconSm;
+
+  /// The room kept between the lifted message and the emoji keyboard or
+  /// picker under it (V2EmojiPick and V2EmojiPickDroid: `bottom: 364px`
+  /// over a keyboard of 336).
+  static const double pickerGap = AppSpacing.space6 + AppSpacing.space1;
+
+  /// Google's emoji picker on Android is this tall, over the phone's own
+  /// bottom inset (V2EmojiPickDroid: `height: 336px` with the artboard's
+  /// 34 inset in it).
+  static const double pickerHeight = 302;
+
+  /// On a short screen the picker takes at most this much of the height,
+  /// so the message and its row still show over it.
+  static const double pickerMaxShare = 0.55;
+
+  /// The flying emoji lands at this scale of the hold row's art (Motion
+  /// 74, `scale(0.5)`): about a badge's.
+  static const double flightEndScale = 0.5;
 }

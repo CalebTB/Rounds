@@ -250,8 +250,10 @@
       el('actions').insertBefore(android, ios);
       android.className = 'btn btn-lg btn-primary headline';
       ios.className = 'btn btn-lg btn-secondary headline';
-    } else if (ios.hidden) {
-      // Without the iPhone button, an iPhone would be offered only Android.
+    } else if (ios.hidden || !SITE.playPublic) {
+      // Off an Android phone, Google Play waits until Rounds is public there:
+      // its page opens only for the closed test's testers. And without the
+      // iPhone button, an iPhone would be offered only Android.
       android.hidden = true;
     }
   }
