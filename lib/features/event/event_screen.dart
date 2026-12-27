@@ -316,7 +316,9 @@ class _EventScreenState extends ConsumerState<EventScreen>
         ? null
         : _pagesFor(
             covered: covered,
-            detailsAlone: event != null && access == null,
+            // Not until it is known: opened on Photos, it stays there.
+            detailsAlone:
+                event != null && passKnown && countKnown && access == null,
           );
     pages?.coverIs(
       covered: covered,

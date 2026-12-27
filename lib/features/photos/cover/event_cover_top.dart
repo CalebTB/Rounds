@@ -99,8 +99,8 @@ class _Uploading extends StatelessWidget {
                 color: Color.alphaBlend(c.scrim, c.scrim),
                 shape: BoxShape.circle,
               ),
-              child: SizedBox.square(
-                dimension: AppSizes.tapMin,
+              child: SizedBox.fromSize(
+                size: const Size.square(AppSizes.tapMin),
                 child: Center(
                   child: PhotoRing(
                     filled: switch (step) {
