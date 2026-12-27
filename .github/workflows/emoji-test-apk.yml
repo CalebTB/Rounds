@@ -30,6 +30,21 @@ jobs:
           cache: true
       - run: flutter pub get
 
+      # A release build runs Android's lint over every plugin, and on this
+      # machine lint itself crashes inside firebase_core (NoSuchMethodError
+      # in its own JavaDoc parser), before any of the test's code matters.
+      # Lint is switched off for this workflow's builds only, from outside
+      # the repo, so both size builds below get the same treatment.
+      - name: Switch off lint for these builds
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/no-lint-vital.gradle <<'GRADLE'
+          allprojects {
+              tasks.matching { it.name.startsWith('lintVital') }.configureEach { enabled = false }
+          }
+          GRADLE
+          flutter --version
+
       # The build's own words are kept as an annotation when it fails, so
       # the reason can be read without opening the log.
       - name: Build the test app
