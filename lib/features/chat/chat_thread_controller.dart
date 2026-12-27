@@ -421,6 +421,12 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
     ref.listen(groupLimitsProvider(groupId), (before, now) {
       if (now.value?.crewChat != before?.value?.crewChat) keepAgain();
+      // Rounds+ is back and nothing is locked now: there may be messages
+      // before the oldest showing again (limits-1 Part C, Builds 7).
+      final wasLocked = before?.value?.crewChat.lockedBefore != null;
+      if (wasLocked && now.value?.crewChat.lockedBefore == null) {
+        _hasOlder = true;
+      }
     });
     ref.listen(crewChatKeepDaysProvider, (before, now) {
       if (now.value != before?.value) keepAgain();

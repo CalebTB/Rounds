@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
+import 'package:rounds/core/config/group_limits.dart';
 import 'package:rounds/core/config/poll_limits.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -186,12 +187,19 @@ void main() {
     expect(offeredDays(tester), isNot(contains(said(nov30))));
   });
 
-  testWidgets('the fewest and most days come from the shared limits', (
-    tester,
-  ) async {
+  testWidgets('the fewest days come from the shared limits and the most '
+      'from the group\'s own', (tester) async {
     final world = PollWorld();
-    world.form.limits.polls = const PollLimits(minDays: 3, maxDays: 3);
+    world.form.limits.polls = const PollLimits(minDays: 3, maxDays: 5);
     world.polls.limits = const PollLimits(minDays: 3, maxDays: 3);
+    world.groupLimits.limits = const GroupLimits(
+      hasPlus: false,
+      anyEmoji: false,
+      wishLinksMaxCount: 10,
+      pollChoicesMaxCount: 6,
+      pollMaxDays: 3,
+      crewChat: CrewChatKeep(keepDays: 365),
+    );
     await world.pump(tester);
     await openPoll(tester);
     final hint = strings.pollFormHint(3, 3);

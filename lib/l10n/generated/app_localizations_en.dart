@@ -9073,4 +9073,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String pushChatReactionEmojiBody(String name, String emoji, String message) {
     return '$name reacted $emoji: $message';
   }
+
+  @override
+  String limitsPollMoreChoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more choices',
+      one: 'and 1 more choice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get limitsShowFewer => 'Show fewer';
+
+  @override
+  String limitsWishShowAll(int count) {
+    return 'Show all $count links';
+  }
+
+  @override
+  String get limitsChatKept => 'Messages are kept';
+
+  @override
+  String get limitsChatKeptEmpty =>
+      'Everyone in the group can read this chat. Messages are kept.';
+
+  @override
+  String limitsChatLocked(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Older messages are locked until Rounds+ is renewed. They’re deleted on $dayString.';
+  }
+
+  @override
+  String limitsChatClearing(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Without Rounds+, messages over a year old are deleted on $dayString.';
+  }
 }
