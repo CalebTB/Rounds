@@ -1,6 +1,6 @@
 # Search piece 1 · Part B · The search page
 
-Built Dec 27, 2026 on `search-1/screen`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part B. The plan is `docs/sprints/limits-search-plan.md`. Started from Part G's head on `limits-1/groundwork` (pull request 178), which merged into `dev` while this was being built. `dev` was merged in once more after the photos pull request (171), so the branch holds `dev` at `5640960` and waits on no open pull request. No pull request of its own: the plan gives Part C one for both, "Search 1 · Search".
+Built Dec 27, 2026 on `search-1/screen`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part B. The plan is `docs/sprints/limits-search-plan.md`. Started from Part G's head on `limits-1/groundwork` (pull request 178), which merged into `dev` while this was being built. `dev` was merged in once more after the photos pull request (171), and again after the shared menu list (180), so the branch holds `dev` at `618f280` and waits on no open pull request. No pull request of its own: the plan gives Part C one for both, "Search 1 · Search".
 
 The close folds this note into the piece's own note.
 
