@@ -241,7 +241,7 @@ select is(pg_temp.answer(3, 'usuals'), 'allowed', 'Alex still looks up for The U
 select is(pg_temp.answers('book_club'),
   '1 RD006 not_a_member, 2 RD006 not_a_member, 3 RD105 plus_only, 4 RD006 not_a_member, '
     || '5 RD105 plus_only, 6 RD006 not_a_member, 7 RD105 plus_only',
-  'all seven: its members hear RD105, everyone else RD006, so an outsider learns nothing of its pass');
+  'all seven: its members hear RD105, everyone else RD006, so this function tells an outsider nothing of its pass');
 select throws_ok(
   $$ select set_config('request.jwt.claims', '{"role": "authenticated"}', true),
             public.allow_place_search(pg_temp.id('book_club')) $$,
