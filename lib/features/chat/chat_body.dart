@@ -13,7 +13,6 @@ import '../../core/config/group_limits.dart';
 import '../../core/config/group_limits_providers.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
-import '../../core/navigation/under_the_form.dart';
 import '../../core/pushes/chat_on_screen.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
@@ -27,6 +26,7 @@ import '../events/events_providers.dart';
 import '../chat_plan/start_in_crew_chat.dart';
 import '../chat_poll/chat_poll_sheet.dart';
 import '../headcount/ask_headcount_sheet.dart';
+import '../photos/locked/open_rounds_plus.dart';
 import 'chat_add_button.dart';
 import 'chat_add_items.dart';
 import 'chat_card_view.dart';
@@ -386,19 +386,6 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     return read;
   }
 
-  /// Rounds+ for this chat's group, from the locked line: the Buy screen
-  /// once `plus-1` builds it, and until then the group's Group settings,
-  /// where the pass will live, as "See Rounds+" opens them everywhere
-  /// (photos plan, Decided 12).
-  void _openRoundsPlus(String groupId) {
-    if (groupId == ref.read(currentGroupIdProvider)) {
-      context.go(AppRoutes.crewManage);
-      return;
-    }
-    final tab = UnderTheForm.tabRoot(GoRouter.of(context));
-    unawaited(context.push(AppRoutes.youGroupManageOn(tab, groupId)));
-  }
-
   /// The line where a lapsed group's locked messages start
   /// (V2CrewChatLocked), over the oldest message there is to read once the
   /// reader has got to it; null in a chat that has never shown it. Once
@@ -423,7 +410,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       open: shows,
       child: ChatLockedLine(
         day: day,
-        onTap: () => _openRoundsPlus(room.groupId),
+        onTap: () => openRoundsPlus(context, ref, room.groupId),
       ),
     );
   }
