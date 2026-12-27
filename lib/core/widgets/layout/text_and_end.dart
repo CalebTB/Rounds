@@ -32,6 +32,11 @@ import '../../theme/theme.dart';
 /// is, and centres them in the width it is given; one over the other,
 /// they are centred on each other.
 ///
+/// With [follows] the end part comes right after the words, [beside] on
+/// from where they end, rather than at the far end, as a status chip
+/// follows a page's title. Words that wrap take the room there is, so it
+/// is at the far end after all.
+///
 /// [edge], if given, is laid along its top from where the words start to
 /// the far end: a row's hairline, which starts where the row's text
 /// starts (ListRow README), wherever the words go.
@@ -51,7 +56,9 @@ class TextAndEnd extends MultiChildRenderObjectWidget {
     this.endLeads = false,
     this.topAligned = false,
     this.hugs = false,
-  }) : super(children: [text, end, ?edge]);
+    this.follows = false,
+  }) : assert(!hugs || !follows, 'Parts that hug are already side by side'),
+       super(children: [text, end, ?edge]);
 
   final double? endMaxShare;
   final double beside;
@@ -60,6 +67,7 @@ class TextAndEnd extends MultiChildRenderObjectWidget {
   final bool endLeads;
   final bool topAligned;
   final bool hugs;
+  final bool follows;
 
   @override
   RenderObject createRenderObject(BuildContext context) => _RenderTextAndEnd(
@@ -71,6 +79,7 @@ class TextAndEnd extends MultiChildRenderObjectWidget {
     endLeads: endLeads,
     topAligned: topAligned,
     hugs: hugs,
+    follows: follows,
   );
 
   @override
@@ -83,7 +92,8 @@ class TextAndEnd extends MultiChildRenderObjectWidget {
       ..underAtEnd = underAtEnd
       ..endLeads = endLeads
       ..topAligned = topAligned
-      ..hugs = hugs;
+      ..hugs = hugs
+      ..follows = follows;
   }
 }
 
@@ -102,6 +112,7 @@ class _RenderTextAndEnd extends RenderBox
     required bool endLeads,
     required bool topAligned,
     required bool hugs,
+    required bool follows,
   }) : _textDirection = textDirection,
        _endMaxShare = endMaxShare,
        _beside = beside,
@@ -109,7 +120,8 @@ class _RenderTextAndEnd extends RenderBox
        _underAtEnd = underAtEnd,
        _endLeads = endLeads,
        _topAligned = topAligned,
-       _hugs = hugs;
+       _hugs = hugs,
+       _follows = follows;
 
   TextDirection _textDirection;
   set textDirection(TextDirection value) {
@@ -164,6 +176,13 @@ class _RenderTextAndEnd extends RenderBox
   set hugs(bool value) {
     if (value == _hugs) return;
     _hugs = value;
+    markNeedsLayout();
+  }
+
+  bool _follows;
+  set follows(bool value) {
+    if (value == _follows) return;
+    _follows = value;
     markNeedsLayout();
   }
 
@@ -251,8 +270,9 @@ class _RenderTextAndEnd extends RenderBox
     final text = measure(
       _text,
       BoxConstraints(
-        // Hugging, the words take only the width their lines need.
-        minWidth: _hugs ? 0 : textWidth,
+        // Hugging, or with the end part right after them, the words take
+        // only the width their lines need.
+        minWidth: _hugs || (_follows && !stacks) ? 0 : textWidth,
         maxWidth: textWidth,
         maxHeight: textRoom,
       ),
@@ -291,11 +311,16 @@ class _RenderTextAndEnd extends RenderBox
     if (!dry) {
       // At the end, or at the start when it leads: the left in one of
       // each direction. Both centred in the height, a minimum one too,
-      // or both at the top. Hugging, the two are centred together.
+      // or both at the top. Hugging, the two are centred together;
+      // following, they are together at the start.
       final endAtLeft = rtl != _endLeads;
       final height = size.height;
-      final left = _hugs ? (size.width - parts) / 2 : 0.0;
-      final right = _hugs ? left + parts : width;
+      final left = _hugs
+          ? (size.width - parts) / 2
+          : _follows && rtl
+          ? width - parts
+          : 0.0;
+      final right = _hugs || _follows ? left + parts : width;
       final textX = endAtLeft ? left + end.width + _beside : left;
       _place(
         _text,
