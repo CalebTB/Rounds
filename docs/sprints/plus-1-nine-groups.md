@@ -1,6 +1,6 @@
 # Rounds+ piece 1 · Nine groups per person
 
-Built Dec 27, 2026 on `plus-1/nine-groups`, cut from `dev` at `722feb5` (after pull requests 165 and 174, both merged). A small change on top of Part A (`docs/sprints/plus-1-part-a.md`), for Caleb's call of Dec 27, 2026.
+Built Dec 27, 2026 on `plus-1/nine-groups`, cut from `dev` at `722feb5` (after pull requests 165 and 174, both merged). Pull request 176 into `dev`: "Rounds+ 1 · Nine groups per person". A small change on top of Part A (`docs/sprints/plus-1-part-a.md`), for Caleb's call of Dec 27, 2026.
 
 The close folds this note into `docs/sprints/plus-1.md`.
 
