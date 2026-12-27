@@ -1,6 +1,11 @@
--- Search piece 1, Part A: what search_group finds, and for whom, as each of
--- the seven test people and signed out (docs/sprints/limits-search-plan.md,
--- search-1 builds 2 to 5 and the server side of its Done when).
+-- Search piece 1, Parts A and A2: what search_group finds, and for whom, as
+-- each of the seven test people and signed out
+-- (docs/sprints/limits-search-plan.md, search-1 builds 2 to 5 and the server
+-- side of its Done when).
+--
+-- Search is for a group with Rounds+ (Part A2, amendment 1). Both groups
+-- have a pass for tests 1 to 70, which are Part A's and check what they
+-- always did. Tests 71 on are Part A2's: who is refused, and when.
 --
 --   The Usuals: Sam (owner), Jordan, Alex, Riley.  Book Club: Taylor
 --   (owner), Casey, Alex.  Morgan: no group, a guest on Taco night.
@@ -24,9 +29,12 @@
 --   7 Alex    crew         TACO emergency: check-in at O'Malley's
 -- and two that are gone: one Sam deleted, one in Taco crawl's chat.
 -- Alex blocked Jordan. Riley reported messages 1 and 5.
+-- The pass: Sam bought The Usuals', Taylor Book Club's, until Part A2's
+-- tests give Book Club others. now() stands still in this transaction, so a
+-- pass's dates are written as so long before or after it.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(70);
+select plan(111);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -63,6 +71,23 @@ create function pg_temp.keep(name text, value text)
 returns void
 language sql
 as $$ select set_config('test.' || name, value, true) $$;
+
+-- Gives a group its one pass, a test pass with person n as its buyer: ended
+-- (or ending) at so long from now, with grace days and a refund if given.
+-- Without ends, the group has no pass at all.
+create function pg_temp.pass(
+  grp text, n integer default null, ends interval default null,
+  grace interval default null, refund interval default null)
+returns void
+language sql
+as $$
+  delete from public.group_passes where group_id = pg_temp.id(grp);
+  insert into public.group_passes
+    (group_id, buyer_id, environment, plan, expires_at, grace_until, renews, revoked_at)
+  select pg_temp.id(grp), pg_temp.person(n), 'test', 'yearly',
+         now() + ends, now() + grace, false, now() + refund
+   where ends is not null;
+$$;
 
 -- Person n's search of a group, whole.
 create function pg_temp.search(n integer, grp text, query text)
@@ -140,6 +165,32 @@ begin
     into c;
   return c;
 end;
+$$;
+
+-- What person n's search of a group comes to: found, with how many results,
+-- or the error's code and words.
+create function pg_temp.answer(n integer, grp text, query text)
+returns text
+language plpgsql
+as $$
+declare
+  r jsonb;
+begin
+  r := pg_temp.search(n, grp, query);
+  return 'found ' || (jsonb_array_length(r -> 'events') + jsonb_array_length(r -> 'messages')
+                      + jsonb_array_length(r -> 'places'));
+exception when others then
+  return sqlstate || ' ' || sqlerrm;
+end;
+$$;
+
+-- The same for each of the seven test people, in order.
+create function pg_temp.answers(grp text, query text)
+returns text
+language sql
+as $$
+  select string_agg(n || ' ' || pg_temp.answer(n, grp, query), ', ' order by n)
+    from generate_series(1, 7) n
 $$;
 
 -- How many results person n's search has in all.
@@ -253,6 +304,12 @@ begin
   perform public.send_group_message(pg_temp.id('book_club'), gen_random_uuid(), 'taco chapter one');
 end $$;
 reset role;
+
+-- Both groups have Rounds+ (see the top of this file). The test switch is
+-- what lets a test pass count.
+update public.app_config set value = 'true' where key = 'plus_test_switch';
+select pg_temp.pass('usuals', 1, interval '30 days');
+select pg_temp.pass('book_club', 7, interval '30 days');
 
 -- Morgan answers Taco night on the web, then claims the answer in the app.
 set local role service_role;
@@ -539,6 +596,190 @@ select throws_ok(
   'RD006', 'not_a_member', 'Riley left The Usuals: RD006');
 select is(pg_temp.found(1, 'usuals', 'salsa', 'messages'), 'who brings salsa',
   'what Riley wrote stays for the others to find');
+reset role;
+
+-- Part A2: search asks for Rounds+ --------------------------------------------
+-- From here Riley has left The Usuals. Book Club is Taylor, Casey and Alex;
+-- Alex is in The Usuals too, which keeps its pass throughout.
+
+-- 71 to 74: what it is, still.
+select ok(
+  not has_function_privilege('anon', 'public.search_group(uuid, text)', 'execute')
+  and not has_function_privilege('public', 'public.search_group(uuid, text)', 'execute')
+  and has_function_privilege('authenticated', 'public.search_group(uuid, text)', 'execute'),
+  'after Part A2: signed in may call it; signed out may not');
+select is(
+  (select p.prosecdef and p.proconfig = array['search_path=pg_catalog, pg_temp'] and p.provolatile = 's'
+     from pg_proc p where p.oid = 'public.search_group(uuid, text)'::regprocedure),
+  true, 'it still runs as its owner, reads only, and its one setting is its search_path');
+select matches(obj_description('public.search_group(uuid, text)'::regprocedure, 'pg_proc'),
+  'Rounds\+.*RD001 not_signed_in, RD006 not_a_member, RD105 plus_only',
+  'its comment says it is for Rounds+ and lists RD105');
+select is(public.group_has_plus(pg_temp.id('usuals')) and public.group_has_plus(pg_temp.id('book_club')),
+  true, 'both groups had Rounds+ for every test above');
+
+-- 75 to 86: a free group, one that never had a pass.
+select pg_temp.pass('book_club');
+set local role authenticated;
+select is(public.group_has_plus(pg_temp.id('book_club')), false, 'Book Club has no pass now');
+select throws_ok(
+  $$ select pg_temp.search(7, 'book_club', 'taco') $$,
+  'RD105', 'plus_only', 'free: Taylor, its owner, is refused with RD105');
+select throws_ok(
+  $$ select pg_temp.search(5, 'book_club', 'taco') $$,
+  'RD105', 'plus_only', 'and Casey');
+select throws_ok(
+  $$ select pg_temp.search(3, 'book_club', 'taco') $$,
+  'RD105', 'plus_only', 'and Alex, though his other group has Rounds+');
+select is(pg_temp.found(3, 'usuals', 'taco', 'events'),
+  'Beach day | Taco crawl [cancelled] | Climbing trip | Taco night | Taco poll [polling]',
+  'Alex still searches The Usuals, which has it');
+select is(
+  pg_temp.answer(7, 'book_club', '') || ' / ' || pg_temp.answer(7, 'book_club', null)
+    || ' / ' || pg_temp.answer(7, 'book_club', '?!')  || ' / ' || pg_temp.answer(7, 'book_club', 'zzzz'),
+  'RD105 plus_only / RD105 plus_only / RD105 plus_only / RD105 plus_only',
+  'whatever is asked: an empty query, none, only signs, or a word nothing has');
+select is(pg_temp.answers('book_club', 'taco'),
+  '1 RD006 not_a_member, 2 RD006 not_a_member, 3 RD105 plus_only, 4 RD006 not_a_member, '
+    || '5 RD105 plus_only, 6 RD006 not_a_member, 7 RD105 plus_only',
+  'all seven: its members hear RD105, everyone else RD006 as before');
+select throws_ok(
+  $$ select set_config('test.nowhere', gen_random_uuid()::text, true), pg_temp.search(1, 'nowhere', 'taco') $$,
+  'RD006', 'not_a_member', 'no such group: RD006, never RD105');
+select throws_ok(
+  $$ select set_config('request.jwt.claims', '{"role": "authenticated"}', true),
+            public.search_group(pg_temp.id('book_club'), 'taco') $$,
+  'RD001', 'not_signed_in', 'no signed-in person: RD001 first');
+set local role anon;
+select throws_ok(
+  $$ select public.search_group(pg_temp.id('book_club'), 'taco') $$,
+  '42501', null, 'signed out: refused outright, as before');
+reset role;
+set local role authenticated;
+select is(pg_temp.answers('usuals', 'taco'),
+  '1 found 12, 2 found 12, 3 found 12, 4 RD006 not_a_member, 5 RD006 not_a_member, '
+    || '6 RD006 not_a_member, 7 RD006 not_a_member',
+  'The Usuals, with Rounds+: its members find, the rest hear RD006');
+select is(
+  (select string_agg(distinct pg_temp.answer(o.n, o.grp, 'taco'), ', ')
+     from (values (1, 'book_club'), (2, 'book_club'), (4, 'book_club'), (6, 'book_club'),
+                  (4, 'usuals'), (5, 'usuals'), (6, 'usuals'), (7, 'usuals')) o(n, grp)),
+  'RD006 not_a_member',
+  'someone outside hears the same of a group without Rounds+ and of one with it');
+
+-- 87 to 90: on.
+reset role;
+select pg_temp.pass('book_club', 5, interval '30 days');
+set local role authenticated;
+select is(
+  pg_temp.found(3, 'book_club', 'taco', 'events') || '/' || pg_temp.found(3, 'book_club', 'taco', 'messages')
+    || '/' || pg_temp.found(3, 'book_club', 'taco', 'places'),
+  'Taco book swap/taco themed snacks | taco cookbooks | taco chapter one/',
+  'Rounds+ starts, bought by Casey: Alex finds Book Club''s at once, as before');
+select is(pg_temp.answers('book_club', 'taco'),
+  '1 RD006 not_a_member, 2 RD006 not_a_member, 3 found 4, 4 RD006 not_a_member, '
+    || '5 found 4, 6 RD006 not_a_member, 7 found 4',
+  'all seven: its members find, everyone else RD006');
+select is(pg_temp.search(7, 'book_club', ''),
+  '{"events": [], "messages": [], "places": [], "more": {"events": false, "messages": false, "places": false}}'::jsonb,
+  'and an empty query finds nothing again, without an error');
+select is(pg_temp.unreadable(3, 'book_club', 't') + pg_temp.unreadable(5, 'book_club', 't')
+            + pg_temp.unreadable(7, 'book_club', 't'), 0,
+  'still nothing its reader can''t read');
+
+-- 91 to 97: Apple's days of grace count, while the buyer is in the group.
+reset role;
+select pg_temp.pass('book_club', 5, interval '-1 day', interval '15 days');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'found 4', 'in its days of grace: search answers');
+select is(pg_temp.answer(5, 'book_club', 'page'), 'found 2', 'for its buyer too');
+reset role;
+select pg_temp.pass('book_club', 5, interval '-20 days', interval '-4 days');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only', 'past its days of grace: refused');
+reset role;
+select pg_temp.pass('book_club', 5, interval '-1 day', interval '15 days');
+-- What deleting the buyer's account leaves of the pass: nobody's.
+update public.group_passes set buyer_id = null where group_id = pg_temp.id('book_club');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only',
+  'the buyer''s account is gone in the days of grace: they end, and search with them');
+reset role;
+select pg_temp.pass('book_club', 5, interval '-1 day', interval '15 days');
+set local role authenticated;
+do $$ begin
+  perform pg_temp.act_as(5);
+  perform public.leave_group(pg_temp.id('book_club'));
+end $$;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only',
+  'the buyer leaves in the days of grace: they end, and search with them');
+select is(pg_temp.answer(5, 'book_club', 'taco'), 'RD006 not_a_member', 'and Casey, gone, hears RD006');
+select is(pg_temp.answer(3, 'usuals', 'salsa'), 'found 1', 'The Usuals is untouched');
+
+-- 98 to 102: ended.
+reset role;
+select pg_temp.pass('book_club', 7, interval '-1 day');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only', 'the pass ended a day ago: refused');
+select is(pg_temp.answer(3, 'book_club', 'taco'), 'RD105 plus_only', 'for every member');
+reset role;
+select pg_temp.pass('book_club', 7, interval '-1 second');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only', 'a second ago: refused');
+reset role;
+select pg_temp.pass('book_club', 7, interval '1 second');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'found 4', 'a second to go: answered');
+reset role;
+select pg_temp.pass('book_club', 7, interval '-400 days');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only', 'ended long ago: refused');
+
+-- 103 to 105: refunded.
+reset role;
+select pg_temp.pass('book_club', 7, interval '30 days', null, interval '-1 hour');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only',
+  'refunded with a month still to run: refused');
+reset role;
+select pg_temp.pass('book_club', 7, interval '-1 day', interval '15 days', interval '-1 hour');
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only', 'refunded in its days of grace: refused');
+select is(pg_temp.answer(3, 'usuals', 'salsa'), 'found 1', 'The Usuals is untouched');
+
+-- 106 to 108: another group's pass is never this group's.
+reset role;
+select pg_temp.pass('book_club');
+-- A group has one test pass at most, so this second one is as Apple signs
+-- them.
+insert into public.group_passes
+  (group_id, buyer_id, environment, plan, expires_at, renews,
+   original_transaction_id, slot, apple_expires_at, apple_signed_at)
+values (pg_temp.id('usuals'), pg_temp.person(7), 'production', 'monthly', now() + interval '30 days', true,
+        'T-search-1', 1, now() + interval '30 days', now());
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'RD105 plus_only',
+  'Taylor buys The Usuals a pass: Book Club, her own group, is still refused');
+select is(pg_temp.answer(3, 'book_club', 'taco'), 'RD105 plus_only',
+  'Alex, in a group with two passes, is refused in the one with none');
+select is(pg_temp.answer(7, 'usuals', 'taco'), 'RD006 not_a_member',
+  'and buying a group a pass doesn''t let Taylor search it');
+
+-- 109 to 111: a test pass counts only where the test switch is on, a pass
+-- Apple signed counts anywhere, and search comes back the moment a pass
+-- does.
+reset role;
+select pg_temp.pass('book_club', 7, interval '30 days');
+update public.app_config set value = 'false' where key = 'plus_test_switch';
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco') || ' / ' || pg_temp.answer(1, 'usuals', 'taco'),
+  'RD105 plus_only / found 12',
+  'the test switch off: Book Club''s test pass is no pass; The Usuals has one Apple signed');
+reset role;
+update public.app_config set value = 'true' where key = 'plus_test_switch';
+set local role authenticated;
+select is(pg_temp.answer(7, 'book_club', 'taco'), 'found 4', 'on again: Book Club searches at once');
+select is(pg_temp.found(1, 'usuals', 'salsa', 'messages'), 'who brings salsa', 'and The Usuals');
 reset role;
 
 select * from finish();

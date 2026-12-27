@@ -41,11 +41,11 @@ Every file this part touched outside its own new ones:
 
 ## Schema changes
 
-`supabase/migrations/20261225210000_rounds_plus_pass.sql`: tables `group_passes` and `pass_tokens`; functions `group_has_plus`, `group_plus`, `start_plus_purchase`, `record_plus_notice`, `set_test_plus`, `plus_product_id`, `pass_is_on`; `app_config` keys `plus_slots` (3) and `plus_test_switch` (false); `group_passes` joins the live publication. New errors: RD094 `plus_already_on`, RD095 `plus_no_slot`, RD096 `plus_test_off`. The next free code is RD097.
+`supabase/migrations/20261225210000_rounds_plus_pass.sql`: tables `group_passes` and `pass_tokens`; functions `group_has_plus`, `group_plus`, `start_plus_purchase`, `record_plus_notice`, `set_test_plus`, `plus_product_id`, `pass_is_on`; `app_config` keys `plus_slots` (3; raised to 9 on Dec 27 by `20261227190000_plus_nine_groups.sql`) and `plus_test_switch` (false); `group_passes` joins the live publication. New errors: RD094 `plus_already_on`, RD095 `plus_no_slot`, RD096 `plus_test_off`. The next free code is RD097.
 
 ## Decisions made along the way
 
-- **A1** (the coordinator's call, Dec 25, for Caleb to change): **one person can hold a pass for up to 3 groups at once.** Apple allows one live subscription per subscription group, so Decided 1's "a person in three groups buys three" needs a subscription group per pass. The number is `plus_slots` in `app_config`; raising it means making the next subscription group and its two products in App Store Connect first. **Six products to create:** `com.calebbyers.rounds.plus.<n>.yearly` and `.monthly` for n = 1, 2, 3, each n its own subscription group (`supabase/functions/apple-notices/README.md` has the table). A fourth purchase answers RD095.
+- **A1** (the coordinator's call, Dec 25, for Caleb to change): **one person can hold a pass for up to 3 groups at once.** Apple allows one live subscription per subscription group, so Decided 1's "a person in three groups buys three" needs a subscription group per pass. The number is `plus_slots` in `app_config`; raising it means making the next subscription group and its two products in App Store Connect first. **Six products to create:** `com.calebbyers.rounds.plus.<n>.yearly` and `.monthly` for n = 1, 2, 3, each n its own subscription group (`supabase/functions/apple-notices/README.md` has the table). A fourth purchase answers RD095. **Changed by Caleb on Dec 27, 2026:** no limit on how many groups one person can buy for, with nine as the real ceiling, so `plus_slots` is 9 and there are 18 products to create, n = 1 to 9 (`docs/sprints/plus-1-nine-groups.md`). A tenth purchase at once answers RD095.
 - **A2** (default, waiting on Caleb): **the phone also hands the server its signed transaction** right after buying, to the same function. Apple's notice can take a while, and Done when 1 wants "within a few seconds". It is Apple's signature that is trusted, not the phone.
 - **A3** (default): **sandbox purchases count, on live too.** App Review and TestFlight buy in Apple's sandbox against the live server, so it can't be refused there. A TestFlight tester's free sandbox purchase therefore gives their group Rounds+ on live. Sandbox and production passes are kept apart (`environment`).
 - **A4** (default): **the buyer leaving (Decided 3).** The pass runs to the end of the period already paid. Renewals Apple charges after that are noted but don't extend it. The first period of a purchase always counts. If the buyer rejoins, the next renewal counts again. A buyer who deletes their account is the same: the pass stays to the end of the period with no buyer named.
@@ -56,7 +56,7 @@ Every file this part touched outside its own new ones:
 - **A9** (default): **`group_has_plus` answers anyone signed in, for any group id.** Whether a group has Rounds+ isn't private, and row-level security rules have to call it. Who bought it and until when are for members only.
 - **A10** (default): **the test switch is a member's own group only, and only where the database says so.** A test pass is a row of its own (`environment` = `test`), never touches one Apple wrote, and counts only while the switch is on.
 - **A11** (default): **certificates are checked as Apple's own library does without its online option:** the chain, Apple's markers, the dates at the time of signing. Not whether Apple has since revoked a certificate.
-- **A12** (default): **Family Sharing passes are ignored**, and should stay off on the six products.
+- **A12** (default): **Family Sharing passes are ignored**, and should stay off on every product (18 since Dec 27).
 - **A13:** the two plans were committed under the names the coordinator gave, `2.0-plan.md` and `plus-plan.md`. The hook that guards a committed plan and `/sprint`'s `<id>-plan.md` look for `plus-1-plan.md`, so neither finds these. Left as asked; one for the coordinator.
 - **A14:** Apple's root certificate was taken from a public copy and matched to Apple's published SHA-256 fingerprint (`63:34:3A:BF:…:3E:91:79`, in `apple_root.ts` and checked by a test), because this session can't reach apple.com. Worth one look against https://www.apple.com/certificateauthority/ before live.
 
@@ -101,7 +101,7 @@ Tables `group_passes`, `pass_tokens`. Server functions `group_has_plus`, `group_
 
 ## Phone steps
 
-None for this part. For the close, once the agreement is done and the six products exist: buy in the sandbox as one member and watch a second member's phone; let it lapse (a sandbox month is 5 minutes); renew; restore on a second iPhone.
+None for this part. For the close, once the agreement is done and the products exist (18 since Dec 27): buy in the sandbox as one member and watch a second member's phone; let it lapse (a sandbox month is 5 minutes); renew; restore on a second iPhone.
 
 The staging switch has no screen yet: Part C adds a debug row for it. Until then it is tried through the database tests.
 
