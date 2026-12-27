@@ -402,15 +402,19 @@ class _EventScreenState extends ConsumerState<EventScreen>
         ? AppScreen(topBar: bar, body: body)
         : CoverPlaceScope(
             place: this,
-            child: EventCoverFrame(
-              controller: pages,
-              bar: KeptOpacity(
-                opacity: _coverLands ? 0 : 1,
-                duration: MotionPlan.fade.duration,
-                curve: MotionPlan.fade.curve,
-                child: bar,
+            // A cover set, changed or removed on another phone follows.
+            child: WhileShown(
+              listen: liveEventCoversProvider,
+              child: EventCoverFrame(
+                controller: pages,
+                bar: KeptOpacity(
+                  opacity: _coverLands ? 0 : 1,
+                  duration: MotionPlan.fade.duration,
+                  curve: MotionPlan.fade.curve,
+                  child: bar,
+                ),
+                body: body,
               ),
-              body: body,
             ),
           );
     return WhileShown(
@@ -530,7 +534,10 @@ class _EventScreenState extends ConsumerState<EventScreen>
                         opening: opening,
                         riseAfter: riseAfter,
                       ),
-                cover: EventCoverTop(eventId: eventId),
+                cover: EventCoverTop(
+                  eventId: eventId,
+                  onNeeds: pages.coverNeedsIs,
+                ),
                 pageSwitch: access == null
                     ? null
                     : RiseIn(

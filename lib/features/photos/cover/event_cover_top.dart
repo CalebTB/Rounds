@@ -22,9 +22,13 @@ import 'event_covers.dart';
 /// can be pulled down from there. It is what a card's picture grows into
 /// (Motion 61, `CardOpenPicture`).
 class EventCoverTop extends ConsumerWidget {
-  const EventCoverTop({super.key, required this.eventId});
+  const EventCoverTop({super.key, required this.eventId, this.onNeeds});
 
   final String eventId;
+
+  /// Told how tall what it has to say is, and 0 once it says nothing, for
+  /// the room it is given to be at least that (`EventPagesController`).
+  final ValueChanged<double>? onNeeds;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,6 +58,7 @@ class EventCoverTop extends ConsumerWidget {
                   key: const ValueKey(PhotoUploadStep.failed),
                   eventId: eventId,
                   cover: cover,
+                  onNeeds: onNeeds,
                 )
               : cover.uploading
               ? _Uploading(
@@ -122,15 +127,33 @@ class _Uploading extends StatelessWidget {
 
 /// "The cover didn't upload", over the picture dimmed, with Try again; or
 /// Remove where trying again can't help. At large text the button goes
-/// under the words.
-class _Failed extends ConsumerWidget {
-  const _Failed({super.key, required this.eventId, required this.cover});
+/// under the words, and the picture grows to hold them ([onNeeds]).
+class _Failed extends ConsumerStatefulWidget {
+  const _Failed({
+    super.key,
+    required this.eventId,
+    required this.cover,
+    required this.onNeeds,
+  });
 
   final String eventId;
   final EventCover cover;
+  final ValueChanged<double>? onNeeds;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Failed> createState() => _FailedState();
+}
+
+class _FailedState extends ConsumerState<_Failed> {
+  @override
+  void dispose() {
+    widget.onNeeds?.call(0);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cover = widget.cover;
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final again = canTryAgain(cover.failure);
@@ -141,55 +164,60 @@ class _Failed extends ConsumerWidget {
         IgnorePointer(child: ColoredBox(color: c.scrim)),
         Align(
           alignment: Alignment.bottomCenter,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.space4),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.surface,
-                  borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+          child: MeasuredHeight(
+            onHeight: (height) => widget.onNeeds?.call(height),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.space4),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSizes.contentMax,
                 ),
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacing.space4,
-                    AppSpacing.space2,
-                    AppSpacing.space2,
-                    AppSpacing.space2,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(AppRadii.radiusMd),
                   ),
-                  child: TextAndEnd(
-                    text: Semantics(
-                      container: true,
-                      liveRegion: true,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            strings.eventCoverUploadFailed,
-                            style: AppTextStyles.calloutStrong.copyWith(
-                              color: c.text,
-                            ),
-                          ),
-                          Text(
-                            strings.eventCoverUploadFailedNote,
-                            style: AppTextStyles.footnote.copyWith(
-                              color: c.textMuted,
-                            ),
-                          ),
-                        ],
-                      ),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacing.space4,
+                      AppSpacing.space2,
+                      AppSpacing.space2,
+                      AppSpacing.space2,
                     ),
-                    end: AppButton(
-                      label: again
-                          ? strings.eventCoverTryAgain
-                          : strings.photosEventRemoveFailed,
-                      icon: again ? AppIcons.retry : null,
-                      size: AppButtonSize.small,
-                      tone: AppButtonTone.secondary,
-                      onPressed: () => again
-                          ? uploads.retry(cover.uploadKey!)
-                          : uploads.giveUpCover(eventId),
+                    child: TextAndEnd(
+                      text: Semantics(
+                        container: true,
+                        liveRegion: true,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              strings.eventCoverUploadFailed,
+                              style: AppTextStyles.calloutStrong.copyWith(
+                                color: c.text,
+                              ),
+                            ),
+                            Text(
+                              strings.eventCoverUploadFailedNote,
+                              style: AppTextStyles.footnote.copyWith(
+                                color: c.textMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      end: AppButton(
+                        label: again
+                            ? strings.eventCoverTryAgain
+                            : strings.photosEventRemoveFailed,
+                        icon: again ? AppIcons.retry : null,
+                        size: AppButtonSize.small,
+                        tone: AppButtonTone.secondary,
+                        onPressed: () => again
+                            ? uploads.retry(cover.uploadKey!)
+                            : uploads.giveUpCover(widget.eventId),
+                      ),
                     ),
                   ),
                 ),

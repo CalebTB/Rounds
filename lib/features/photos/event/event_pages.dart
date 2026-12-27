@@ -80,7 +80,8 @@ class EventPages extends StatelessWidget {
         child: ContentMargins(child: heading),
         builder: (context, child) {
           final room =
-              (coverHeightOf(context) + coverGap) * controller.coverOpen;
+              (controller.coverHeight(coverHeightOf(context)) + coverGap) *
+              controller.coverOpen;
           controller.coverRoomIs(room);
           final fading = Padding(
             padding: EdgeInsets.only(top: room),
@@ -246,7 +247,7 @@ class _CoverRoom extends StatelessWidget {
       final open = controller.coverOpen;
       if (open <= 0) return const SizedBox.shrink();
       final pulled = math.max(0.0, -controller.fold);
-      final height = EventPages.coverHeightOf(context);
+      final height = controller.coverHeight(EventPages.coverHeightOf(context));
       return Stack(
         clipBehavior: Clip.none,
         children: [

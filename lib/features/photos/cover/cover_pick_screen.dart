@@ -128,18 +128,20 @@ class _CoverPickScreenState extends ConsumerState<CoverPickScreen> {
                   tile: (context, index) {
                     final photo = photos[index];
                     final picked = photo.id == _picked;
-                    return Semantics(
+                    return MergeSemantics(
                       key: ValueKey(photo.id),
-                      selected: picked,
-                      child: EventPhotoTile(
-                        photo: photo,
-                        radius: 0,
-                        semanticLabel: strings.eventCoverPhotoLabel(
-                          index + 1,
-                          photos.length,
+                      child: Semantics(
+                        selected: picked,
+                        child: EventPhotoTile(
+                          photo: photo,
+                          radius: 0,
+                          semanticLabel: strings.eventCoverPhotoLabel(
+                            index + 1,
+                            photos.length,
+                          ),
+                          over: CoverPickMark(picked: picked),
+                          onTap: (_) => setState(() => _picked = photo.id),
                         ),
-                        over: CoverPickMark(picked: picked),
-                        onTap: (_) => setState(() => _picked = photo.id),
                       ),
                     );
                   },

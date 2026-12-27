@@ -62,6 +62,7 @@ class EventPagesController extends ChangeNotifier {
   bool _covered;
   bool _coverStill = false;
   double _coverRoom = 0;
+  double _coverNeeds = 0;
   double _bar = 0;
   final _scrolled = [0.0, 0.0];
   double _heading = 0;
@@ -126,6 +127,19 @@ class EventPagesController extends ChangeNotifier {
   /// How much of the heading's height is the cover's room, told as it is
   /// built.
   void coverRoomIs(double height) => _coverRoom = height;
+
+  /// How tall what the cover has to say is, under the bar, told as it is
+  /// laid out: 0 while it says nothing.
+  void coverNeedsIs(double height) {
+    if (height == _coverNeeds) return;
+    _coverNeeds = height;
+    _tell();
+  }
+
+  /// How tall the cover is with all its room: as tall as [drawn], or as its
+  /// words need at large text, so none of them is cut or goes under the bar.
+  double coverHeight(double drawn) =>
+      _coverNeeds == 0 ? drawn : math.max(drawn, _bar + _coverNeeds);
 
   /// The top bar's height, told as it is laid out: it lies over the pages'
   /// top while the event has a cover.
