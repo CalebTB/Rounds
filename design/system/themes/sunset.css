@@ -1,16 +1,16 @@
-/* Sunset theme for the Rounds canvas. Approved by Caleb on Dec 24, 2026. In the design system, not in the app yet. */
+/* Sunset theme for the Rounds canvas. Approved by Caleb on Dec 24, 2026, the light page, card and chip colors on Dec 27. In the design system, not in the app yet. */
 [data-theme="sunset-light"] {
   --plum: #A04A00;
   --coral: #EB5F86;
   --sunny: #FFB000;
   --mint: #00B3A4;
   --lavender: #F7A5B6;
-  --bg: #FFCDA8;
-  --surface: #FFF5EC;
-  --fill: #FFE0C9;
-  --border: #FFE0C9;
+  --bg: #FFEBDC;
+  --surface: #FFFFFF;
+  --fill: #FFD9BE;
+  --border: #FFEBDC;
   --outline: rgba(255, 255, 255, 0);
-  --raised: #FFF5EC;
+  --raised: #FFFFFF;
   --text: #3A1709;
   --text-muted: #633621;
   --text-subtle: #71412B;

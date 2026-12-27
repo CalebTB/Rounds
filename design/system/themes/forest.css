@@ -1,16 +1,16 @@
-/* Forest theme for the Rounds canvas. Approved by Caleb on Dec 24, 2026. In the design system, not in the app yet. */
+/* Forest theme for the Rounds canvas. Approved by Caleb on Dec 24, 2026, the light page, card and chip colors on Dec 27. In the design system, not in the app yet. */
 [data-theme="forest-light"] {
   --plum: #1F4A31;
   --coral: #D0764B;
   --sunny: #FFB000;
   --mint: #00B3A4;
   --lavender: #A3BC7C;
-  --bg: #CEDCB9;
-  --surface: #FBF6E8;
-  --fill: #E2E6CB;
-  --border: #E2E6CB;
+  --bg: #E9EEDE;
+  --surface: #FFFFFF;
+  --fill: #D8E1C6;
+  --border: #E9EEDE;
   --outline: rgba(255, 255, 255, 0);
-  --raised: #FBF6E8;
+  --raised: #FFFFFF;
   --text: #16291D;
   --text-muted: #364A38;
   --text-subtle: #445740;

@@ -180,7 +180,14 @@ void main() {
           expect(worn.coral, isNot(own.coral));
           expect(worn.lavender, isNot(own.lavender));
           expect(worn.bg, isNot(own.bg));
-          expect(worn.surface, isNot(own.surface));
+          // The light side of Ocean, Forest and Sunset has the app's own
+          // white cards (Caleb, Dec 27, 2026).
+          if (brightness == Brightness.light && theme != GroupTheme.mono) {
+            expect(worn.surface, own.surface);
+            expect(worn.raised, own.raised);
+          } else {
+            expect(worn.surface, isNot(own.surface));
+          }
           expect(worn.text, isNot(own.text));
         });
       }

@@ -13,7 +13,7 @@ enum GroupTheme {
   /// Ocean. Deep blue on a sky blue page, with a sandy accent.
   ocean,
 
-  /// Forest. Dark green on a sage page with cream cards, with a clay accent.
+  /// Forest. Dark green on a sage page, with a clay accent.
   forest,
 
   /// Sunset. Burnt orange on a peach page, with a pink accent.

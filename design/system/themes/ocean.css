@@ -1,16 +1,16 @@
-/* Ocean theme for the Rounds canvas. Approved by Caleb on Dec 24, 2026. In the design system, not in the app yet. */
+/* Ocean theme for the Rounds canvas. Approved by Caleb on Dec 24, 2026, the light page, card and chip colors on Dec 27. In the design system, not in the app yet. */
 [data-theme="ocean-light"] {
   --plum: #0B4A75;
   --coral: #D0812B;
   --sunny: #FFB000;
   --mint: #00B3A4;
   --lavender: #7FBBDD;
-  --bg: #BFDDEE;
-  --surface: #F2F9FD;
-  --fill: #D3E8F3;
-  --border: #D3E8F3;
+  --bg: #E3EFF7;
+  --surface: #FFFFFF;
+  --fill: #CFE3EF;
+  --border: #E3EFF7;
   --outline: rgba(255, 255, 255, 0);
-  --raised: #F2F9FD;
+  --raised: #FFFFFF;
   --text: #08263B;
   --text-muted: #274A61;
   --text-subtle: #365A70;
