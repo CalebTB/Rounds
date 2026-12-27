@@ -177,7 +177,7 @@ select results_eq(
   $$ select proname from pg_proc
       where pronamespace = 'public'::regnamespace and prosecdef
       order by proname $$,
-  $$ values ('account_send_code'::name), ('add_expense'::name), ('add_slot'::name), ('add_ss_exclusion'::name), ('answer_headcount'::name),
+  $$ values ('account_send_code'::name), ('add_expense'::name), ('add_slot'::name), ('add_ss_exclusion'::name), ('allow_place_search'::name), ('answer_headcount'::name),
             ('ask_headcount'::name), ('balance_items'::name), ('balance_items'::name), ('birthday_cards'::name), ('birthday_plans_follow_profile'::name), ('birthday_reminders_on'::name), ('bring_from_message'::name),
             ('calendar_feed'::name), ('can_see_event'::name), ('cancel_chip_in'::name), ('cancel_event'::name), ('change_chip_in'::name), ('chat_card_events'::name), ('chat_follows_event'::name),
             ('chat_made_line_data'::name), ('chat_made_source'::name), ('chat_polls_take_line'::name), ('check_event_circle'::name), ('check_rate'::name),

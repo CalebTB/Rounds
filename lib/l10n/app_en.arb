@@ -3030,6 +3030,34 @@
   "@eventFormWhereDone": {
     "description": "The Where sheet: the button that closes it, keeping what was typed (MvpCreateWhere)."
   },
+  "placesRecentHeading": "Recent places",
+  "@placesRecentHeading": {
+    "description": "The Where sheet: the heading over the places the group has used before (V2Where). Places piece 1, Part A: its words go under this one, all starting places."
+  },
+  "placesUndo": "Undo",
+  "@placesUndo": {
+    "description": "The Where sheet: beside the Recent places heading for five seconds after a place is removed; it puts the place back (V2WhereRemoved)."
+  },
+  "placesRemove": "Remove {place} from recent places",
+  "@placesRemove": {
+    "description": "The Where sheet: what a screen reader says for the × at the end of a recent place (V2Where).",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Jordan’s place"
+      }
+    }
+  },
+  "placesUseOwn": "Use “{words}”",
+  "@placesUseOwn": {
+    "description": "The Where sheet: the first row under the place name while it is typed. It keeps the words typed as the place's name and goes on to the address (V2WhereMatch).",
+    "placeholders": {
+      "words": {
+        "type": "String",
+        "example": "river"
+      }
+    }
+  },
   "eventFormNoteLabel": "Note to guests",
   "@eventFormNoteLabel": {
     "description": "Create and Edit event: the note field's label (MvpCreate). Optional, several lines."
