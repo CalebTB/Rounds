@@ -12850,6 +12850,96 @@ abstract class AppLocalizations {
   /// **'Collage'**
   String get collageTitle;
 
+  /// The top bar's button on the page that picks a collage's photos (V2CollagePick): on to laying them out. Off until one is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get collageNext;
+
+  /// Over the photos to pick from (V2CollagePick). {limit} is six.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} picked'**
+  String collagePicked(int count, int limit);
+
+  /// The same line once six are picked and the rest have to wait (V2CollagePickFull).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} picked. Tap one to swap it out.'**
+  String collagePickedAll(int count, int limit);
+
+  /// What a screen reader hears for a picked photo: whose it is (photosEventPhoto and the two after it) and its place in the collage.
+  ///
+  /// In en, this message translates to:
+  /// **'{photo}, number {number}'**
+  String collagePhotoPicked(String photo, int number);
+
+  /// Beside the back arrow on the page that lays a collage out, back to picking its photos (V2CollageGrid).
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get collageBack;
+
+  /// What a screen reader hears for the three layouts under a collage, as one group (V2CollageGrid).
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get collageLayouts;
+
+  /// A collage layout: even rows (V2CollageGrid).
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get collageLayoutGrid;
+
+  /// A collage layout: the first photo picked is the big one (V2CollageBig).
+  ///
+  /// In en, this message translates to:
+  /// **'Big one'**
+  String get collageLayoutBig;
+
+  /// A collage layout: leaning prints with a white edge (V2CollagePrints).
+  ///
+  /// In en, this message translates to:
+  /// **'Prints'**
+  String get collageLayoutPrints;
+
+  /// The event's day on a collage, under its name (V2CollageGrid, “October 17, 2026”).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String collageDay(DateTime day);
+
+  /// What a screen reader hears for the collage itself.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Collage of 1 photo from {event}} other{Collage of {count} photos from {event}}}'**
+  String collageLabel(int count, String event);
+
+  /// The main button under a collage: opens the phone's own share sheet with it (V2CollageGrid, V2CollageShare).
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get collageShare;
+
+  /// On that button while the picture to share is being made.
+  ///
+  /// In en, this message translates to:
+  /// **'Making it…'**
+  String get collageMaking;
+
+  /// The shared picture's name, which the phone's share sheet shows and a saved copy keeps (V2CollageShare, “Bonfire night collage”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} collage'**
+  String collageFileName(String event);
+
+  /// A toast with Try again, when one of the photos couldn't be read or the picture couldn't be made or shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t make the collage. Check your connection and try again.'**
+  String get collageFailed;
+
   /// The row on the new and edit event screens and in the host's menu that sets an event's cover, and the title of picking one (V2CreateCover, V2EventMenuUpcoming, V2CoverPick). Photos piece 2, Part C: its words go under this one, all starting eventCover.
   ///
   /// In en, this message translates to:
