@@ -355,7 +355,8 @@
   "pass_split_asks",
   "split_pass_cost",
   "unsplit_pass_cost",
-  "close_pass_split_ask"
+  "close_pass_split_ask",
+  "allow_place_search"
  ],
  "notification_kinds": [
   "event_new",
