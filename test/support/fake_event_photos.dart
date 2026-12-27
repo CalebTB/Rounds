@@ -9,7 +9,8 @@ import 'package:rounds/features/photos/data/photos_pass.dart';
 
 /// Events' photos in memory (photos-1). Seed [byEvent], newest first, and
 /// [albums] by group. Every group has Rounds+ unless [passes] says
-/// otherwise. A file's link names its path, and one in [gone] has none.
+/// otherwise for it, or [everyGroup] for all the rest. A file's link names
+/// its path, and one in [gone] has none.
 ///
 /// [failure] makes every call fail with it; while [hold] is set every call
 /// waits on it first. [heard] fires a live change.
@@ -18,11 +19,24 @@ class FakeEventPhotos implements EventPhotosRepository {
     this.byEvent = const {},
     this.albums = const {},
     this.passes = const {},
+    this.everyGroup = const PhotosPass(PhotosPassState.on),
   });
+
+  /// Groups that never had Rounds+, as the shots of screens built before
+  /// photos have them: an event has no Photos page and Group settings no
+  /// Album row, unless [passes] gives a group its own.
+  FakeEventPhotos.free({
+    this.byEvent = const {},
+    this.albums = const {},
+    this.passes = const {},
+  }) : everyGroup = const PhotosPass(PhotosPassState.never);
 
   Map<String, List<EventPhoto>> byEvent;
   Map<String, PhotoAlbum> albums;
   Map<String, PhotosPass> passes;
+
+  /// What a group [passes] doesn't name has.
+  final PhotosPass everyGroup;
   final gone = <String>{};
 
   EventPhotoFailureKind? failure;
@@ -57,7 +71,7 @@ class FakeEventPhotos implements EventPhotosRepository {
   @override
   Future<PhotosPass> pass(String groupId) async {
     await _ready();
-    return passes[groupId] ?? const PhotosPass(PhotosPassState.on);
+    return passes[groupId] ?? everyGroup;
   }
 
   @override

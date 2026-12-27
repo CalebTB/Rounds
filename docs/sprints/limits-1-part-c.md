@@ -1,6 +1,6 @@
 # Raised limits piece 1 · Part C · The other limits
 
-Built Dec 27, 2026 on `limits-1/screens`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part C. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `97c875d`, which has Part G (pull request 178, merged). Pull request PR_NUMBER into `dev`: "Limits 1 · Part C: longer polls, wishlist, Find a date and the crew chat's lines".
+Built Dec 27, 2026 on `limits-1/screens`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part C. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `97c875d`, which has Part G (pull request 178, merged), with `dev` at `1d7c7f3` merged in (the menus' new look, the photos' close, the pill beside the title). Pull request PR_NUMBER into `dev`: "Limits 1 · Part C: longer polls, wishlist, Find a date and the crew chat's lines".
 
 The close folds this note into the piece's own note.
 
@@ -70,7 +70,7 @@ No table or server function. Seven strings in `lib/l10n/app_en.arb`: `limitsPoll
 
 ## Done-when checks
 
-- **2. Nothing a free group can do today is taken away.** Passed. Tests open New poll, the wishlist and Find a date as a free group and reach six choices, ten links and five days; the 514 board shots show no shipped screen changed.
+- **2. Nothing a free group can do today is taken away.** Passed. Tests open New poll, the wishlist and Find a date as a free group and reach six choices, ten links and five days; the board shots show no shipped screen changed.
 - **4. A free group sees nothing about Rounds+.** Passed. A test opens New poll, the wishlist, Find a date and the crew chat at its limit and looks for the word.
 - **5. Limits rise when a group gets Rounds+ without closing the app, and go back when it ends.** Passed in tests for New poll, the wishlist, Find a date and the crew chat's line. Phone step 5 for the real thing.
 - **7. A lapsed group sees the two grey lines with the right day, and no other group does.** Passed in tests, the day in the phone's own time zone. Phone step 6.
@@ -92,8 +92,8 @@ Use the test switch from `plus-1` A to give The Usuals Rounds+ and take it away.
 On this branch, Dec 27, 2026, with CI's Flutter (stable 3.50.4):
 
 - `flutter analyze`: no issues.
-- `python3 scripts/check_all.py`: clean (names, references, Dart, release guards, push words, 260 built boards, the tour's 9 stops).
-- Tests for what changed (`test/features/chat`, `chat_poll`, `poll_form`, `poll_answers`, `birthday/wishlist`, `poll`, `you`, and `test/core/widgets/sheet_test.dart`): 772 passed.
+- `python3 scripts/check_all.py`: clean (names, references, Dart, release guards, push words, 298 built boards, the tour's 9 stops).
+- Tests for what changed (`test/features/chat`, `chat_poll`, `poll_form`, `poll_answers`, `birthday/wishlist`, `poll`, `you`, and `test/core/widgets/sheet_test.dart`): 769 passed, after `dev` was merged in.
 - The `reviewer` pass: no must-fix. Its findings were fixed here: C16, C17, a fade's curve that was made again on every rebuild (`chat_thread_view.dart`), and size tests for the vote and pick cards at ten days (`test/features/poll/poll_ten_days_test.dart`).
-- `test/board_shots/board_shots_test.dart`: 514 passed, 44 of them new; no existing golden changed.
+- `test/board_shots/board_shots_test.dart`: every board passes, light and dark, 44 of them new; no existing golden changed.
 - Database tests: not run; nothing in `supabase/` changed. The full suites run on GitHub.

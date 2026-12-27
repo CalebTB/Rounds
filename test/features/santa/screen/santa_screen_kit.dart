@@ -13,6 +13,7 @@ import 'package:rounds/features/santa/models/santa_answer.dart';
 import 'package:rounds/features/santa/screen/santa_screen.dart';
 
 import '../../../support/app_harness.dart';
+import '../../../support/fake_event_photos.dart';
 import '../../../support/fake_link_opener.dart';
 import '../../../support/fake_santa_repository.dart';
 import '../../event/event_test_kit.dart';
@@ -80,12 +81,14 @@ class SantaWorld {
     WidgetTester tester, {
     Phone phone = everydayPhone,
     double textScale = 1,
+    FakeEventPhotos? eventPhotos,
   }) => pumpApp(
     tester,
     auth: event.auth,
     crew: event.crew,
     events: event.events,
     santa: santa,
+    eventPhotos: eventPhotos,
     links: links,
     clock: event.clock,
     timeZone: zone,

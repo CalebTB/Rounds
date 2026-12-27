@@ -2,6 +2,19 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Photos piece 1 (the plan's Decided list, Caleb's calls of Dec 24 and 25, and the decisions in `docs/sprints/photos-1.md`):
+
+- **Photos are Rounds+ only and are never messages** (Caleb, Dec 24; Decided 1 and 4): a photo is a row in `event_photos` and two files in the private bucket `event-photos`, tied to its event. `public.group_has_plus` decides adding, in `start_event_photo` and again in Storage's own rule. Seeing follows the event: active members of its group who can open it, less the people they blocked. Once Rounds+ has ended photos can be seen and saved, and adding stops. Nobody writes `event_photos` or the bucket's files except through `start_event_photo`, the upload and `finish_event_photo`; only `clear-photos` deletes files.
+- **An event is two pages, Details and Photos** (Caleb, Dec 25; Motion 60): nothing new is added to the event's scroll by default. `EventPages` holds both, and who gets a Photos page is one rule, `lib/features/photos/event/event_photos_access.dart`. An upcoming event in a group that never had Rounds+ looks as it did before.
+- **Everything that draws a photo uses the shared tile and grid** (`lib/features/photos/shared/`), reads through `lib/features/photos/data/photo_reads.dart`, and opens a photo with `openPhoto(tile, photo)`; a `PhotoPlacesScope` round the tiles is what lets the photo fly from and back to its tile (Motion 53). Pulling to close is one move, with no stop between the drag and the return (Caleb, Dec 25): the same holds for any later drag to close.
+- **Adding goes through one app-wide queue,** `photoUploadsProvider`: it makes each photo smaller (2048 and 480 pixels on the long side, JPEG), uploads two at a time, waits offline and drops everything when someone else signs in. `photos-2`'s ask card, collage and cover add through it; a cover from a new photo waits for its key on `landed`, then calls `set_event_cover`.
+- **A status pill sits on the title's line,** never on a row above it (Caleb, Dec 25): `PastEventHeading` and the locked card have it. The date poll's "Picking a day" pill follows in its own fix.
+- **A sheet takes its dimming from the screen that opened it** (J4, `lib/core/widgets/sheet/app_sheet_route.dart`), so a screen that keeps dark, as the open photo does, gets the dark scrim on a light phone.
+- **The older screens' board shots draw a group that never had Rounds+** (J1, `FakeEventPhotos.free()`), so shipped goldens don't gain the switch, the Album card or the Album row. `FakeEventPhotos()` alone gives every group Rounds+. A later Rounds+ piece does the same for what it adds.
+- **See Rounds+ and Renew go through one function,** `openRoundsPlus` in `lib/features/photos/locked/open_rounds_plus.dart`: `plus-1` points it at the Buy screen. `RoundsPlusChip` beside it moves to `lib/core/widgets/` when `plus-1` draws the pass's own locked state.
+- **Error codes:** photos took RD100 to RD104, `limits-1` RD105; RD097 to RD099 were left free. The next free code is whatever the latest migration says, not this piece's header.
+- **Each piece's boards and board shots end the same five files** (`design/INDEX.md`, `design/index.json`, `docs/built-boards.json`, `test/board_shots/board_shots.dart`, `lib/l10n/app_en.arb`), so two open pieces always conflict there. Keep both, `dev`'s first, and key motions by their file, not their number.
+
 From 1.6.0's release prep (Dec 23):
 
 - **Release prep merges `main` into its branch,** keeping `dev`'s side, when a website hotfix has gone into both as separate commits. Otherwise the release pull request conflicts. First check that `dev` has everything `main` does. Merge the prep with a merge commit, not a squash, or the conflicts come back.

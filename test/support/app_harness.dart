@@ -34,6 +34,7 @@ import 'package:rounds/features/birthday/wishlist/data/wishlist_repository_provi
 import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/photos/data/event_photo_providers.dart';
 import 'package:rounds/features/photos/data/photo_reads.dart';
+import 'package:rounds/features/photos/data/photo_shrinker.dart';
 import 'package:rounds/features/split/split_providers.dart';
 import 'package:rounds/features/waiting/waiting_providers.dart';
 import 'package:rounds/features/waiting/auto/auto_nudges_providers.dart';
@@ -213,7 +214,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// Profile photos are [profilePhotos], person id to path (none by
 /// default; change the map and invalidate `profilePhotoPathsProvider` to
 /// read it again), stored in [profilePhotoStore], and drawn as
-/// `TestPhoto`s, so no network is touched.
+/// `TestPhoto`s, so no network is touched, unless [photoImages] makes the
+/// picture at a link itself, as the board shots of the photo screens do.
+/// They also make a photo's small copy themselves ([photoShrinker]), so a
+/// tile on its way up shows a picture.
 /// Settings goes through fakes too (Sprint 11): the notification choices
 /// ([settings], everything on), the account ([account]), the mail app
 /// ([helpMail]) and, when given, Help's address and the terms page
@@ -276,6 +280,8 @@ Future<void> pumpApp(
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
   FakeEventPhotos? eventPhotos,
+  ImageProvider Function(Uri link)? photoImages,
+  PhotoShrinker? photoShrinker,
   FakeBirthdayRepository? birthdays,
   FakeWishlistRepository? wishlists,
   FakeChipInRepository? chipIns,
@@ -352,6 +358,8 @@ Future<void> pumpApp(
       money: money,
       splits: splits,
       eventPhotos: eventPhotos,
+      photoImages: photoImages,
+      photoShrinker: photoShrinker,
       birthdays: birthdays,
       wishlists: wishlists,
       chipIns: chipIns,
@@ -446,6 +454,8 @@ Widget appOnFakes({
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
   FakeEventPhotos? eventPhotos,
+  ImageProvider Function(Uri link)? photoImages,
+  PhotoShrinker? photoShrinker,
   FakeBirthdayRepository? birthdays,
   FakeWishlistRepository? wishlists,
   FakeChipInRepository? chipIns,
@@ -562,7 +572,7 @@ Widget appOnFakes({
       profilePhotoPathsProvider.overrideWith(
         (ref) async => {...?profilePhotos},
       ),
-      photoImageMakerProvider.overrideWithValue(TestPhoto.new),
+      photoImageMakerProvider.overrideWithValue(photoImages ?? TestPhoto.new),
       chatRepositoryProvider.overrideWithValue(theChat),
       headcountRepositoryProvider.overrideWithValue(
         headcounts ??
@@ -623,7 +633,9 @@ Widget appOnFakes({
         eventPhotos ?? FakeEventPhotos(),
       ),
       eventPhotoStoreProvider.overrideWithValue(FakeEventPhotoStore()),
-      photoShrinkerProvider.overrideWithValue(FakePhotoShrinker()),
+      photoShrinkerProvider.overrideWithValue(
+        photoShrinker ?? FakePhotoShrinker(),
+      ),
       birthdayRepositoryProvider.overrideWithValue(
         birthdays ??
             FakeBirthdayRepository(

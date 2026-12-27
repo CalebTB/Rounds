@@ -7,6 +7,7 @@ import 'package:rounds/features/santa/models/santa_answer.dart';
 
 import '../features/event/event_test_kit.dart' show openEvent;
 import '../features/santa/screen/santa_screen_kit.dart';
+import '../support/fake_event_photos.dart';
 import 'board_shot.dart';
 
 final sprint16SantaShots = [
@@ -28,7 +29,7 @@ final sprint16SantaShots = [
           i < 5 ? RsvpResponse.going : RsvpResponse.maybe,
         );
       }
-      await world.pump(tester);
+      await world.pump(tester, eventPhotos: FakeEventPhotos.free());
       await openEvent(tester, world.eventId);
     },
   ),

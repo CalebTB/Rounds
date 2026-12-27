@@ -118,32 +118,100 @@ void main() {
     );
   });
 
-  testWidgets('choices are outlined tiles: md outside, xs where they meet', (
+  testWidgets('choices are rows in one bordered group, split by hairlines', (
     tester,
   ) async {
     await open(tester);
-    BorderRadius cornersOf(String label) {
-      final tile = tester.widget<DecoratedBox>(
-        find
-            .ancestor(of: find.text(label), matching: find.byType(DecoratedBox))
-            .first,
-      );
-      return (tile.decoration as BoxDecoration).borderRadius! as BorderRadius;
-    }
+    final list = find.byType(AppMenuList);
+    final group = tester.widget<Container>(
+      find.descendant(of: list, matching: find.byType(Container)).first,
+    );
+    final edge = group.decoration! as BoxDecoration;
+    expect(edge.border, Border.all(color: colors.fill, width: Hairlines.ring));
+    expect(edge.borderRadius, BorderRadius.circular(AppRadii.radiusMd));
+    expect(edge.color, isNull);
+    expect(edge.boxShadow, isNull);
 
+    // No choice is a filled box of its own, and no icon sits on one.
+    final filled = find.descendant(
+      of: list,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is DecoratedBox &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration as BoxDecoration).color != null,
+      ),
+    );
+    expect(filled, findsNothing);
+
+    // A line above every choice but the first.
+    final lines = tester.widgetList<Divider>(
+      find.descendant(of: list, matching: find.byType(Divider)),
+    );
+    expect(lines, hasLength(actions.length - 1));
+    expect(lines.map((line) => line.color).toSet(), {colors.border});
+
+    AppIcon iconOf(String label) => tester.widget<AppIcon>(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text(label),
+          matching: find.byType(AppMenuRow),
+        ),
+        matching: find.byType(AppIcon),
+      ),
+    );
+    expect(iconOf('Edit event').color, colors.textMuted);
+    expect(iconOf('Edit event').size, MenuAmounts.icon);
+    expect(inkOf(tester, 'Edit event'), colors.text);
     expect(
-      cornersOf('Edit event').topLeft,
-      const Radius.circular(AppRadii.radiusMd),
+      tester.widget<Text>(find.text('Edit event')).style?.fontWeight,
+      AppTextStyles.body.fontWeight,
     );
     expect(
-      cornersOf('Edit event').bottomLeft,
-      const Radius.circular(AppRadii.radiusXs),
+      tester.widget<AppMenuRow>(find.byType(AppMenuRow).last).title,
+      'Cancel event',
     );
-    expect(
-      cornersOf('Cancel event').bottomLeft,
-      const Radius.circular(AppRadii.radiusMd),
-    );
+    expect(iconOf('Cancel event').color, colors.danger);
     expect(inkOf(tester, 'Cancel event'), colors.danger);
+  });
+
+  testWidgets('a choice is a button a screen reader hears by its words', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    var edits = 0;
+    await pumpComponent(
+      tester,
+      AppSheetActions(
+        actions: [
+          AppSheetAction(
+            label: 'Edit event',
+            detail: 'Change the day or the place',
+            icon: AppIcons.more,
+            onTap: () => edits++,
+          ),
+        ],
+      ),
+    );
+    expect(
+      tester.getSemantics(find.byType(Pressable)),
+      matchesSemantics(
+        label: 'Edit event\nChange the day or the place',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        hasTapAction: true,
+      ),
+    );
+    // A menu's label keeps its weight over a second line.
+    expect(
+      tester.widget<Text>(find.text('Edit event')).style?.fontWeight,
+      AppTextStyles.body.fontWeight,
+    );
+    await tester.tap(find.text('Change the day or the place'));
+    await tester.pumpAndSettle();
+    expect(edits, 1);
+    handle.dispose();
   });
 
   group('a long sheet', () {
