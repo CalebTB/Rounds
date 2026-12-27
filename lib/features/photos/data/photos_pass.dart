@@ -15,7 +15,7 @@ class PhotosPass {
 }
 
 enum PhotosPassState {
-  /// The group has never had Rounds+: the locked page.
+  /// The group has never had Rounds+: no photos, and nothing says so.
   never,
 
   /// It has it, Apple's days of grace included.
