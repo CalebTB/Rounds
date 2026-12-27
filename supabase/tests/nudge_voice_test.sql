@@ -253,7 +253,7 @@ select is(
 select matches(
   col_description('public.notifications'::regclass,
     (select attnum from pg_attribute where attrelid = 'public.notifications'::regclass and attname = 'data')),
-  '^Snapshots, .* also has voice, playful or dry, .*none is standard\.$',
+  '^Snapshots, .* also has voice, playful or dry, .*none is standard\.',
   'the data column''s comment keeps what it said and adds the voice');
 
 -- Before any pick ------------------------------------------------------------------

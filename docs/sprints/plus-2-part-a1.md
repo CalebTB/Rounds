@@ -53,7 +53,7 @@ All defaults, waiting on Caleb.
 - The push words are in the strings file too, as `pushNudgeAnswerBodyPlayful` and so on: today's key with `Playful` or `Dry` on the end.
 - To try it on a test database: `select public.set_test_plus('<group id>', 'active')`, then `select public.set_nudge_voice('<group id>', 'playful')`, both as the owner.
 
-**`plus-3` Part N:** `docs/names.json`, the end of `app_en.arb`, `push_words.json`, the spec's Data model, `push_size_test.ts` and the definer list in `crew_access_test.sql` may meet yours. The second to merge keeps both and runs `flutter gen-l10n` and `scripts/export_push_words.py` again. If N rewrites the comment on `notifications.data` whole, keep the sentence this migration adds.
+**`plus-3` Part N** (pull request 196): this one merges first, since its migration is dated before N's. If N goes first, this migration takes a later date before it merges. The two migrations and all database tests pass together (117 files). They meet in `docs/names.json`, the end of `app_en.arb` and its generated files, and `send-push`'s README. The second to merge keeps both and runs `flutter gen-l10n` and `scripts/export_push_words.py` again.
 
 ## Known bugs and rough edges
 
