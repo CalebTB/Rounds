@@ -74,6 +74,14 @@ class EventCovers extends AsyncNotifier<Map<String, String>> {
   }
 }
 
+/// Whether [eventCoversProvider] has been read, or can't be. A screen of
+/// cards waits for it before it first shows, so no card grows a picture
+/// after that; one that fails leaves the covers out.
+final eventCoversKnownProvider = Provider.autoDispose<bool>((ref) {
+  final covers = ref.watch(eventCoversProvider);
+  return covers.hasValue || covers.hasError;
+});
+
 /// Hears covers change live, while something watches it (`WhileShown`): a
 /// new cover, one changed, and one that went with its photo.
 final liveEventCoversProvider = Provider.autoDispose<void>((ref) {

@@ -14,6 +14,7 @@ import 'new_event_button.dart';
 import 'past_events_view.dart';
 import 'upcoming_events_view.dart';
 import '../groups/selector/group_selector.dart';
+import '../photos/cover/event_covers.dart';
 
 /// The Events tab (MvpEvents, MvpEventsEmpty, MvpEventsPast): "Events"
 /// pinned in the top bar with the "+" for a new event and your avatar,
@@ -29,7 +30,8 @@ import '../groups/selector/group_selector.dart';
 /// rows until Sprint 7.
 ///
 /// While the tab shows, answers are heard live, and Upcoming's counts
-/// follow without a pull down (`liveGroupAnswersProvider`, `WhileShown`).
+/// follow without a pull down (`liveGroupAnswersProvider`, `WhileShown`),
+/// and so are the events' covers.
 class EventsScreen extends ConsumerWidget {
   const EventsScreen({super.key});
 
@@ -98,7 +100,10 @@ class EventsScreen extends ConsumerWidget {
       ),
       body: groupId == null
           ? body
-          : WhileShown(listen: liveGroupAnswersProvider(groupId), child: body),
+          : WhileShown(
+              listen: liveGroupAnswersProvider(groupId),
+              child: WhileShown(listen: liveEventCoversProvider, child: body),
+            ),
     );
   }
 }

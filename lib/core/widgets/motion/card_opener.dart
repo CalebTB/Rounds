@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import 'card_open_picture.dart';
 import 'card_open_route.dart';
 import 'reduce_motion.dart';
 
@@ -15,6 +16,9 @@ import 'reduce_motion.dart';
 /// Once the box has been drawn over it, and until Back has shrunk the page
 /// home, the card on screen is hidden in its place, so the box is the only
 /// card seen; with Reduce Motion on, which only crossfades, it stays.
+///
+/// A card with a picture that its page has too (`CardOpenPicture` round
+/// each) grows the one into the other (Motion 61).
 ///
 /// Key it by what the card shows, such as the event's id, so that when the
 /// list moves while the page is up, Back still finds this card.
@@ -43,12 +47,14 @@ class CardOpener extends StatefulWidget {
 
 class _CardOpenerState extends State<CardOpener> {
   final _card = GlobalKey();
+  final _picture = CardPictureSlot();
   bool _hidden = false;
 
   void _open() {
     final still = ReduceMotion.isOn(context);
     final route = CardOpenRoute<void>(
       card: _card,
+      cardPicture: _picture,
       // The card again, as it is drawn now, untappable, for its words to
       // fade as it grows and as Back shrinks it; none once it has gone.
       closed: () => mounted ? widget.card(context, () {}) : null,
@@ -77,7 +83,10 @@ class _CardOpenerState extends State<CardOpener> {
       maintainSize: true,
       maintainAnimation: true,
       maintainState: true,
-      child: widget.card(context, _open),
+      child: CardPictureScope(
+        slot: _picture,
+        child: Builder(builder: (context) => widget.card(context, _open)),
+      ),
     );
   }
 }

@@ -32,6 +32,8 @@ import '../inbox/bell_button.dart';
 import '../inbox/inbox_providers.dart';
 import '../money/money_providers.dart';
 import '../money_tab/live_money_overview.dart';
+import '../photos/cover/event_covers.dart';
+import '../photos/cover/event_photo_counts.dart';
 import '../tour/tour_anchor.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
@@ -228,6 +230,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             group: ref.watch(crewGroupProvider(groupId)),
             hasAnyEvent: ref.watch(hasAnyEventProvider(groupId)),
             upcoming: ref.watch(upcomingEventsProvider(groupId)),
+            coversKnown: ref.watch(eventCoversKnownProvider),
           );
     final load = _fallback.shown(load: live, saved: saved, online: online);
     final savedMoney = _fallback.showing ? saved?.money : null;
@@ -244,12 +247,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       if (groupId == null) return;
       ref.invalidate(hasAnyEventProvider(groupId));
       ref.invalidate(upcomingEventsProvider(groupId));
+      ref.invalidate(eventCoversProvider);
       ref.invalidate(moneyOverviewProvider);
     });
     // Back online: load everything again, quietly where it shows.
     ref.listen(isOnlineProvider, (previous, next) {
       if (previous?.value != false || next.value != true) return;
       ref.invalidate(moneyOverviewProvider);
+      ref.invalidate(eventCoversProvider);
       if (groupId == null) return;
       ref.invalidate(crewGroupProvider(groupId));
       ref.invalidate(hasAnyEventProvider(groupId));
@@ -379,12 +384,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   /// While Home shows, answers to the group's events are heard live, so
   /// Up next's and Coming up's counts follow without a pull down, and so
-  /// are costs and shares, so Balances does too.
+  /// are costs and shares, so Balances does too, and the events' covers.
   static Widget _live(String? groupId, Widget child) => groupId == null
       ? child
       : WhileShown(
           listen: liveGroupAnswersProvider(groupId),
-          child: WhileShown(listen: liveMoneyOverviewProvider, child: child),
+          child: WhileShown(
+            listen: liveMoneyOverviewProvider,
+            child: WhileShown(listen: liveEventCoversProvider, child: child),
+          ),
         );
 
   /// Loads again what hasn't loaded, after a failed first load or one that
@@ -402,12 +410,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   /// A pull down with Home on screen: loads the group, whether it has
   /// events and its upcoming events again, throwing when any fails, so the
-  /// toast says so. The bell's count and Balances read again beside them;
+  /// toast says so. The bell's count, Balances, the covers and the last
+  /// event read again beside them;
   /// each keeps what it shows if that fails.
   Future<void> _refresh(String? groupId) async {
     ref.invalidate(inboxNewCountProvider);
     ref.invalidate(moneyOverviewProvider);
+    ref.invalidate(eventCoversProvider);
     if (groupId == null) return;
+    ref.invalidate(pastEventsProvider(groupId));
+    refreshEventPhotoCounts(ref, groupId);
     await Future.wait([
       ref.refresh(crewGroupProvider(groupId).future),
       ref.refresh(hasAnyEventProvider(groupId).future),

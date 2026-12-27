@@ -10,6 +10,7 @@ import '../events/event_summary.dart';
 import '../events/event_words.dart';
 import 'home_rsvp_card.dart';
 import 'up_next_footer.dart';
+import 'up_next_overline.dart';
 
 /// Home's one hero (MvpHome; Card README, Up next card): the soonest
 /// event, which opens its page ([onOpen]). While it waits on your answer
@@ -60,7 +61,8 @@ class UpNextCard extends StatelessWidget {
 }
 
 /// What the Up next card holds (MvpHome): the large coral date tile, then
-/// UP NEXT in `overline`, the title in `title-2` and "5 PM · Jordan's
+/// UP NEXT in `overline`, or ON NOW once it has started
+/// (`UpNextOverline`), the title in `title-2` and "5 PM · Jordan's
 /// place" in `callout` and `text-muted`, `space-3` from the tile; `space-4`
 /// under them, the faces of who is going with "8 going", and your answer's
 /// chip at the end. While nobody is going there is no footer: the chip sits
@@ -110,10 +112,7 @@ class UpNextCardBody extends StatelessWidget {
       children: [
         // The tile's day, heard first, as the tile is seen first.
         Semantics(label: eventCardDaySpoken(strings, day)),
-        Text(
-          strings.homeUpNext.toUpperCase(),
-          style: AppTextStyles.overline.copyWith(color: c.textMuted),
-        ),
+        UpNextOverline(start: event.datedStart),
         // A one-word title wider than the card shrinks to fit.
         OneWordFits(
           event.title,

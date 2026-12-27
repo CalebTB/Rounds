@@ -13,8 +13,9 @@ import 'event_covers.dart';
 ///
 /// It fills whatever box it is given from its own middle, at any shape,
 /// with no positioning step (V2CoverFits; Caleb, Dec 25, 2026), on `fill`
-/// while it loads. An event with no cover draws nothing, so a caller asks
-/// first whether to leave room for one (`eventCoverProvider`).
+/// while it loads. A caller asks first whether to leave room for one
+/// (`eventCoverProvider`): with no cover it keeps the last picture it
+/// drew, for the room to fold away with, and draws none before that.
 ///
 /// "Picking another cover crossfades the picture in place" (Motion 59):
 /// the new one fades in over the old in `durationFast`, once there is
@@ -39,7 +40,9 @@ class EventCoverPicture extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cover = ref.watch(eventCoverProvider(eventId));
-    if (!(own ? cover.onEvent : cover.onCards)) return const SizedBox.shrink();
+    if (!(own ? cover.onEvent : cover.onCards)) {
+      return const CoverLayers(layers: []);
+    }
     final newOne = cover.uploading || (own && cover.failed);
     final photoId = cover.photoId;
     ImageProvider? picture(String photoId, {required bool small}) => ref
