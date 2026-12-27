@@ -82,7 +82,6 @@ class _AlbumLoad extends ConsumerWidget {
     final pass = ref.watch(photosPassProvider(groupId)).value;
     final isCurrentGroup = ref.watch(currentGroupIdProvider) == groupId;
     final title = AlbumTitle(
-      groupId: groupId,
       subtitle: strings.albumSubtitle(
         groupName: ref.watch(crewGroupProvider(groupId)).value?.name,
         album: album,

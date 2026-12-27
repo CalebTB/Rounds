@@ -1698,12 +1698,6 @@
    "dark": "design/screens/dark/DarkV2AppIconPicked.dc.html"
   },
   {
-   "title": "App icon · Without Rounds+",
-   "file": "design/screens/light/V2AppIconLocked.dc.html",
-   "piece": "plus-2",
-   "dark": "design/screens/dark/DarkV2AppIconLocked.dc.html"
-  },
-  {
    "title": "App icon · The five on a Home Screen",
    "file": "design/screens/light/V2AppIconHome.dc.html",
    "piece": "plus-2",
@@ -2270,12 +2264,6 @@
    "file": "design/screens/light/V2AlbumManage.dc.html",
    "piece": "photos-1",
    "dark": "design/screens/dark/DarkV2AlbumManage.dc.html"
-  },
-  {
-   "title": "Photos · Photos in a free group",
-   "file": "design/screens/light/V2PhotosLocked.dc.html",
-   "piece": "photos-1",
-   "dark": "design/screens/dark/DarkV2PhotosLocked.dc.html"
   },
   {
    "title": "Photos · Photos after Rounds+ ends",

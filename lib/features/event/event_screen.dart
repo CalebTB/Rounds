@@ -118,9 +118,8 @@ import 'poll_host_menu.dart';
 /// `EventPages`, Motion 60): swipe or tap the switch to change page, and a
 /// swipe in from the left edge is still Back. Scrolled, the heading folds
 /// away and the bar carries the event's name, with a "+" on Photos
-/// (`EventPagesBar`). A past event in a group that never had Rounds+ has
-/// the two pages too, with Photos offering it; any other event there, and
-/// every one-off, looks as it did before (`EventPhotosAccess`). With
+/// (`EventPagesBar`). An event in a group that never had Rounds+, and
+/// every one-off, is its Details alone (`EventPhotosAccess`). With
 /// [onPhotos] it opens on Photos, when it has that page.
 ///
 /// With a cover (photos-2) the picture runs across its top, under the bar
@@ -306,19 +305,13 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final coverKnown = widget.asTab || ref.watch(eventCoversKnownProvider);
     final covered = cover.onEvent && !(failed && event == null);
     _hadCover = _hadCover || covered;
-    final offered = event == null || widget.asTab
+    final access = event == null || widget.asTab
         ? null
         : EventPhotosAccess.of(
             event: event,
-            past: past,
             pass: pass?.value,
             photoCount: photos?.value?.length,
           );
-    // A group without Rounds+ is told nothing of it on an event with a
-    // cover: it is one page.
-    final access = _hadCover && offered?.page == EventPhotosKind.locked
-        ? null
-        : offered;
     final pages = access == null && !_hadCover
         ? null
         : _pagesFor(
@@ -330,7 +323,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
       still: ReduceMotion.isOn(context),
       atOnce: _coverLands,
     );
-    final adding = access?.page == EventPhotosKind.photos
+    final adding = access != null
         ? ref.watch(eventPhotoAddingProvider(eventId))
         : null;
     // The photos everyone sees: those read, and this phone's just up.
@@ -357,8 +350,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
       onMore = event.groupId != null && event.isHostedBy(personId)
           ? () => _openPastMenu(
               event,
-              hasPhotos:
-                  access?.page == EventPhotosKind.photos && photoCount > 0,
+              hasPhotos: access != null && photoCount > 0,
             )
           : null;
     } else {

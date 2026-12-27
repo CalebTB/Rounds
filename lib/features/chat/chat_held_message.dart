@@ -238,8 +238,9 @@ class ChatHeldMessage extends StatelessWidget {
         to: box.localToGlobal(place),
       );
     }
-    if (!context.mounted) return;
-    await reacting.give(context, message, emoji);
+    // Given even if this row left the thread while the emoji flew, as
+    // when the list moves under the menu: only a failure's toast needs it.
+    await reacting.give(context.mounted ? context : null, message, emoji);
   }
 
   Future<void> _copy(BuildContext context) async {

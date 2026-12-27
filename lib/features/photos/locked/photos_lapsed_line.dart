@@ -7,29 +7,22 @@ import '../../../core/clock/phone_time_zone.dart';
 import '../../../core/clock/phone_today.dart';
 import '../../../core/clock/time_zone_provider.dart';
 import '../../../core/theme/theme.dart';
-import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import 'open_rounds_plus.dart';
 
 /// The line over photos once a group's Rounds+ has ended (V2PhotosLapsed,
 /// V2AlbumLapsed): "Rounds+ ended on Mar 3", that every photo can still be
-/// seen and saved, and Renew. The day is the one the phone's calendar read
-/// when it ended, with its year once that isn't this year.
+/// seen and saved. The day is the one the phone's calendar read when it
+/// ended, with its year once that isn't this year.
+///
+/// It says why Add is gone and offers nothing: only Group settings leads
+/// to Rounds+ (hidden-1; Caleb, Dec 27, 2026).
 ///
 /// The event's Photos page (photos-1 Part B) and the album (Part D) place
 /// it over their photos while `photosPassProvider` says lapsed, and leave
 /// the space under it: `space-4` on the Photos page, `space-3` in the
-/// album. It takes the width it is given. Renew goes under the words once
-/// they wouldn't fit beside it, at the largest text.
+/// album. It takes the width it is given.
 class PhotosLapsedLine extends ConsumerWidget {
-  const PhotosLapsedLine({
-    super.key,
-    required this.groupId,
-    required this.endedAt,
-  });
-
-  /// Whose Rounds+ it offers to renew.
-  final String groupId;
+  const PhotosLapsedLine({super.key, required this.endedAt});
 
   /// When it ended (`PhotosPass.endedAt`). Null reads "Rounds+ ended".
   final DateTime? endedAt;
@@ -60,27 +53,19 @@ class PhotosLapsedLine extends ConsumerWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.space3),
-        child: TextAndEnd(
-          text: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                title,
-                style: AppTextStyles.calloutStrong.copyWith(color: c.sunnyInk),
-              ),
-              Text(
-                strings.photosLockedEndedKept,
-                style: AppTextStyles.footnote.copyWith(color: c.sunnyInk),
-              ),
-            ],
-          ),
-          end: AppButton(
-            label: strings.photosLockedRenew,
-            size: AppButtonSize.small,
-            tone: AppButtonTone.surface,
-            onPressed: () => openRoundsPlus(context, ref, groupId),
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              style: AppTextStyles.calloutStrong.copyWith(color: c.sunnyInk),
+            ),
+            Text(
+              strings.photosLockedEndedKept,
+              style: AppTextStyles.footnote.copyWith(color: c.sunnyInk),
+            ),
+          ],
         ),
       ),
     );

@@ -9055,16 +9055,6 @@
       }
     }
   },
-  "appIconLockedLabel": "{name}, part of Rounds+",
-  "@appIconLockedLabel": {
-    "description": "What a screen reader hears for an icon behind the padlock, in the app icon picker of a person without Rounds+ (V2AppIconLocked). {name} is the icon's name. plus-2 Part B.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Coral"
-      }
-    }
-  },
   "appIconFoot": "All but Standard come with Rounds+ in {group}. If it ends, your icon goes back to Standard.",
   "@appIconFoot": {
     "description": "Under the list in the app icon picker, for a person in a group with Rounds+ (V2AppIconPick). {group} is that group's name. plus-2 Part B.",
@@ -9074,18 +9064,6 @@
         "example": "The Usuals"
       }
     }
-  },
-  "appIconPlusChip": "Rounds+",
-  "@appIconPlusChip": {
-    "description": "The chip beside a padlock on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
-  },
-  "appIconLockedBody": "With Rounds+, everyone in the group can pick their own icon.",
-  "@appIconLockedBody": {
-    "description": "On the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
-  },
-  "appIconSeePlus": "See Rounds+",
-  "@appIconSeePlus": {
-    "description": "The button on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
   },
   "appIconFailed": "Couldn’t change your icon.",
   "@appIconFailed": {
@@ -14205,32 +14183,6 @@
   "@photosAlbumLoadFailedMessage": {
     "description": "The album when its first load failed: the line under the heading, as V2PhotosError words it."
   },
-  "photosLockedSeePlus": "See Rounds+",
-  "@photosLockedSeePlus": {
-    "description": "The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked."
-  },
-  "photosLockedChip": "Rounds+",
-  "@photosLockedChip": {
-    "description": "The chip at the top of a free group's Photos page, beside a padlock: what opens photos (V2PhotosLocked). Photos piece 1, Part E."
-  },
-  "photosLockedExamples": "Example photos",
-  "@photosLockedExamples": {
-    "description": "What a screen reader hears for the three sample pictures under the padlock on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E."
-  },
-  "photosLockedTitle": "Keep this night’s photos",
-  "@photosLockedTitle": {
-    "description": "The heading on a free group's Photos page, on a past event (V2PhotosLocked). Photos piece 1, Part E."
-  },
-  "photosLockedBody": "{count, plural, =0{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =1{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =2{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.} other{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all {count} of you.}}",
-  "@photosLockedBody": {
-    "description": "Under the heading on a free group's Photos page (V2PhotosLocked). {count} is how many people are in the group; 0 while it isn't known, which leaves the last sentence out, as a group of one does. Photos piece 1, Part E.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "8"
-      }
-    }
-  },
   "photosLockedEndedOn": "Rounds+ ended on {date}",
   "@photosLockedEndedOn": {
     "description": "The line over a group's photos once its Rounds+ has ended, on an event's Photos page and in the album (V2PhotosLapsed, V2AlbumLapsed). {date} is the day it ended, such as Mar 3. Photos piece 1, Part E.",
@@ -14248,10 +14200,6 @@
   "photosLockedEndedKept": "You can still see and save every photo.",
   "@photosLockedEndedKept": {
     "description": "Under “Rounds+ ended on Mar 3”: what still works (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
-  },
-  "photosLockedRenew": "Renew",
-  "@photosLockedRenew": {
-    "description": "The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
   },
   "chatReactMoreLabel": "React with another emoji",
   "@chatReactMoreLabel": {

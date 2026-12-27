@@ -9,7 +9,6 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../data/event_photo.dart';
 import '../data/photo_reads.dart';
 import '../locked/photos_lapsed_line.dart';
-import '../locked/photos_locked_page.dart';
 import '../shared/photo_places.dart';
 import '../../../core/theme/event_pages_amounts.dart';
 import 'event_pages_layout.dart';
@@ -41,8 +40,7 @@ import 'event_photos_words.dart';
 /// V2PhotosLiveEmpty); while they load, their shape (V2PhotosLoading);
 /// when that fails, Try again (V2PhotosError). After the group's Rounds+
 /// has ended the photos stay under the line that says so
-/// (`PhotosLapsedLine`, V2PhotosLapsed), and a group that never had it
-/// sees the page that offers it (`PhotosLockedPage`, V2PhotosLocked).
+/// (`PhotosLapsedLine`, V2PhotosLapsed).
 ///
 /// Its scroll starts with [top], the event's heading and the room its
 /// switch takes (`EventPages`).
@@ -165,26 +163,10 @@ class _EventPhotosPageState extends ConsumerState<EventPhotosPage> {
 
   @override
   Widget build(BuildContext context) {
-    final access = widget.access;
-    final Widget page;
-    if (access.page == EventPhotosKind.locked) {
-      page = _scroll(
-        // The card sits `space-4` under the switch (V2PhotosLocked), which
-        // keeps `space-3` itself.
-        ContentMargins(
-          child: Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.space1),
-            child: PhotosLockedPage(groupId: access.groupId),
-          ),
-        ),
-      );
-    } else {
-      page = WhileShown(
-        listen: liveEventPhotosProvider(widget.eventId),
-        child: PhotoPlacesScope(child: _photos(context)),
-      );
-    }
-    return page;
+    return WhileShown(
+      listen: liveEventPhotosProvider(widget.eventId),
+      child: PhotoPlacesScope(child: _photos(context)),
+    );
   }
 
   /// The page's scroll: the heading and the switch's room over [under],
@@ -327,10 +309,7 @@ class _EventPhotosPageState extends ConsumerState<EventPhotosPage> {
             if (lapsed)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.space4),
-                child: PhotosLapsedLine(
-                  groupId: access.groupId,
-                  endedAt: access.endedAt,
-                ),
+                child: PhotosLapsedLine(endedAt: access.endedAt),
               ),
           ],
         ),

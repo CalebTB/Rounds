@@ -3,32 +3,16 @@ import 'package:flutter/foundation.dart';
 import '../../events/event.dart';
 import '../data/photos_pass.dart';
 
-/// What an event's Photos page is.
-enum EventPhotosKind {
-  /// The event's photos (V2PhotosAll and its states).
-  photos,
-
-  /// The page that offers Rounds+ (V2PhotosLocked).
-  locked,
-}
-
-/// Whether an event has a Photos page beside its Details, what that page
-/// is and what this person may do there, from the group's Rounds+
-/// (`PhotosPass`). It only says what to show: the server checks again when
-/// a photo is added.
+/// Whether an event has a Photos page beside its Details, and what this
+/// person may do there, from the group's Rounds+ (`PhotosPass`). It only
+/// says what to show: the server checks again when a photo is added.
 @immutable
 class EventPhotosAccess {
   const EventPhotosAccess._({
-    required this.groupId,
-    required this.page,
     this.canAdd = false,
     this.lapsed = false,
     this.endedAt,
   });
-
-  /// Whose Rounds+ it is.
-  final String groupId;
-  final EventPhotosKind page;
 
   /// Whether photos can be added: the group has Rounds+ and the event
   /// isn't cancelled.
@@ -45,50 +29,28 @@ class EventPhotosAccess {
   /// - With Rounds+ every event has the page, a date poll included, so
   ///   photos can go up before, during and after. A cancelled one keeps
   ///   it only while it has photos, and takes no more.
-  /// - A group that has never had Rounds+ sees the locked page on its
-  ///   [past] events and nothing new on the others: "a free group's
-  ///   upcoming event looks as it does today".
+  /// - A group that has never had Rounds+ has no Photos page, on any
+  ///   event, and nothing says so (hidden-1; Caleb, Dec 27, 2026).
   /// - Once Rounds+ has ended the photos stay: the page shows wherever
-  ///   there are some, and a past event with none offers Rounds+ again.
+  ///   there are some, and nowhere else.
   ///
   /// [photoCount] is null while the photos haven't been read.
   static EventPhotosAccess? of({
     required Event event,
-    required bool past,
     required PhotosPass? pass,
     required int? photoCount,
   }) {
-    final groupId = event.groupId;
-    if (groupId == null || pass == null) return null;
+    if (event.groupId == null || pass == null) return null;
     final some = (photoCount ?? 0) > 0;
     switch (pass.state) {
       case PhotosPassState.on:
         if (event.isCancelled && !some) return null;
-        return EventPhotosAccess._(
-          groupId: groupId,
-          page: EventPhotosKind.photos,
-          canAdd: !event.isCancelled,
-        );
+        return EventPhotosAccess._(canAdd: !event.isCancelled);
       case PhotosPassState.lapsed:
-        if (some) {
-          return EventPhotosAccess._(
-            groupId: groupId,
-            page: EventPhotosKind.photos,
-            lapsed: true,
-            endedAt: pass.endedAt,
-          );
-        }
-        if (!past) return null;
-        return EventPhotosAccess._(
-          groupId: groupId,
-          page: EventPhotosKind.locked,
-        );
+        if (!some) return null;
+        return EventPhotosAccess._(lapsed: true, endedAt: pass.endedAt);
       case PhotosPassState.never:
-        if (!past) return null;
-        return EventPhotosAccess._(
-          groupId: groupId,
-          page: EventPhotosKind.locked,
-        );
+        return null;
     }
   }
 
@@ -104,12 +66,10 @@ class EventPhotosAccess {
   @override
   bool operator ==(Object other) =>
       other is EventPhotosAccess &&
-      other.groupId == groupId &&
-      other.page == page &&
       other.canAdd == canAdd &&
       other.lapsed == lapsed &&
       other.endedAt == endedAt;
 
   @override
-  int get hashCode => Object.hash(groupId, page, canAdd, lapsed, endedAt);
+  int get hashCode => Object.hash(canAdd, lapsed, endedAt);
 }

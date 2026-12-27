@@ -3,6 +3,7 @@
 // the message and its row lift only as far as they must to stay clear of
 // the keyboard or the picker, an emoji picked flies to its place and is
 // given as it lands. With Reduce Motion on nothing flies.
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -124,6 +125,43 @@ void main() {
     final hint = tester.getRect(find.text(strings.chatEmojiLetterHint));
     expect(hint.bottom, lessThanOrEqualTo(clear + 0.5));
     expect(hint.top, greaterThan(tester.getRect(_lifted).bottom));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a tap on the spot fades its face into the waiting slot, and '
+      'the slot fades back when the picking stops (Motion 74, "the slot '
+      'opens")', (tester) async {
+    final hold = emojiWorld(FakeEmojiKeyboard());
+    await hold.open(tester);
+    await holdOn(tester, friendsWords);
+
+    Finder part(String name) =>
+        find.descendant(of: emojiSpot, matching: find.byKey(ValueKey(name)));
+    expect(part('plus'), findsOneWidget);
+    expect(part('slot'), findsNothing);
+
+    await tester.tap(emojiSpot);
+    await tester.pump();
+    await tester.pump(AppDurations.durationFast ~/ 2);
+    // Halfway, both are there: one fading out, the other fading in.
+    expect(spotIsOpen(tester), isTrue);
+    expect(part('plus'), findsOneWidget);
+    expect(part('slot'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    expect(part('plus'), findsNothing);
+    expect(part('slot'), findsOneWidget);
+
+    // The connection goes with the keyboard open: the picking stops, and
+    // the slot fades back into the face the same way.
+    hold.world.online.online = false;
+    await tester.pump();
+    await tester.pump(AppDurations.durationFast ~/ 2);
+    expect(spotIsOpen(tester), isFalse);
+    expect(part('plus'), findsOneWidget);
+    expect(part('slot'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(part('slot'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
