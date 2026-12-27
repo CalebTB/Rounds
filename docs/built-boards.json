@@ -1988,6 +1988,160 @@
       "sprint": "limits-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2PollAskEight",
+      "dark": "DarkV2PollAskEight",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PollAskTwelve",
+      "dark": "DarkV2PollAskTwelve",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PollAskTwelveLarge",
+      "dark": "DarkV2PollAskTwelveLarge",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PollCardTwelve",
+      "dark": "DarkV2PollCardTwelve",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PollCardTwelveOpen",
+      "dark": "DarkV2PollCardTwelveOpen",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PollCardTwelveLarge",
+      "dark": "DarkV2PollCardTwelveLarge",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CrewChatKept",
+      "dark": "DarkV2CrewChatKept",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CrewChatKeptEmpty",
+      "dark": "DarkV2CrewChatKeptEmpty",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CrewChatLocked",
+      "dark": "DarkV2CrewChatLocked",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CrewChatClearing",
+      "dark": "DarkV2CrewChatClearing",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2WishMany",
+      "dark": "DarkV2WishMany",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2WishManyOpen",
+      "dark": "DarkV2WishManyOpen",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2WishLapsed",
+      "dark": "DarkV2WishLapsed",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysFull",
+      "dark": "DarkV2DaysFull",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTen",
+      "dark": "DarkV2DaysTen",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenLarge",
+      "dark": "DarkV2DaysTenLarge",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenVote",
+      "dark": "DarkV2DaysTenVote",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenVoteLarge",
+      "dark": "DarkV2DaysTenVoteLarge",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenPick",
+      "dark": "DarkV2DaysTenPick",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenGrid",
+      "dark": "DarkV2DaysTenGrid",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenGridEnd",
+      "dark": "DarkV2DaysTenGridEnd",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2DaysTenGridLarge",
+      "dark": "DarkV2DaysTenGridLarge",
+      "sprint": "limits-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

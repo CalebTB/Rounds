@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/group_limits_providers.dart';
 import '../../core/config/limits_providers.dart';
+import '../../core/config/poll_limits.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/under_the_form.dart';
 import '../../core/setup/setup_gate.dart';
+import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
@@ -26,7 +29,10 @@ import 'poll_from_message.dart';
 /// once there is a name and the fewest days, up to the most, from the
 /// shared limits (`poll_min_days`, `poll_max_days`); until the limits are
 /// read the form's skeleton shows, and if they can't be, the error state
-/// with Try again. Sending makes the poll for everyone in the group; then
+/// with Try again. The most days is the group's own: 5, or 10 with
+/// Rounds+ (limits-1, Builds 4; `group_limits`), which the form waits for
+/// the first time and follows while it shows; if that can't be read it is
+/// the shared 5. At the most the Add tile just goes, and nothing says why. Sending makes the poll for everyone in the group; then
 /// the form closes and the new poll's page opens on the tab it was opened
 /// from, Home or Events, as Create event's new event does.
 ///
@@ -75,14 +81,26 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
         ? null
         : ref.watch(crewGroupProvider(groupId)).value?.name;
     final load = ref.watch(pollLimitsProvider);
-    final limits = load.value;
-    return Scaffold(
+    final shared = load.value;
+    final own = groupId == null
+        ? null
+        : ref.watch(groupLimitsProvider(groupId));
+    // The first read of the group's own, so the form opens on its number.
+    final waiting =
+        own != null && own.isLoading && !own.hasValue && !own.hasError;
+    final limits = shared == null || waiting
+        ? null
+        : PollLimits(
+            minDays: shared.minDays,
+            maxDays: own?.value?.pollMaxDays ?? shared.maxDays,
+          );
+    final screen = Scaffold(
       body: AppScreen(
         topBar: AppTopBar.form(title: strings.pollFormTitle, onCancel: _cancel),
         body: LoadView(
           hasContent: limits != null,
           failed: load.hasError && limits == null,
-          working: load.isLoading,
+          working: load.isLoading || waiting,
           content: (context) => PollFormPage(
             key: _page,
             groupId: groupId,
@@ -109,6 +127,8 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
         ),
       ),
     );
+    if (groupId == null) return screen;
+    return WhileShown(listen: liveGroupLimitsProvider(groupId), child: screen);
   }
 
   /// The poll is made from a chat message, or the crew chat's +: back to

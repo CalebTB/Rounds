@@ -11,13 +11,16 @@ import 'package:rounds/core/auth/signed_in_person.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/time_zone_provider.dart';
+import 'package:rounds/core/config/group_limits_providers.dart';
 import 'package:rounds/core/config/limits_providers.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/birthday/birthday_providers.dart';
 import 'package:rounds/features/birthday/plan/plan_rows.dart';
+import 'package:rounds/features/birthday/wishlist/data/wishlist_repository.dart';
 import 'package:rounds/features/birthday/wishlist/data/wishlist_repository_provider.dart';
 import 'package:rounds/features/birthday/wishlist/wishlist_route.dart';
 import 'package:rounds/features/birthday/wishlist/yours/your_wishlist.dart';
@@ -27,10 +30,12 @@ import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import '../../../support/fake_birthday_repository.dart';
 import '../../../support/fake_clock.dart';
+import '../../../support/fake_group_limits_repository.dart';
 import '../../../support/fake_limits_repository.dart';
 import '../../../support/fake_link_opener.dart';
 import '../../../support/fake_time_zone.dart';
 import '../../../support/fake_wishlist_repository.dart';
+import '../../../support/memory_group_plus.dart';
 
 /// Noon Central on Saturday, Dec 5: Priya's plan is open, her birthday
 /// ten days off.
@@ -125,15 +130,19 @@ Future<void> showToast(WidgetTester tester) async {
 }
 
 /// Your wishlist's section alone, as [caller] (Caleb by default), on the
-/// screen's background with its margins, in a scroll.
+/// screen's background with its margins, in a scroll. In [groupId], whose
+/// limits are [groupLimits]' (limits-1), or in no group.
 Future<void> pumpYourWishlist(
   WidgetTester tester, {
   required FakeWishlistRepository wishlists,
   String caller = BdayPeople.caleb,
   FakeLimitsRepository? limits,
+  FakeGroupLimitsRepository? groupLimits,
+  String? groupId,
   Brightness brightness = Brightness.light,
   double width = 390,
   double textScale = 1,
+  bool reduceMotion = false,
   bool settle = true,
 }) async {
   final router = GoRouter(
@@ -156,9 +165,12 @@ Future<void> pumpYourWishlist(
     wishlists: wishlists,
     caller: caller,
     limits: limits,
+    groupLimits: groupLimits,
+    groupId: groupId,
     brightness: brightness,
     width: width,
     textScale: textScale,
+    reduceMotion: reduceMotion,
     router: router,
   );
   if (settle) await tester.pumpAndSettle();
@@ -172,6 +184,8 @@ Future<void> _pump(
   FakeBirthdayRepository? birthdays,
   FakeLinkOpener? links,
   FakeLimitsRepository? limits,
+  FakeGroupLimitsRepository? groupLimits,
+  String? groupId,
   Brightness brightness = Brightness.light,
   double width = 390,
   double textScale = 1,
@@ -200,6 +214,11 @@ Future<void> _pump(
           limits ?? FakeLimitsRepository(),
         ),
         linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
+        groupLimitsRepositoryProvider.overrideWithValue(
+          groupLimits ?? FakeGroupLimitsRepository(),
+        ),
+        groupPlusMemoryProvider.overrideWithValue(MemoryGroupPlus()),
+        if (groupId != null) currentGroupIdProvider.overrideWithValue(groupId),
       ],
       child: MaterialApp.router(
         routerConfig: router,
@@ -222,3 +241,53 @@ Future<void> _pump(
 /// The boards' case as [caller] sees it.
 FakeWishlistRepository boardsFake({String caller = BdayPeople.caleb}) =>
     FakeWishlistRepository.boards(caller: () => caller);
+
+/// The 22 links V2WishMany, V2WishManyOpen and V2WishLapsed draw, in
+/// their order (limits-1).
+const manyWishNames = [
+  'Wool socks',
+  'Card game',
+  'Grill set',
+  'Cookbook',
+  'Film camera',
+  'Plant pot',
+  'Trail shoes',
+  'Mug',
+  'Headlamp',
+  'Board game',
+  'Rain jacket',
+  'Puzzle',
+  'Record',
+  'Desk lamp',
+  'Camp chair',
+  'Hot sauce',
+  'Beanie',
+  'Tote bag',
+  'Speaker',
+  'Blanket',
+  'Notebook',
+  'Frisbee',
+];
+
+/// The first [count] of [manyWishNames] as links.
+List<Wish> manyWishes([int count = 22]) => [
+  for (var i = 0; i < count; i++)
+    Wish(
+      id: 'many-${i + 1}',
+      url:
+          'https://example.com/'
+          '${manyWishNames[i].toLowerCase().replaceAll(' ', '-')}',
+      name: manyWishNames[i],
+    ),
+];
+
+/// [caller]'s wishlist with [count] of the boards' 22 links on it, taking
+/// up to [maxCount], as the server does for someone whose best group has
+/// Rounds+ (30) or not (10).
+FakeWishlistRepository manyWishesFake({
+  int count = 22,
+  int maxCount = 30,
+  String caller = BdayPeople.caleb,
+}) =>
+    FakeWishlistRepository(caller: () => caller, maxCount: maxCount)
+      ..lists[caller] = manyWishes(count);

@@ -22,6 +22,7 @@ class AppSheetPanel extends StatelessWidget {
     this.onDragUpdate,
     this.onDragEnd,
     this.onBg = false,
+    this.pinnedHeader = false,
   });
 
   final String title;
@@ -40,11 +41,66 @@ class AppSheetPanel extends StatelessWidget {
   /// out from it (V2PollAsk, V2HeadcountAsk).
   final bool onBg;
 
+  /// Keeps the header in place and leaves the scrolling to [child], which
+  /// gets the height left under it: for a sheet whose boards pin its title
+  /// over a long list and a button under it (V2PollAskEight). Without it
+  /// the header and the content scroll as one.
+  final bool pinnedHeader;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final note = subtitle;
     final homeInset = MediaQuery.paddingOf(context).bottom;
+    final header = Padding(
+      // As every screen board that draws a sheet does: `space-6` at the
+      // sides, `space-4` between grabber, header and body.
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.space6,
+        AppSpacing.space4,
+        AppSpacing.space6,
+        AppSpacing.space4,
+      ),
+      child: Row(
+        spacing: AppSpacing.space3,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Semantics(
+                  header: true,
+                  // A word wider than the room beside the close button,
+                  // as "ownership" is at the largest text on a small
+                  // phone, shrinks the title rather than break.
+                  child: WidestWordFits(
+                    child: Text(
+                      title,
+                      style: AppTextStyles.headline.copyWith(color: c.text),
+                    ),
+                  ),
+                ),
+                if (note != null)
+                  Text(
+                    note,
+                    style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+                  ),
+              ],
+            ),
+          ),
+          AppIconButton(
+            icon: AppIcons.close,
+            semanticLabel: AppLocalizations.of(context).sheetClose,
+            onPressed: onClose,
+          ),
+        ],
+      ),
+    );
+    final body = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space6),
+      child: child,
+    );
     return Semantics(
       scopesRoute: true,
       namesRoute: true,
@@ -76,81 +132,25 @@ class AppSheetPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const _Grabber(),
-                  // The header scrolls with the content once the two are
-                  // taller than the sheet may be, as a long title is at
-                  // the largest text on a small phone.
-                  Flexible(
-                    child: SingleChildScrollView(
-                      // Clamping, so a sheet whose content fits can be
-                      // dragged down from anywhere.
-                      physics: const ClampingScrollPhysics(),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Padding(
-                            // As every screen board that draws a sheet does:
-                            // `space-6` at the sides, `space-4` between grabber,
-                            // header and body.
-                            padding: const EdgeInsets.fromLTRB(
-                              AppSpacing.space6,
-                              AppSpacing.space4,
-                              AppSpacing.space6,
-                              AppSpacing.space4,
-                            ),
-                            child: Row(
-                              spacing: AppSpacing.space3,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Semantics(
-                                        header: true,
-                                        // A word wider than the room
-                                        // beside the close button, as
-                                        // "ownership" is at the largest
-                                        // text on a small phone, shrinks
-                                        // the title rather than break.
-                                        child: WidestWordFits(
-                                          child: Text(
-                                            title,
-                                            style: AppTextStyles.headline
-                                                .copyWith(color: c.text),
-                                          ),
-                                        ),
-                                      ),
-                                      if (note != null)
-                                        Text(
-                                          note,
-                                          style: AppTextStyles.footnote
-                                              .copyWith(color: c.textMuted),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                                AppIconButton(
-                                  icon: AppIcons.close,
-                                  semanticLabel: AppLocalizations.of(
-                                    context,
-                                  ).sheetClose,
-                                  onPressed: onClose,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.space6,
-                            ),
-                            child: child,
-                          ),
-                        ],
+                  if (pinnedHeader) ...[
+                    header,
+                    Flexible(child: body),
+                  ] else
+                    // The header scrolls with the content once the two are
+                    // taller than the sheet may be, as a long title is at
+                    // the largest text on a small phone.
+                    Flexible(
+                      child: SingleChildScrollView(
+                        // Clamping, so a sheet whose content fits can be
+                        // dragged down from anywhere.
+                        physics: const ClampingScrollPhysics(),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [header, body],
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

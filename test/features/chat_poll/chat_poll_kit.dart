@@ -20,6 +20,21 @@ const whichPie = 'Which pie?';
 /// Its choices, in order.
 const pies = ['Pumpkin', 'Pecan', 'Apple'];
 
+/// The twelve pies of a long poll, as V2PollAskTwelve and V2PollCardTwelve
+/// have them (limits-1).
+const twelvePies = [
+  ...pies,
+  'Cherry',
+  'Key lime',
+  'Sweet potato',
+  'Chocolate cream',
+  'Blueberry',
+  'Lemon meringue',
+  'Banana cream',
+  'Peach',
+  'Rhubarb',
+];
+
 /// The Usuals' seven, Casey on this phone.
 ChatWorld pollWorld({TestPerson? me}) => ChatWorld(me ?? casey);
 
