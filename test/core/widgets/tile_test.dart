@@ -1,5 +1,7 @@
-// Person tiles and Motion 19 · Tile pick: bg with the outline edge at
-// rest, plum with on-plum words and a tick once picked (MvpSantaPair); the
+// Person tiles and Motion 19 · Tile pick in the new sheet look
+// (V2LookTransfer, MotionTileLook): surface with the text boxes' 2px fill
+// edge at rest, plum, edge and all, with on-plum words and a tick once
+// picked; the edge never changes width, so a tile never changes size. The
 // fill fades in durationFast, the tick pops in on easePop and goes at once,
 // each pick gives a light haptic, and with Reduce Motion on nothing
 // scales.
@@ -50,13 +52,14 @@ void main() {
   // Real widths, so names fit half the width as they do on a phone.
   setUpAll(loadRoboto);
 
-  testWidgets('at rest a tile is bg with the outline edge and text words', (
-    tester,
-  ) async {
+  testWidgets('at rest a tile is surface with the 2px fill edge and text '
+      'words', (tester) async {
     await pumpComponent(tester, const PeopleHost());
     final ground = groundOf(tester, 'Dana');
-    expect(ground.color, colors.bg);
-    expect((ground.border! as Border).top.color, colors.outline);
+    expect(ground.color, colors.surface);
+    final edge = (ground.border! as Border).top;
+    expect(edge.color, colors.fill);
+    expect(edge.width, Hairlines.ring);
     expect(ground.borderRadius, BorderRadius.circular(AppRadii.radiusMd));
     expect(inkOf(tester, 'Dana'), colors.text);
     expect(tickOf(tester, 'Dana').opacity, 0);
@@ -72,7 +75,9 @@ void main() {
     await pumpComponent(tester, const PeopleHost(start: {'Jordan'}));
     final ground = groundOf(tester, 'Jordan');
     expect(ground.color, colors.plum);
-    expect((ground.border! as Border).top.color.a, 0);
+    final edge = (ground.border! as Border).top;
+    expect(edge.color, colors.plum);
+    expect(edge.width, Hairlines.ring);
     expect(inkOf(tester, 'Jordan'), colors.onPlum);
     expect(tickOf(tester, 'Jordan'), (opacity: 1.0, scale: 1.0));
     final face = tester.widget<AppAvatar>(
@@ -163,7 +168,7 @@ void main() {
     await tester.tap(tileOf('Dana'));
     await tester.pump();
     await tester.pump(AppDurations.durationFast ~/ 2);
-    expect(groundOf(tester, 'Dana').color, isNot(colors.bg));
+    expect(groundOf(tester, 'Dana').color, isNot(colors.surface));
     expect(groundOf(tester, 'Dana').color, isNot(colors.plum));
     expect(tickOf(tester, 'Dana').scale, inExclusiveRange(0, 1.2));
     await tester.pumpAndSettle();
@@ -180,15 +185,18 @@ void main() {
     await tester.pump();
     expect(tickOf(tester, 'Dana').opacity, 0);
     await tester.pumpAndSettle();
-    expect(groundOf(tester, 'Dana').color, colors.bg);
+    expect(groundOf(tester, 'Dana').color, colors.surface);
   });
 
-  testWidgets('picking a tile never moves the words on it', (tester) async {
+  testWidgets('picking a tile never moves the words on it, or changes its '
+      'size', (tester) async {
     await pumpComponent(tester, const PeopleHost());
     final before = tester.getRect(find.text('Marcus'));
+    final tile = tester.getRect(tileOf('Marcus'));
     await tester.tap(tileOf('Marcus'));
     await tester.pumpAndSettle();
     expect(tester.getRect(find.text('Marcus')), before);
+    expect(tester.getRect(tileOf('Marcus')), tile);
   });
 
   testWidgets('where many can be picked, each fills on its own', (
@@ -209,7 +217,7 @@ void main() {
     );
     await tester.tap(tileOf('Jordan'));
     await tester.pumpAndSettle();
-    expect(groundOf(tester, 'Dana').color, colors.bg);
+    expect(groundOf(tester, 'Dana').color, colors.surface);
     expect(groundOf(tester, 'Jordan').color, colors.plum);
   });
 

@@ -6,12 +6,12 @@ import '../icons/app_icons.dart';
 import '../layout/text_and_end.dart';
 import '../motion/tick_in.dart';
 
-/// A number picked one step at a time, as Repeats' "Every" draws it
-/// (MvpCreateRepeatsCustom): on a sheet's `surface`, a `bg` box with the
-/// `outline` edge and `radius-md` corners, at least `row-min` tall,
-/// `space-4` in at the sides. Its [label] in `body`, then a `raised` minus
-/// button, the [value] in `body-strong`, at least `space-5` wide and
-/// centred, and a `raised` plus button.
+/// A number picked one step at a time, as Repeats' "Every" draws it in
+/// the new sheet look (V2LookRepeatsCustom): on a sheet, a `surface` box
+/// with the text boxes' 2px `fill` edge and `radius-md` corners, at least
+/// `row-min` tall, `space-4` in at the sides. Its [label] in `body`, then
+/// a `fill` minus button, the [value] in `body-strong`, at least `space-5`
+/// wide and centred, and a `fill` plus button.
 ///
 /// The value ticks as it changes (Motion 19, "The row behind takes the new
 /// value"; `TickIn`). A button that would go past [min] or [max] can't be
@@ -20,8 +20,8 @@ import '../motion/tick_in.dart';
 /// largest text on a small phone, they go under it (`TextAndEnd`).
 ///
 /// On a page rather than a sheet ([onPage]), as the event page's "Bringing
-/// anyone?" draws it (MvpEvent), the box is `surface` and the buttons
-/// `fill`. A [note] goes under the label in `footnote` and `text-muted`,
+/// anyone?" draws it (MvpEvent), the box keeps the hairline `outline`
+/// edge. A [note] goes under the label in `footnote` and `text-muted`,
 /// and [valueLabel] shows in place of the bare number, as "+2".
 ///
 /// A screen reader hears it as one adjustable control named [label], its
@@ -73,8 +73,10 @@ class AppStepper extends StatelessWidget {
       onDecrease: canFewer ? fewer : null,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: onPage ? c.surface : c.bg,
-          border: Border.all(color: c.outline),
+          color: c.surface,
+          border: onPage
+              ? Border.all(color: c.outline)
+              : Border.all(color: c.fill, width: Hairlines.ring),
           borderRadius: BorderRadius.circular(AppRadii.radiusMd),
         ),
         child: ConstrainedBox(
@@ -117,7 +119,6 @@ class AppStepper extends StatelessWidget {
                   AppIconButton(
                     icon: AppIcons.minus,
                     semanticLabel: fewerLabel,
-                    raised: !onPage,
                     onPressed: canFewer ? fewer : null,
                   ),
                   ConstrainedBox(
@@ -140,7 +141,6 @@ class AppStepper extends StatelessWidget {
                   AppIconButton(
                     icon: AppIcons.plus,
                     semanticLabel: moreLabel,
-                    raised: !onPage,
                     onPressed: canMore ? more : null,
                   ),
                 ],
