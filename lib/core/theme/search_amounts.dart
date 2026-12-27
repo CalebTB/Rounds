@@ -66,4 +66,8 @@ abstract final class SearchAmounts {
   /// draws two events and three messages).
   static const int loadingEvents = 2;
   static const int loadingMessages = 3;
+
+  /// The arrow in the round button that takes a chat a result opened to
+  /// its newest messages (V2SearchFoundCrew: a 20 point arrow).
+  static const double toNewestIcon = 20;
 }

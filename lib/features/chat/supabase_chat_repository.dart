@@ -67,6 +67,28 @@ class SupabaseChatRepository implements ChatRepository {
     ]);
   });
 
+  /// Oldest first from the same index, from [from] on: its moment and a
+  /// later id, or a later moment.
+  @override
+  Future<List<ChatMessage>> messagesFrom(
+    ChatRoom room,
+    ChatMessage from, {
+    int limit = chatPageSize,
+  }) => _call(() async {
+    final names = _ChatNames.of(room);
+    final rows = await _client
+        .from(names.messages)
+        .select(names.messageColumns)
+        .eq(names.roomColumn, _idOf(room))
+        .or(fromOn(from))
+        .order('created_at', ascending: true)
+        .order('id', ascending: true)
+        .limit(limit);
+    return _withReactions(names, [
+      for (final row in rows) ChatMessage.fromRow(row),
+    ]);
+  });
+
   /// [page] with each message's reactions, read in one request for the
   /// whole page, oldest first; none is read for an empty page. A reaction
   /// that is neither one of the six nor one emoji is left out.
@@ -116,6 +138,15 @@ class SupabaseChatRepository implements ChatRepository {
     final at = message.sentAt.toUtc().toIso8601String();
     final id = message.id;
     return 'created_at.lt."$at",and(created_at.eq."$at",id.lt."$id")';
+  }
+
+  /// The PostgREST filter for [message] and the messages sent after it: a
+  /// later moment, or the same moment and its id or a greater one.
+  @visibleForTesting
+  static String fromOn(ChatMessage message) {
+    final at = message.sentAt.toUtc().toIso8601String();
+    final id = message.id;
+    return 'created_at.gt."$at",and(created_at.eq."$at",id.gte."$id")';
   }
 
   @override

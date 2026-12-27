@@ -27,24 +27,26 @@ import '../chat_plan/start_in_crew_chat.dart';
 import '../chat_poll/chat_poll_sheet.dart';
 import '../headcount/ask_headcount_sheet.dart';
 import '../photos/locked/open_rounds_plus.dart';
+import '../search/search_from.dart';
+import '../search/search_glass.dart';
 import 'chat_add_button.dart';
 import 'chat_add_items.dart';
 import 'chat_card_view.dart';
 import 'chat_composer.dart';
 import 'chat_draft_offers.dart';
 import 'chat_held_message.dart';
-import 'chat_jump.dart';
 import 'chat_jump_glow.dart';
 import 'chat_locked_line.dart';
 import 'chat_message.dart';
 import 'chat_notice_row.dart';
 import 'chat_outbox_controller.dart';
+import 'chat_past.dart';
 import 'chat_people.dart';
+import 'chat_place.dart';
 import 'chat_providers.dart';
 import 'chat_quote.dart';
 import 'chat_reply_bar.dart';
 import 'chat_rows.dart';
-import 'chat_scroll_controller.dart';
 import 'chat_send_words.dart';
 import 'chat_skeleton.dart';
 import 'chat_thread.dart';
@@ -83,19 +85,42 @@ import 'live_chat.dart';
 /// after a year", and with nothing yet the group's drifting faces
 /// (V2CrewChatEmpty). Either is the chat on screen while it shows, so a
 /// push about it shows no banner.
+///
+/// Search piece 1: with Rounds+ a crew chat has the magnifying glass
+/// beside its bell (V2SearchFromChat), and nothing in its place without
+/// (V2SearchHiddenChat). A chat a search result opened ([foundId]) opens on
+/// that message (V2SearchFoundCrew, V2SearchFoundEvent, Motion 77), however
+/// old it is, its back reading "Search". Further back than the newest page
+/// it shows that stretch of the past (`ChatThreadController.showAround`),
+/// and the round arrow, or posting anything, crossfades it to today.
 class ChatBody extends ConsumerStatefulWidget {
-  const ChatBody({super.key, required this.room});
+  const ChatBody({super.key, required this.room, this.foundId});
 
   /// The chat it shows.
   final ChatRoom room;
+
+  /// The message a search result opened it for, by its id, or null.
+  final String? foundId;
 
   @override
   ConsumerState<ChatBody> createState() => _ChatBodyState();
 }
 
 class _ChatBodyState extends ConsumerState<ChatBody> {
-  final _scroll = ChatScrollController();
-  late final _jump = ChatJump(_scroll);
+  /// Where the reader is in the thread, and the places they left, which
+  /// may still be fading out.
+  late ChatPlace _place = ChatPlace(foundId: widget.foundId);
+  final _left = <ChatPlace>[];
+
+  /// The thread this screen opened on an old message, to leave the past
+  /// as it closes; null for a chat opened on its newest.
+  ChatThreadController? _found;
+  bool _goingNewest = false;
+
+  /// What the chat last showed at its newest. A chat under the search that
+  /// found something in it stays as it was while the screen over it shows
+  /// its past.
+  ChatThreadState? _atNewest;
 
   /// The message the next one sent answers, while the reply bar shows.
   ChatMessage? _replyTo;
@@ -127,10 +152,53 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   /// The event whose chat this is; null for a crew chat.
   String? get _eventId => _room.eventId;
 
+  /// Whether the thread shows a stretch of the past.
+  bool get _past => ref.read(chatThreadProvider(_room)).past;
+
+  @override
+  void initState() {
+    super.initState();
+    final thread = chatThreadProvider(_room);
+    if (widget.foundId case final id?) {
+      final found = ref
+          .read(chatPastAsksProvider)
+          .around(_room, () => ref.read(thread.notifier));
+      _found = found;
+      unawaited(_openOn(found, id));
+    } else {
+      // Opened over a screen that has it in the past, as from a push.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _past) {
+          unawaited(ref.read(thread.notifier).showNewest());
+        }
+      });
+    }
+  }
+
+  /// Opens the thread on the found message [id]. The result that was
+  /// tapped has done so already (`openFoundMessage`); opened any other way
+  /// it is read here, and when it can't be, the chat opens on its newest
+  /// as any does.
+  Future<void> _openOn(ChatThreadController thread, String id) async {
+    final shown = ref.read(chatThreadProvider(_room)).thread?.messages;
+    if (shown?.any((message) => message.id == id) ?? false) return;
+    final found = await thread.showAround(id);
+    if (!mounted || found == ChatFound.shown) return;
+    thread.retry();
+    if (found == ChatFound.gone) {
+      ToastHost.maybeOf(context)?.show(
+        AppToastMessage.confirm(AppLocalizations.of(context).searchMessageGone),
+      );
+    }
+  }
+
   @override
   void dispose() {
-    _jump.dispose();
-    _scroll.dispose();
+    for (final place in [..._left, _place]) {
+      place.dispose();
+    }
+    // Not while the screens are being taken down.
+    if (_found case final thread?) scheduleMicrotask(thread.leavePast);
     super.dispose();
   }
 
@@ -138,7 +206,11 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   Widget build(BuildContext context) {
     ref.watch(freshnessProvider);
     final words = AppLocalizations.of(context);
-    final state = ref.watch(chatThreadProvider(_room));
+    final read = ref.watch(chatThreadProvider(_room));
+    if (!read.past) _atNewest = read;
+    final found = widget.foundId != null;
+    final state = found ? read : _atNewest ?? read;
+    _place.holdsNewest(past: state.past);
     final eventId = _eventId;
     final detail = eventId == null
         ? null
@@ -176,9 +248,18 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ChatTopBar(
-                eventTitle: eventId == null ? words.tabCrew : event?.title,
+                back: found
+                    ? words.searchBack
+                    : eventId == null
+                    ? words.tabCrew
+                    : event?.title,
                 title: eventId == null ? words.crewChatTitle : null,
-                subtitle: eventId == null ? crew?.value?.name : null,
+                subtitle: eventId == null
+                    ? crew?.value?.name
+                    : found
+                    ? event?.title
+                    : null,
+                glass: _glass(words),
                 muted: thread?.muted ?? false,
                 onBack: _back,
                 onMute: thread == null ? null : () => _mute(!thread.muted),
@@ -247,6 +328,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                   content: (context) => _thread(
                     context,
                     thread: thread!,
+                    past: state.past,
                     crew: crew!.requireValue,
                     keep: keep,
                     kept: kept,
@@ -418,6 +500,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   Widget _thread(
     BuildContext context, {
     required ChatThread thread,
+    required bool past,
     required CrewGroup crew,
     required CrewChatKeep? keep,
     required bool kept,
@@ -465,7 +548,8 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       messages: messages,
       reported: thread.reported,
       firstUnreadId: thread.firstUnreadId,
-      waiting: outbox.inChat(_room, viewerId),
+      // What waits to be sent comes after the newest message.
+      waiting: past ? const [] : outbox.inChat(_room, viewerId),
       sending: outbox.sending,
       viewerId: viewerId,
       zone: zone,
@@ -477,9 +561,15 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
           : (name: member.firstName, color: AvatarColor.forPerson(member.id));
     }
 
-    return ChatThreadView(
+    final place = _place..arrive(context);
+    final view = ChatThreadView(
       rows: rows,
-      scroll: _scroll,
+      scroll: place.scroll,
+      openOn: place.foundId,
+      past: past,
+      onNearNewest: () =>
+          ref.read(chatThreadProvider(_room).notifier).loadNewer(),
+      onToNewest: () => unawaited(_goNewest()),
       senderOf: senderOf,
       viewerId: viewerId,
       zone: zone,
@@ -511,7 +601,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
           onReported: () => unawaited(thread.refresh()),
           onReply: onReply,
           child: ChatJumpGlow(
-            jump: _jump,
+            jump: place.jump,
             messageId: message.id,
             own: row.own,
             tail: row.endsRun,
@@ -529,15 +619,68 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
         onReply: onReply,
         onChanged: () =>
             unawaited(ref.read(chatThreadProvider(_room).notifier).refresh()),
-        toNewest: () => unawaited(_scroll.toNewest(context)),
+        toNewest: () => unawaited(_toNewest()),
       ),
       onRetry: _retry,
       onNearOldest: _older,
-      jump: _jump,
+      jump: place.jump,
       // A chat nothing can be posted to has nothing to reply with.
       onReply: readOnly ? null : onReply,
       onJump: _jumpTo,
     );
+    return widget.foundId == null
+        ? view
+        : ChatPlaceFade(place: place, child: view);
+  }
+
+  /// The magnifying glass, in a crew chat whose group has search; null
+  /// otherwise. In the crew chat a search result opened it goes back to
+  /// that search, rather than open a second one over it.
+  Widget? _glass(AppLocalizations words) => switch (_room) {
+    GroupChatRoom(:final groupId) when hasSearch(ref, groupId) =>
+      widget.foundId == null
+          ? SearchGlass(groupId: groupId, from: SearchFrom.crewChat)
+          : AppIconButton(
+              icon: AppIcons.search,
+              semanticLabel: words.searchGlass,
+              onPressed: _back,
+            ),
+    _ => null,
+  };
+
+  /// Down to the newest message, as when something was posted: gliding, or
+  /// from the past, where it isn't loaded, by [_goNewest].
+  Future<void> _toNewest() async {
+    if (_past) return _goNewest();
+    await _place.scroll.toNewest(context);
+  }
+
+  /// The round arrow (V2SearchFoundCrew): the chat crossfades to its
+  /// newest messages, read first when they aren't loaded. When they can't
+  /// be, it stays where it is and a toast offers to try again.
+  Future<void> _goNewest() async {
+    if (_goingNewest) return;
+    _goingNewest = true;
+    final bool shown;
+    try {
+      shown = await ref.read(chatThreadProvider(_room).notifier).showNewest();
+    } finally {
+      _goingNewest = false;
+    }
+    if (!mounted) return;
+    if (!shown) {
+      ToastHost.maybeOf(context)?.show(
+        AppToastMessage.problem(
+          AppLocalizations.of(context).chatLoadFailedTitle,
+          onRetry: () => unawaited(_goNewest()),
+        ),
+      );
+      return;
+    }
+    setState(() {
+      _left.add(_place);
+      _place = ChatPlace();
+    });
   }
 
   /// Reply on [message], from a swipe or the hold menu: the reply bar
@@ -570,7 +713,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     List<ChatMessage> messages() =>
         ref.read(chatThreadProvider(_room)).thread?.messages ?? const [];
     unawaited(
-      _jump.go(
+      _place.jump.go(
         messageId,
         loaded: (id) => messages().any((message) => message.id == id),
         loadOlder: _older,
@@ -585,7 +728,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   Future<void> _send(String body, List<String> mentions) async {
     final replyToId = _replyTo?.id;
     setState(() => _replyTo = null);
-    unawaited(_scroll.toNewest(context));
+    unawaited(_toNewest());
     final result = await ref
         .read(chatOutboxControllerProvider.notifier)
         .write(_room, body, replyToId: replyToId, mentions: mentions);
@@ -687,7 +830,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       groupName: crew.name,
     );
     if (card == null || !mounted) return;
-    unawaited(_scroll.toNewest(context));
+    unawaited(_toNewest());
     await ref.read(chatThreadProvider(_room).notifier).heard();
   }
 
@@ -698,7 +841,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   Future<void> _startPoll() async {
     final pollId = await showChatPollSheet(context, room: _room);
     if (pollId == null || !mounted) return;
-    unawaited(_scroll.toNewest(context));
+    unawaited(_toNewest());
     await ref.read(chatThreadProvider(_room).notifier).heard();
   }
 
@@ -713,7 +856,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       made: made,
     );
     if (!started || !mounted) return;
-    unawaited(_scroll.toNewest(context));
+    unawaited(_toNewest());
     await ref.read(chatThreadProvider(_room).notifier).heard();
   }
 

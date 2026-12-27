@@ -22,7 +22,8 @@ class SearchOpening {
 
 /// A group's search (`AppRoutes.search`, search-1), over everything, on
 /// the router's [root] navigator, with the event page a result opens, and
-/// what that page opens, over it (`eventPagesOverSearch`). The router
+/// what that page opens, over it (`eventPagesOverSearch`), and the crew
+/// chat a message opens (`crewChatOverSearch`). The router
 /// lists it; how it opens is decided here (Motion 76).
 GoRoute searchRoute(GlobalKey<NavigatorState> root) => GoRoute(
   path: AppRoutes.searchPattern,
@@ -41,7 +42,7 @@ GoRoute searchRoute(GlobalKey<NavigatorState> root) => GoRoute(
       ),
     ),
   ),
-  routes: eventPagesOverSearch(root),
+  routes: [...eventPagesOverSearch(root), crewChatOverSearch(root)],
 );
 
 /// The search page as Motion 76 opens it: the glass at [glass] grows into

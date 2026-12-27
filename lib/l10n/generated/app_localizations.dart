@@ -13046,6 +13046,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 more event here} other{{count} more events here}}'**
   String searchPlaceMore(int count);
+
+  /// Search: the toast over the results when a found message was tapped and has been deleted, cleared or blocked since (V2SearchGone). The results stay as they are. Search piece 1, Part C: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'That message isn’t there anymore'**
+  String get searchMessageGone;
+
+  /// Chat: what a screen reader hears for the round arrow over the message box of a chat a search result opened on an old message (V2SearchFoundCrew, Motion 77). Tapping it takes the chat to its newest messages. Search piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the newest messages'**
+  String get searchToNewest;
 }
 
 class _AppLocalizationsDelegate

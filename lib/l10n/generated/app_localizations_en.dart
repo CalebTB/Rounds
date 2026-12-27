@@ -9275,4 +9275,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get searchMessageGone => 'That message isn’t there anymore';
+
+  @override
+  String get searchToNewest => 'Go to the newest messages';
 }

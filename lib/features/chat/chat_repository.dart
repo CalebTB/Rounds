@@ -40,6 +40,22 @@ abstract interface class ChatRepository {
     int limit = chatPageSize,
   });
 
+  /// The oldest [limit] messages of the room's chat the caller can see
+  /// that were sent at or after [from] (by sentAt, then id), oldest first:
+  /// [from] itself comes first while it is still there. Fewer than [limit]
+  /// means there are no newer. Each carries its reactions, as [messages]'
+  /// do.
+  ///
+  /// How a chat opened on an old message reads on towards the newest
+  /// (search-1 Part C), where [messages] reads back from them.
+  ///
+  /// Throws a `ChatFailure`: offline, notMember or refused.
+  Future<List<ChatMessage>> messagesFrom(
+    ChatRoom room,
+    ChatMessage from, {
+    int limit = chatPageSize,
+  });
+
   /// The one message [messageId], as the caller may see it, without its
   /// reactions; null when there is none they can see: deleted, or from
   /// someone they blocked. A reply's quote reads its original this way

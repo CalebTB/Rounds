@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,14 +28,29 @@ import 'search_states.dart';
 /// (Motion 76, "Results crossfade in place as you type"), which is the
 /// fast crossfade with Reduce Motion on too. It scrolls, and scrolling
 /// puts the keyboard away.
-class SearchBody extends ConsumerWidget {
+class SearchBody extends ConsumerStatefulWidget {
   const SearchBody({super.key, required this.groupId, required this.from});
 
   final String groupId;
   final SearchFrom from;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SearchBody> createState() => _SearchBodyState();
+}
+
+class _SearchBodyState extends ConsumerState<SearchBody> {
+  final _messages = FoundMessageOpener();
+
+  String get groupId => widget.groupId;
+
+  @override
+  void dispose() {
+    _messages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final search = searchControllerProvider(groupId);
     final state = ref.watch(search);
     final online = ref.watch(isOnlineProvider).value ?? true;
@@ -42,7 +59,7 @@ class SearchBody extends ConsumerWidget {
       duration: AppDurations.durationFast,
       curve: AppEasing.easeSettle,
     );
-    final (Object key, Widget shown) = _shown(context, ref, state, online);
+    final (Object key, Widget shown) = _shown(context, state, online);
     return ListView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: EdgeInsets.only(
@@ -70,7 +87,6 @@ class SearchBody extends ConsumerWidget {
   /// take its place.
   (Object, Widget) _shown(
     BuildContext context,
-    WidgetRef ref,
     SearchState state,
     bool online,
   ) {
@@ -86,7 +102,7 @@ class SearchBody extends ConsumerWidget {
     final results = state.results;
     if (results == null) {
       return state.phase == SearchPhase.waiting
-          ? (#loading, SearchSkeleton(kinds: from.order))
+          ? (#loading, SearchSkeleton(kinds: widget.from.order))
           : (SearchPhase.idle, const SearchIntro());
     }
     if (results.isEmpty) {
@@ -98,14 +114,15 @@ class SearchBody extends ConsumerWidget {
         groupId: groupId,
         results: results,
         query: state.answered,
-        kinds: from.order,
+        kinds: widget.from.order,
         all: state.all,
         onShowAll: controller.showAll,
         onShowFewer: controller.showFewer,
         onOpenEvent: (event) =>
             openFoundEvent(context, groupId: groupId, eventId: event.id),
-        onOpenMessage: (message) =>
-            openFoundMessage(context, groupId: groupId, message: message),
+        onOpenMessage: (message) => unawaited(
+          _messages.open(context, groupId: groupId, message: message),
+        ),
         onOpenPlace: (place) => _openPlace(context, place),
       ),
     );

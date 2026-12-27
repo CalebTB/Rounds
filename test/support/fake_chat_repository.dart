@@ -278,6 +278,33 @@ class FakeChatRepository implements ChatRepository {
     ]);
   }
 
+  /// Each stretch asked for with [messagesFrom], in order: the message it
+  /// reads from, and how many.
+  final pagesFrom = <({ChatMessage from, int limit})>[];
+
+  /// The oldest [limit] stored at or after [from], by moment and then id.
+  @override
+  Future<List<ChatMessage>> messagesFrom(
+    ChatRoom room,
+    ChatMessage from, {
+    int limit = chatPageSize,
+  }) async {
+    messageReads++;
+    pagesFrom.add((from: from, limit: limit));
+    await messagesHold?.future;
+    await _check(messagesFailure);
+    final all = [
+      for (final message in messagesIn(room.storageKey))
+        if (compareChatOrder(message, from) >= 0) message,
+    ];
+    final page = all.length > limit ? all.sublist(0, limit) : all;
+    if (page.isNotEmpty) reactionReads++;
+    return List.unmodifiable([
+      for (final message in page)
+        message.withReactions(reactionsOn(message.id)),
+    ]);
+  }
+
   @override
   Future<ChatMessage?> message(ChatRoom room, String messageId) async {
     messageLookups.add(messageId);

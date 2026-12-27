@@ -483,6 +483,8 @@ List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
 ];
 
 /// An event's chat (`AppRoutes.chatOn`), on the router's [root] navigator.
+/// Opened by a search result it opens on the message found
+/// (`AppRoutes.foundInChat`).
 GoRoute _eventChatPage(GlobalKey<NavigatorState> root) => GoRoute(
   path: AppRoutes.chatPattern,
   parentNavigatorKey: root,
@@ -490,6 +492,7 @@ GoRoute _eventChatPage(GlobalKey<NavigatorState> root) => GoRoute(
     state,
     ChatScreen(
       room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
+      foundId: state.uri.queryParameters[AppRoutes.foundMessageQuery],
     ),
   ),
   routes: [
@@ -556,9 +559,28 @@ List<RouteBase> _overCrewChat(GlobalKey<NavigatorState> root) => [
 /// the search on the router's [root] navigator (`EventTab.overSearch`,
 /// search-1): the same pages a crew chat's event card opens
 /// ([_overCrewChat]), under the search's path, so Back from each comes
-/// back down to the results as they were left.
+/// back down to the results as they were left. A message found in an
+/// event's chat opens that chat here too.
 List<RouteBase> eventPagesOverSearch(GlobalKey<NavigatorState> root) =>
     _overCrewChat(root);
+
+/// The crew chat a search result opens on the message found
+/// (`AppRoutes.foundInChat`), over the search on the router's [root]
+/// navigator, and over it what its event cards open.
+GoRoute crewChatOverSearch(GlobalKey<NavigatorState> root) => GoRoute(
+  path: AppRoutes.foundCrewChatPattern,
+  parentNavigatorKey: root,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    ChatScreen(
+      room: ChatRoom.group(
+        state.pathParameters[AppRoutes.foundGroupIdParameter]!,
+      ),
+      foundId: state.uri.queryParameters[AppRoutes.foundMessageQuery],
+    ),
+  ),
+  routes: _overCrewChat(root),
+);
 
 /// [child] pushed (Motion 10) in its tab, or [over] a crew chat or a
 /// search on the root navigator, where it brings its own page behind it
@@ -570,10 +592,10 @@ Page<void> _pushOn(
   Widget child,
 ) => pushPage(state, switch (over) {
   null => child,
-  _ when AppRoutes.isOverSearch(state.matchedLocation) => overSearch(
-    search: AppRoutes.searchOf(state.matchedLocation),
-    child: child,
-  ),
+  _
+      when AppRoutes.isOverSearch(state.matchedLocation) &&
+          !AppRoutes.isOverCrewChat(state.matchedLocation) =>
+    overSearch(search: AppRoutes.searchOf(state.matchedLocation), child: child),
   _ => overCrewChat(
     tabRoot: AppRoutes.crewChatTabOf(state.matchedLocation),
     groupId: state.pathParameters[AppRoutes.groupIdParameter]!,
