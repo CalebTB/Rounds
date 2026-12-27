@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/photo_save/photo_save_providers.dart';
 import '../../../core/photo_save/photo_saver.dart';
 import '../../../core/share/share_providers.dart';
+import '../cover/event_covers.dart';
 import '../data/event_photo.dart';
 import '../data/event_photo_failure.dart';
 import '../data/event_photo_providers.dart';
@@ -108,9 +109,11 @@ Future<PhotoTaken> _take(Future<void> Function() work) async {
   }
 }
 
-/// Reads an event's photos again, and its group's album, once one has
-/// been removed or reported.
+/// Reads an event's photos again, its group's album and the covers, once
+/// one has been removed or reported: a cover goes with its photo.
 void refreshPhotos(WidgetRef ref, String eventId, {String? groupId}) {
-  ref.invalidate(eventPhotosProvider(eventId));
+  ref
+    ..invalidate(eventPhotosProvider(eventId))
+    ..invalidate(eventCoversProvider);
   if (groupId != null) ref.invalidate(photoAlbumProvider(groupId));
 }

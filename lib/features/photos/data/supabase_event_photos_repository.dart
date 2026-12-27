@@ -28,7 +28,7 @@ class SupabaseEventPhotosRepository implements EventPhotosRepository {
 
   @override
   Future<List<EventPhoto>> photos(String eventId) => _read(() async {
-    final (rows, reported) = await (
+    final (rows, hidden) = await (
       _client
           .from('event_photos')
           .select(_columns)
@@ -36,14 +36,39 @@ class SupabaseEventPhotosRepository implements EventPhotosRepository {
           .not('uploaded_at', 'is', null)
           .order('uploaded_at', ascending: false)
           .order('id', ascending: true),
-      _client.from('reports').select('photo_id').not('photo_id', 'is', null),
+      _reported(),
     ).wait;
-    final hidden = {for (final row in reported) row['photo_id']};
     return [
       for (final row in rows)
         if (!hidden.contains(row['id'])) EventPhoto.fromRow(row),
     ];
   });
+
+  @override
+  Future<Map<String, String>> covers() => _read(() async {
+    final (rows, reported) = await (
+      _client
+          .from('event_photos')
+          .select('id, event_id')
+          .eq('is_cover', true)
+          .not('uploaded_at', 'is', null),
+      _reported(),
+    ).wait;
+    return {
+      for (final row in rows)
+        if (!reported.contains(row['id']))
+          row['event_id'] as String: row['id'] as String,
+    };
+  });
+
+  /// The photos the person reported, which are hidden for them.
+  Future<Set<Object?>> _reported() async {
+    final rows = await _client
+        .from('reports')
+        .select('photo_id')
+        .not('photo_id', 'is', null);
+    return {for (final row in rows) row['photo_id']};
+  }
 
   @override
   Future<PhotoAlbum> album(String groupId) => _read(() async {

@@ -63,6 +63,16 @@ class FakeEventPhotos implements EventPhotosRepository {
   }
 
   @override
+  Future<Map<String, String>> covers() async {
+    await _ready();
+    return {
+      for (final MapEntry(key: eventId, value: photos) in byEvent.entries)
+        for (final photo in photos)
+          if (photo.isCover) eventId: photo.id,
+    };
+  }
+
+  @override
   Future<PhotoAlbum> album(String groupId) async {
     await _ready();
     return albums[groupId] ?? const PhotoAlbum([]);
@@ -101,6 +111,7 @@ EventPhoto photoOf(
   String eventId = 'bonfire',
   String userId = 'sam',
   int minutesAgo = 0,
+  bool isCover = false,
 }) => EventPhoto(
   id: id,
   eventId: eventId,
@@ -113,4 +124,5 @@ EventPhoto photoOf(
     18,
     12,
   ).subtract(Duration(minutes: minutesAgo)),
+  isCover: isCover,
 );

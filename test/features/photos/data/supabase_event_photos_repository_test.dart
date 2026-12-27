@@ -63,6 +63,27 @@ void main() {
     expect(asked.query['order'], 'uploaded_at.desc.nullslast,id.asc.nullslast');
   });
 
+  test('the covers are one call, each by its event, less a photo the person '
+      'reported', () async {
+    server.answer = (request) => (
+      status: 200,
+      body: request.target == 'reports'
+          ? [
+              {'photo_id': 'b'},
+            ]
+          : [
+              {'id': 'a', 'event_id': _event},
+              {'id': 'b', 'event_id': _group},
+            ],
+    );
+    expect(await photos.covers(), {_event: 'a'});
+    final asked = server.seen.singleWhere(
+      (one) => one.target == 'event_photos',
+    );
+    expect(asked.query['is_cover'], 'eq.true');
+    expect(asked.query['uploaded_at'], 'not.is.null');
+  });
+
   test(
     'the album is one call, each event with its start as it was set',
     () async {

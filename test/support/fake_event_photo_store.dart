@@ -22,7 +22,8 @@ class FakeEventPhotoStore implements EventPhotoStore {
     required String photoId,
     required int width,
     required int height,
-  }) => _step('start $photoId');
+    required bool forCover,
+  }) => _step('start $photoId${forCover ? ' as cover' : ''}');
 
   @override
   Future<void> upload({
@@ -37,6 +38,10 @@ class FakeEventPhotoStore implements EventPhotoStore {
 
   @override
   Future<void> remove(String photoId) => _step('remove $photoId');
+
+  @override
+  Future<void> setCover({required String eventId, required String? photoId}) =>
+      _step('cover $eventId ${photoId ?? 'off'}');
 
   @override
   Future<void> report(String photoId) => _step('report $photoId');
