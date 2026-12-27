@@ -18,6 +18,7 @@ import '../features/events/events_support.dart';
 import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney, paidBy;
 import '../support/app_harness.dart';
+import '../support/fake_group_limits_repository.dart';
 import '../support/fake_auth.dart';
 import '../support/fake_birthday_repository.dart';
 import '../support/fake_chat_repository.dart';
@@ -128,6 +129,10 @@ class BoardWorld {
     caller: () => auth.current?.id,
     now: clock.now,
   );
+
+  /// What each group has: a free group's limits unless a shot says
+  /// otherwise (limits-1).
+  final groupLimits = FakeGroupLimitsRepository();
 
   /// Wishlists and their claims: none unless a shot puts its own in
   /// (bday-2).
@@ -395,6 +400,7 @@ class BoardWorld {
     eventPhotos: photos,
     birthdays: birthdays,
     wishlists: wishlists,
+    groupLimits: groupLimits,
     chipIns: chipIns,
     you: you,
     savedGroups: withGroups ? savedGroups : null,

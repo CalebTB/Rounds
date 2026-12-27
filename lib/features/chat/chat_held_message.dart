@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../chat_plan/plan_hold.dart';
 import '../chat_plan/plan_land_glow.dart';
 import '../chat_plan/plan_source.dart';
 import 'chat_delete_flow.dart';
+import 'chat_emoji_flight.dart';
 import 'chat_hold_menu.dart';
 import 'chat_hold_route.dart';
 import 'chat_message.dart';
@@ -22,7 +24,9 @@ import 'chat_who_reacted_sheet.dart';
 /// with its reactions under it (`ChatReactionBadges`).
 ///
 /// Holding it, for the phone's own long-press time, opens the hold menu
-/// (`showChatHoldMenu`): the six reactions, Reply, Copy, and Report on a
+/// (`showChatHoldMenu`): the six reactions, and where the chat's group
+/// has Rounds+ a seventh spot for any emoji (limits-1), Reply, Copy, and
+/// Report on a
 /// friend's message or Delete on your [own]. Delete and Report ask first
 /// (MvpChatDelete, MvpChatReport), make the call, and tell the thread
 /// through [onDeleted] or [onReported] so it reads again. Copy puts the
@@ -159,6 +163,7 @@ class ChatHeldMessage extends StatelessWidget {
     return showChatHoldMenu(
       context,
       ChatHeld(
+        room: room,
         body: message.body,
         own: own,
         tail: tail,
@@ -169,6 +174,7 @@ class ChatHeldMessage extends StatelessWidget {
         messageTop: messageTop,
         onReact: (reaction) =>
             unawaited(reacting.pick(context, message, reaction, viewerId)),
+        onEmoji: (emoji, from) => unawaited(_land(context, emoji, from)),
         onReply: () => onReply(message),
         onCopy: card == null ? () => unawaited(_copy(context)) : null,
         card: card,
@@ -203,6 +209,37 @@ class ChatHeldMessage extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// An emoji picked from the keyboard (limits-1, Motion 74): it flies
+  /// from the slot at [from] to its place under the bubble, and is given
+  /// as it lands, so its badge pops there. With Reduce Motion on, or no
+  /// place to fly from, it is given at once.
+  Future<void> _land(
+    BuildContext context,
+    EmojiReaction emoji,
+    Rect? from,
+  ) async {
+    final reacting = ChatReacting.of(context, room);
+    final box = context.findRenderObject();
+    if (from != null &&
+        box is RenderBox &&
+        box.hasSize &&
+        !ReduceMotion.isOn(context)) {
+      // Where a first badge sits: on the bubble's lower edge, at its side.
+      const inset = AppSpacing.space2 + AppSizes.chipSm / 2;
+      final place = _atEnd
+          ? box.size.bottomRight(const Offset(-inset, 0))
+          : box.size.bottomLeft(const Offset(inset, 0));
+      await flyChatEmoji(
+        context,
+        emoji: emoji.emoji,
+        from: from,
+        to: box.localToGlobal(place),
+      );
+    }
+    if (!context.mounted) return;
+    await reacting.give(context, message, emoji);
   }
 
   Future<void> _copy(BuildContext context) async {

@@ -14,11 +14,22 @@ import 'chat_words.dart';
 /// under the other and their words wrap.
 ///
 /// [notice] is null while chat's limits load: only the Muted pill shows.
+///
+/// The crew chat of a group whose messages are kept says so with a tick in
+/// the clock's place ([kept]; V2CrewChatKept, limits-1 Builds 6).
 class ChatNoticeRow extends StatelessWidget {
-  const ChatNoticeRow({super.key, required this.notice, required this.muted});
+  const ChatNoticeRow({
+    super.key,
+    required this.notice,
+    required this.muted,
+    this.kept = false,
+  });
 
   final ChatNotice? notice;
   final bool muted;
+
+  /// Whether the notice says the messages are kept, not when they clear.
+  final bool kept;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +49,7 @@ class ChatNoticeRow extends StatelessWidget {
         children: [
           if (shown != null)
             _Pill(
-              icon: AppIcons.clock,
+              icon: kept ? AppIcons.check : AppIcons.clock,
               words: shown.words,
               ground: shown.countingDown ? c.sunnyTint : c.fill,
               ink: shown.countingDown ? c.sunnyInk : c.textMuted,

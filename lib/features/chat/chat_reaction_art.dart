@@ -5,17 +5,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import 'chat_reaction.dart';
 
-/// One of Rounds' six reactions, drawn in code (V2ReactionPack): a filled
-/// shape in the theme's `mint`, `member-coral`, `peach`, `sunny`, `berry`
-/// or `sky`, outlined in `on-sunny`, so it follows light and dark and
-/// looks the same on iPhone and Android. Never emoji text.
+/// A reaction, drawn in its square box of [size]:
+/// `ChatReactionAmounts.holdArt` in the hold row, `whoArt` in Who reacted,
+/// `badgeArt` on a badge. It is decoration: what holds it says its name.
 ///
-/// No fill is one a group's theme changes: Love's heart is `member-coral`,
-/// the original coral, not the brand's `coral` (themes-1, Part A).
+/// One of Rounds' six is drawn in code (V2ReactionPack): a filled shape in
+/// the theme's `mint`, `member-coral`, `peach`, `sunny`, `berry` or `sky`,
+/// outlined in `on-sunny`, so it follows light and dark and looks the same
+/// on iPhone and Android. Never emoji text. No fill is one a group's theme
+/// changes: Love's heart is `member-coral`, the original coral, not the
+/// brand's `coral` (themes-1, Part A).
 ///
-/// [size] is the square box: `ChatReactionAmounts.holdArt` in the hold
-/// row, `whoArt` in Who reacted, `badgeArt` on a badge. It is decoration:
-/// what holds it says its name.
+/// An emoji (limits-1, V2EmojiReacted) is the phone's own picture of it,
+/// in the same box (`ChatEmojiArt`).
 class ChatReactionArt extends StatelessWidget {
   const ChatReactionArt(this.reaction, {super.key, required this.size});
 
@@ -23,11 +25,51 @@ class ChatReactionArt extends StatelessWidget {
   final double size;
 
   @override
+  Widget build(BuildContext context) => switch (reaction) {
+    final RoundsReaction six => SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _ReactionPainter(six, _ArtColors.of(context.colors)),
+      ),
+    ),
+    EmojiReaction(:final emoji) => ChatEmojiArt(emoji, size: size),
+  };
+}
+
+/// One emoji in a square box of [size], as the phone's own font draws it
+/// (V2EmojiReacted, V2EmojiYours, V2EmojiWho): its picture
+/// `emojiGlyphShare` of the box, the same at every text size, as Rounds'
+/// own art is. One the phone's font can only draw as several pictures
+/// side by side shrinks to fit.
+///
+/// Like Rounds' own art it says nothing to a screen reader by itself:
+/// whatever draws it names it (`chatReactionName`).
+class ChatEmojiArt extends StatelessWidget {
+  const ChatEmojiArt(this.emoji, {super.key, required this.size});
+
+  final String emoji;
+  final double size;
+
+  @override
   Widget build(BuildContext context) => SizedBox(
     width: size,
     height: size,
-    child: CustomPaint(
-      painter: _ReactionPainter(reaction, _ArtColors.of(context.colors)),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: ExcludeSemantics(
+        child: Text(
+          emoji,
+          maxLines: 1,
+          softWrap: false,
+          textScaler: TextScaler.noScaling,
+          style: AppTextStyles.body.copyWith(
+            color: context.colors.text,
+            fontSize: size * ChatReactionAmounts.emojiGlyphShare,
+            height: ChatReactionAmounts.emojiLine,
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -92,7 +134,7 @@ class _ArtColors {
 class _ReactionPainter extends CustomPainter {
   _ReactionPainter(this.reaction, this.colors);
 
-  final ChatReaction reaction;
+  final RoundsReaction reaction;
   final _ArtColors colors;
 
   // V2ReactionPack's geometry: a 24 box, outlines 1.6 wide, Question's
@@ -196,9 +238,9 @@ class _ReactionPainter extends CustomPainter {
       ..save()
       ..scale(size.width / _box, size.height / _box);
     switch (reaction) {
-      case ChatReaction.like:
+      case RoundsReaction.like:
         _shape(canvas, _thumb, colors.mint);
-      case ChatReaction.dislike:
+      case RoundsReaction.dislike:
         canvas
           ..save()
           ..translate(_middle, _middle)
@@ -206,10 +248,10 @@ class _ReactionPainter extends CustomPainter {
           ..translate(-_middle, -_middle);
         _shape(canvas, _thumb, colors.peach);
         canvas.restore();
-      case ChatReaction.love:
+      case RoundsReaction.love:
         _shape(canvas, _heart, colors.memberCoral);
         _line(canvas, _shine, colors.light, _outline);
-      case ChatReaction.haha:
+      case RoundsReaction.haha:
         _shape(
           canvas,
           Path()..addOval(
@@ -219,14 +261,14 @@ class _ReactionPainter extends CustomPainter {
         );
         _line(canvas, _eyes, colors.outline, _outline);
         canvas.drawPath(_laugh, Paint()..color = colors.outline);
-      case ChatReaction.wow:
+      case RoundsReaction.wow:
         _shape(canvas, _burst, colors.berry);
         _line(canvas, _bars, colors.light, _bar);
         final dot = Paint()..color = colors.light;
         canvas
           ..drawCircle(const Offset(10.2, 15.4), 1.2, dot)
           ..drawCircle(const Offset(13.8, 15.4), 1.2, dot);
-      case ChatReaction.question:
+      case RoundsReaction.question:
         _shape(canvas, _speech, colors.sky);
         _line(canvas, _questionHook, colors.outline, _hook);
         canvas.drawCircle(
