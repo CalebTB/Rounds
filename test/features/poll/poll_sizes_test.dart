@@ -14,6 +14,7 @@ import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/event/event_page.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/poll/poll_pick_card.dart';
 import 'package:rounds/features/poll/poll_unanswered_card.dart';
@@ -133,9 +134,18 @@ void main() {
         expect(tester.takeException(), isNull);
 
         await expectReachable(tester, onEvent(find.byType(TopBarBack)));
+        // The heading's own title: the bar carries the name too, once the
+        // heading has scrolled away.
+        await expectReachable(
+          tester,
+          find.descendant(
+            of: find.byType(EventPageHeading),
+            matching: find.text(longTitle),
+          ),
+          tappable: false,
+        );
         for (final words in [
           strings.pollPickingChip,
-          longTitle,
           'Day not set yet · 7 PM',
           strings.eventHostedBy('Sam'),
           strings.pollVoteHeading,
