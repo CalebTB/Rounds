@@ -1,6 +1,6 @@
 # Places piece 1 · Part C · Search on the server
 
-Built Dec 27, 2026 on `places-1/search-server`, one pull request into `dev`. From `docs/sprints/places-plan.md`, amendment 1, Part C.
+Built Dec 27, 2026 on `places-1/search-server`, pull request 181 into `dev`. From `docs/sprints/places-plan.md`, amendment 1, Part C.
 
 The close folds this note into `docs/sprints/places-1.md`.
 
