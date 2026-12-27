@@ -448,9 +448,13 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// Reads the page before the oldest message showing, when there may be
   /// one, and puts it in front; one read at a time. False when the read
   /// failed: what shows stays, and the thread tries again on the reader's
-  /// next scroll. True otherwise, as when there was nothing to read.
+  /// next scroll. False too while the phone's copy of a chat longer than a
+  /// page shows: there may be older ones it doesn't hold. True otherwise,
+  /// as when there was nothing to read.
   Future<bool> loadOlder() async {
-    final oldest = state.thread?.messages.firstOrNull;
+    final shown = state.thread?.messages;
+    if (!_shownIsRead && (shown?.length ?? 0) >= chatPageSize) return false;
+    final oldest = shown?.firstOrNull;
     if (!(_opened || _past) || !_hasOlder || _loadingOlder || oldest == null) {
       return true;
     }

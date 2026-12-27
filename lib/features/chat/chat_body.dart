@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -264,98 +265,115 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                 onBack: _back,
                 onMute: thread == null ? null : () => _mute(!thread.muted),
               ),
-              // At the largest text on a small phone the banner and the
-              // notice scroll in their own room, so the thread keeps some.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight:
-                      room.maxHeight * ComponentAmounts.chatNoticesMaxShare,
-                ),
-                child: SingleChildScrollView(
-                  child: Column(
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, rest) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Unfold(
-                        open: !online,
-                        child: ContentMargins(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: AppSpacing.space1,
-                            ),
-                            child: OfflineBanner.offline(
-                              waiting: words.chatOfflineDetail,
-                              oneLine: true,
-                            ),
+                      // At the largest text on a small phone the banner and the
+                      // notice scroll in their own room, so the thread keeps some:
+                      // no more than half of what the bar and the box leave.
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: min(
+                            room.maxHeight *
+                                ComponentAmounts.chatNoticesMaxShare,
+                            rest.maxHeight / 2,
+                          ),
+                        ),
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Unfold(
+                                open: !online,
+                                child: ContentMargins(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: AppSpacing.space1,
+                                    ),
+                                    child: OfflineBanner.offline(
+                                      waiting: words.chatOfflineDetail,
+                                      oneLine: true,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              if (eventId == null)
+                                ChatNoticeRow(
+                                  notice: (
+                                    words: kept
+                                        ? words.limitsChatKept
+                                        : words.crewChatNotice,
+                                    countingDown: false,
+                                  ),
+                                  kept: kept,
+                                  muted: thread?.muted ?? false,
+                                )
+                              else if (event != null &&
+                                  (thread != null || limits != null))
+                                ChatNoticeRow(
+                                  notice: limits == null || event.isCancelled
+                                      ? null
+                                      : words.chatNotice(
+                                          endsAt: event.endsAt,
+                                          now: now,
+                                          keepDays: limits.keepDays,
+                                          zone: zone,
+                                        ),
+                                  muted: thread?.muted ?? false,
+                                ),
+                            ],
                           ),
                         ),
                       ),
-                      if (eventId == null)
-                        ChatNoticeRow(
-                          notice: (
-                            words: kept
-                                ? words.limitsChatKept
-                                : words.crewChatNotice,
-                            countingDown: false,
+                      Expanded(
+                        child: LoadView(
+                          hasContent: hasContent,
+                          failed: state.failed || detailFailed || crewFailed,
+                          working:
+                              state.working ||
+                              (detail?.isLoading ?? false) ||
+                              (crew?.isLoading ?? false),
+                          content: (context) => _thread(
+                            context,
+                            thread: thread!,
+                            past: state.past,
+                            crew: crew!.requireValue,
+                            keep: keep,
+                            kept: kept,
+                            zone: zone,
+                            now: now,
+                            readOnly: readOnly,
                           ),
-                          kept: kept,
-                          muted: thread?.muted ?? false,
-                        )
-                      else if (event != null &&
-                          (thread != null || limits != null))
-                        ChatNoticeRow(
-                          notice: limits == null || event.isCancelled
-                              ? null
-                              : words.chatNotice(
-                                  endsAt: event.endsAt,
-                                  now: now,
-                                  keepDays: limits.keepDays,
-                                  zone: zone,
-                                ),
-                          muted: thread?.muted ?? false,
+                          loading: (context) => const ChatSkeleton(),
+                          failure:
+                              (
+                                context, {
+                                required onRetry,
+                                required retrying,
+                              }) => AppCenteredBody(
+                                child: _isNotFound(detail?.error)
+                                    ? ErrorState.wayBack(
+                                        title: words.chatNotFoundTitle,
+                                        message: words.eventNotFoundMessage,
+                                        backLabel: words.eventNotFoundBack(
+                                          _tabTitle(words),
+                                        ),
+                                        onBack: () => context.go(_tabRoot()),
+                                      )
+                                    : ErrorState(
+                                        title: words.chatLoadFailedTitle,
+                                        message: words.eventLoadFailedMessage,
+                                        retrying: retrying,
+                                        onRetry: onRetry,
+                                      ),
+                              ),
+                          onRetry: () => _retryLoad(groupId, crew),
                         ),
+                      ),
                     ],
                   ),
-                ),
-              ),
-              Expanded(
-                child: LoadView(
-                  hasContent: hasContent,
-                  failed: state.failed || detailFailed || crewFailed,
-                  working:
-                      state.working ||
-                      (detail?.isLoading ?? false) ||
-                      (crew?.isLoading ?? false),
-                  content: (context) => _thread(
-                    context,
-                    thread: thread!,
-                    past: state.past,
-                    crew: crew!.requireValue,
-                    keep: keep,
-                    kept: kept,
-                    zone: zone,
-                    now: now,
-                    readOnly: readOnly,
-                  ),
-                  loading: (context) => const ChatSkeleton(),
-                  failure: (context, {required onRetry, required retrying}) =>
-                      AppCenteredBody(
-                        child: _isNotFound(detail?.error)
-                            ? ErrorState.wayBack(
-                                title: words.chatNotFoundTitle,
-                                message: words.eventNotFoundMessage,
-                                backLabel: words.eventNotFoundBack(
-                                  _tabTitle(words),
-                                ),
-                                onBack: () => context.go(_tabRoot()),
-                              )
-                            : ErrorState(
-                                title: words.chatLoadFailedTitle,
-                                message: words.eventLoadFailedMessage,
-                                retrying: retrying,
-                                onRetry: onRetry,
-                              ),
-                      ),
-                  onRetry: () => _retryLoad(groupId, crew),
                 ),
               ),
               if (hasContent && !readOnly)

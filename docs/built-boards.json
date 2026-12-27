@@ -2233,6 +2233,48 @@
       "sprint": "search-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2SearchHiddenChat",
+      "dark": "DarkV2SearchHiddenChat",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchFromChat",
+      "dark": "DarkV2SearchFromChat",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchResultsChat",
+      "dark": "DarkV2SearchResultsChat",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchFoundCrew",
+      "dark": "DarkV2SearchFoundCrew",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchFoundEvent",
+      "dark": "DarkV2SearchFoundEvent",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchGone",
+      "dark": "DarkV2SearchGone",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

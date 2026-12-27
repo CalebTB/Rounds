@@ -1,16 +1,20 @@
 // Search piece 1 · Part B: the Events tab without and with the glass, and
 // the search page before typing, while typing, loading, with results, one
 // kind in full, more than it shows, nothing found, offline, a search that
-// didn't load, at the largest text, and a place's sheet.
+// didn't load, at the largest text, and a place's sheet. Part C: the crew
+// chat without and with the glass, its search's results, a message found
+// in it and in an event's chat, and one that isn't there anymore.
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/features/chat/chat_jump_glow.dart';
 import 'package:rounds/features/search/search_body.dart';
 import 'package:rounds/features/search/search_repository.dart';
 import 'package:rounds/features/search/search_results.dart';
 
+import '../features/search/found_chat_kit.dart';
 import '../features/search/search_test_kit.dart';
 import '../support/app_harness.dart';
 import 'board_shot.dart';
@@ -32,6 +36,23 @@ Future<SearchWorld> _search(WidgetTester tester, {double textScale = 1}) async {
 Future<void> _typed(WidgetTester tester, String text) async {
   await typeSearch(tester, text);
   await still(tester);
+}
+
+/// The result saying [body] opened, the chat in and the message at its
+/// brightest, a quarter of the way through its glow (Motion 77).
+Future<void> _found(WidgetTester tester, String body) async {
+  await tester.ensureVisible(resultOf(body));
+  await tester.pumpAndSettle();
+  await tester.tap(resultOf(body));
+  await tester.pump();
+  final glow = AppDurations.durationSlow * 2;
+  var lit = 0;
+  while (lit < 1) {
+    await tester.pump(const Duration(milliseconds: 10));
+    if (find.byType(ChatJumpGlow).evaluate().isEmpty) continue;
+    if (glowOf(tester, body) > 0) lit++;
+  }
+  await tester.pump(glow * ChatReplyAmounts.glowPeakAt);
 }
 
 final search1Shots = [
@@ -162,6 +183,54 @@ final search1Shots = [
       await _typed(tester, 'lake');
       await tester.tap(find.text('412 Shore Road, Springfield'));
       await tester.pumpAndSettle();
+    },
+  ),
+  BoardShot(
+    board: 'V2SearchHiddenChat',
+    dark: 'DarkV2SearchHiddenChat',
+    open: (tester) => FoundWorld(plus: false).openCrewChatFromCrew(tester),
+  ),
+  BoardShot(
+    board: 'V2SearchFromChat',
+    dark: 'DarkV2SearchFromChat',
+    open: (tester) => FoundWorld().openCrewChatFromCrew(tester),
+  ),
+  BoardShot(
+    board: 'V2SearchResultsChat',
+    dark: 'DarkV2SearchResultsChat',
+    open: (tester) async {
+      await FoundWorld().findLake(tester, fromCrewChat: true);
+      await still(tester);
+    },
+  ),
+  BoardShot(
+    board: 'V2SearchFoundCrew',
+    dark: 'DarkV2SearchFoundCrew',
+    open: (tester) async {
+      await FoundWorld().findLake(tester);
+      await _found(tester, lakeDayWords);
+      expect(toNewest, findsOneWidget);
+    },
+  ),
+  BoardShot(
+    board: 'V2SearchFoundEvent',
+    dark: 'DarkV2SearchFoundEvent',
+    open: (tester) async {
+      await FoundWorld().findLake(tester);
+      await _found(tester, plungeWords);
+    },
+  ),
+  BoardShot(
+    board: 'V2SearchGone',
+    dark: 'DarkV2SearchGone',
+    open: (tester) async {
+      final world = FoundWorld();
+      await world.findLake(tester);
+      await still(tester);
+      world.chat.hidden.add('m3');
+      await tester.tap(resultOf(lakeDayWords));
+      await tester.pump();
+      await tester.pump(AppDurations.durationSlow);
     },
   ),
 ];
