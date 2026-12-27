@@ -2,7 +2,7 @@
 
 Built Dec 27, 2026 on `menus-1/pickers`, pull request 184 into `dev`. From `docs/sprints/menus-1-plan.md`, Part B.
 
-It builds on Part A's branch, `menus-1/list`, at `28aa9e7` (the shared list, the ··· menus, the design rules; pull request 180), which was not merged when this was pushed. Its pull request goes in after Part A's, and until then it shows Part A's changes too.
+It builds on Part A's branch, `menus-1/list`, at `0a23552` (the shared list, the ··· menus, the design rules; pull request 180), which was not merged when this was pushed. That branch carries `dev` with the photos (pull request 171) in it, so this one does too. Its pull request goes in after Part A's, and until then it shows Part A's changes too.
 
 The close folds this note into `docs/sprints/menus-1.md`.
 
@@ -45,7 +45,7 @@ None in `docs/names.json`. One new widget, `PickedRowGround`, in `group_selector
 
 ## For the other parts
 
-- **PR 171 (photos)** also changes the `V2RoundSheet` goldens. Whichever goes in second makes them again (the plan's table).
+- **PR 171 (photos)** also changed the `V2RoundSheet` goldens, and merged into `dev` first. This branch has `dev` merged in and made the two again on top of it (the plan's table), so they show the photos' page behind the new sheet. The photo menus' goldens are Part A's, untouched here.
 - **`DateTileState.raised`** (`lib/core/widgets/date_tile/date_tile.dart`, not this part's file) has no user in `lib/` now that Which event? uses `answered`. For the close, through `/prune`.
 - **`photos-2` C** owns all of `lib/features/event_form/`: it starts after this merges (the plan).
 - New sheets with choices use `AppMenuList` and `AppMenuRow` directly, as Make it a round does here.
@@ -83,12 +83,19 @@ Sign in as Sam, in The Usuals. Do each once in light and once in dark.
 
 ## Checks
 
-On the branch with Part A's `28aa9e7` merged in, with Flutter 3.50.4, CI's version:
+With Flutter 3.50.4, CI's version.
 
-- `python3 scripts/check_all.py`: clean.
+On the branch as pushed, with Part A's `0a23552` and `dev` (the photos) merged in:
+
+- `python3 scripts/check_all.py`: clean, 276 built boards.
 - `flutter analyze`: no issues.
-- `test/done_when/menus_1_pickers_test.dart`: 25 of 25 pass.
+- The golden tests for every board, the chip-in goldens, `test/done_when/menus_1_pickers_test.dart` (25 of 25) and Part A's `menu_list_test.dart`, with no picture made again: 615 pass.
+
+Before that merge, on the branch with Part A's `28aa9e7`:
+
 - Every test near the pickers (`test/done_when`, `test/core/widgets`, and the features' own: event form, expense form, groups, one-offs, waiting, event pay, chip-in): 1,496 pass.
-- The golden tests, all 238 boards: pass, after the 20 pictures above were made again.
+
+And:
+
 - The whole `flutter test`: left to the pull request's checks, which run it in eight parts. An earlier run here, before Part A's line fix, was stopped at 3,578 tests with none failed.
 - No database tests: nothing on the server changes.
