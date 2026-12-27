@@ -184,3 +184,17 @@ Deno.test("headcounts are read by their cards' messages, with whether each is op
   assertEquals(await store.headcounts([]), new Map(), "no cards asks nothing");
   assertEquals(calls.length, 1);
 });
+
+Deno.test("the first app version that opens an ask for photos is read from app_config (photos-2)", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () => jsonResponse(200, [{ value: "2.0.0" }]),
+    () => jsonResponse(200, []),
+  ]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.photoAskMinVersion(), "2.0.0");
+  assertEquals(
+    calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/app_config?select=value&key=eq.photo_ask_min_app_version",
+  );
+  assertEquals(await store.photoAskMinVersion(), null, "not set");
+});

@@ -9120,6 +9120,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosAskTitle => 'Got photos from last night?';
 
   @override
+  String get photosAskTitleDay => 'Got photos from yesterday?';
+
+  @override
+  String get photosAskBody =>
+      'They go on the event, not in the chat, and they stay after the chat clears.';
+
+  @override
+  String get photosAskCountTitle => 'Photos from last night';
+
+  @override
+  String get photosAskCountTitleDay => 'Photos from yesterday';
+
+  @override
+  String get photosAskSeeAll => 'See all';
+
+  @override
+  String photosAskClearsTitle(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'This chat clears on $dayString';
+  }
+
+  @override
+  String photosAskClearsStay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your $count photos stay on the event.',
+      one: 'Your 1 photo stays on the event.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosAskClearsStayAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your $count photos stay',
+      one: 'Your 1 photo stays',
+    );
+    return '$_temp0 on the event. Still have some on your phone? Add them now.';
+  }
+
+  @override
+  String get photosAskClearsAdd =>
+      'Still have photos on your phone? Add them to the event now, and they stay.';
+
+  @override
+  String photosAskCardLine(String app) {
+    return '$app asked for photos';
+  }
+
+  @override
+  String get photosAskCardLineClears => 'This chat clears soon';
+
+  @override
+  String inboxPhotoAsk(String title) {
+    return 'Got photos from $title last night? Add them for everyone.';
+  }
+
+  @override
+  String inboxPhotoAskDay(String title) {
+    return 'Got photos from $title yesterday? Add them for everyone.';
+  }
+
+  @override
+  String pushPhotoAskTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String get pushPhotoAskBody =>
+      'Got photos from last night? Add them for everyone.';
+
+  @override
+  String pushPhotoAskDayTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String get pushPhotoAskDayBody =>
+      'Got photos from yesterday? Add them for everyone.';
+
+  @override
   String get collageTitle => 'Collage';
 
   @override

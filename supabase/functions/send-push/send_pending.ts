@@ -120,6 +120,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     reach,
     crewMin,
     birthdayMin,
+    photoAskMin,
     answers,
     buttonsMin,
     headcounts,
@@ -134,6 +135,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       store.guestReach(events),
       rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
       rows.some((row) => isBirthdayPlanKind(row.kind)) ? store.birthdayPlanMinVersion() : Promise.resolve(null),
+      rows.some((row) => row.kind === "photo_ask") ? store.photoAskMinVersion() : Promise.resolve(null),
       answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
       rows.some(mayHaveButtons) ? store.pushButtonsMinVersion() : Promise.resolve(null),
       headcountCards.length > 0 ? store.headcounts(headcountCards) : Promise.resolve(new Map<string, Headcount>()),
@@ -167,7 +169,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     }
     for (const push of pushes) {
       const mine = phones.get(row.user_id) ?? [];
-      const minVersion = isBirthdayPlanKind(push.kind) ? birthdayMin : crewMin;
+      const minVersion = push.kind === "photo_ask"
+        ? photoAskMin
+        : isBirthdayPlanKind(push.kind)
+        ? birthdayMin
+        : crewMin;
       await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary, withButtons);
       const asKind = legacyKind(push);
       if (asKind !== null) {

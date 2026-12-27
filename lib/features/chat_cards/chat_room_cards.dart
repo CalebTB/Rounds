@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/theme.dart';
 import '../chat/chat_message.dart';
+import '../photos/data/photo_reads.dart';
 import 'chat_card_event.dart';
 import 'chat_cards_providers.dart';
 import 'kept_host_rows.dart';
@@ -66,6 +67,9 @@ class ChatRoomCards extends Notifier<Map<String, KeptChatCard>> {
 
   late final _hostRows = KeptHostRows(ref);
 
+  /// The first read of the event's photos, for a card about them.
+  Future<void>? _photosWait;
+
   @override
   Map<String, KeptChatCard> build() {
     ref.onDispose(() {
@@ -80,6 +84,9 @@ class ChatRoomCards extends Notifier<Map<String, KeptChatCard>> {
   /// every new one is read, or `LoadingTiming.quietFor` after its read
   /// started: until then the messages wait to show. Those read before are
   /// read again behind it, and nothing waits for them. It never fails.
+  ///
+  /// A card about the event's photos (`ChatPhotoCard`, photos-2) waits the
+  /// same way for their first read, so it comes in as the count it is.
   Future<void> readWith(Iterable<ChatMessage> messages) async {
     final ids = chatCardIdsIn(messages);
     final fresh = [
@@ -106,7 +113,31 @@ class ChatRoomCards extends Notifier<Map<String, KeptChatCard>> {
         _firstWaits[id] = wait;
       }
     }
-    await Future.wait([for (final id in ids) ?_firstWaits[id]]);
+    await Future.wait([
+      for (final id in ids) ?_firstWaits[id],
+      ?_photosFor(messages),
+    ]);
+  }
+
+  /// The wait for the event's photos, when a card in [messages] is about
+  /// them; null when none is.
+  Future<void>? _photosFor(Iterable<ChatMessage> messages) {
+    final eventId = room.eventId;
+    if (eventId == null) return null;
+    if (!messages.any((message) => message.card is ChatPhotoCard)) return null;
+    return _photosWait ??= _readPhotos(eventId);
+  }
+
+  /// Done once they are read or couldn't be, or once the quiet wait is
+  /// over. They are kept read for as long as the chat is open.
+  Future<void> _readPhotos(String eventId) async {
+    final quiet = _QuietWait();
+    _quiets.add(quiet);
+    ref.listen(eventPhotosProvider(eventId), (_, now) {
+      if (now.hasValue || now.hasError) quiet.end();
+    }, fireImmediately: true);
+    await quiet.over;
+    _quiets.remove(quiet);
   }
 
   /// Reads one card again: a change to it was heard. What shows stays if

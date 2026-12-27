@@ -27,6 +27,7 @@ void main() {
       pollChoicesMaxCount: 6,
       pollMaxDays: 5,
       crewChat: CrewChatKeep(keepDays: 30),
+      eventChat: EventChatKeep(keepDays: 7),
     );
     final sent = noonInCentral.subtract(const Duration(days: 3));
     world.sayInCrew(alex, 'Who is around Saturday?', sent);

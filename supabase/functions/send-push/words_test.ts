@@ -240,6 +240,16 @@ Deno.test("a row missing a word it needs isn't written", () => {
   assertEquals(wordsFor(row("reminder", { lead: "day", title: "" }), EASTERN), null);
 });
 
+Deno.test("the photo ask says last night only for an event that started in the evening (photos-2)", () => {
+  assertEquals(wordsFor(row("photo_ask", { night: true }), EASTERN), {
+    title: "Holiday party",
+    body: "Got photos from last night? Add them for everyone.",
+  });
+  const yesterday = "Got photos from yesterday? Add them for everyone.";
+  assertEquals(wordsFor(row("photo_ask", { night: false }), EASTERN)?.body, yesterday);
+  assertEquals(wordsFor(row("photo_ask"), EASTERN)?.body, yesterday);
+});
+
 Deno.test("every key a row can need is in push_words.json", () => {
   const keys = [
     "pushEventNew", "pushEventChangedTime", "pushEventChangedPlace", "pushEventChangedTimeAndPlace",
@@ -250,7 +260,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushCrewMessage", "pushCrewHeadcount", "pushChatPoll",
     "pushBirthdayHeadsUp", "pushBirthdayLastCall", "pushBirthdayCard", "pushBirthdayCardUpdate",
     "pushBirthdayToday", "pushBirthdayTodayCard", "pushBirthdayTodayCardOne",
-    "pushChatReactionEmoji",
+    "pushChatReactionEmoji", "pushPhotoAsk", "pushPhotoAskDay",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

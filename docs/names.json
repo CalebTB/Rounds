@@ -356,7 +356,9 @@
   "split_pass_cost",
   "unsplit_pass_cost",
   "close_pass_split_ask",
-  "allow_place_search"
+  "allow_place_search",
+  "event_chat_keep_days",
+  "post_photo_asks"
  ],
  "notification_kinds": [
   "event_new",
@@ -383,6 +385,7 @@
   "birthday_heads_up",
   "birthday_last_call",
   "birthday_card",
-  "birthday_today"
+  "birthday_today",
+  "photo_ask"
  ]
 }

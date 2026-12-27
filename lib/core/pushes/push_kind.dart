@@ -93,7 +93,13 @@ enum PushKind {
 
   /// It's a friend's birthday (`birthday_today`, bday-1): about the group,
   /// whose crew chat it opens (Part B). It only tells.
-  birthdayToday('birthday_today');
+  birthdayToday('birthday_today'),
+
+  /// The morning after an event you were going to, in a group with Rounds+
+  /// (`photo_ask`, photos-2): its chat asks for photos, which it opens. It
+  /// has no actor, and its data says whether the event was at night
+  /// (`night`). It only tells.
+  photoAsk('photo_ask');
 
   const PushKind(this.serverName);
 
@@ -138,14 +144,16 @@ enum PushKind {
   /// MotionNav: "The bell rings only for things that need you. Chat
   /// messages just get the dot."), as does a crew chat's message.
   /// A friend's birthday today and your own card only tell too: the
-  /// heads-up and the last call ask you to sign (bday-1).
+  /// heads-up and the last call ask you to sign (bday-1). Photos asked for
+  /// are welcome, not owed (photos-2).
   bool get needsYou =>
       this != chatMessage &&
       this != crewMessage &&
       this != balancePaid &&
       this != slotRemoved &&
       this != birthdayCard &&
-      this != birthdayToday;
+      this != birthdayToday &&
+      this != photoAsk;
 }
 
 /// How far ahead of an event a reminder goes: `reminders.kind` and a
