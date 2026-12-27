@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/core/app_icon/phone_app_icon.dart';
+import 'package:rounds/core/config/group_limits.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -15,6 +16,8 @@ import 'package:rounds/features/app_icon/app_icon_providers.dart';
 import 'package:rounds/features/app_icon/app_icon_repository.dart';
 import 'package:rounds/features/app_icon/app_icon_row.dart';
 import 'package:rounds/features/app_icon/app_icon_screen.dart';
+
+import '../../support/fake_group_limits_repository.dart';
 
 /// A phone's Home Screen icon. An iPhone unless [can] is false; wearing
 /// [name], the first icon when null. Each swap is kept in [changes].
@@ -53,7 +56,8 @@ class FakePhoneAppIcon implements PhoneAppIcon {
 
 /// The server's answer to "which of these groups have Rounds+": [every]
 /// one, or those in [groups]. It throws [failure] while one is set, and
-/// counts each time it is [asked].
+/// counts each time it is [asked]. [limits] is the same server's answer to
+/// `group_limits`, which Settings' row reads.
 class FakeAppIconRepository implements AppIconRepository {
   FakeAppIconRepository({this.every = false, Set<String>? groups})
     : groups = groups ?? {};
@@ -63,6 +67,18 @@ class FakeAppIconRepository implements AppIconRepository {
   Object? failure;
   int asked = 0;
 
+  /// What a test passes as `pumpApp`'s `groupLimits`.
+  late final limits = _LimitsOf(this);
+
+  bool has(String groupId) => every || groups.contains(groupId);
+
+  /// Rounds+ starts in every group, or ends in all, and the phone hears a
+  /// pass change.
+  void nowEvery(bool plus) {
+    every = plus;
+    limits.passChanged();
+  }
+
   @override
   Future<Set<String>> groupsWithPlus(List<String> groupIds) async {
     asked++;
@@ -70,8 +86,21 @@ class FakeAppIconRepository implements AppIconRepository {
     if (failed != null) throw failed;
     return {
       for (final id in groupIds)
-        if (every || groups.contains(id)) id,
+        if (has(id)) id,
     };
+  }
+}
+
+class _LimitsOf extends FakeGroupLimitsRepository {
+  _LimitsOf(this._server);
+
+  final FakeAppIconRepository _server;
+
+  @override
+  Future<GroupLimits> read(String groupId) async {
+    // For its record of reads, its hold and its error.
+    await super.read(groupId);
+    return _server.has(groupId) ? fakePlusGroupLimits : fakeFreeGroupLimits;
   }
 }
 

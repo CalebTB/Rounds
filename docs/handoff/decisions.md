@@ -2,6 +2,13 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Hidden piece 1 (the plan's Decided list, Caleb's calls of Dec 27, and `docs/sprints/hidden-1.md`):
+
+- **A free group never sees Rounds+ outside the Buy screen** (Caleb, Dec 27: "stay hidden, only the buy screen of Rounds+ will show what it has to offer"). What it can't use isn't there: no lock, gap, grey row or word. The way in will be one plain Rounds+ row in Group settings (`plus-1`). There is no shared locked state any more, and nobody builds one.
+- **A group whose Rounds+ ended is told only where something of its own stopped or is about to go:** the plain line over its photos, with no button (Caleb, Dec 27), and the crew chat's two grey lines.
+- **Every sentence that says Rounds+ or Renew is on a list** in `test/l10n/rounds_plus_words_test.dart`, with the files that may show it. A new one is added there on purpose, in the change that writes it, and `test/features/rounds_plus/free_group_sees_nothing_test.dart` walks a free group's screens looking for them.
+- **Something only Rounds+ gives shows and hides like the App icon row:** `WhileShown` round it, and `groupHasPlusProvider`, which answers from what the phone remembers, so nothing pops in late.
+
 From Raised limits piece 1 (the plan's Decided list with amendment 1, Caleb's calls of Dec 27, and the decisions in `docs/sprints/limits-1.md`):
 
 - **A free group is never told what it doesn't have** (Caleb, Dec 27): no line, lock, card or hint about Rounds+ at a limit, and nothing for a screen reader either. At a limit Add just goes. What only a Rounds+ group has, such as the seventh reaction spot and search's glass, is hidden, not locked. The two grey crew chat lines are the one exception, and only a group whose Rounds+ ended sees them.
@@ -12,7 +19,7 @@ From Raised limits piece 1 (the plan's Decided list with amendment 1, Caleb's ca
 - **A size motion under Reduce Motion takes its new size at once, by a curve that jumps,** never by a zero duration, which fails a check inside Flutter: `ReduceMotion.plan(...)`, then `curve: grows.moves ? grows.curve : const Threshold(0)`. The bring list's Add tile had the zero and was fixed at the close (Z4).
 - **A widget that fades between two looks keeps one wrapper in both,** or keeps the fade's state with a key, as `ChatEmojiSpot` does since the close (Z1). Changing the wrapper's type starts the child afresh and the fade never plays.
 - **The phone's emoji keyboard is behind one interface,** `EmojiKeyboard` (`lib/features/chat/chat_emoji_keyboard.dart`): a hidden text field on iPhone (`ios/Runner/EmojiKeyboard.swift`, public calls only), Google's `emoji2-emojipicker` as a view on Android. Tests use `test/support/fake_emoji_keyboard.dart`. The test font has no emoji, so a golden can't show one.
-- **`openRoundsPlus`** (`lib/features/photos/locked/open_rounds_plus.dart`) now has three callers, one of them over the tabs (the crew chat's locked line). From a screen that covers the tabs it goes to the group's settings and doesn't push (J1). `plus-1` B points it at the Buy screen and can move it.
+- **`openRoundsPlus`** (`lib/features/photos/locked/open_rounds_plus.dart`) has one caller since `hidden-1`, the crew chat's locked line, which is over the tabs. From a screen that covers the tabs it goes to the group's settings and doesn't push (J1). `plus-1` B points it at the Buy screen and can move it.
 - **Trying a paid rule on staging:** `set_test_plus('<group id>', 'lapsed')` is a group whose Rounds+ ended; `'off'` is a group that never had it, and its year-old crew messages are cleared that night like any free group's.
 
 From Menus piece 1 (the plan's Decided list, Caleb's calls of Dec 27, and the decisions in `docs/sprints/menus-1.md`):
@@ -32,7 +39,7 @@ From Photos piece 1 (the plan's Decided list, Caleb's calls of Dec 24 and 25, an
 - **A status pill sits on the title's line,** never on a row above it (Caleb, Dec 25): `PastEventHeading` and the locked card have it. The date poll's "Picking a day" pill follows in its own fix.
 - **A sheet takes its dimming from the screen that opened it** (J4, `lib/core/widgets/sheet/app_sheet_route.dart`), so a screen that keeps dark, as the open photo does, gets the dark scrim on a light phone.
 - **The older screens' board shots draw a group that never had Rounds+** (J1, `FakeEventPhotos.free()`), so shipped goldens don't gain the switch, the Album card or the Album row. `FakeEventPhotos()` alone gives every group Rounds+. A later Rounds+ piece does the same for what it adds.
-- **See Rounds+ and Renew go through one function,** `openRoundsPlus` in `lib/features/photos/locked/open_rounds_plus.dart`: `plus-1` points it at the Buy screen. `RoundsPlusChip` beside it moves to `lib/core/widgets/` when `plus-1` draws the pass's own locked state.
+- **The way to the Buy screen is one function,** `openRoundsPlus` in `lib/features/photos/locked/open_rounds_plus.dart`: `plus-1` points it at the Buy screen. Since `hidden-1` nothing on photos or app icons calls it.
 - **Error codes:** photos took RD100 to RD104, `limits-1` RD105; RD097 to RD099 were left free. The next free code is whatever the latest migration says, not this piece's header.
 - **Each piece's boards and board shots end the same five files** (`design/INDEX.md`, `design/index.json`, `docs/built-boards.json`, `test/board_shots/board_shots.dart`, `lib/l10n/app_en.arb`), so two open pieces always conflict there. Keep both, `dev`'s first, and key motions by their file, not their number.
 

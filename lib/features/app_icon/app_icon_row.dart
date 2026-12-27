@@ -7,15 +7,14 @@ import 'app_icon_art.dart';
 import 'app_icon_choice.dart';
 import 'app_icon_mark.dart';
 
-/// One icon in the picker's list (V2AppIconPick, V2AppIconLocked): its
-/// picture, its name in `body-strong` (over [detail] in `footnote`, for
-/// Standard), and its mark. `space-4` between the picture and the words,
-/// at least `row-min` and `space-2` tall, the whole row the target. The
-/// hairline above it runs from where its words start to `space-4` short
-/// of the edge.
+/// One icon in the picker's list (V2AppIconPick): its picture, its name
+/// in `body-strong` (over [detail] in `footnote`, for Standard), and its
+/// mark. `space-4` between the picture and the words, at least `row-min`
+/// and `space-2` tall, the whole row the target. The hairline above it
+/// runs from where its words start to `space-4` short of the edge.
 ///
 /// A screen reader hears the icon's name, then "on now" for the one that
-/// is on, or "part of Rounds+" for one behind the lock.
+/// is on.
 class AppIconRow extends StatelessWidget {
   const AppIconRow({
     super.key,
@@ -27,7 +26,7 @@ class AppIconRow extends StatelessWidget {
 
   final AppIconChoice choice;
   final AppIconMarkKind mark;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
   final String? detail;
 
   @override
@@ -83,11 +82,8 @@ class AppIconRow extends StatelessWidget {
       semanticLabel: switch (mark) {
         AppIconMarkKind.on => strings.appIconOnNow(name),
         AppIconMarkKind.off => name,
-        AppIconMarkKind.locked => strings.appIconLockedLabel(name),
       },
-      selected: mark == AppIconMarkKind.locked
-          ? null
-          : mark == AppIconMarkKind.on,
+      selected: mark == AppIconMarkKind.on,
       child: ExcludeSemantics(
         child: line == null
             ? row

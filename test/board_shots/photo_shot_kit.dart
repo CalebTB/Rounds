@@ -25,7 +25,6 @@ import 'package:rounds/features/money/expense.dart';
 import 'package:rounds/features/photos/data/event_photo.dart';
 import 'package:rounds/features/photos/data/photo_shrinker.dart';
 import 'package:rounds/features/photos/data/photos_pass.dart';
-import 'package:rounds/features/photos/locked/photos_locked_examples.dart';
 
 import '../features/photos/event/event_photos_kit.dart';
 import '../features/photos/viewer/photo_viewer_kit.dart' show FakePhotoSaver;
@@ -35,13 +34,20 @@ import '../support/fake_id_maker.dart';
 export '../features/photos/event/event_photos_kit.dart';
 export '../features/photos/viewer/photo_viewer_kit.dart' show FakePhotoSaver;
 
+/// The three example pictures that come with the app: the bonfire, the
+/// friends, the marshmallow.
+const _pictures = [
+  'assets/photos/example_bonfire.jpg',
+  'assets/photos/example_friends.jpg',
+  'assets/photos/example_smore.jpg',
+];
+
 /// The picture a photo's link shows: one of the app's three, by the
 /// photo's id, the same for its small copy and the photo itself.
 ImageProvider shotPicture(Uri link) {
   final id = link.pathSegments.last.split('.').first;
   final sum = id.codeUnits.fold(0, (sum, unit) => sum + unit);
-  const pictures = PhotosLockedExamples.pictures;
-  return AssetImage(pictures[_mix[sum % _mix.length] % pictures.length]);
+  return AssetImage(_pictures[_mix[sum % _mix.length] % _pictures.length]);
 }
 
 /// Which picture each photo in a row of ids shows, mixed so a grid three
@@ -55,7 +61,7 @@ const _mix = [0, 1, 2, 1, 0, 2, 2, 0, 1, 0, 2, 1, 1, 2, 0, 2, 1, 0, 0, 2];
 Future<List<Uint8List>> loadShotPictures(WidgetTester tester) async {
   final files = await tester.runAsync(() async {
     final files = <Uint8List>[];
-    for (final picture in PhotosLockedExamples.pictures) {
+    for (final picture in _pictures) {
       final file = (await rootBundle.load(picture)).buffer.asUint8List();
       files.add(file);
       await _read(AssetImage(picture));

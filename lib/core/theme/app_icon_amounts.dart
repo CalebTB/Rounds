@@ -15,10 +15,6 @@ abstract final class AppIconAmounts {
   /// (V2AppIconPick, `width="14"`).
   static const double checkIcon = 14;
 
-  /// The padlock on an icon a free group can't pick, in points
-  /// (V2AppIconLocked, `width="20"`).
-  static const double lockIcon = 20;
-
   /// The check's size as its pop begins (Motion 63, `mPop`: `scale(.6)`).
   static const double popFrom = 0.6;
 }

@@ -2,6 +2,12 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Hidden piece 1 (each is in `docs/sprints/hidden-1.md`):
+
+- **The defaults H1 to H4** wait on Caleb. The ones a person sees: the icon picker leaves by itself only once the server says Rounds+ ended (H1), and taking away the last photo in a group whose Rounds+ ended takes the event's Photos page with it (H3). Keep them?
+- **A photo that failed because Rounds+ ended can lose its message:** on an event with no other photo, the Photos page goes at the next refresh, and "Rounds+ has ended for this group." with it. Keep the page while a failed photo waits on it? `photos-2` B and C have the two files it needs.
+- **Two bits of code have no caller left:** the padlock icon (`AppIcons.lock`) and `AppIconChoice.withPlus`. Remove them with `/prune`?
+
 From Raised limits piece 1 (each is in `docs/sprints/limits-1.md` and its part notes):
 
 - **Staging setup before the phone steps** (`docs/sprints/limits-1-phone-steps.md`, "Before you start"): the test switch on; three crew messages moved back 400 days with one line of SQL, so there is something to keep and to lock; and `'lapsed'`, never `'off'`, on the group that holds them, since a group that never had Rounds+ has its year-old messages cleared that night.
@@ -27,8 +33,6 @@ From Photos piece 1 (each is in `docs/sprints/photos-1.md` and its part notes):
 
 - **Staging setup before the phone steps** (`docs/sprints/photos-1-phone-steps.md`, "Before you start"): the test switch on, so `set_test_plus` gives a group Rounds+ without buying, and the Vault secrets for pushes, so a removed photo's files are deleted there.
 - **The defaults A1 to A15, B1 to B21, C1 to C21, D1 to D13, E1 to E10, J1 to J8 and the close's Z1 to Z4** wait on Caleb. The ones a person sees: guests outside the group and one-offs get no photos (A1); a blocked person's photos are hidden from whoever blocked them (A2); at most 20 uploading per person per event and 300 starts an hour (A5); newest first by when it was added (A13); a reported photo is hidden from its reporter only (A14); the rings fill in steps (B1); with Rounds+ every event has Photos, a date poll too, and a cancelled one only while it has photos (B2); a friend's photo that arrives while you are scrolled down waits until you are back at the top (B8); the heading folds on Details too (B9); the shared buttons instead of the boards' pills (B14, E5); "Saved" lasts while the photo is open and a later visit can save a second copy (C3); no working state on Save, Share, Remove or Report (C4); someone who left reads "Someone" (C8); a second row of photos in the album from 30 (D1); year pills only from two years (D3); the Crew card only once the album has a photo, and no card or row for a group that never had Rounds+ (D5, D6); the end date gets its year once it isn't this year (E4); both padlocks at 18 (E6); a waiting photo is made smaller ahead of its turn, about 10 MB held for twenty (J5). Keep them?
-- **"Keep this night's photos"** is the locked card's heading on a brunch too (E2): the card is given the group and not the event. Change it to "Keep this event's photos", or keep the board's words?
-- **See Rounds+ and Renew leave the event** for Group settings, and getting back means tapping the event's tab (E1). Fine until the Buy screen, which opens over the page?
 - **An upload is lost when the app is closed** before it lands, and has to be picked again (Part A). Keep, or have the queue remember across a restart?
 - **A failed upload says so only on the Photos page.** Once nothing is still uploading the switch's ring goes, so someone on Details or anywhere else in the app isn't told (the close's review; Builds 3 says uploads "say so if one fails"). Add a mark on the switch or a toast, which needs a board, or leave it?
 - **The app differs from its boards** in six small ways the Join left for the phone (`photos-1-join.md`, "Where the app differs from its boards"): the upload ring also shows on the Photos page, the toasts carry the shared check where the board draws a picture, the viewer's sheets carry the shared close button, and the goldens use three sample pictures. Change the app, or redraw the boards?

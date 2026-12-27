@@ -1661,13 +1661,6 @@
       "canvas": null
     },
     {
-      "board": "V2AppIconLocked",
-      "dark": "DarkV2AppIconLocked",
-      "sprint": "plus-2",
-      "shipped": null,
-      "canvas": null
-    },
-    {
       "board": "V2EventDetails",
       "dark": "DarkV2EventDetails",
       "sprint": "photos-1",
@@ -1775,13 +1768,6 @@
     {
       "board": "V2PhotosFull",
       "dark": "DarkV2PhotosFull",
-      "sprint": "photos-1",
-      "shipped": null,
-      "canvas": null
-    },
-    {
-      "board": "V2PhotosLocked",
-      "dark": "DarkV2PhotosLocked",
       "sprint": "photos-1",
       "shipped": null,
       "canvas": null
