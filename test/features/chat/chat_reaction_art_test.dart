@@ -47,4 +47,24 @@ void main() {
       isNot(paints..path(color: worn.coral, style: PaintingStyle.fill)),
     );
   });
+
+  // limits-1 Part B: any emoji, as the phone's own font draws it.
+  testWidgets('an emoji is drawn by the phone\'s own font, the same size at '
+      'every text size, and says nothing by itself to a screen reader', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ChatReactionArt(EmojiReaction('🥧'), size: 30),
+      ),
+      textScale: 3.1,
+    );
+    expect(tester.getSize(find.byType(ChatEmojiArt)), const Size.square(30));
+    final drawn = tester.widget<Text>(find.text('🥧'));
+    expect(drawn.textScaler, TextScaler.noScaling);
+    expect(find.bySemanticsLabel('🥧'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -41,6 +41,14 @@ class ChatReacting {
     return _set(context, message.id, mine == reaction ? null : reaction);
   }
 
+  /// Gives [message] an emoji picked from the keyboard behind the seventh
+  /// spot (limits-1): yours becomes it, whatever yours was.
+  Future<void> give(
+    BuildContext context,
+    ChatMessage message,
+    EmojiReaction emoji,
+  ) => _set(context, message.id, emoji);
+
   /// A double tap: Like, unless [viewerId] already gave it Like, which
   /// stays (Motion 39, "Double tap is always thumbs up").
   Future<void> like(

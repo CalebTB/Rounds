@@ -1,8 +1,45 @@
 import 'package:flutter/foundation.dart';
 
+import 'chat_emoji.dart';
+
+/// A reaction to a message, as `message_reactions.reaction` holds it:
+/// one of Rounds' six ([RoundsReaction]), or, where the chat's group has
+/// Rounds+, any one emoji ([EmojiReaction]; limits-1, Builds 3).
+///
+/// Sealed, so a `switch` on a reaction names both: the six are Rounds' own
+/// art, and an emoji is text the phone draws.
+sealed class ChatReaction {
+  const ChatReaction();
+
+  static const like = RoundsReaction.like;
+  static const love = RoundsReaction.love;
+  static const dislike = RoundsReaction.dislike;
+  static const haha = RoundsReaction.haha;
+  static const wow = RoundsReaction.wow;
+  static const question = RoundsReaction.question;
+
+  /// The six, in the hold row's order.
+  static const List<RoundsReaction> values = RoundsReaction.values;
+
+  /// The reaction as `message_reactions.reaction` holds it: one of the
+  /// six names, or the emoji itself.
+  String get wireName;
+
+  /// The reaction [name] stands for: one of the six, or one emoji
+  /// (`isOneEmoji`). Null for anything else, which a newer build may
+  /// send: it is left out, never failing what holds it.
+  static ChatReaction? fromWire(Object? name) {
+    if (name is! String) return null;
+    for (final reaction in RoundsReaction.values) {
+      if (reaction.wireName == name) return reaction;
+    }
+    return isOneEmoji(name) ? EmojiReaction(name) : null;
+  }
+}
+
 /// One of Rounds' six reactions (chat piece 1, `V2ReactionPack`). The
 /// same names as `message_reactions.reaction`, in the hold row's order.
-enum ChatReaction {
+enum RoundsReaction implements ChatReaction {
   like('like'),
   love('love'),
   dislike('dislike'),
@@ -10,20 +47,43 @@ enum ChatReaction {
   wow('wow'),
   question('question');
 
-  const ChatReaction(this.wireName);
+  const RoundsReaction(this.wireName);
 
-  /// The reaction's name in `message_reactions.reaction`.
+  @override
   final String wireName;
+}
 
-  /// The reaction [name] stands for, or null for a name this build
-  /// doesn't know, which a newer build may send: it is left out, never
-  /// failing what holds it.
-  static ChatReaction? fromWire(Object? name) {
-    for (final reaction in values) {
-      if (reaction.wireName == name) return reaction;
-    }
-    return null;
-  }
+/// One emoji as a reaction (limits-1, Builds 3), sent and kept exactly as
+/// the keyboard gave it ([emoji]).
+///
+/// A keyboard may give the same picture with or without its colour mark
+/// (U+FE0F): a red heart is two texts. They are one reaction here, so
+/// they share a badge and a count.
+@immutable
+final class EmojiReaction extends ChatReaction {
+  const EmojiReaction(this.emoji);
+
+  /// The emoji's own characters, as given.
+  final String emoji;
+
+  static const _colourMark = '\uFE0F';
+
+  /// The emoji without its colour marks: what two spellings of one
+  /// picture share.
+  String get _picture => emoji.replaceAll(_colourMark, '');
+
+  @override
+  String get wireName => emoji;
+
+  @override
+  bool operator ==(Object other) =>
+      other is EmojiReaction && other._picture == _picture;
+
+  @override
+  int get hashCode => _picture.hashCode;
+
+  @override
+  String toString() => 'EmojiReaction($emoji)';
 }
 
 /// One person's reaction to a message, as Who reacted lists it.
@@ -55,11 +115,15 @@ class ChatReactions {
   ChatReaction? of(String? personId) =>
       personId == null ? null : _byPerson[personId];
 
-  /// How many gave each reaction, in the hold row's order, leaving out
-  /// any nobody gave: the badges on the bubble.
+  /// How many gave each reaction, leaving out any nobody gave: the six in
+  /// the hold row's order, then each emoji in the order it was first
+  /// given. The badges on the bubble.
   Map<ChatReaction, int> get counts {
     final counts = <ChatReaction, int>{};
-    for (final reaction in ChatReaction.values) {
+    for (final reaction in <ChatReaction>[
+      ...RoundsReaction.values,
+      ...givenOrder.whereType<EmojiReaction>(),
+    ]) {
       final count = countOf(reaction);
       if (count > 0) counts[reaction] = count;
     }
@@ -90,8 +154,9 @@ class ChatReactions {
     return ChatReactions({..._byPerson, personId: reaction});
   }
 
-  /// Reads what [toJson] wrote: person id to reaction name. Anything else,
-  /// or a reaction this build doesn't know, is left out.
+  /// Reads what [toJson] wrote: person id to reaction name, or to the
+  /// emoji itself. Anything else, or a reaction this build doesn't know,
+  /// is left out.
   factory ChatReactions.fromJson(Object? json) {
     if (json is! Map) return none;
     return ChatReactions({

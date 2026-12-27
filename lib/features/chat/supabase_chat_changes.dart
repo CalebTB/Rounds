@@ -199,7 +199,8 @@ class SupabaseChatChanges {
 
   /// The change a `message_reactions` payload says: the new row for an
   /// insert or an update, the old row's key for a delete. Null for one it
-  /// can't read, or a reaction this build doesn't know, which is left out.
+  /// can't read, or a reaction that is neither one of the six nor one
+  /// emoji, which is left out.
   static ChatReactionChange? reactionChangeOf(PostgresChangePayload payload) {
     final deleted = payload.eventType == PostgresChangeEvent.delete;
     final row = deleted ? payload.oldRecord : payload.newRecord;

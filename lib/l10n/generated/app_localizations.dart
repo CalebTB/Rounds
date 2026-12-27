@@ -12766,6 +12766,36 @@ abstract class AppLocalizations {
   /// **'Renew'**
   String get photosLockedRenew;
 
+  /// Chat: what a screen reader hears for the seventh spot at the end of the hold menu's reaction row, a face with a plus, which opens the phone's emoji keyboard or picker (V2ReactMore). Only shown where the chat's group has Rounds+; nothing is said without it. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'React with another emoji'**
+  String get chatReactMoreLabel;
+
+  /// Chat: what a screen reader hears for the seventh spot while the phone's emoji keyboard or picker is open from it, a ring with a caret waiting for an emoji (V2EmojiPick, V2EmojiPickDroid). limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an emoji'**
+  String get chatEmojiPickLabel;
+
+  /// Chat: the line under the held message after a letter was typed where an emoji was wanted, when the keyboard was switched to letters. Nothing is sent (V2EmojiLetters; limits-1, Decided 10). limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s a letter. Tap ☺ on your keyboard for emoji.'**
+  String get chatEmojiLetterHint;
+
+  /// Push, an emoji reaction to your message in a chat (chat_reaction, reaction an emoji, from a group with Rounds+): the push's title, the event's title, or the group's name for a crew chat. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionEmojiTitle(String title);
+
+  /// Push, an emoji reaction to your message: the reactor's first name, the emoji itself, and the start of your message, cut to 200 characters with an ellipsis (limits-1, Decided 19). No board draws it. Tapping it opens the chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reacted {emoji}: {message}'**
+  String pushChatReactionEmojiBody(String name, String emoji, String message);
+
   /// Under the first six choices of a longer poll in a chat: opens the rest in place (V2PollCardTwelve). {count} is how many more there are. Limits piece 1, Part C: its words go under this one, all starting limits.
   ///
   /// In en, this message translates to:

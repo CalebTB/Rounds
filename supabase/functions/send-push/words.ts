@@ -117,7 +117,11 @@ function guestKey(answer: unknown): string | null {
   }
 }
 
-/** A reaction to your message (chat-1): one of the six Rounds reactions. */
+/**
+ * A reaction to your message: one of the six Rounds reactions (chat-1),
+ * or any emoji from a group with Rounds+ (limits-1), whose words carry
+ * the emoji itself.
+ */
 function reactionKey(reaction: unknown): string | null {
   switch (reaction) {
     case "like":
@@ -133,8 +137,24 @@ function reactionKey(reaction: unknown): string | null {
     case "question":
       return "pushChatReactionQuestion";
     default:
-      return null;
+      return emoji(reaction) === null ? null : "pushChatReactionEmoji";
   }
+}
+
+// is_emoji allows 24 characters, each at most two UTF-16 units.
+const EMOJI_MAX_UNITS = 48;
+const EMOJI_MARK = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
+const LETTER = /\p{L}/u;
+
+/**
+ * [value] when it is an emoji and not a name this build doesn't know, or
+ * null. The database let it in as exactly one emoji (is_emoji, limits-1),
+ * so this only tells the two apart: a picture, a flag's letters or a
+ * keycap's box in it, no letter of any alphabet, and short.
+ */
+function emoji(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > EMOJI_MAX_UNITS) return null;
+  return EMOJI_MARK.test(value) && !LETTER.test(value) ? value : null;
 }
 
 /** Who marked it paid: the person who owed it, or the person owed. */
@@ -198,6 +218,7 @@ export function wordsFor(
     total: count(row.data["group_size"]),
     count: count(row.data["note_count"]),
     message: text(row.data["message"]),
+    emoji: emoji(row.data["reaction"]),
     note: text(row.data["note"]),
     label: text(row.data["label"]),
     amount: dollars(row.data["amount_cents"]),

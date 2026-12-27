@@ -81,3 +81,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Google's emoji picker, behind the hold menu's seventh spot (limits-1).
+    implementation("androidx.emoji2:emoji2-emojipicker:1.7.0")
+}
