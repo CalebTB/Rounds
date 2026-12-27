@@ -1,7 +1,6 @@
 import 'package:flutter/rendering.dart' show SemanticsRole;
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../groups/selector/one_off_mark.dart';
@@ -30,7 +29,7 @@ Future<WhoPicked?> pickWhosItFor(
   ),
 );
 
-/// The sheet's choices, as tiles `space-1` apart.
+/// The sheet's choices, as rows in one bordered list (`AppMenuList`).
 class WhosItForList extends StatelessWidget {
   const WhosItForList({
     super.key,
@@ -56,18 +55,13 @@ class WhosItForList extends StatelessWidget {
       container: true,
       explicitChildNodes: true,
       role: SemanticsRole.radioGroup,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.space1,
+      child: AppMenuList(
         children: [
           WhosItForRow(
             mark: WhoMark(choices: choices),
             name: choices.groupName,
             line: strings.whosItForGroupLine,
             picked: picks(WhoFor.group),
-            first: true,
-            last: false,
             onTap: () => pick(const WhoPicked(null)),
           ),
           for (var i = 0; i < circles.length; i++)
@@ -80,8 +74,6 @@ class WhosItForList extends StatelessWidget {
                 circles[i].memberCount,
               ),
               picked: circles[i].id == circle?.id,
-              first: false,
-              last: false,
               onTap: () => pick(WhoPicked(circles[i].id)),
             ),
           WhosItForRow(
@@ -89,8 +81,6 @@ class WhosItForList extends StatelessWidget {
             name: strings.whosItForGroupAndGuests(choices.groupName),
             line: strings.whosItForGroupAndGuestsLine,
             picked: picks(WhoFor.groupAndGuests),
-            first: false,
-            last: !choices.offersGuestList,
             onTap: () => pick(const WhoPicked.whoFor(WhoFor.groupAndGuests)),
           ),
           if (choices.offersGuestList)
@@ -99,8 +89,6 @@ class WhosItForList extends StatelessWidget {
               name: strings.whosItForGuestList,
               line: strings.whosItForGuestListLine,
               picked: picks(WhoFor.guestList),
-              first: false,
-              last: true,
               onTap: () => pick(const WhoPicked.whoFor(WhoFor.guestList)),
             ),
         ],
