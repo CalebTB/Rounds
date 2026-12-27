@@ -68,6 +68,7 @@ In `docs/names.json`: the functions `event_chat_keep_days` and `post_photo_asks`
 - **`lib/features/chat/chat_body.dart` is also `search-1` Part C's.** This part changed one read there (the days, from `eventChatDaysProvider`) and its import. The second of the two to merge keeps both. Tried on Dec 27 against pull request 195 (`9d53462`): it clashes in `chat_body.dart` (one block, the notice's days beside search's change), in `app_icons.dart` (the groundwork's star beside search's glass) and in `app_en.arb` with the generated strings (each part's words at the end). Pull request 194 and `dev` at `0ff411a` merge clean.
 - **Every phone needs the server first.** The app now expects `event_chat` in what `group_limits` answers, and treats an answer without it as an error. The migration goes out with the release, before the app, as always.
 - **Goldens to make:** `V2ChatPhotoAsk`, `V2ChatPhotoCount`, `V2ChatClearsSoon`, light and dark.
+- **Goldens to make again, six that this part changes on purpose:** `V2PollCardTwelve`, `V2PollCardTwelveOpen` and `V2PollCardTwelveLarge`, light and dark. They are an event's chat in a group with Rounds+, so the line at the top now says "Chat clears 30 days after the event", as their boards draw it; the goldens still say 7. Nothing else in them changed. List them under "Look changes".
 - **`openEventPhotos` in `lib/features/events/event_navigation.dart`** says in its comment that the chat's ask uses it. It can't (A10); the comment wants a word changed.
 - **Spec lines to change with Caleb's yes:** the event chat's row and its lifetime ("Deleted 7 days after"), the `event_messages` row, the Scheduling row, and a dated line for the new kind and the two system lines.
 
@@ -97,5 +98,5 @@ Run on this branch, Dec 27, 2026, with Flutter 3.50.4:
 - `send-push`: `deno test`, 208 passed.
 - `python3 scripts/check_all.py`: clean. `flutter analyze`: no issues.
 - `flutter test` on `test/core`, `test/l10n`, `test/theme`, `test/docs`, and the features `chat`, `chat_cards`, `chat_plan`, `chat_poll`, `chat_suggest`, `inbox`, `event`, `photos`, `headcount`, `home`, `notify`, `poll_form` and `one_offs`.
-- `test/board_shots`: every screen already built still matches its goldens.
+- `test/board_shots`: every screen already built still matches its goldens but the six above, which wait for the Join.
 - Not run: the rest of the Flutter suite, and `test/local_stack`, which needs the Supabase stack. The full suites run on GitHub with the Join's pull request, since a branch with no pull request gets no CI.
