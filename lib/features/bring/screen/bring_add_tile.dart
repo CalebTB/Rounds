@@ -99,10 +99,16 @@ class _BringAddTileState extends State<BringAddTile> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final reduce = ReduceMotion.isOn(context);
-    return AnimatedSize(
-      duration: reduce ? Duration.zero : AppDurations.durationFast,
+    final grows = ReduceMotion.plan(
+      context,
+      duration: AppDurations.durationFast,
       curve: AppEasing.easeGlide,
+    );
+    return AnimatedSize(
+      // With Reduce Motion on the height is taken at once, by a curve that
+      // jumps: a size motion can't run for no time at all.
+      duration: grows.duration,
+      curve: grows.moves ? grows.curve : const Threshold(0),
       alignment: AlignmentDirectional.topStart,
       child: KeptSwitcher(
         duration: AppDurations.durationFast,
