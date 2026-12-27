@@ -1,6 +1,6 @@
 # Places 1 · Part A · Recent places
 
-Built Dec 27, 2026 on `places-1/recent`, pull request NN into `dev`. From `docs/sprints/places-plan.md`, Part A (the plan is committed by Part C, which owns that file; this branch doesn't carry it).
+Built Dec 27, 2026 on `places-1/recent`, pull request 183 into `dev`. From `docs/sprints/places-plan.md`, Part A (the plan is committed by Part C, which owns that file; this branch doesn't carry it).
 
 **Builds on `menus-1` Part A, which isn't merged yet** (pull request 180, `menus-1/list`). The branch was cut from its shared list commit `d4368f2`, and that branch's head was merged in before the push. Merge 180 first, and this pull request shows only its own files.
 
