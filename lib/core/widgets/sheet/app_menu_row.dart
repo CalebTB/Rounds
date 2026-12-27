@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../icons/app_icon.dart';
 import '../icons/app_icons.dart';
+import '../layout/widest_word_fits.dart';
 import '../list_row/row_hairline.dart';
 import '../motion/pressable.dart';
 
@@ -25,9 +26,15 @@ import '../motion/pressable.dart';
 /// has one too, such as an `AppMenuRowButton`: the row's tap stops where
 /// the button starts.
 ///
+/// A [disabled] row is a choice that can't be picked now, as a way to pay
+/// is while offline: it stays as it is and takes no tap, and a screen
+/// reader hears a button that is disabled.
+///
 /// The words wrap rather than cut short, so the largest text reads whole,
 /// unless [titleMaxLines] or [detailMaxLines] says how many lines someone's
-/// own words may take before they end in "…".
+/// own words may take before they end in "…". With [wordsFit], a word
+/// wider than its line shrinks its text whole rather than break inside
+/// itself (`WidestWordFits`).
 class AppMenuRow extends StatelessWidget {
   const AppMenuRow({
     super.key,
@@ -40,10 +47,12 @@ class AppMenuRow extends StatelessWidget {
     this.onTap,
     this.strong,
     this.destructive = false,
+    this.disabled = false,
     this.selected,
     this.semanticLabel,
     this.titleMaxLines,
     this.detailMaxLines,
+    this.wordsFit = false,
   }) : assert(icon == null || mark == null, 'An icon or a mark, not both.');
 
   final String title;
@@ -71,6 +80,9 @@ class AppMenuRow extends StatelessWidget {
   /// Title and icon in `danger`. Put it last.
   final bool destructive;
 
+  /// A choice that can't be picked now. [onTap] isn't called.
+  final bool disabled;
+
   /// Picked or not, for a row that is one of a group to pick from: a
   /// screen reader hears it as one of the group, the picked one "selected".
   final bool? selected;
@@ -80,6 +92,12 @@ class AppMenuRow extends StatelessWidget {
 
   final int? titleMaxLines;
   final int? detailMaxLines;
+
+  /// Whether the title and the second line each shrink to keep their
+  /// widest word whole, as an event's title does beside its date at the
+  /// largest text on a small phone. A line with a most of lines ends in
+  /// "…" instead.
+  final bool wordsFit;
 
   @override
   Widget build(BuildContext context) {
@@ -92,22 +110,28 @@ class AppMenuRow extends StatelessWidget {
         ? AppTextStyles.bodyStrong
         : AppTextStyles.body;
 
+    Widget line(String text, TextStyle style, int? maxLines) {
+      final words = Text(
+        text,
+        maxLines: maxLines,
+        overflow: maxLines == null ? null : TextOverflow.ellipsis,
+        style: style,
+      );
+      return wordsFit && maxLines == null
+          ? WidestWordFits(child: words)
+          : words;
+    }
+
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          title,
-          maxLines: titleMaxLines,
-          overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
-          style: titleStyle.copyWith(color: ink),
-        ),
+        line(title, titleStyle.copyWith(color: ink), titleMaxLines),
         if (second != null)
-          Text(
+          line(
             second,
-            maxLines: detailMaxLines,
-            overflow: detailMaxLines == null ? null : TextOverflow.ellipsis,
-            style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+            AppTextStyles.footnote.copyWith(color: c.textMuted),
+            detailMaxLines,
           ),
       ],
     );
@@ -154,10 +178,10 @@ class AppMenuRow extends StatelessWidget {
         ],
       ),
     );
-    final row = onTap == null
+    final row = onTap == null && !disabled
         ? content
         : Pressable(
-            onTap: onTap,
+            onTap: disabled ? null : onTap,
             selected: selected,
             semanticLabel: semanticLabel,
             child: semanticLabel == null
@@ -200,54 +224,6 @@ class _Lined extends StatelessWidget {
         child,
         PositionedDirectional(top: 0, start: 0, end: endInset, child: line),
       ],
-    );
-  }
-}
-
-/// A button at an `AppMenuRow`'s end with its own tap (V2Where, the × on
-/// a recent place): its [icon] in `text-subtle`, in a box at least
-/// `tap-min` wide and `row-min` tall. It presses as every tappable thing
-/// does (Motion 11).
-///
-/// [semanticLabel] says what it does, with what to ("Remove Lake house
-/// from recent places"). A null [onTap] is the button that can't be
-/// tapped now: it stays, so the row keeps its shape, at half opacity
-/// (`ComponentAmounts.subtleDisabledOpacity`).
-class AppMenuRowButton extends StatelessWidget {
-  const AppMenuRowButton({
-    super.key,
-    required this.icon,
-    required this.semanticLabel,
-    required this.onTap,
-  });
-
-  final AppIcons icon;
-  final String semanticLabel;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: semanticLabel,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minWidth: AppSizes.tapMin,
-          minHeight: AppSizes.rowMin,
-        ),
-        child: Center(
-          widthFactor: 1,
-          heightFactor: 1,
-          child: Opacity(
-            opacity: onTap == null ? ComponentAmounts.subtleDisabledOpacity : 1,
-            child: AppIcon(
-              icon,
-              size: MenuAmounts.endButtonIcon,
-              color: context.colors.textSubtle,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
