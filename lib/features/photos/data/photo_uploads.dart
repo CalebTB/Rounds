@@ -22,7 +22,9 @@ const photoUploadsAtOnce = 2;
 ///
 /// Photos wait here in the order they were added, [photoUploadsAtOnce] on
 /// their way at a time. While the phone is offline they wait, and go when
-/// it is back. One that fails stays, with why, for [PhotoUploads.retry] or
+/// it is back. One that waits is made smaller ahead of its turn, one at a
+/// time, so its tile has its picture while it waits (V2PhotosUploading,
+/// V2PhotosOffline). One that fails stays, with why, for [PhotoUploads.retry] or
 /// [PhotoUploads.giveUp]; the others carry on. One that lands leaves the
 /// list, and [PhotoUploads.landed] says so.
 ///
@@ -37,6 +39,7 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
   final _landed = StreamController<PhotoLanded>.broadcast(sync: true);
   final _work = <String, _Work>{};
   int _running = 0;
+  bool _readying = false;
 
   /// Each photo from this phone as everyone can see it, just before it
   /// leaves the list: to keep its place in a grid, or to make it the cover.
@@ -73,6 +76,7 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
         PhotoUpload(key: key, eventId: eventId),
     ];
     _next();
+    _readyNext();
     return [for (final (:key, work: _) in added) key];
   }
 
@@ -121,7 +125,7 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
   Future<void> _send(PhotoUpload upload, _Work work) async {
     final key = upload.key;
     try {
-      final shrunk = work.shrunk ??= await _shrink(work);
+      final shrunk = await _shrunk(work);
       if (!_has(key, work)) return;
       _show(key, PhotoUploadStep.uploading, preview: shrunk.small);
       try {
@@ -152,6 +156,49 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
       }
     }
   }
+
+  /// Makes the next waiting photo smaller ahead of its turn, and then the
+  /// one after: one at a time, so the phone never holds more than one
+  /// waiting photo at its full size. The phone needn't be online for it.
+  void _readyNext() {
+    if (!ref.mounted || _readying) return;
+    for (final upload in state) {
+      final work = _work[upload.key];
+      if (work == null || work.readied) continue;
+      if (upload.step != PhotoUploadStep.waiting) continue;
+      work.readied = true;
+      _readying = true;
+      unawaited(
+        _ready(upload.key, work).whenComplete(() {
+          _readying = false;
+          _readyNext();
+        }),
+      );
+      return;
+    }
+  }
+
+  Future<void> _ready(String key, _Work work) async {
+    final ShrunkPhoto shrunk;
+    try {
+      shrunk = await _shrunk(work);
+    } on EventPhotoFailure {
+      // Its turn finds the same, and says why.
+      return;
+    }
+    final upload = _has(key, work) ? _upload(key) : null;
+    if (upload == null || upload.preview != null) return;
+    _show(key, upload.step, failure: upload.failure, preview: shrunk.small);
+  }
+
+  /// The photo made ready to upload: made once, for whoever asks first,
+  /// its turn or [_readyNext]. One that couldn't be made is tried again
+  /// the next time it is asked for.
+  Future<ShrunkPhoto> _shrunk(_Work work) =>
+      work.shrinking ??= _shrink(work).onError<EventPhotoFailure>((failure, _) {
+        work.shrinking = null;
+        throw failure;
+      });
 
   Future<ShrunkPhoto> _shrink(_Work work) async {
     final Uint8List original;
@@ -256,6 +303,10 @@ class _Work {
   /// Whether it may still start again under a fresh id: once a try.
   bool freshIdLeft = true;
 
-  /// Kept from the first time, so a retry doesn't shrink it again.
-  ShrunkPhoto? shrunk;
+  /// The photo being made smaller, or made: kept from the first time, so
+  /// neither its turn nor a retry shrinks it again.
+  Future<ShrunkPhoto>? shrinking;
+
+  /// Whether it has been made smaller ahead of its turn, or tried.
+  bool readied = false;
 }

@@ -28,6 +28,7 @@ import '../events/rsvp_response.dart';
 import '../money/money_providers.dart';
 import '../nudge/nudge_kind.dart';
 import '../nudge/nudge_providers.dart';
+import '../photos/event/event_pages_layout.dart';
 import '../poll/poll_detail.dart';
 import '../poll/poll_pick_controller.dart';
 import '../poll/poll_shown_again.dart';
@@ -43,6 +44,17 @@ import '../one_offs/one_offs_providers.dart';
 import '../one_offs/round/make_round_sheet.dart';
 import '../one_offs/round/round_people.dart';
 import '../one_offs/web_guest_answers.dart';
+import '../photos/data/photo_reads.dart';
+import '../photos/data/photos_pass.dart';
+import '../photos/event/add_event_photos.dart';
+import '../photos/event/event_pages.dart';
+import '../photos/event/event_pages_amounts.dart';
+import '../photos/event/event_pages_bar.dart';
+import '../photos/event/event_pages_controller.dart';
+import '../photos/event/event_pages_switch.dart';
+import '../photos/event/event_photo_adding.dart';
+import '../photos/event/event_photos_access.dart';
+import '../photos/event/event_photos_page.dart';
 import '../santa/state/santa_providers.dart';
 import 'add_to_calendar_flow.dart';
 import 'cancel_event_flow.dart';
@@ -95,6 +107,16 @@ import 'poll_host_menu.dart';
 /// rise in, in order (`EventPage`). Content that lands late rises as soon
 /// as it lands.
 ///
+/// An event in a group with Rounds+ has two pages, Details and Photos,
+/// under one heading and a switch (photos-1; V2EventDetails, V2PhotosAll;
+/// `EventPages`, Motion 60): swipe or tap the switch to change page, and a
+/// swipe in from the left edge is still Back. Scrolled, the heading folds
+/// away and the bar carries the event's name, with a "+" on Photos
+/// (`EventPagesBar`). A past event in a group that never had Rounds+ has
+/// the two pages too, with Photos offering it; any other event there, and
+/// every one-off, looks as it did before (`EventPhotosAccess`). With
+/// [onPhotos] it opens on Photos, when it has that page.
+///
 /// With [asTab] it is a one-off's Event tab (Sprint 17, V2OneOffInside):
 /// the group selector and the bell in the top bar in place of back, and
 /// More beside the bell while there is one; the event's people are the
@@ -105,10 +127,15 @@ class EventScreen extends ConsumerStatefulWidget {
     required this.eventId,
     this.opening = false,
     this.asTab = false,
+    this.onPhotos = false,
   });
 
   final String eventId;
   final bool opening;
+
+  /// Whether it opens on its Photos page rather than its Details
+  /// (`AppRoutes.eventPhotosOn`).
+  final bool onPhotos;
 
   /// Whether it is a one-off's Event tab rather than a page pushed in a
   /// tab.
@@ -119,7 +146,7 @@ class EventScreen extends ConsumerStatefulWidget {
 }
 
 class _EventScreenState extends ConsumerState<EventScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   /// How far the open has run, on the frame clock the motions run on, so
   /// content that lands part way waits only for the rest.
   late final AnimationController _sinceOpened = AnimationController(
@@ -134,6 +161,12 @@ class _EventScreenState extends ConsumerState<EventScreen>
   /// shows: Motion 14 waits `durationFast` for the card's words to fade.
   Duration? _riseAfter;
 
+  /// Where the event's two pages stand, once it has two.
+  EventPagesController? _pages;
+
+  /// The Photos page's scroll, so new photos can be shown at its top.
+  final _photosScroll = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -142,6 +175,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
 
   @override
   void dispose() {
+    _pages?.dispose();
+    _photosScroll.dispose();
     _sinceOpened.dispose();
     super.dispose();
   }
@@ -174,6 +209,60 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = detailFailed || crewFailed;
 
+    // Whether it has a Photos page comes from its group's Rounds+, read
+    // beside the event so the page doesn't change once it shows. A failed
+    // read is no Photos page until the next pull down.
+    final passGroup =
+        event?.groupId ?? (event == null && oneOffId == null ? groupId : null);
+    final pass = passGroup == null
+        ? null
+        : ref.watch(photosPassProvider(passGroup));
+    final passKnown = pass == null || pass.hasValue || pass.hasError;
+    final hadPlus =
+        event?.groupId != null &&
+        pass?.value != null &&
+        pass!.value!.state != PhotosPassState.never;
+    final photos = hadPlus ? ref.watch(eventPhotosProvider(eventId)) : null;
+    // A few events have the page only while they have photos.
+    final countKnown =
+        event == null ||
+        photos == null ||
+        photos.hasValue ||
+        photos.hasError ||
+        !EventPhotosAccess.needsCount(event: event, pass: pass?.value);
+    final access = event == null || widget.asTab
+        ? null
+        : EventPhotosAccess.of(
+            event: event,
+            past: past,
+            pass: pass?.value,
+            photoCount: photos?.value?.length,
+          );
+    final pages = access == null
+        ? null
+        : _pages ??= EventPagesController(
+            vsync: this,
+            startOn: widget.onPhotos
+                ? EventPagesController.photos
+                : EventPagesController.details,
+          );
+    final adding = access?.page == EventPhotosKind.photos
+        ? ref.watch(eventPhotoAddingProvider(eventId))
+        : null;
+    // The photos everyone sees: those read, and this phone's just up.
+    final read = photos?.value ?? const [];
+    final photoCount =
+        read.length +
+        (adding?.landed.keys
+                .where((id) => read.every((photo) => photo.id != id))
+                .length ??
+            0);
+    final canAddPhotos =
+        access != null &&
+        access.canAdd &&
+        read.length < EventPagesAmounts.eventHolds;
+    final photosWaiting = !passKnown || !countKnown;
+
     final polling = event?.isPolling ?? false;
     final hostsPoll = polling && event!.isHostedBy(personId);
     final more =
@@ -201,23 +290,35 @@ class _EventScreenState extends ConsumerState<EventScreen>
                   after: AppDurations.durationFast,
                   rises: false,
                   play: widget.opening,
-                  child: AppTopBar.pushed(
-                    parentTitle: tab.title(strings),
-                    onBack: () => _back(tab),
-                    actions: [?more],
-                  ),
+                  child: pages == null
+                      ? AppTopBar.pushed(
+                          parentTitle: tab.title(strings),
+                          onBack: () => _back(tab),
+                          actions: [?more],
+                        )
+                      : EventPagesBar(
+                          controller: pages,
+                          parentTitle: tab.title(strings),
+                          onBack: () => _back(tab),
+                          title: event?.title,
+                          more: more,
+                          onAdd: canAddPhotos ? () => _addPhotos(event!) : null,
+                        ),
                 ),
           body: LoadView(
             hasContent:
                 detail.hasValue &&
                 (crew?.hasValue ?? false) &&
-                personId != null,
+                personId != null &&
+                !photosWaiting,
             failed: failed,
             // Once something failed, only its own retry counts as working.
             working: failed
                 ? (detailFailed && detail.isLoading) ||
                       (crewFailed && crew.isLoading)
-                : detail.isLoading || (crew?.isLoading ?? false),
+                : detail.isLoading ||
+                      (crew?.isLoading ?? false) ||
+                      photosWaiting,
             onRefresh: () => _refresh(groupId, oneOffId),
             content: (context) {
               // Inside a one-off, its web guests are on it too.
@@ -248,8 +349,14 @@ class _EventScreenState extends ConsumerState<EventScreen>
                     );
               final riseAfter = _riseAfter ??=
                   AppDurations.durationFast * (1 - _sinceOpened.value);
-              if (past) {
+              String pastLine() => strings.pastEventLine(
+                view.event,
+                zone,
+                PhoneToday.of(ref.read(clockProvider), zone).day,
+              );
+              Widget pastPage([EventPagesTop? top]) {
                 return PastEventPage(
+                  top: top,
                   view: view,
                   // A finished one-off's host makes it a round (Sprint 17).
                   onMakeRound: oneOffId == eventId && view.hosting
@@ -268,16 +375,13 @@ class _EventScreenState extends ConsumerState<EventScreen>
                       : null,
                   // Its guests don't repeat a one-off (Sprint 17).
                   doItAgain: oneOffId != eventId,
-                  line: strings.pastEventLine(
-                    view.event,
-                    zone,
-                    PhoneToday.of(ref.read(clockProvider), zone).day,
-                  ),
+                  line: pastLine(),
                   opening: widget.opening,
                   riseAfter: riseAfter,
                 );
               }
-              return _pageFor(
+
+              Widget page([EventPagesTop? top]) => _pageFor(
                 context,
                 view: view,
                 poll: shown.poll,
@@ -287,9 +391,49 @@ class _EventScreenState extends ConsumerState<EventScreen>
                 personId: personId,
                 landing: pick.picked,
                 riseAfter: riseAfter,
+                top: top,
+              );
+              if (pages == null || access == null) {
+                return past ? pastPage() : page();
+              }
+              return EventPages(
+                controller: pages,
+                heading: past
+                    ? PastEventHeading(
+                        view: view,
+                        line: pastLine(),
+                        opening: widget.opening,
+                        riseAfter: riseAfter,
+                      )
+                    : EventPageHeading(
+                        view: view,
+                        opening: widget.opening,
+                        riseAfter: riseAfter,
+                      ),
+                pageSwitch: RiseIn(
+                  order: 2,
+                  after: riseAfter,
+                  play: widget.opening,
+                  child: EventPagesSwitch(
+                    controller: pages,
+                    photoCount: photoCount,
+                    adding: adding?.share,
+                  ),
+                ),
+                details: (context, top) => past ? pastPage(top) : page(top),
+                photos: (context, top) => EventPhotosPage(
+                  eventId: eventId,
+                  access: access,
+                  past: past,
+                  top: top,
+                  scroll: _photosScroll,
+                  personId: personId,
+                  nameOf: (id) => crew.requireValue.member(id)?.firstName,
+                  onAdd: () => _addPhotos(view.event),
+                ),
               );
             },
-            loading: (context) => const EventSkeleton(),
+            loading: (context) => EventSkeleton(onPhotos: widget.onPhotos),
             failure: (context, {required onRetry, required retrying}) =>
                 AppCenteredBody(
                   child: _isNotFound(detail.error)
@@ -321,6 +465,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
                   oneOffId: oneOffId,
                 );
               }
+              if (!passKnown) ref.invalidate(photosPassProvider(passGroup!));
+              if (!countKnown) ref.invalidate(eventPhotosProvider(eventId));
             },
           ),
         ),
@@ -343,6 +489,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
     required String personId,
     required bool landing,
     required Duration riseAfter,
+    EventPagesTop? top,
   }) {
     final strings = AppLocalizations.of(context);
     final twentyFourHour = MediaQuery.alwaysUse24HourFormatOf(context);
@@ -377,6 +524,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
       landing: inPlace && !event.isPolling,
       opening: widget.opening,
       riseAfter: riseAfter,
+      top: top,
     );
     final plan = MotionPlan.fade;
     return KeptSwitcher(
@@ -425,6 +573,14 @@ class _EventScreenState extends ConsumerState<EventScreen>
     if (event != null && event.guestsOn && oneOffId != widget.eventId) {
       ref.invalidate(eventPeopleProvider(widget.eventId));
     }
+    // Its group's Rounds+ and its photos are read beside it too, and keep
+    // what they show.
+    final photosGroup = event?.groupId;
+    if (photosGroup != null) {
+      ref
+        ..invalidate(photosPassProvider(photosGroup))
+        ..invalidate(eventPhotosProvider(widget.eventId));
+    }
     await Future.wait([
       ref.refresh(eventDetailProvider(widget.eventId).future),
       ?refreshEventCrew(
@@ -435,6 +591,31 @@ class _EventScreenState extends ConsumerState<EventScreen>
       ),
     ]);
   }
+
+  /// Opens Add photos (V2PhotosAdd). What is picked shows at the top of
+  /// the Photos page, which the pages turn to.
+  void _addPhotos(Event event) => unawaited(
+    showAddEventPhotos(
+      context,
+      ref,
+      eventId: event.id,
+      eventTitle: event.title,
+      onAdded: () {
+        if (!mounted) return;
+        final still = ReduceMotion.isOn(context);
+        _pages?.turnTo(EventPagesController.photos, still: still);
+        if (!_photosScroll.hasClients) return;
+        if (still) return _photosScroll.jumpTo(0);
+        unawaited(
+          _photosScroll.animateTo(
+            0,
+            duration: AppDurations.durationBase,
+            curve: AppEasing.easeSettle,
+          ),
+        );
+      },
+    ),
+  );
 
   /// Back to the tab: the screen under this one, or the tab's root when
   /// nothing is under it. Over a crew chat (`EventTab.overCrewChat`), the

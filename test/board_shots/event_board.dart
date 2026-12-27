@@ -2,6 +2,7 @@
 // list and Edit event: Jordan's, today at 5 PM at Jordan's place, eight
 // going with guests, one maybe and one no reply, with its bring list, its
 // chat and its groceries.
+import 'package:flutter/painting.dart' show ImageProvider;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
@@ -113,7 +114,11 @@ class FriendsgivingBoard {
   final online = FakeOnlineStatus();
 
   /// Pumps the app on its fakes, this bring list in place of the server's.
-  Future<void> pump(WidgetTester tester) => pumpApp(
+  /// Photos are drawn as [photoImages] makes them, when given.
+  Future<void> pump(
+    WidgetTester tester, {
+    ImageProvider Function(Uri link)? photoImages,
+  }) => pumpApp(
     tester,
     auth: world.auth,
     crew: world.crew,
@@ -124,6 +129,8 @@ class FriendsgivingBoard {
     chat: world.chat,
     money: world.money,
     limits: world.limits,
+    eventPhotos: world.photos,
+    photoImages: photoImages,
     waiting: waiting,
     autoNudges: autoNudges,
     online: online,

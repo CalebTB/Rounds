@@ -1,6 +1,6 @@
 # Search piece 1 · Part B · The search page
 
-Built Dec 27, 2026 on `search-1/screen`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part B. The plan is `docs/sprints/limits-search-plan.md`. Started from Part G's head on `limits-1/groundwork` (pull request 178), which merged into `dev` while this was being built, so the branch now sits on `dev` at `97c875d`. No pull request of its own: the plan gives Part C one for both, "Search 1 · Search".
+Built Dec 27, 2026 on `search-1/screen`, from the approved raised limits and search plan with amendment 1 (Caleb, Dec 27, 2026), Part B. The plan is `docs/sprints/limits-search-plan.md`. Started from Part G's head on `limits-1/groundwork` (pull request 178), which merged into `dev` while this was being built. `dev` was merged in once more after the photos pull request (171), so the branch holds `dev` at `5640960` and waits on no open pull request. No pull request of its own: the plan gives Part C one for both, "Search 1 · Search".
 
 The close folds this note into the piece's own note.
 
@@ -124,4 +124,5 @@ On staging, with the test switch for Rounds+. Sign in as someone in two groups.
 - `flutter test --update-goldens test/board_shots/board_shots_test.dart --plain-name "V2Search"`: the 26 new goldens, made on purpose. No shipped golden changed.
 - The whole suite, run once: 7,531 passed, 25 skipped, 7 failed. Six were one fault in this part, found by that run: the glass set its state from a listener, which could land while a screen was being built (five tests that leave the Events tab for an event's chat or an event that isn't there, and one Secret Santa screen test). The glass now works its answer out instead. The seventh was this part's own new motion test, which ran while it was still being written. Those test files and `test/features/events` were run again: all passed. The suite was not run a second time in full.
 - `/design-check`: three must-fixes, fixed (see Done-when 7), and one should-fix, fixed (B18).
+- After `dev` with the photos pull request was merged in (the strings file and `docs/built-boards.json` took both sides, and the generated strings were made again): `check_all` clean with 289 built boards, `flutter analyze` no issues, and `test/features/search`, `test/features/events`, `test/core/navigation`, `test/docs`, the icon test and the search board shots all passed.
 - No database change, so no database tests.

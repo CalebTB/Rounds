@@ -30,3 +30,13 @@ void openEventAgain(BuildContext context, Event past) {
       : AppRoutes.newEventFor(circleId);
   unawaited(context.push(location, extra: EventCopy.of(past)));
 }
+
+/// Opens an event on its Photos page (V2PhotosAll, photos-1), pushed
+/// inside the tab at [tabRoot], keeping the tab bar, as the event itself
+/// opens: from the album and, in `photos-2`, Home and the chat's ask. An
+/// event with no Photos page opens on its Details.
+void openEventPhotos(
+  BuildContext context, {
+  required String tabRoot,
+  required String eventId,
+}) => unawaited(context.push(AppRoutes.eventPhotosOn(tabRoot, eventId)));
