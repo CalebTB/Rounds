@@ -15,7 +15,7 @@ The server side of Builds 1 to 5, and the Done when lines a database can check. 
   - **Builds 3.** With `with_group_costs => true`, the six functions a group's Money tab calls (`money_balances`, `balance_items`, `money_activity`, `mark_paid`, `undo_mark_paid`, `send_balance_nudge`) count the group's own costs beside its events'. `balance_items` and `money_activity` say which is which in a new column, `kind` (`event` or `pass`). The words "Rounds+ for {group}" are the phone's, from the strings file (Part B).
   - **Builds 4, the renewal ask.** Every renewal Apple charges writes a new charge with its ask open. `pass_split_asks()` gives the buyer their open asks; `close_pass_split_ask(charge_id)` is "not now". Nothing is ever split by the server on its own.
   - **Delete group.** `group_has_unpaid_shares` and `delete_group` count a group cost's unpaid shares: "Settle up first" (RD038).
-  - **The test switch.** An active test pass (`set_test_plus`) carries a test charge of 3999 cents, so a split can be tried on staging with no purchase. `active` again by the same person is a renewal.
+  - **The test switch.** An active test pass (`set_test_plus`) carries a test charge of 2499 cents, the yearly price, so a split can be tried on staging with no purchase. `active` again by the same person is a renewal.
 - **Server function** `supabase/functions/apple-notices/`: reads the transaction's own id, the date Apple charged, the price and the currency from what Apple signed, and calls `record_plus_transaction` in place of `record_plus_notice`.
 - **Tests:** `supabase/tests/group_cost_test.sql` (197 checks) and two more in the function's own (71, was 69).
 
@@ -67,10 +67,10 @@ All defaults, waiting on Caleb, unless it says otherwise.
 - **A11: nobody is told about a split, and the server sends no renewal push.** Both need words and a place to land that only the boards can give. Once the boards for "asked for their share" and the renewal ask are approved, the push is one small migration and two strings. Until then a member finds their share in Money, and the buyer is asked when they next open the app (Part B reads `pass_split_asks`).
 - **A12: a member who leaves still owes their share,** as with an event's cost, and a buyer who leaves is still owed. The shares stay on the books either way.
 - **A13: deleting a group takes its charges and its settled costs with it.** `delete_account` is untouched: when it deletes a group its only member owned, nobody else is in that group to owe anything.
-- **A14: the test charge is 3999 cents, yearly,** whatever the test pass's state was set to before.
-- **A15: a sandbox purchase can be split like a real one.** App Review and TestFlight buy in Apple's sandbox against the live server (plus-1 A3), and App Review has to be able to see the split. So a TestFlight tester's free purchase writes a 39.99 charge its buyer can share out on live. It unlocks nothing and moves no money: anyone can already add an event cost of any amount and ask friends to pay it back.
+- **A14: the test charge is 2499 cents, yearly,** whatever the test pass's state was set to before. It was 3999 until the price changed on Dec 27, 2026 (`docs/sprints/plus-1-prices.md`).
+- **A15: a sandbox purchase can be split like a real one.** App Review and TestFlight buy in Apple's sandbox against the live server (plus-1 A3), and App Review has to be able to see the split. So a TestFlight tester's free purchase writes a 24.99 charge its buyer can share out on live. It unlocks nothing and moves no money: anyone can already add an event cost of any amount and ask friends to pay it back.
 - **A16: undo never puts a share back as owed on a refunded charge.** Once Apple has refunded a period, an Undo of "marked paid" on its shares answers "nothing to undo".
-- **A17: a charge over the most a cost can be (`expense_amount_max_cents`, 10,000.00) isn't kept.** It can't happen at 39.99 in USD or CAD; it guards a storefront with a large-number currency if Rounds is ever sold in one.
+- **A17: a charge over the most a cost can be (`expense_amount_max_cents`, 10,000.00) isn't kept.** It can't happen at 24.99 in USD or its price in CAD; it guards a storefront with a large-number currency if Rounds is ever sold in one.
 
 One thing the plan doesn't say, for the coordinator: **which part makes the Money screens draw a pass's cost.** Part A reads as server only ("counting it"), and Part B as the offer, the split sheet and the renewal ask. Drawing the row "Rounds+ for {group}" in Money, the balance and Settle up changes those screens, so it needs the boards. This part leaves it to Part B.
 
@@ -93,15 +93,15 @@ In `docs/names.json`: table `pass_charges`; functions `record_plus_transaction`,
 - **To show group costs**, `SupabaseMoneyRepository` passes `with_group_costs: true` on the six grouped calls. Then: `balance_items` and `money_activity` rows have `kind`, and for `kind = 'pass'` their `event_id` and `event_title` are null (`money_rows.dart` reads both as non-null today); `mark_paid`'s answer gains `pass_count`, and `event_titles` can be empty; a row read straight from `expenses` can have a null `event_id` and no `events(title)`.
 - **`balance_paid`'s data** for a single pass cost is `{expense_id, group_cost: "pass"}` with no `note` or `title`. The inbox row and `send-push` need words for it; today they would fall back to the many-costs wording.
 - **A group cost's `note`** is the stand-in `Rounds+`. Don't show it; word the row from the strings file with the group's name.
-- **On staging:** `set_test_plus(group, 'active')` gives a 39.99 test charge to split; calling it again makes a renewal to ask about.
-- **The close:** `docs/RELEASES.md` needs no new step. The first sandbox purchase should be checked for the price arriving: `pass_cost` should say 3999 (or 499) and the right currency.
+- **On staging:** `set_test_plus(group, 'active')` gives a 24.99 test charge to split; calling it again makes a renewal to ask about.
+- **The close:** `docs/RELEASES.md` needs no new step. The first sandbox purchase should be checked for the price arriving: `pass_cost` should say 2499 (or 299) and the right currency.
 
 ## Known bugs and rough edges
 
 - **Old phones and pass costs:** see A2.
 - **Apple's price field** (`price`, the price times 1000, and `currency`) is read as Apple's own App Store Server Library describes it. No real purchase has been through it yet; nothing can be test-bought until the Paid Apps agreement is done.
 - **Upgrading from monthly to yearly.** Apple ends the monthly period early and charges for the year. A split of the monthly charge stays as it was beside any split of the yearly one, unless Apple sends the monthly one as refunded. The buyer can take the old split back while nobody has paid it.
-- **Currency.** Money shows amounts with no currency. A buyer on Canada's App Store shares out 54.99 Canadian (or whatever Apple's price is there) and everyone sees "54.99". Fine while a group shares one country; Part B's boards should say if the pass's row needs the currency.
+- **Currency.** Money shows amounts with no currency. A buyer on Canada's App Store shares out 34.99 Canadian (or whatever Apple's price is there) and everyone sees "34.99". Fine while a group shares one country; Part B's boards should say if the pass's row needs the currency.
 - **The test switch, staging only.** Turning a test pass off, or another member setting it afresh, takes the test charges and their splits with it, paid shares too.
 - **Not run:** two sessions at the very same moment (the locks were read, not raced), and PostgREST choosing between the functions over HTTP (checked from their signatures).
 - **`supabase db lint` wasn't run:** no Docker in the build container. CI runs it.
