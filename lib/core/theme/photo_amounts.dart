@@ -4,8 +4,8 @@ import 'generated/app_spacing.dart';
 /// (the "Rounds · Photos" canvas; photos-1 and photos-2). Hand-written,
 /// each named once with its board.
 abstract final class PhotoAmounts {
-  /// Photos in a row on an event's Photos page, in the album and on the
-  /// locked page (V2PhotosAll, V2Album, V2PhotosLocked).
+  /// Photos in a row on an event's Photos page, and in the album
+  /// (V2PhotosAll, V2Album).
   static const int columns = 3;
 
   /// Photos in a row on the event chat's card (V2ChatPhotoCount).
@@ -35,8 +35,4 @@ abstract final class PhotoAmounts {
   /// The picture in the circle of a page with no photos, in points
   /// (V2PhotosEmpty, `width="28"`).
   static const double emptyIcon = 28;
-
-  /// How much of an example photo shows behind the locked page's lock
-  /// (V2PhotosLocked, `opacity: 0.75`).
-  static const double lockedPhotoShown = 0.75;
 }

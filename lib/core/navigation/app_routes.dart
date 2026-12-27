@@ -298,8 +298,7 @@ abstract final class AppRoutes {
       '$tabRoot/$youSegment/$settingsSegment/$calendarFeedSegment';
 
   /// App icon (V2AppIconPick; plus-2 Part B), pushed over Settings in the
-  /// same tab. See Rounds+ pushes the selected group's Group settings over
-  /// it, one [manageSegment] on.
+  /// same tab.
   static String appIconOn(String tabRoot) =>
       '$tabRoot/$youSegment/$settingsSegment/$appIconSegment';
 

@@ -644,7 +644,7 @@ One person buys Rounds+ for a group, yearly or monthly, and everyone in it has i
 
 ## Rounds+ piece 2 · The small extras
 
-Members of a group with Rounds+ can pick the app’s icon on their own iPhone from five: Coral, Mono, Party, Daylight and Midnight (Caleb’s five, Dec 25, 2026; the icons that match a theme come in a later release). Everyone keeps today’s icon, called Standard. The picker is in Settings under Appearance; without Rounds+ the five show with a padlock. Android keeps its icon in 2.0. Boards approved by Caleb on Dec 25, 2026. The icons’ art is in `design/system/assets/AppIcons/`: each of the five as it looks by default, dark, and in gray for the iPhone’s tinted and clear styles. These icons are the one exception to the logo rule against recolouring the mark. The owner of a Rounds+ group also picks how its nudges are worded, from three voices: Standard, Playful and Dry. Those boards and words were approved by Caleb on Dec 27, 2026, 4:34 PM Central.
+Members of a group with Rounds+ can pick the app’s icon on their own iPhone from five: Coral, Mono, Party, Daylight and Midnight (Caleb’s five, Dec 25, 2026; the icons that match a theme come in a later release). Everyone keeps today’s icon, called Standard. The picker is in Settings under Appearance, and its row shows only once one of the person’s groups has Rounds+ (Caleb, Dec 27, 2026). Android keeps its icon in 2.0. Boards approved by Caleb on Dec 25, 2026. The icons’ art is in `design/system/assets/AppIcons/`: each of the five as it looks by default, dark, and in gray for the iPhone’s tinted and clear styles. These icons are the one exception to the logo rule against recolouring the mark. The owner of a Rounds+ group also picks how its nudges are worded, from three voices: Standard, Playful and Dry. Those boards and words were approved by Caleb on Dec 27, 2026, 4:34 PM Central.
 
 | Screen | Board | Note |
 | --- | --- | --- |
@@ -652,7 +652,6 @@ Members of a group with Rounds+ can pick the app’s icon on their own iPhone fr
 | Pick an icon, with Rounds+ | `design/screens/light/V2AppIconPick.dc.html` | Dark: `design/screens/dark/DarkV2AppIconPick.dc.html` |
 | Tap one, and the phone says it changed | `design/screens/light/V2AppIconChanged.dc.html` | Dark: `design/screens/dark/DarkV2AppIconChanged.dc.html`. The message is the iPhone’s own: not drawn by the app, and no golden. |
 | Picked | `design/screens/light/V2AppIconPicked.dc.html` | Dark: `design/screens/dark/DarkV2AppIconPicked.dc.html` |
-| Without Rounds+ | `design/screens/light/V2AppIconLocked.dc.html` | Dark: `design/screens/dark/DarkV2AppIconLocked.dc.html` |
 | The five on a Home Screen | `design/screens/light/V2AppIconHome.dc.html` | Dark: `design/screens/dark/DarkV2AppIconHome.dc.html`. The phone’s own screen, for the icons’ art. Not a screen of the app. |
 | The five in every iPhone style | `design/screens/light/V2AppIconStyles.dc.html` | Dark: `design/screens/dark/DarkV2AppIconStyles.dc.html`. Default, dark, tinted and clear, for the icons’ art (`design/system/assets/AppIcons/`). Not a screen of the app. |
 | Nudge voice in Group settings, for the owner | `design/screens/light/V2NudgeVoiceRow.dc.html` | Dark: `design/screens/dark/DarkV2NudgeVoiceRow.dc.html`. Part A2. |
@@ -776,7 +775,7 @@ One search for a Rounds+ group’s chats, events and places, opened from a magni
 
 ## Photos piece 1 · Event photos and the album
 
-An event is two pages, Details and Photos, side by side under one switch. With Rounds+ everyone in the group adds photos to an event while it is on and after, opens one full screen, saves or shares it, and finds every event’s photos in the group album from the Crew tab. A group without Rounds+ sees a locked Photos page on its past events, and one whose Rounds+ ended keeps what it has and can’t add. The open photo is dark in light and dark. Approved by Caleb on Dec 25, 2026, with the whole Rounds · Photos canvas; the status pill sits on the title’s line (Caleb, Dec 25). The boards’ sample pictures stay on the canvas: the boards name them as `./photo-<name>.jpg`. The canvas’s other boards, for covers, the ask in the chat and the collage, come with the pieces that build them.
+An event is two pages, Details and Photos, side by side under one switch. With Rounds+ everyone in the group adds photos to an event while it is on and after, opens one full screen, saves or shares it, and finds every event’s photos in the group album from the Crew tab. A group without Rounds+ has no Photos page on any event (Caleb, Dec 27, 2026), and one whose Rounds+ ended keeps what it has and can’t add. The open photo is dark in light and dark. Approved by Caleb on Dec 25, 2026, with the whole Rounds · Photos canvas; the status pill sits on the title’s line (Caleb, Dec 25). The boards’ sample pictures stay on the canvas: the boards name them as `./photo-<name>.jpg`. The canvas’s other boards, for covers, the ask in the chat and the collage, come with the pieces that build them.
 
 | Screen | Board | Note |
 | --- | --- | --- |
@@ -820,7 +819,6 @@ An event is two pages, Details and Photos, side by side under one switch. With R
 | The album, nothing in it yet | `design/screens/light/V2AlbumEmpty.dc.html` | Dark: `design/screens/dark/DarkV2AlbumEmpty.dc.html` |
 | The album, loading | `design/screens/light/V2AlbumLoading.dc.html` | Dark: `design/screens/dark/DarkV2AlbumLoading.dc.html` |
 | The album in Group settings | `design/screens/light/V2AlbumManage.dc.html` | Dark: `design/screens/dark/DarkV2AlbumManage.dc.html` |
-| Photos in a free group | `design/screens/light/V2PhotosLocked.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLocked.dc.html` |
 | Photos after Rounds+ ends | `design/screens/light/V2PhotosLapsed.dc.html` | Dark: `design/screens/dark/DarkV2PhotosLapsed.dc.html` |
 | The album after Rounds+ ends | `design/screens/light/V2AlbumLapsed.dc.html` | Dark: `design/screens/dark/DarkV2AlbumLapsed.dc.html` |
 

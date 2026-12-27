@@ -247,11 +247,6 @@ final photos1EventShots = [
     open: (tester) => _bonfire(tester, 300, by: testPeople),
   ),
   BoardShot(
-    board: 'V2PhotosLocked',
-    dark: 'DarkV2PhotosLocked',
-    open: (tester) => _bonfire(tester, 0, pass: neverPlus),
-  ),
-  BoardShot(
     board: 'V2PhotosLapsed',
     dark: 'DarkV2PhotosLapsed',
     open: (tester) => _bonfire(tester, 24, pass: shotLapsed),

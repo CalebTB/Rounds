@@ -192,8 +192,8 @@ enum AppIcons {
   /// piece 1).
   photoSave('photo_save'),
 
-  /// A padlock: what Rounds+ opens, on a free group's Photos page
-  /// (V2PhotosLocked; Photos piece 1).
+  /// A padlock. Nothing draws it since hidden-1: what a group without
+  /// Rounds+ can't use isn't shown (Caleb, Dec 27, 2026).
   lock('lock'),
 
   /// Four panes: Collage on an event's photos (V2CollageStart; Photos

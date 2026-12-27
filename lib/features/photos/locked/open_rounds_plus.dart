@@ -8,7 +8,8 @@ import '../../../core/navigation/app_routes.dart';
 import '../../../core/navigation/under_the_form.dart';
 import '../../../core/setup/setup_gate.dart';
 
-/// Where "See Rounds+" and "Renew" lead, for the group [groupId].
+/// Where what leads to Rounds+ goes, for the group [groupId]: today only
+/// the crew chat's locked line, in a group whose Rounds+ has ended.
 ///
 /// That is the Buy screen, which `plus-1` builds. Until it exists they
 /// open the group's Group settings, where the pass will live (photos

@@ -7960,35 +7960,11 @@ abstract class AppLocalizations {
   /// **'{name}, on now'**
   String appIconOnNow(String name);
 
-  /// What a screen reader hears for an icon behind the padlock, in the app icon picker of a person without Rounds+ (V2AppIconLocked). {name} is the icon's name. plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, part of Rounds+'**
-  String appIconLockedLabel(String name);
-
   /// Under the list in the app icon picker, for a person in a group with Rounds+ (V2AppIconPick). {group} is that group's name. plus-2 Part B.
   ///
   /// In en, this message translates to:
   /// **'All but Standard come with Rounds+ in {group}. If it ends, your icon goes back to Standard.'**
   String appIconFoot(String group);
-
-  /// The chip beside a padlock on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'Rounds+'**
-  String get appIconPlusChip;
-
-  /// On the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'With Rounds+, everyone in the group can pick their own icon.'**
-  String get appIconLockedBody;
-
-  /// The button on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'See Rounds+'**
-  String get appIconSeePlus;
 
   /// The toast when the phone refuses to change the app icon, beside Retry (Motion 63, build notes). plus-2 Part B.
   ///
@@ -12712,36 +12688,6 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again. Nothing has been lost.'**
   String get photosAlbumLoadFailedMessage;
 
-  /// The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'See Rounds+'**
-  String get photosLockedSeePlus;
-
-  /// The chip at the top of a free group's Photos page, beside a padlock: what opens photos (V2PhotosLocked). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Rounds+'**
-  String get photosLockedChip;
-
-  /// What a screen reader hears for the three sample pictures under the padlock on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Example photos'**
-  String get photosLockedExamples;
-
-  /// The heading on a free group's Photos page, on a past event (V2PhotosLocked). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep this night’s photos'**
-  String get photosLockedTitle;
-
-  /// Under the heading on a free group's Photos page (V2PhotosLocked). {count} is how many people are in the group; 0 while it isn't known, which leaves the last sentence out, as a group of one does. Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =1{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =2{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.} other{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all {count} of you.}}'**
-  String photosLockedBody(int count);
-
   /// The line over a group's photos once its Rounds+ has ended, on an event's Photos page and in the album (V2PhotosLapsed, V2AlbumLapsed). {date} is the day it ended, such as Mar 3. Photos piece 1, Part E.
   ///
   /// In en, this message translates to:
@@ -12759,12 +12705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can still see and save every photo.'**
   String get photosLockedEndedKept;
-
-  /// The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Renew'**
-  String get photosLockedRenew;
 
   /// Chat: what a screen reader hears for the seventh spot at the end of the hold menu's reaction row, a face with a plus, which opens the phone's emoji keyboard or picker (V2ReactMore). Only shown where the chat's group has Rounds+; nothing is said without it. limits-1, Part B.
   ///

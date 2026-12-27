@@ -1,6 +1,6 @@
 # Rounds+ piece 1 · Part G · Groundwork
 
-Built Dec 27, 2026 on `plus-1/groundwork`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part G. Cut from `dev` at `0ff411a`. Pull request into `dev`: "Plus 1 · Part G: groundwork".
+Built Dec 27, 2026 on `plus-1/groundwork`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part G. Cut from `dev` at `0ff411a`, with `hidden-1` (pull request 194) merged in at `79a7dd8`: `plus-plan.md` stays this part's, the newer. Pull request into `dev`: "Plus 1 · Part G: groundwork".
 
 The close folds this note into the piece's own note. `plus-1` B, C, D and S, `plus-2` A2, and `plus-3` M and B start once this is in `dev`.
 
@@ -80,7 +80,6 @@ None in `docs/names.json`: no table or server function.
 
 | With | In |
 | --- | --- |
-| `hidden-1` (pull request 194) | `docs/sprints/plus-plan.md`: keep this part's, the newer. `design/INDEX.md`, the Rounds+ lines of piece 2. `app_tabs.dart`: 194 takes Group settings out from under App icon |
 | `search-1` (pull request 195) | `app_routes.dart`, `app_router.dart`, `app_tabs.dart`, `app_icons.dart`. `search.svg` and `search` are the same in both: keep one entry |
 | `themes-1` C | `app_routes.dart`, and `app_tabs.dart`: its theme page joins the list in `_overGroupSettings()`, once, instead of its own `routes:` in three places |
 | `photos-2` | `app_icons.dart`, `design/INDEX.md`, `design/index.json`, `home_plans.dart` |
@@ -106,10 +105,11 @@ None.
 
 ## Checks
 
-- `python3 scripts/check_all.py`: clean (names, references, Dart, release guards, push words, 306 built boards, 9 tour stops).
+- `python3 scripts/check_all.py`: clean (names, references, Dart, release guards, push words, 306 built boards, 304 once `hidden-1` took two out, 9 tour stops).
 - `python3 scripts/selftest.py`: 178 of 178.
 - `flutter analyze`: no issues.
 - This part's own tests, `test/core/config` and the icons: 100 passed.
 - The board shots, with every golden unchanged, and the tests of Home, Group settings, Your groups, Your profile, Settings, App icon, navigation, the theme and the docs: 1,477 passed, 4 skipped, none failed.
-- The rest of the suite and the Android debug build were left to CI on the pull request.
+- The rest of the suite and the Android debug build were left to CI on the pull request, which was green before `hidden-1` merged.
+- With `hidden-1` merged in: the three checks above again, and the tests of what both touch, 846 passed and 4 skipped.
 - No database change, so no database tests.
