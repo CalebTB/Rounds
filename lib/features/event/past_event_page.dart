@@ -11,6 +11,7 @@ import 'live_event_costs.dart';
 import 'past_event_chat.dart';
 import 'past_event_costs.dart';
 import 'past_event_stats.dart';
+import 'title_with_chip.dart';
 import 'who_came_card.dart';
 
 /// A past event's page (MvpEventPast), what the event page shows once the
@@ -150,9 +151,10 @@ class PastEventPage extends StatelessWidget {
 }
 
 /// The top of a past event's page (MvpEventPast, V2EventDetails): the
-/// title in `title-1` with the Past chip after it on its line (Caleb,
-/// Dec 25, 2026), and its day and place in `callout` and `text-muted`. The title, then the line, rise in when the page opens
-/// from a card (Motion 14).
+/// title in `title-1` with the Past chip after it on its line
+/// (`TitleWithChip`), and its day and place in `callout` and `text-muted`.
+/// The title, then the line, rise in when the page opens from a card
+/// (Motion 14).
 ///
 /// An event with two pages shows it once, above the switch, for both
 /// (photos-1, `EventPages`; V2EventDetails).
@@ -191,36 +193,15 @@ class PastEventHeading extends StatelessWidget {
               AppSpacing.space1,
               AppSpacing.space1,
             ),
-            // The chip sits on the title's line, after it, in the middle
-            // of its first line; a long title wraps beside it.
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.space3,
-              children: [
-                Flexible(
-                  child: Semantics(
-                    header: true,
-                    child: OneWordFits(
-                      view.event.title,
-                      style: AppTextStyles.title1.copyWith(color: c.text),
-                    ),
-                  ),
+            child: TitleWithChip(
+              title: Semantics(
+                header: true,
+                child: OneWordFits(
+                  view.event.title,
+                  style: AppTextStyles.title1.copyWith(color: c.text),
                 ),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight:
-                        MediaQuery.textScalerOf(
-                          context,
-                        ).scale(AppTextStyles.title1.fontSize!) *
-                        AppTextStyles.title1.height!,
-                  ),
-                  child: Align(
-                    widthFactor: 1,
-                    heightFactor: 1,
-                    child: AppChip(label: strings.pastEventChip, compact: true),
-                  ),
-                ),
-              ],
+              ),
+              chip: AppChip(label: strings.pastEventChip, compact: true),
             ),
           ),
         ),
