@@ -1666,6 +1666,97 @@
       "sprint": "plus-2",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2SearchHiddenEvents",
+      "dark": "DarkV2SearchHiddenEvents",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchFromEvents",
+      "dark": "DarkV2SearchFromEvents",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchEmpty",
+      "dark": "DarkV2SearchEmpty",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchTyping",
+      "dark": "DarkV2SearchTyping",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchLoading",
+      "dark": "DarkV2SearchLoading",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchResults",
+      "dark": "DarkV2SearchResults",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchAll",
+      "dark": "DarkV2SearchAll",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchMore",
+      "dark": "DarkV2SearchMore",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchNothing",
+      "dark": "DarkV2SearchNothing",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchOffline",
+      "dark": "DarkV2SearchOffline",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchFailed",
+      "dark": "DarkV2SearchFailed",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchLarge",
+      "dark": "DarkV2SearchLarge",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2SearchPlace",
+      "dark": "DarkV2SearchPlace",
+      "sprint": "search-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

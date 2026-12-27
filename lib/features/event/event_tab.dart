@@ -20,6 +20,11 @@ import '../../l10n/generated/app_localizations.dart';
 /// Opened from a grey line in an event's chat, the bring list sits over
 /// that chat ([EventTab.overEventChat], Motion 52), and its back names the
 /// chat rather than the event.
+///
+/// Opened from a search result, the page sits over that search
+/// ([EventTab.overSearch], search-1), with no tab bar, as search has
+/// none: what it opens opens over the search too, and its back names
+/// Search.
 @immutable
 final class EventTab {
   const EventTab._(this.root, this._place);
@@ -32,6 +37,9 @@ final class EventTab {
 
   /// Over an event's chat at the path [chat] (`AppRoutes.chatOn`).
   const EventTab.overEventChat(String chat) : this._(chat, _Place.eventChat);
+
+  /// Over a group's search at the path [search] (`AppRoutes.search`).
+  const EventTab.overSearch(String search) : this._(search, _Place.search);
 
   static const home = EventTab._(AppRoutes.home, _Place.home);
   static const events = EventTab._(AppRoutes.events, _Place.events);
@@ -51,7 +59,8 @@ final class EventTab {
   /// in place of the event.
   bool get isOverEventChat => _place == _Place.eventChat;
 
-  /// The tab's name, "Crew chat" or "Chat", as the back button reads it.
+  /// The tab's name, "Crew chat", "Chat" or "Search", as the back button
+  /// reads it.
   String title(AppLocalizations strings) => switch (_place) {
     _Place.home => strings.tabHome,
     _Place.events => strings.tabEvents,
@@ -59,6 +68,7 @@ final class EventTab {
     _Place.oneOff => strings.oneOffTabEvent,
     _Place.crewChat => strings.crewChatTitle,
     _Place.eventChat => strings.chatTitle,
+    _Place.search => strings.searchBack,
   };
 
   @override
@@ -91,12 +101,12 @@ final class EventTab {
   }
 }
 
-enum _Place { home, events, crew, oneOff, crewChat, eventChat }
+enum _Place { home, events, crew, oneOff, crewChat, eventChat, search }
 
 /// Names where the event page under it, and the pages it opens, sit when
-/// no tab's navigator holds them: over a crew chat or an event's chat, on
-/// the router's root navigator (`EventTab.overCrewChat`,
-/// `EventTab.overEventChat`).
+/// no tab's navigator holds them: over a crew chat, an event's chat or a
+/// search, on the router's root navigator (`EventTab.overCrewChat`,
+/// `EventTab.overEventChat`, `EventTab.overSearch`).
 class EventTabScope extends InheritedWidget {
   const EventTabScope({super.key, required this.tab, required super.child});
 

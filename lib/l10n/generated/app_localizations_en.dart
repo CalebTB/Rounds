@@ -8529,4 +8529,164 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLockedSeePlus => 'See Rounds+';
+
+  @override
+  String get searchGlass => 'Search';
+
+  @override
+  String get searchBack => 'Search';
+
+  @override
+  String searchFieldHint(String group) {
+    return 'Search $group';
+  }
+
+  @override
+  String get searchCancel => 'Cancel';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchKindEvents => 'Events';
+
+  @override
+  String get searchKindMessages => 'Messages';
+
+  @override
+  String get searchKindPlaces => 'Places';
+
+  @override
+  String get searchIntroEvents => 'By name or place, past ones too';
+
+  @override
+  String get searchIntroMessages => 'In the crew chat and event chats';
+
+  @override
+  String get searchIntroPlaces => 'Anywhere the group has been';
+
+  @override
+  String searchShowAll(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String get searchShowFewer => 'Show fewer';
+
+  @override
+  String searchNewestOnly(int count) {
+    return 'Showing the newest $count. Add another word to find older ones.';
+  }
+
+  @override
+  String searchNothingTitle(String query) {
+    return 'Nothing for “$query”';
+  }
+
+  @override
+  String get searchNothingBody =>
+      'Try fewer letters or another word. Messages that have cleared can’t be found.';
+
+  @override
+  String get searchOfflineTitle => 'Search needs a connection';
+
+  @override
+  String get searchOfflineBody =>
+      'Your words stay here. It searches when you’re back.';
+
+  @override
+  String get searchFailedTitle => 'That search didn’t load';
+
+  @override
+  String get searchFailedBody => 'Your words are still here.';
+
+  @override
+  String get searchFailedRetry => 'Try again';
+
+  @override
+  String searchEventDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchEventDayOfYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get searchMessageYou => 'You';
+
+  @override
+  String get searchMessageSomeone => 'Someone';
+
+  @override
+  String get searchMessageCrewChat => 'Crew chat';
+
+  @override
+  String searchMessageWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchMessageDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchMessageDayOfYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchMessageSpoken(
+    String name,
+    String when,
+    String words,
+    String where,
+  ) {
+    return '$name, $when. $words $where';
+  }
+
+  @override
+  String searchPlaceEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchPlaceDirections => 'Directions';
+
+  @override
+  String get searchPlaceLatest => 'Latest here';
+
+  @override
+  String searchPlaceMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more events here',
+      one: '1 more event here',
+    );
+    return '$_temp0';
+  }
 }

@@ -264,6 +264,32 @@ abstract final class AppRoutes {
   /// The name of the photo's id in [photoPattern].
   static const photoIdParameter = 'photoId';
 
+  /// Search in the group [groupId] (V2SearchEmpty, search-1): full screen,
+  /// outside the tabs, with no tab bar, over the screen its magnifying
+  /// glass is on. A page a result opens sits under this path
+  /// (`eventOn(search(id), eventId)`), over the search.
+  static String search(String groupId) => '$searchRoot/$groupId';
+
+  /// What every [search] starts with.
+  static const searchRoot = '/search';
+
+  /// [search]'s path, for the router.
+  static const searchPattern = '$searchRoot/:$groupIdParameter';
+
+  /// Which screen's glass opened [search]: its results lead with that
+  /// screen's kind (plan, Decided 15).
+  static const searchFromQuery = 'from';
+
+  /// Whether the page at [location] sits over a search.
+  static bool isOverSearch(String location) =>
+      location.startsWith('$searchRoot/');
+
+  /// The search the page at [location] sits over.
+  static String searchOf(String location) {
+    final end = location.indexOf('/', searchRoot.length + 1);
+    return end < 0 ? location : location.substring(0, end);
+  }
+
   /// Making a collage of an event's photos (V2CollagePick, photos-2): full
   /// screen, outside the tabs, with no tab bar, as a form is.
   static String collage(String eventId) => '$collageRoot/$eventId';

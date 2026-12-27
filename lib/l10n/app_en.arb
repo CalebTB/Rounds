@@ -13539,5 +13539,230 @@
   "photosLockedSeePlus": "See Rounds+",
   "@photosLockedSeePlus": {
     "description": "The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked."
+  },
+  "searchGlass": "Search",
+  "@searchGlass": {
+    "description": "The magnifying glass on the Events tab, for a screen reader (V2SearchFromEvents). Only a group with Rounds+ has it. Search piece 1, Part B: its words go under this one, all starting search."
+  },
+  "searchBack": "Search",
+  "@searchBack": {
+    "description": "The back label of a page opened from a search result (V2SearchFoundEvent)."
+  },
+  "searchFieldHint": "Search {group}",
+  "@searchFieldHint": {
+    "description": "Search: the field's words before anything is typed, with the group's name (V2SearchEmpty: Search The Usuals).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "searchCancel": "Cancel",
+  "@searchCancel": {
+    "description": "Search: closes search, beside the field (V2SearchEmpty)."
+  },
+  "searchClear": "Clear",
+  "@searchClear": {
+    "description": "Search: the round x in the field, for a screen reader. Empties the field (V2SearchTyping)."
+  },
+  "searchKindEvents": "Events",
+  "@searchKindEvents": {
+    "description": "Search: the events row before typing, and the heading over the events found (V2SearchEmpty, V2SearchResults)."
+  },
+  "searchKindMessages": "Messages",
+  "@searchKindMessages": {
+    "description": "Search: the messages row before typing, and the heading over the messages found (V2SearchEmpty, V2SearchResults)."
+  },
+  "searchKindPlaces": "Places",
+  "@searchKindPlaces": {
+    "description": "Search: the places row before typing, and the heading over the places found (V2SearchEmpty, V2SearchResults)."
+  },
+  "searchIntroEvents": "By name or place, past ones too",
+  "@searchIntroEvents": {
+    "description": "Search, before typing: what it finds among events (V2SearchEmpty)."
+  },
+  "searchIntroMessages": "In the crew chat and event chats",
+  "@searchIntroMessages": {
+    "description": "Search, before typing: where it finds messages (V2SearchEmpty)."
+  },
+  "searchIntroPlaces": "Anywhere the group has been",
+  "@searchIntroPlaces": {
+    "description": "Search, before typing: what it finds among places (V2SearchEmpty)."
+  },
+  "searchShowAll": "Show all {count}",
+  "@searchShowAll": {
+    "description": "Search: beside a heading with more than three found, shows them all (V2SearchResults: Show all 5).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "searchShowFewer": "Show fewer",
+  "@searchShowFewer": {
+    "description": "Search: beside the heading while all of one kind show, goes back to three of each (V2SearchAll)."
+  },
+  "searchNewestOnly": "Showing the newest {count}. Add another word to find older ones.",
+  "@searchNewestOnly": {
+    "description": "Search: under all of one kind when there are more than it shows (V2SearchMore).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "searchNothingTitle": "Nothing for “{query}”",
+  "@searchNothingTitle": {
+    "description": "Search: nothing found, with what was typed (V2SearchNothing).",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "lkae"
+      }
+    }
+  },
+  "searchNothingBody": "Try fewer letters or another word. Messages that have cleared can’t be found.",
+  "@searchNothingBody": {
+    "description": "Search: under the nothing found title (V2SearchNothing)."
+  },
+  "searchOfflineTitle": "Search needs a connection",
+  "@searchOfflineTitle": {
+    "description": "Search with no connection (V2SearchOffline)."
+  },
+  "searchOfflineBody": "Your words stay here. It searches when you’re back.",
+  "@searchOfflineBody": {
+    "description": "Search with no connection: under the title (V2SearchOffline)."
+  },
+  "searchFailedTitle": "That search didn’t load",
+  "@searchFailedTitle": {
+    "description": "Search: the search failed (V2SearchFailed)."
+  },
+  "searchFailedBody": "Your words are still here.",
+  "@searchFailedBody": {
+    "description": "Search: under the failed title (V2SearchFailed)."
+  },
+  "searchFailedRetry": "Try again",
+  "@searchFailedRetry": {
+    "description": "Search: searches again after a failure (V2SearchFailed)."
+  },
+  "searchEventDay": "{day}",
+  "@searchEventDay": {
+    "description": "Search: an event's day on this phone's calendar, in its row (V2SearchResults: Fri, Jan 1), in the phone's region's order.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Fri, Jan 1"
+      }
+    }
+  },
+  "searchEventDayOfYear": "{day}",
+  "@searchEventDayOfYear": {
+    "description": "Search: the same for an event in an earlier year, with its year, so it can't be taken for this year's.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMEd",
+        "example": "Sat, Jul 18, 2025"
+      }
+    }
+  },
+  "searchMessageYou": "You",
+  "@searchMessageYou": {
+    "description": "Search: the name on a message the person wrote themselves (V2SearchResults)."
+  },
+  "searchMessageSomeone": "Someone",
+  "@searchMessageSomeone": {
+    "description": "Search: the name on a message whose writer has left the group."
+  },
+  "searchMessageCrewChat": "Crew chat",
+  "@searchMessageCrewChat": {
+    "description": "Search: under a message found in the crew chat, where it was written (V2SearchResults). A message in an event's chat shows the event's name there."
+  },
+  "searchMessageWeekday": "{day}",
+  "@searchMessageWeekday": {
+    "description": "Search: when a message of the last week was written (V2SearchResults: Tuesday).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Tuesday"
+      }
+    }
+  },
+  "searchMessageDay": "{day}",
+  "@searchMessageDay": {
+    "description": "Search: when an older message of this year was written (V2SearchResults: Jul 19).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Jul 19"
+      }
+    }
+  },
+  "searchMessageDayOfYear": "{day}",
+  "@searchMessageDayOfYear": {
+    "description": "Search: when a message of an earlier year was written, with its year.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd",
+        "example": "Jul 19, 2025"
+      }
+    }
+  },
+  "searchMessageSpoken": "{name}, {when}. {words} {where}",
+  "@searchMessageSpoken": {
+    "description": "Search: a found message, for a screen reader: who wrote it, when, what it says and where.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Riley"
+      },
+      "when": {
+        "type": "String",
+        "example": "Tuesday"
+      },
+      "words": {
+        "type": "String",
+        "example": "Lake day before it gets cold?"
+      },
+      "where": {
+        "type": "String",
+        "example": "Crew chat"
+      }
+    }
+  },
+  "searchPlaceEvents": "{count, plural, =1{1 event} other{{count} events}}",
+  "@searchPlaceEvents": {
+    "description": "Search: how many events were at a place, at the end of its row (V2SearchResults: 2 events).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "searchPlaceDirections": "Directions",
+  "@searchPlaceDirections": {
+    "description": "Search, a place's sheet: opens the phone's maps app with directions to it (V2SearchPlace)."
+  },
+  "searchPlaceLatest": "Latest here",
+  "@searchPlaceLatest": {
+    "description": "Search, a place's sheet: the heading over the latest event there (V2SearchPlace)."
+  },
+  "searchPlaceMore": "{count, plural, =1{1 more event here} other{{count} more events here}}",
+  "@searchPlaceMore": {
+    "description": "Search, a place's sheet: how many other events were there, at the end of the latest one's line (V2SearchPlace: 1 more event here).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
   }
 }
