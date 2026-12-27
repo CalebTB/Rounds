@@ -6,13 +6,14 @@ The close folds this note into the piece's own note.
 
 ## What was built
 
-No screen and no server piece. The small set of things Parts A, B and C would otherwise each add to the same files.
+No screen and no server piece. The small set of things Parts A, B and C would otherwise each add to the same files, and the piece's boards.
 
 - **The cover's two stand-ins,** with their names agreed, in `lib/features/photos/cover/`. Part C fills them in:
   - `EventCoverPicture(eventId)` in `event_cover_picture.dart`: an event's cover, filling whatever box it is given from its middle. Empty for now.
   - `pickEventCover(context, eventId: …)` in `pick_event_cover.dart`: what every place that sets a cover calls. Does nothing for now.
 - **One icon,** `AppIcons.star`, for the photo that is the cover (the boards V2PhotoMenuCover, V2PhotoMenuCovered and V2EventMenuPast on the "Rounds · Photos" canvas).
 - **The first word of each part's strings,** at the end of `lib/l10n/app_en.arb`, so three threads add to three different places: `photosAskTitle` (A), `collageTitle` (B), `eventCoverTitle` (C). `lib/l10n/generated/` is made again.
+- **The boards, in `design/`,** in a second commit, on Caleb's yes of Dec 27, 2026 ("Copy them now", on a card): the 45 `photos-2` screens in `design/screens/light/`, their 45 dark twins in `design/screens/dark/`, and Motions 57, 58, 59, 61 and 62 in `design/motion/`. Copied by script from the "Rounds · Photos" canvas, byte for byte, with no board opened in an editor. `design/INDEX.md` has them under "Photos piece 2 · More from the photos", each with the part that builds it, and `design/index.json` lists them under the piece `photos-2`. The boards' sample pictures weren't copied, as with `photos-1`.
 
 Every file this part touched:
 
@@ -21,13 +22,14 @@ Every file this part touched:
 | `lib/features/photos/cover/event_cover_picture.dart`, `pick_event_cover.dart` | New: the stand-ins |
 | `lib/core/widgets/icons/app_icons.dart`, `assets/icons/star.svg` | The star |
 | `lib/l10n/app_en.arb`, `lib/l10n/generated/` | Three words |
+| `design/screens/light/`, `design/screens/dark/`, `design/motion/` | New: 95 board files, copied |
+| `design/INDEX.md`, `design/index.json` | The boards listed |
 | `docs/sprints/photos-2-part-g.md` | This note |
 
 ## What was left out, and why
 
 - **Most of the plan's groundwork list, because `photos-1` Part A already built it for both pieces:** the packages (`image`, `gal`), the collage's route and empty screen (`AppRoutes.collage`, `CollageScreen`), the shared tile and grids in `lib/features/photos/shared/`, `PhotoAmounts.chatCardColumns` for the ask's row of four, and `AppIcons.collage`. This part adds no package and no route.
 - **A server piece.** The plan puts none first. A and C each bring one migration, C's dated after A's. The draft of the cover's server work stays in the project's files for Part C.
-- **The boards in `design/`.** The 45 `photos-2` screens, their dark twins and Motions 57, 58, 59, 61 and 62 are on the "Rounds · Photos" canvas only. Copying them needs Caleb's yes; he was asked on a card on Dec 27 (G3).
 - **The three layout marks under a collage** (Grid, Big one, Prints on V2CollageGrid). They are small pictures of each layout, taller than they are wide, not icons: Part B draws them.
 - **Placing the cover anywhere.** That is all of Part C.
 
@@ -43,11 +45,14 @@ All defaults, waiting on Caleb.
   1. The event's heading, top bar and fold are in the four `event_pages` files of `lib/features/photos/event/`, which the plan gives to B for one button. The cover on the event needs them, so they should be C's.
   2. A free group's cover goes through the store and the upload queue in `lib/features/photos/data/`, which no `photos-2` part owns. They should be C's.
   3. An event chat's 30 days belong with every other group limit, in `lib/core/config/group_limits.dart` and the server's `group_limits` (`limits-1` G). That file should be A's.
-  4. No part owns copying the boards into `design/`.
+  4. No part owned copying the boards into `design/`. Done here, on Caleb's yes (G3).
   5. Six boards draw menus as stacked boxes; they are built with the one bordered list (Caleb, Dec 27).
   6. One-off covers (Decided 11) have no boards and no files, and the plan has no "Tour:" line.
 - **G2: amounts go in a new file per part,** in `lib/core/theme/`: `photo_ask_amounts.dart` (A), `collage_amounts.dart` (B), `event_cover_amounts.dart` (C). Nothing is added to `photo_amounts.dart`, so the three parts don't meet there. Such a file is imported where it is used, as `event_pages_amounts.dart` is.
-- **G3: the boards.** Recommended to Caleb: copy them into `design/` on this branch now, so each part builds from the repo. The coordinator's default is that the Join copies them. Whichever he picks, nothing was copied by this commit.
+- **G3: the boards are in `design/` now, not left to the Join.** Caleb chose "Copy them now" on a card on Dec 27, so each part builds from the repo. Not a default: his call. Three things about the copy are defaults:
+  - Each board's row in `design/INDEX.md` names the part that builds it as the draft amendment cuts them (A the ask, the count, "clears soon" and the push; B the collage; C every cover). If the amendment changes, the rows follow.
+  - The six boards that draw a menu as stacked boxes are copied as drawn, with a note on each row that the menu is built in the bordered list.
+  - The four free-group boards are copied too. Nothing on them mentions Rounds+.
 - **G4: the stand-ins take the event's id and nothing else.** Part C decides what they read. `pickEventCover` is one call for an event with a cover and one without, so the four places that set a cover don't each decide which sheet to open.
 
 ## Names added or changed
@@ -63,6 +68,7 @@ Start from this branch's head. Check your file list against `dev` first, and wai
 - **Adding photos from the ask (A calls):** `addEventPhotos` in `lib/features/photos/event/add_event_photos.dart` is the sheet the Photos page's Add opens. "See all" is `AppRoutes.eventPhotosOn(tabRoot, eventId)`.
 - **The ask's row of four photos (A):** `PhotoGrid` and `EventPhotoTile` from `lib/features/photos/shared/`, with `PhotoAmounts.chatCardColumns`.
 - **Setting a cover from a new photo (C):** `docs/sprints/photos-1-part-a.md`, "For the other parts": add it, wait for its key on `landed`, then call `set_event_cover`. The app has no call for `set_event_cover` yet.
+- **Boards:** in `design/`, listed in `design/INDEX.md` under "Photos piece 2 · More from the photos" with your part's letter on each row. Read them there, not on the canvas.
 - **Icons already there:** `photo`, `camera`, `collage`, `star`, `trash`, `flag`, `share`, `retry`, `more`, `money`, `lock`. The boards need no other.
 - **Menus and sheets:** `AppMenuList` and `AppMenuRow`, whatever the board draws (Caleb, Dec 27).
 - **Never tell a free group about Rounds+** (Caleb, Dec 27): no lock, no label, no hint on anything this piece adds.
@@ -88,5 +94,6 @@ Run on this branch, Dec 27, 2026, with Flutter 3.50.4:
 - `python3 scripts/check_all.py`: clean (names, references, 2,391 Dart files, release guards, push words, 276 built boards, nine tour stops).
 - `flutter analyze`: no issues.
 - `flutter test` on `test/core/widgets/app_icon_test.dart`, `test/features/tour/tour_seams_test.dart`, `test/l10n` and `test/docs`: 37 passed. The first proves the star has its file and takes a color.
+- After the boards were copied: `python3 scripts/check_all.py` clean again, and `flutter test` on `test/theme` and `test/docs`: 114 passed. Five copies spot-checked against the canvas by hash.
 - No golden changes: nothing draws anything new.
 - The database tests weren't run: no migration. The full suites run on GitHub with the Join's pull request, since a branch with no pull request gets no CI.
