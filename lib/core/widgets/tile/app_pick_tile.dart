@@ -22,12 +22,14 @@ class TileInk {
     required this.picked,
   });
 
-  /// Resting is `bg` with the `outline` edge, `text` and `text-muted`;
-  /// picked is `plum` with no edge, `on-plum` and `on-plum-muted` (Motion
-  /// 19 · Tile pick and MvpSantaPair). [t] runs from one to the other.
+  /// On a sheet (V2LookRepeats, V2LookTransfer; Motion 19 in the new
+  /// look): resting is `surface` with the text boxes' `fill` edge, `text`
+  /// and `text-muted`; picked is `plum`, its edge `plum` too, `on-plum` and
+  /// `on-plum-muted`. The edge is `Hairlines.ring` wide throughout, so a
+  /// tile never changes size. [t] runs from one to the other.
   factory TileInk.at(AppColors c, double t) => TileInk(
-    ground: Color.lerp(c.bg, c.plum, t)!,
-    edge: Color.lerp(c.outline, c.outline.withValues(alpha: 0), t)!,
+    ground: Color.lerp(c.surface, c.plum, t)!,
+    edge: Color.lerp(c.fill, c.plum, t)!,
     ink: Color.lerp(c.text, c.onPlum, t)!,
     muted: Color.lerp(c.textMuted, c.onPlumMuted, t)!,
     picked: t,
@@ -62,11 +64,12 @@ class TileInk {
   final double picked;
 }
 
-/// A tile you pick, as Motion 19 · Tile pick draws it: on a sheet's
-/// `surface`, `bg` with the `outline` edge and `radius-md` corners, and
-/// `plum` with `on-plum` words once [picked]. [builder] draws what is on
-/// it in the [TileInk] of the moment, and puts its `TileTick` where the
-/// tile's kind has it: at the end for a person, in the corner for Repeats.
+/// A tile you pick, as Motion 19 · Tile pick draws it in the new look
+/// (MotionTileLook): on a sheet, `surface` with the text boxes' 2px `fill`
+/// edge and `radius-md` corners, and `plum`, edge and all, with `on-plum`
+/// words once [picked]. [builder] draws what is on it in the [TileInk] of
+/// the moment, and puts its `TileTick` where the tile's kind has it: at
+/// the end for a person, beside the title for Repeats.
 ///
 /// The tile pressed squeezes (Motion 11 · Press feedback), it fills plum
 /// as an old one empties, both in `durationFast`, and each pick gives a
@@ -141,18 +144,12 @@ class AppPickTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(
                 pill ? AppRadii.radiusPill : AppRadii.radiusMd,
               ),
-              border: pill
-                  ? Border.all(color: ink.edge, width: Hairlines.ring)
-                  : card
-                  ? Border.all(
-                      color: ink.edge,
-                      width: lerpDouble(
-                        const BorderSide().width,
-                        Hairlines.ring,
-                        t,
-                      )!,
-                    )
-                  : Border.all(color: ink.edge),
+              border: Border.all(
+                color: ink.edge,
+                width: card
+                    ? lerpDouble(const BorderSide().width, Hairlines.ring, t)!
+                    : Hairlines.ring,
+              ),
             ),
             child: builder(context, ink),
           );
