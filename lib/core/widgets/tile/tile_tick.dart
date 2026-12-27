@@ -5,10 +5,11 @@ import '../icons/app_icon.dart';
 import '../icons/app_icons.dart';
 import '../motion/reduce_motion.dart';
 
-/// The tick on a picked tile (Motion 19 · Tile pick, "The tick pops into
-/// its corner"): an `icon-sm` check in [color] that pops in from nothing
-/// on `easePop` in `durationFast` the moment the tile is [picked], and
-/// goes at once when it isn't, as the board's `mPop` does.
+/// The tick on a picked tile (Motion 19 · Tile pick; the board's caption
+/// is "The tick pops into its corner", and since menus-1 a Repeats box's
+/// tick ends its title's row): an `icon-sm` check in [color] that pops in
+/// from nothing on `easePop` in `durationFast` the moment the tile is
+/// [picked], and goes at once when it isn't, as the board's `mPop` does.
 ///
 /// By default it keeps its room while it is hidden, so picking a tile
 /// never moves the words beside it. With [keepsRoom] false it takes no
