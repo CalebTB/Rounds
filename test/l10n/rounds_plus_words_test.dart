@@ -23,6 +23,23 @@ const _mayShow = {
   // is about to be deleted.
   'limitsChatLocked': 'lib/features/chat/chat_locked_line.dart',
   'limitsChatClearing': 'lib/features/chat/chat_line_words.dart',
+  // The Buy screen, the one place that says what Rounds+ brings, and the
+  // thank-you it turns into.
+  'plusBuyTitle': 'lib/features/plus/buy/buy_header.dart',
+  'plusBuyGetYearly': 'lib/features/plus/buy/buy_button.dart',
+  'plusBuyGetMonthly': 'lib/features/plus/buy/buy_button.dart',
+  'plusBuyTurningOn': 'lib/features/plus/buy/buy_button.dart',
+  'plusBuyRenewsYearly': 'lib/features/plus/buy/buy_small_print.dart',
+  'plusBuyRenewsMonthly': 'lib/features/plus/buy/buy_small_print.dart',
+  'plusBuyNoneFound': 'lib/features/plus/buy/buy_notes.dart',
+  'plusBuySlowDetail': 'lib/features/plus/buy/buy_notes.dart',
+  'plusBuyPendingDetail': 'lib/features/plus/buy/buy_notes.dart',
+  'plusBuyTaken': 'lib/features/plus/buy/buy_notes.dart',
+  'plusBuyTakenYou': 'lib/features/plus/buy/buy_notes.dart',
+  'plusBuyTakenAlready': 'lib/features/plus/buy/buy_notes.dart',
+  'plusBuyThanksWho': 'lib/features/plus/buy/thanks_view.dart',
+  'plusBuyThanksFoot': 'lib/features/plus/buy/thanks_view.dart',
+  'plusBuyRestored': 'lib/features/plus/buy/buy_screen.dart',
 };
 
 final _saysIt = RegExp(r'rounds\s*\+|\brenew', caseSensitive: false);

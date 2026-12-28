@@ -564,7 +564,11 @@ class AppColors extends ThemeExtension<AppColors> {
       memberCoral: Color.lerp(memberCoral, other.memberCoral, t)!,
       onMemberCoral: Color.lerp(onMemberCoral, other.onMemberCoral, t)!,
       memberLavender: Color.lerp(memberLavender, other.memberLavender, t)!,
-      onMemberLavender: Color.lerp(onMemberLavender, other.onMemberLavender, t)!,
+      onMemberLavender: Color.lerp(
+        onMemberLavender,
+        other.onMemberLavender,
+        t,
+      )!,
       scrim: Color.lerp(scrim, other.scrim, t)!,
     );
   }

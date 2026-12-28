@@ -9234,4 +9234,267 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchToNewest => 'Go to the newest messages';
+
+  @override
+  String get plusBuyTitle => 'Rounds+';
+
+  @override
+  String get plusBuyRestore => 'Restore';
+
+  @override
+  String plusBuyWho(int count, String group) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'One of you pays, all $count of $group get it.',
+      two: 'One of you pays, both of $group get it.',
+      one: 'You pay, everyone who joins $group gets it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plusBuyWhoTaken(int count, String group) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It’s on for all $count of $group.',
+      two: 'It’s on for both of $group.',
+      one: 'It’s on for $group.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plusBuyWhoEnded(String day) {
+    return 'It ended on $day. Everything’s still here.';
+  }
+
+  @override
+  String plusBuyWhoOnlyIphone(int count, String group) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'One of you gets it, all $count of $group have it.',
+      two: 'One of you gets it, both of $group have it.',
+      one: 'You get it, everyone who joins $group has it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plusBuyGets => 'What you get';
+
+  @override
+  String get plusBuyGetsPhotos => 'Photos on every event';
+
+  @override
+  String get plusBuyGetsPhotosDetail => 'Past ones too, all kept in one album.';
+
+  @override
+  String get plusBuyGetsTheme => 'A theme for the group';
+
+  @override
+  String get plusBuyGetsThemeDetail => 'Ocean, Forest, Sunset or Mono.';
+
+  @override
+  String get plusBuyGetsChats => 'Chats that stay longer';
+
+  @override
+  String get plusBuyGetsChatsDetail =>
+      'A month for events. The crew chat is kept.';
+
+  @override
+  String get plusBuyGetsSearch => 'Search';
+
+  @override
+  String get plusBuyGetsSearchDetail =>
+      'Find an address, an old plan or a message.';
+
+  @override
+  String get plusBuyGetsRoom => 'Room for more';
+
+  @override
+  String get plusBuyGetsRoomDetail =>
+      'Any emoji, longer wishlists, bigger polls.';
+
+  @override
+  String get plusBuyGetsExtras => 'App icons and nudge voices';
+
+  @override
+  String get plusBuyGetsExtrasDetail => 'Small extras for all of you.';
+
+  @override
+  String get plusBuyPlans => 'How to pay';
+
+  @override
+  String get plusBuyYearly => 'Yearly';
+
+  @override
+  String get plusBuyMonthly => 'Monthly';
+
+  @override
+  String get plusBuyAYear => 'a year';
+
+  @override
+  String get plusBuyAMonth => 'a month';
+
+  @override
+  String plusBuySave(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String plusBuyGetYearly(String price) {
+    return 'Get Rounds+ for $price a year';
+  }
+
+  @override
+  String plusBuyGetMonthly(String price) {
+    return 'Get Rounds+ for $price a month';
+  }
+
+  @override
+  String get plusBuyAsking => 'Getting the prices';
+
+  @override
+  String get plusBuyTurningOn => 'Turning on Rounds+';
+
+  @override
+  String get plusBuyRenewsYearly =>
+      'Renews every year until you turn it off, in your Apple account. Apple takes the payment.';
+
+  @override
+  String get plusBuyRenewsMonthly =>
+      'Renews every month until you turn it off, in your Apple account. Apple takes the payment.';
+
+  @override
+  String plusBuyPages(String terms, String privacy) {
+    return '$terms and $privacy.';
+  }
+
+  @override
+  String get plusBuyTerms => 'Terms';
+
+  @override
+  String get plusBuyPrivacy => 'Privacy';
+
+  @override
+  String get plusBuyFailed => 'That didn’t go through. You weren’t charged.';
+
+  @override
+  String get plusBuyNoStore => 'Couldn’t reach the App Store.';
+
+  @override
+  String get plusBuyNoneFound => 'No Rounds+ found on this Apple account.';
+
+  @override
+  String get plusBuyTryAgain => 'Try again';
+
+  @override
+  String get plusBuySlowTitle => 'You’ve paid, and it’s on its way';
+
+  @override
+  String get plusBuySlowDetail =>
+      'Rounds+ turns on by itself. You can close this.';
+
+  @override
+  String plusBuySlowHelp(String email) {
+    return 'Still not on in an hour? Tap Restore, or email $email.';
+  }
+
+  @override
+  String get plusBuyPendingTitle => 'Waiting for a yes';
+
+  @override
+  String get plusBuyPendingDetail =>
+      'Apple asked your parent or guardian. Rounds+ turns on once they approve it.';
+
+  @override
+  String plusBuyTaken(String name) {
+    return 'Rounds+ is on $name';
+  }
+
+  @override
+  String get plusBuyTakenYou => 'Rounds+ is on you';
+
+  @override
+  String get plusBuyTakenAlready => 'Rounds+ is already on';
+
+  @override
+  String get plusBuyTakenNow =>
+      'They got it a minute ago, so there’s nothing to pay.';
+
+  @override
+  String get plusBuyTakenToday =>
+      'They got it today, so there’s nothing to pay.';
+
+  @override
+  String plusBuyTakenOn(String day) {
+    return 'They got it on $day, so there’s nothing to pay.';
+  }
+
+  @override
+  String get plusBuyTakenPaid => 'It’s paid for, so there’s nothing to pay.';
+
+  @override
+  String get plusBuyOnlyIphoneTitle => 'Buy on an iPhone for now';
+
+  @override
+  String plusBuyOnlyIphoneDetail(String group) {
+    return 'Once anyone in $group gets it there, it’s on for everyone here too.';
+  }
+
+  @override
+  String get plusBuyThanksTitle => 'This round’s';
+
+  @override
+  String get plusBuyThanksTitleEnd => 'on you';
+
+  @override
+  String plusBuyThanksWho(int count, String group) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds+ is on for all $count of $group.',
+      two: 'Rounds+ is on for both of $group.',
+      one: 'Rounds+ is on for $group.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plusBuyThanksFaces(String group) {
+    return 'Everyone in $group';
+  }
+
+  @override
+  String get plusBuyFirst => 'Good first things';
+
+  @override
+  String get plusBuyFirstPhotos => 'Add photos to a past event';
+
+  @override
+  String plusBuyFirstPhotosDetail(String event) {
+    return '$event was your last one.';
+  }
+
+  @override
+  String get plusBuyFirstIcon => 'Pick your app icon';
+
+  @override
+  String get plusBuyFirstIconDetail => 'Five new ones, just for your phone.';
+
+  @override
+  String plusBuyThanksFoot(String name) {
+    return 'In Group settings, everyone sees “Rounds+ is on $name”.';
+  }
+
+  @override
+  String get plusBuyDone => 'Done';
+
+  @override
+  String plusBuyRestored(String group) {
+    return 'Rounds+ is back on for $group.';
+  }
 }

@@ -16,10 +16,7 @@ abstract final class AppTextStyles {
     leadingDistribution: TextLeadingDistribution.even,
     fontWeight: FontWeight.w800,
     letterSpacing: -1.68,
-    fontVariations: [
-      FontVariation('wght', 800),
-      FontVariation('opsz', 56),
-    ],
+    fontVariations: [FontVariation('wght', 800), FontVariation('opsz', 56)],
   );
 
   /// The name beside the mark in the Home top bar. Always lowercase.
@@ -30,10 +27,7 @@ abstract final class AppTextStyles {
     leadingDistribution: TextLeadingDistribution.even,
     fontWeight: FontWeight.w800,
     letterSpacing: -0.6,
-    fontVariations: [
-      FontVariation('wght', 800),
-      FontVariation('opsz', 20),
-    ],
+    fontVariations: [FontVariation('wght', 800), FontVariation('opsz', 20)],
   );
 
   /// The greeting on the birthday card and the envelope: “Happy birthday,
@@ -45,10 +39,7 @@ abstract final class AppTextStyles {
     leadingDistribution: TextLeadingDistribution.even,
     fontWeight: FontWeight.w800,
     letterSpacing: -1.68,
-    fontVariations: [
-      FontVariation('wght', 800),
-      FontVariation('opsz', 56),
-    ],
+    fontVariations: [FontVariation('wght', 800), FontVariation('opsz', 56)],
   );
 
   /// Title of a tab root: Home, Events, Crew, Money.
