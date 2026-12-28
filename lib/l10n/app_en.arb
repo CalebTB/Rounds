@@ -15328,6 +15328,14 @@
       }
     }
   },
+  "plusBuyFirstTheme": "Pick a theme",
+  "@plusBuyFirstTheme": {
+    "description": "Buy screen, the thank-you: opens the group's theme picker, for its owner (V2PlusThanks)."
+  },
+  "plusBuyFirstThemeDetail": "Everyone in the group sees it.",
+  "@plusBuyFirstThemeDetail": {
+    "description": "Buy screen, the thank-you: under “Pick a theme” (V2PlusThanks)."
+  },
   "plusBuyFirstIcon": "Pick your app icon",
   "@plusBuyFirstIcon": {
     "description": "Buy screen, the thank-you: opens the app icons, on an iPhone (V2PlusThanks)."

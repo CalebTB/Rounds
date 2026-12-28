@@ -13683,6 +13683,18 @@ abstract class AppLocalizations {
   /// **'{event} was your last one.'**
   String plusBuyFirstPhotosDetail(String event);
 
+  /// Buy screen, the thank-you: opens the group's theme picker, for its owner (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a theme'**
+  String get plusBuyFirstTheme;
+
+  /// Buy screen, the thank-you: under “Pick a theme” (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it.'**
+  String get plusBuyFirstThemeDetail;
+
   /// Buy screen, the thank-you: opens the app icons, on an iPhone (V2PlusThanks).
   ///
   /// In en, this message translates to:

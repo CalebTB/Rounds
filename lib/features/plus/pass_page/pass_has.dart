@@ -12,18 +12,20 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../app_icon/app_icon_choice.dart';
 import '../../app_icon/app_icon_providers.dart';
 import '../../events/events_providers.dart';
+import '../../group_theme/group_theme_providers.dart';
+import '../../group_theme/group_theme_route.dart';
+import '../../group_theme/group_theme_words.dart';
 import '../../photos/album/album_route.dart';
 import '../../photos/album/album_words.dart';
 import '../../photos/data/photo_reads.dart';
 
 /// "What The Usuals has", on the pass page (V2PlusPass): what Rounds+
-/// gives the group, each line with its icon. Album and App icon open
-/// something, so each is there only where it leads somewhere (Decided 19):
-/// Album once a photo is in it or an event is over to add some from, App
-/// icon on a phone that can swap its icon. The rest only say it. More
-/// room's numbers are the group's own limits.
-///
-/// The board's Theme line comes with the theme picker (`themes-1`).
+/// gives the group, each line with its icon. Album, Theme and App icon
+/// open something, so each is there only where it leads somewhere (Decided
+/// 19): Album once a photo is in it or an event is over to add some from,
+/// Theme for the owner, who alone can pick one, and App icon on a phone
+/// that can swap its icon. The rest only say it. More room's numbers are
+/// the group's own limits.
 class PassHas extends ConsumerWidget {
   const PassHas({super.key, required this.groupId, required this.groupName});
 
@@ -39,6 +41,7 @@ class PassHas extends ConsumerWidget {
     final noAlbum =
         (album?.events.isEmpty ?? false) &&
         (past?.every((summary) => summary.event.isCancelled) ?? false);
+    final picksTheme = ref.watch(groupThemeCanPickProvider(groupId)) ?? false;
     final limits = ref.watch(groupLimitsProvider(groupId)).value;
     final swapsIcon = ref.watch(appIconOfferedProvider).value ?? false;
     return AppListGroup(
@@ -54,6 +57,7 @@ class PassHas extends ConsumerWidget {
               openAlbum(context, groupId, from: AlbumFrom.settings),
             ),
           ),
+        if (picksTheme) _ThemeLine(groupId: groupId),
         AppListRow(
           leading: const AppRowIcon(AppIcons.chatSquare),
           title: strings.plusPassChats,
@@ -80,6 +84,26 @@ class PassHas extends ConsumerWidget {
         ),
         if (swapsIcon) const _AppIconLine(),
       ],
+    );
+  }
+}
+
+/// Theme, with the one the group wears. It opens the picker over the pass
+/// page.
+class _ThemeLine extends ConsumerWidget {
+  const _ThemeLine({required this.groupId});
+
+  final String groupId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    return AppListRow(
+      leading: const AppRowIcon(AppIcons.theme),
+      title: strings.groupThemeTitle,
+      subtitle: ref.watch(groupThemePickProvider(groupId))?.label(strings),
+      kind: AppListRowKind.setting,
+      onTap: () => unawaited(openGroupTheme(context)),
     );
   }
 }

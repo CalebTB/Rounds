@@ -2345,6 +2345,181 @@
       "sprint": "plus-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2PlusBuy",
+      "dark": "DarkV2PlusBuy",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuyMonthly",
+      "dark": "DarkV2PlusBuyMonthly",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuying",
+      "dark": "DarkV2PlusBuying",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusThanks",
+      "dark": "DarkV2PlusThanks",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuyFailed",
+      "dark": "DarkV2PlusBuyFailed",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuySlow",
+      "dark": "DarkV2PlusBuySlow",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuyPending",
+      "dark": "DarkV2PlusBuyPending",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusTaken",
+      "dark": "DarkV2PlusTaken",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusRestoreNone",
+      "dark": "DarkV2PlusRestoreNone",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuyAgain",
+      "dark": "DarkV2PlusBuyAgain",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusDroidBuy",
+      "dark": "DarkV2PlusDroidBuy",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuyLarge",
+      "dark": "DarkV2PlusBuyLarge",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusBuyLargeEnd",
+      "dark": "DarkV2PlusBuyLargeEnd",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusManageFree",
+      "dark": "DarkV2PlusManageFree",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusManageOn",
+      "dark": "DarkV2PlusManageOn",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusManageMember",
+      "dark": "DarkV2PlusManageMember",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusManageLapsed",
+      "dark": "DarkV2PlusManageLapsed",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusRestored",
+      "dark": "DarkV2PlusRestored",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusPass",
+      "dark": "DarkV2PlusPass",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusPassMember",
+      "dark": "DarkV2PlusPassMember",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusPassGrace",
+      "dark": "DarkV2PlusPassGrace",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusPassEnding",
+      "dark": "DarkV2PlusPassEnding",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusPassLeft",
+      "dark": "DarkV2PlusPassLeft",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusDroidManageFree",
+      "dark": "DarkV2PlusDroidManageFree",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusDroidPass",
+      "dark": "DarkV2PlusDroidPass",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

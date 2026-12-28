@@ -507,7 +507,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       open: shows,
       child: ChatLockedLine(
         day: day,
-        onTap: () => openRoundsPlus(context, ref, room.groupId),
+        onTap: () => openRoundsPlus(context, room.groupId),
       ),
     );
   }

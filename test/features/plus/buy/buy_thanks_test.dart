@@ -3,6 +3,7 @@
 // and the way back.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/config/plus_buy_open.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -10,6 +11,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/app_icon/app_icon_screen.dart';
 import 'package:rounds/features/crew/crew_group.dart';
 import 'package:rounds/features/event/event_screen.dart';
+import 'package:rounds/features/group_theme/group_theme_screen.dart';
 import 'package:rounds/features/plus/buy/buy_header.dart';
 import 'package:rounds/features/plus/buy/buy_outcome.dart';
 import 'package:rounds/features/plus/buy/buy_screen.dart';
@@ -22,6 +24,7 @@ import '../../../core/widgets/harness.dart' show pumpComponent;
 import '../../../support/app_harness.dart';
 import '../../../support/fake_group_limits_repository.dart';
 import '../../events/events_support.dart';
+import '../manage/plus_row_kit.dart' show alex;
 import 'buy_test_kit.dart';
 
 void main() {
@@ -30,8 +33,9 @@ void main() {
     WidgetTester tester, {
     bool past = true,
     bool swapsIcon = true,
+    TestPerson? me,
   }) async {
-    final world = BuyWorld()..swapsIcon = swapsIcon;
+    final world = BuyWorld(me: me)..swapsIcon = swapsIcon;
     if (past) {
       world.world.add(
         'Bonfire night',
@@ -40,7 +44,7 @@ void main() {
     }
     await world.open(tester);
     await pay(tester);
-    world.turnOn();
+    world.turnOn(buyer: me);
     world.store.say(PlusStoreEvent.turnedOn);
     await tester.pumpAndSettle();
     return world;
@@ -76,6 +80,8 @@ void main() {
   ]) {
     testWidgets('$name closes it as bought', (tester) async {
       final world = await thanked(tester);
+      await tester.ensureVisible(way);
+      await tester.pumpAndSettle();
       await tester.tap(way);
       await tester.pumpAndSettle();
       expect(find.byType(BuyScreen), findsNothing);
@@ -94,8 +100,31 @@ void main() {
     expect(find.textContaining('Bonfire night'), findsWidgets);
   });
 
+  testWidgets('the theme row opens the group’s theme picker, for its owner', (
+    tester,
+  ) async {
+    final world = await thanked(tester);
+    expect(find.text(strings.plusBuyFirstThemeDetail), findsOne);
+    await tester.tap(find.text(strings.plusBuyFirstTheme));
+    await tester.pumpAndSettle();
+    expect(world.outcome, BuyOutcome.bought);
+    expect(
+      tester.widget<GroupThemeScreen>(find.byType(GroupThemeScreen)).groupId,
+      world.groupId,
+    );
+  });
+
+  testWidgets('a member who bought it, and can’t pick one, isn’t offered a '
+      'theme', (tester) async {
+    await thanked(tester, me: alex);
+    expect(find.text(strings.plusBuyFirstPhotos), findsOne);
+    expect(find.text(strings.plusBuyFirstTheme), findsNothing);
+  });
+
   testWidgets('the icon row opens App icon', (tester) async {
     final world = await thanked(tester);
+    await tester.ensureVisible(find.text(strings.plusBuyFirstIcon));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(strings.plusBuyFirstIcon));
     await tester.pumpAndSettle();
     expect(world.outcome, BuyOutcome.bought);
@@ -104,7 +133,7 @@ void main() {
 
   testWidgets('a row that leads nowhere isn’t there, nor the heading over '
       'none', (tester) async {
-    await thanked(tester, past: false, swapsIcon: false);
+    await thanked(tester, past: false, swapsIcon: false, me: alex);
     expect(find.text(strings.plusBuyFirstPhotos), findsNothing);
     expect(find.text(strings.plusBuyFirstIcon), findsNothing);
     expect(

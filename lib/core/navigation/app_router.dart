@@ -56,6 +56,7 @@ import '../links/link_providers.dart';
 import '../links/sign_in_links.dart';
 import '../setup/setup_screen.dart';
 import '../setup/setup_stage.dart';
+import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
@@ -425,12 +426,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       // form does (photos-2).
       photoViewerRoute(),
       collageRoute(),
-      // Buy Rounds+ rises over the tabs, for one group (plus-1).
+      // Buy Rounds+ rises over the tabs, for one group, on Settle (Motion
+      // 66; plus-1). What opens it from a screen with toasts of its own,
+      // such as a crew chat, passes them along.
       GoRoute(
         path: AppRoutes.plusBuyPattern,
         pageBuilder: (context, state) => risePage(
           state,
-          BuyScreen(groupId: state.pathParameters[AppRoutes.groupIdParameter]!),
+          BuyScreen(
+            groupId: state.pathParameters[AppRoutes.groupIdParameter]!,
+            toasts: switch (state.extra) {
+              final ToastController toasts => toasts,
+              _ => null,
+            },
+          ),
+          curve: AppEasing.easeSettle,
         ),
       ),
       // Search covers the tabs, and a result's page opens over it

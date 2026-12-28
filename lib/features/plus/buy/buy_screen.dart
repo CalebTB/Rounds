@@ -30,9 +30,14 @@ import 'thanks_view.dart';
 ///
 /// The one screen that says what Rounds+ brings (Caleb, Dec 27, 2026).
 class BuyScreen extends ConsumerStatefulWidget {
-  const BuyScreen({super.key, required this.groupId});
+  const BuyScreen({super.key, required this.groupId, this.toasts});
 
   final String groupId;
+
+  /// Where it says Rounds+ is back on as it closes: the toasts of the
+  /// screen that opened it, when that one covers the tabs and so has its
+  /// own. Null says it in the tab under it.
+  final ToastController? toasts;
 
   @override
   ConsumerState<BuyScreen> createState() => _BuyScreenState();
@@ -103,6 +108,16 @@ class _BuyScreenState extends ConsumerState<BuyScreen>
     after?.call(router);
   }
 
+  /// Opens a good first thing's page, on the tab under this screen.
+  static void _go(GoRouter router, String Function(String tabRoot) page) {
+    final path = page(UnderTheForm.tabRoot(router));
+    if (UnderTheForm.tabsCovered(router)) {
+      router.go(path);
+    } else {
+      unawaited(router.push(path));
+    }
+  }
+
   /// Before the frame that shows the thank-you: where the sheet is now, on
   /// this screen, however far it is scrolled or pulled.
   void _measurePlum() {
@@ -119,9 +134,9 @@ class _BuyScreenState extends ConsumerState<BuyScreen>
       final strings = AppLocalizations.of(context);
       _leave((router) {
         if (group == null) return;
-        UnderTheForm.toasts(
-          router,
-        )?.show(AppToastMessage.confirm(strings.plusBuyRestored(group.name)));
+        (widget.toasts ?? UnderTheForm.toasts(router))?.show(
+          AppToastMessage.confirm(strings.plusBuyRestored(group.name)),
+        );
       });
     }
     if (now.phase == BuyPhase.thanks && before?.phase != BuyPhase.thanks) {
@@ -218,11 +233,7 @@ class _BuyScreenState extends ConsumerState<BuyScreen>
                         growsFrom: _plum,
                         pull: _pull,
                         onClose: _close,
-                        onGo: (page) => _leave((router) {
-                          unawaited(
-                            router.push(page(UnderTheForm.tabRoot(router))),
-                          );
-                        }),
+                        onGo: (page) => _leave((router) => _go(router, page)),
                       ),
                     ?offer,
                   ],

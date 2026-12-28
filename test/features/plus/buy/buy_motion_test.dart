@@ -17,6 +17,7 @@ import 'package:rounds/features/plus/buy/thanks_faces.dart';
 import 'package:rounds/features/plus/buy/thanks_view.dart';
 
 import '../../../support/reachable.dart';
+import '../../../support/app_harness.dart';
 import 'buy_test_kit.dart';
 
 void main() {
@@ -63,6 +64,29 @@ void main() {
       .map((one) => one.opacity);
 
   group('Motion 66', () {
+    testWidgets('it rises and leaves on Settle, fast at first each way', (
+      tester,
+    ) async {
+      double down() => tester.getTopLeft(find.byType(BuyScreen)).dy;
+      final height = everydayPhone.size.height;
+      final half = AppDurations.durationBase ~/ 2;
+      final settled = AppEasing.easeSettle.transform(.5);
+
+      final world = BuyWorld();
+      await world.open(tester, settle: false);
+      await tester.pump(half);
+      expect(down(), closeTo(height * (1 - settled), 1));
+      await tester.pumpAndSettle();
+      expect(down(), 0);
+
+      world.router.pop(BuyOutcome.nothing);
+      await tester.pump();
+      await tester.pump(half);
+      expect(down(), closeTo(height * settled, 1));
+      await tester.pumpAndSettle();
+      expect(find.byType(BuyScreen), findsNothing);
+    });
+
     testWidgets('the photos fan out as the screen comes up', (tester) async {
       await BuyWorld().open(tester, settle: false);
       await tester.pump(AppDurations.durationFast ~/ 2);

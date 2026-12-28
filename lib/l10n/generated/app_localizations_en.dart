@@ -9721,6 +9721,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get plusBuyFirstTheme => 'Pick a theme';
+
+  @override
+  String get plusBuyFirstThemeDetail => 'Everyone in the group sees it.';
+
+  @override
   String get plusBuyFirstIcon => 'Pick your app icon';
 
   @override

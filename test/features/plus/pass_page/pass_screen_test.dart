@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/app_icon/app_icon_screen.dart';
+import 'package:rounds/features/group_theme/group_theme_screen.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/pass_split/pass_split_row.dart';
 import 'package:rounds/features/photos/album/photo_album_screen.dart';
@@ -242,7 +243,7 @@ void main() {
             .label,
         'What The Usuals has',
       );
-      expect(lines(tester), ['Album', 'Chats', 'Search', 'More room']);
+      expect(lines(tester), ['Album', 'Theme', 'Chats', 'Search', 'More room']);
       expect(
         find.text(
           'Any emoji, 30 wishlist links, 12 poll choices, 10 days to find a '
@@ -264,6 +265,33 @@ void main() {
     testWidgets('no Album with no photos and no event over to add some '
         'from', (tester) async {
       final phone = PlusPhone()..has(passOf(sam, me: sam));
+      await phone.openPass(tester);
+      expect(lines(tester), ['Theme', 'Chats', 'Search', 'More room']);
+    });
+
+    testWidgets('Theme says what the group wears and opens the picker, and '
+        'back is the pass page', (tester) async {
+      final phone = PlusPhone()..has(passOf(sam, me: sam));
+      await phone.openPass(tester);
+      final theme = onPass(find.widgetWithText(AppListRow, 'Theme'));
+      expect(tester.widget<AppListRow>(theme).subtitle, 'Original');
+      await tapAndSettle(tester, theme);
+      expect(find.byType(GroupThemeScreen), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(GroupThemeScreen),
+          matching: topBarText(strings.manageTitle),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(GroupThemeScreen), findsNothing);
+      expect(find.byType(PassScreen), findsOneWidget);
+    });
+
+    testWidgets('a member, who can’t pick one, has no Theme line', (
+      tester,
+    ) async {
+      final phone = PlusPhone(me: alex)..has(passOf(sam, me: alex));
       await phone.openPass(tester);
       expect(lines(tester), ['Chats', 'Search', 'More room']);
     });

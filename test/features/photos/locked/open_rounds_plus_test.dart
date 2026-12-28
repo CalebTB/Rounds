@@ -1,16 +1,16 @@
-// Where what leads to Rounds+ goes (`openRoundsPlus`), until `plus-1`
-// points it at the Buy screen: the group's Group settings. The crew chat's
-// own way in, from over the tabs, is in `crew_chat_limits_together_test`.
+// Where what leads to Rounds+ goes (`openRoundsPlus`): the group's Buy
+// screen, over the page it was opened from. The crew chat's own way in,
+// from over the tabs, is in `crew_chat_limits_together_test`.
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/home/home_screen.dart';
-import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/photos/locked/open_rounds_plus.dart';
+import 'package:rounds/features/plus/buy/buy_header.dart';
+import 'package:rounds/features/plus/buy/buy_screen.dart';
 
 import '../../../support/router_path.dart';
 import '../../event/event_test_kit.dart';
@@ -28,9 +28,9 @@ Future<void> _follow(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
           body: Center(
-            child: Consumer(
-              builder: (context, ref, _) => GestureDetector(
-                onTap: () => openRoundsPlus(context, ref, groupId),
+            child: Builder(
+              builder: (context) => GestureDetector(
+                onTap: () => openRoundsPlus(context, groupId),
                 child: const Text('go'),
               ),
             ),
@@ -45,30 +45,24 @@ Future<void> _follow(
 }
 
 void main() {
-  testWidgets('the selected group’s Group settings, in the Crew tab', (
-    tester,
-  ) async {
-    final world = EventWorld(taylor);
-    await _follow(tester, world, world.groupId);
-    expect(routerPath(tester), AppRoutes.crewManage);
-    expect(find.byType(ManageScreen).hitTestable(), findsOneWidget);
-  });
+  for (final another in [false, true]) {
+    testWidgets('${another ? 'another' : 'the selected'} group’s Buy screen, '
+        'and closing it comes back to the page', (tester) async {
+      final world = EventWorld(taylor);
+      final groupId = another
+          ? world.crew.addGroup(
+              name: 'Book club',
+              members: [taylor.id, testPeople[1].id],
+            )
+          : world.groupId;
+      await _follow(tester, world, groupId);
+      expect(tester.widget<BuyScreen>(find.byType(BuyScreen)).groupId, groupId);
 
-  testWidgets('another group’s settings over the page, without switching to '
-      'it', (tester) async {
-    final world = EventWorld(taylor);
-    final other = world.crew.addGroup(
-      name: 'Book club',
-      members: [taylor.id, testPeople[1].id],
-    );
-    await _follow(tester, world, other);
-    expect(
-      routerPath(tester),
-      AppRoutes.youGroupManageOn(AppRoutes.home, other),
-    );
-    expect(
-      tester.widget<ManageScreen>(find.byType(ManageScreen).last).groupId,
-      other,
-    );
-  });
+      await tester.tap(find.byType(BuyClose));
+      await tester.pumpAndSettle();
+      expect(find.byType(BuyScreen), findsNothing);
+      expect(find.text('go').hitTestable(), findsOneWidget);
+      expect(routerPath(tester), AppRoutes.home);
+    });
+  }
 }

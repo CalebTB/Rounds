@@ -23,6 +23,13 @@ abstract final class UnderTheForm {
     return appTabs.first.path;
   }
 
+  /// Whether a screen covers the tabs once the one that just closed is
+  /// gone, as a crew chat does. A page of a tab can't be pushed over that:
+  /// the app goes to the page instead, and the screen closes.
+  static bool tabsCovered(GoRouter router) =>
+      router.routerDelegate.currentConfiguration.matches.lastOrNull
+          is! ShellRouteMatch;
+
   /// The toasts of the tab under [router]'s top screen, so a screen can
   /// say something there as it closes. Null when no tab is under it.
   static ToastController? toasts(GoRouter router) {

@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/photos/album/album_year_chips.dart';
 import 'package:rounds/features/photos/data/photo_album.dart';
@@ -12,19 +13,25 @@ import 'package:rounds/features/photos/data/photos_pass.dart';
 import '../features/crew/crew_test_kit.dart' show openCrew;
 import '../features/manage/manage_test_kit.dart' show openManage;
 import '../features/photos/album/album_test_kit.dart';
+import '../features/plus/manage/plus_row_kit.dart' show passOf;
 import '../support/app_harness.dart';
 import 'board_shot.dart';
 import 'photo_shot_kit.dart'
     show loadShotPictures, pumpToFullSkeleton, shotLapsed, shotPicture;
 
 /// The Usuals with [album] (the boards' unless said) and its Rounds+, the
-/// app pumped with the pictures read.
+/// app pumped with the pictures read. For Group settings, [boughtBy] is
+/// who its Rounds+ is on.
 Future<AlbumWorld> _usuals(
   WidgetTester tester, {
   PhotoAlbum? album,
   PhotosPass? pass,
+  TestPerson? boughtBy,
 }) async {
   final world = AlbumWorld(album: album ?? boardAlbum, pass: pass);
+  if (boughtBy != null) {
+    world.passes.byGroup[world.groupId] = passOf(boughtBy, me: taylor);
+  }
   await loadShotPictures(tester);
   await pumpApp(
     tester,
@@ -34,6 +41,8 @@ Future<AlbumWorld> _usuals(
     clock: world.world.clock,
     timeZone: zone,
     eventPhotos: world.photos,
+    groupLimits: world.groupLimits,
+    passes: world.passes,
     photoImages: shotPicture,
   );
   return world;
@@ -92,7 +101,7 @@ final photos1AlbumShots = [
     board: 'V2AlbumManage',
     dark: 'DarkV2AlbumManage',
     open: (tester) async {
-      await _usuals(tester);
+      await _usuals(tester, boughtBy: sam);
       await openManage(tester);
     },
   ),

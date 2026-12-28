@@ -1,8 +1,8 @@
 // limits-1, the Join: what Parts B and C built, together in one crew chat.
 // Part B's tests hold the hold menu's seventh spot and Part C's hold the
 // crew chat's lines, each without the other. These open one crew chat and
-// look at both (Done when 4, 5 and 7), and at where the locked line leads
-// now that it calls the app's one way to Rounds+.
+// look at both (Done when 4, 5 and 7), and at where the locked line leads:
+// the Buy screen, over the chat (plus-1).
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,16 +10,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/chat/chat_locked_line.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/home/home_screen.dart';
-import 'package:rounds/features/manage/manage_screen.dart';
+import 'package:rounds/features/group_theme/group_theme_screen.dart';
+import 'package:rounds/features/plus/buy/buy_header.dart';
+import 'package:rounds/features/plus/buy/buy_screen.dart';
+import 'package:rounds/features/plus/pass/pass_providers.dart';
+import 'package:rounds/features/plus/store/plus_store_event.dart';
+import 'package:rounds/features/plus/store/plus_store_providers.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_emoji_keyboard.dart';
 import '../../support/fake_group_limits_repository.dart';
+import '../../support/fake_pass_repository.dart';
+import '../../support/fake_plus_store.dart';
 import '../../support/router_path.dart';
+import '../plus/manage/plus_row_kit.dart' show passOf;
 import 'chat_any_emoji_kit.dart';
 import 'chat_hold_kit.dart';
 import 'chat_test_kit.dart';
@@ -148,23 +157,86 @@ void main() {
     expect(inChat(find.text(lockedWords)), findsOneWidget);
   });
 
-  group('the locked line leads where "See Rounds+" does', () {
-    testWidgets('in the selected group, to its Group settings', (tester) async {
+  group('the locked line leads to the Buy screen', () {
+    /// The Usuals' crew chat over Home, its Rounds+ ended, and the Buy
+    /// screen its locked line opened, selling from [FakePlusStore].
+    Future<(ChatWorld, FakePlusStore)> buying(WidgetTester tester) async {
       final world = crewWorld();
+      final store = FakePlusStore();
+      world.overrides.add(plusStoreProvider.overrideWithValue(store));
       world.groupLimits.byGroup[world.groupId] = fakeLapsedGroupLimits(
         lockedBefore: lock,
         clearsAt: goes,
       );
       await world.openCrewChat(tester);
-
       await tester.tap(find.byType(ChatLockedLine));
       await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.plusBuy(world.groupId));
+      expect(find.byType(BuyScreen), findsOneWidget);
+      return (world, store);
+    }
 
-      expect(routerPath(tester), AppRoutes.crewManage);
+    /// The server turns Sam's Rounds+ on, and the phone hears.
+    void turnOn(WidgetTester tester, ChatWorld world) {
+      final passes =
+          ProviderScope.containerOf(
+                tester.element(find.byType(BuyScreen)),
+              ).read(passRepositoryProvider)
+              as FakePassRepository;
+      passes.byGroup[world.groupId] = passOf(sam, me: sam);
+      world.groupLimits.change(world.groupId, fakePlusGroupLimits);
+    }
+
+    testWidgets('and closing it comes back to the chat', (tester) async {
+      await buying(tester);
+      await tester.tap(find.byType(BuyClose));
+      await tester.pumpAndSettle();
+      expect(find.byType(BuyScreen), findsNothing);
+      expect(inChat(find.text(lockedWords)).hitTestable(), findsOneWidget);
     });
 
-    testWidgets('in another of your groups, to that group\'s settings '
-        'without switching to it, and Back leads to Your groups', (
+    testWidgets('restored there, the chat says it is back on, and nothing '
+        'is locked', (tester) async {
+      final (world, store) = await buying(tester);
+      await tester.tap(find.text(strings.plusBuyRestore));
+      await tester.pump();
+      turnOn(tester, world);
+      store.say(PlusStoreEvent.turnedOn);
+      await tester.pump();
+      await tester.pump(AppDurations.durationSlow);
+      await tester.pump(AppDurations.durationSlow);
+      await tester.pump(AppDurations.durationBase);
+      expect(find.byType(BuyScreen), findsNothing);
+      expect(
+        inChat(find.text('Rounds+ is back on for The Usuals.')).hitTestable(),
+        findsOneWidget,
+      );
+      await tester.pumpAndSettle();
+      expect(inChat(find.text(lockedWords)), findsNothing);
+    });
+
+    testWidgets('bought there, a good first thing closes the chat and opens '
+        'its page', (tester) async {
+      final (world, store) = await buying(tester);
+      await tester.tap(find.text(strings.plusBuyGetYearly(r'$24.99')).first);
+      await tester.pump();
+      await tester.pump(AppDurations.durationBase);
+      turnOn(tester, world);
+      store.say(PlusStoreEvent.turnedOn);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(strings.plusBuyFirstTheme));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(strings.plusBuyFirstTheme));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(ChatScreen), findsNothing);
+      expect(
+        tester.widget<GroupThemeScreen>(find.byType(GroupThemeScreen)).groupId,
+        world.groupId,
+      );
+    });
+
+    testWidgets('for another of your groups, without switching to it', (
       tester,
     ) async {
       final world = crewWorld();
@@ -191,25 +263,14 @@ void main() {
       await tester.tap(find.byType(ChatLockedLine));
       await tester.pumpAndSettle();
 
-      expect(
-        routerPath(tester),
-        AppRoutes.youGroupManageOn(AppRoutes.home, other),
-      );
-      expect(
-        tester.widget<ManageScreen>(find.byType(ManageScreen).last).groupId,
-        other,
-      );
+      expect(routerPath(tester), AppRoutes.plusBuy(other));
       expect(tester.takeException(), isNull);
       expect(
         ProviderScope.containerOf(
-          tester.element(find.byType(ManageScreen).last),
+          tester.element(find.byType(BuyScreen)),
         ).read(currentGroupIdProvider),
         world.groupId,
       );
-
-      GoRouter.of(tester.element(find.byType(ManageScreen))).pop();
-      await tester.pumpAndSettle();
-      expect(routerPath(tester), AppRoutes.youGroupsOn(AppRoutes.home));
     });
   });
 }

@@ -494,9 +494,13 @@ abstract final class AppRoutes {
   /// The last part of [crewManage], for the router.
   static const manageSegment = 'manage';
 
-  /// The theme picker (V2ThemePick; themes-1), the last part of its location
-  /// over whichever Group settings opened it, in the same tab, so its back
-  /// returns there.
+  /// The theme picker (V2ThemePick; themes-1), pushed over the Group
+  /// settings at [groupSettings], or over the pass page there, in its tab
+  /// and for its group, so its back returns to where it was opened.
+  static String groupThemeOver(String groupSettings) =>
+      '$groupSettings/$groupThemeSegment';
+
+  /// The part of [groupThemeOver] after Group settings.
   static const groupThemeSegment = 'theme';
 
   /// A group's Rounds+ pass (V2PlusPass; plus-1), pushed over the Group
