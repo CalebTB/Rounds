@@ -32,6 +32,13 @@ const _mayShow = {
       'lib/features/plus/leaving/group_charging_notice.dart',
   'plusLeavingAccountDetail':
       'lib/features/plus/leaving/account_charging_notice.dart',
+  // The person who paid for a group's Rounds+: what it cost, on the split
+  // screen, and a renewal's card on Home (plus-3 Part B).
+  'passSplitFor': 'lib/features/pass_split/pass_split_total.dart',
+  'passSplitNote': 'lib/features/pass_split/pass_split_people.dart',
+  'passSplitRenewedToday': 'lib/features/pass_split/pass_split_words.dart',
+  'passSplitRenewedYesterday': 'lib/features/pass_split/pass_split_words.dart',
+  'passSplitRenewedOn': 'lib/features/pass_split/pass_split_words.dart',
 };
 
 /// The pushes that say it. `send-push` sends them, and only to a group with
