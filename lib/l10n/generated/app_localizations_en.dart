@@ -9220,6 +9220,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your share and the bring list are waiting. Quietly.';
 
   @override
+  String pushPassSplitTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPassSplitBody(String name, String count, String share) {
+    return '$name split Rounds+ among $count of you. Your share is $share.';
+  }
+
+  @override
   String get searchGlass => 'Search';
 
   @override
