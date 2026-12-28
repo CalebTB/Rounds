@@ -29,6 +29,11 @@ abstract final class LoadingTiming {
   /// "After 10 seconds of loading, switch to the error state with a way to
   /// retry.").
   static const Duration giveUpAfter = Duration(seconds: 10);
+
+  /// How long a screen that has its own content waits for the events'
+  /// covers before it shows without them (photos-2, C9 and Z1): well inside
+  /// [giveUpAfter], so a slow cover never reads as a failed screen.
+  static const Duration coversFor = Duration(seconds: 3);
 }
 
 /// How long Copy stays "Copied" before it quietly resets (Motion 12 · Copy

@@ -352,7 +352,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
       onMore = event.groupId != null && event.isHostedBy(personId)
           ? () => _openPastMenu(
               event,
-              hasPhotos: access != null && photoCount > 0,
+              canCollage: (access?.canAdd ?? false) && photoCount > 0,
             )
           : null;
     } else {
@@ -772,7 +772,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
       unawaited(pickEventCover(context, eventId: eventId));
 
   /// The host's More menu once it is over (V2EventMenuPast).
-  void _openPastMenu(Event event, {required bool hasPhotos}) {
+  void _openPastMenu(Event event, {required bool canCollage}) {
     final day = event.datedStart.dayIn(ref.read(phoneTimeZoneProvider));
     unawaited(
       showPastEventHostMenu(
@@ -782,7 +782,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
           context,
         ).eventCoverPastMenuLine(day.toDateTime()),
         onCover: () => _pickCover(event.id),
-        onCollage: hasPhotos
+        onCollage: canCollage
             ? () => unawaited(
                 GoRouter.of(context).push<void>(AppRoutes.collage(event.id)),
               )

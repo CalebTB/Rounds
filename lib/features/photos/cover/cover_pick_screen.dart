@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/clock/clock_provider.dart';
 import '../../../core/clock/phone_today.dart';
 import '../../../core/clock/time_zone_provider.dart';
+import '../../../core/state/while_shown.dart';
 import '../../../core/theme/event_cover_amounts.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -35,6 +36,10 @@ import 'event_covers.dart';
 /// the picked one off, and the card folds down to its words. A save that
 /// fails stays here and says so, with Retry.
 ///
+/// The photos are heard live: one removed on another phone leaves the grid,
+/// and if it was the picked one the pick goes back to the cover the event
+/// had.
+///
 /// It pops with true when Done took the cover off.
 class CoverPickScreen extends ConsumerStatefulWidget {
   const CoverPickScreen({
@@ -46,7 +51,8 @@ class CoverPickScreen extends ConsumerStatefulWidget {
 
   final EventDetail detail;
 
-  /// Not empty, newest first (`eventPhotosProvider`).
+  /// The event's photos as it opens: not empty, newest first
+  /// (`eventPhotosProvider`).
   final List<EventPhoto> photos;
   final bool offersNone;
 
@@ -61,6 +67,17 @@ class _CoverPickScreenState extends ConsumerState<CoverPickScreen> {
       .photoId;
   late String? _picked = _was;
   bool _saving = false;
+
+  /// The photos there are now.
+  late List<EventPhoto> _photos = widget.photos;
+
+  /// Lets go of a picked photo that isn't on the event any more.
+  void _follow(List<EventPhoto> photos) {
+    setState(() {
+      _photos = photos;
+      if (_picked != null && _pickedPhoto == null) _picked = _was;
+    });
+  }
 
   Future<void> _done() async {
     if (_saving) return;
@@ -90,7 +107,11 @@ class _CoverPickScreenState extends ConsumerState<CoverPickScreen> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final photos = widget.photos;
+    final photos = _photos;
+    final eventId = widget.detail.event.id;
+    ref.listen(eventPhotosProvider(eventId), (_, read) {
+      if (read.value case final now?) _follow(now);
+    });
     return Scaffold(
       body: AppScreen(
         topBar: AppTopBar.form(
@@ -100,54 +121,60 @@ class _CoverPickScreenState extends ConsumerState<CoverPickScreen> {
           onAction: _done,
         ),
         body: ToastHost(
-          child: CustomScrollView(
-            key: _toasts,
-            slivers: [
-              SliverToBoxAdapter(
-                child: ContentMargins(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: AppSpacing.space2),
-                      _PickedCard(detail: widget.detail, picked: _pickedPhoto),
-                      _PickNote(
-                        onNone: widget.offersNone
-                            ? () => setState(() => _picked = null)
-                            : null,
-                      ),
-                    ],
+          child: WhileShown(
+            listen: liveEventPhotosProvider(eventId),
+            child: CustomScrollView(
+              key: _toasts,
+              slivers: [
+                SliverToBoxAdapter(
+                  child: ContentMargins(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: AppSpacing.space2),
+                        _PickedCard(
+                          detail: widget.detail,
+                          picked: _pickedPhoto,
+                        ),
+                        _PickNote(
+                          onNone: widget.offersNone
+                              ? () => setState(() => _picked = null)
+                              : null,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              SliverPadding(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.paddingOf(context).bottom,
-                ),
-                sliver: SliverPhotoGrid(
-                  count: photos.length,
-                  tile: (context, index) {
-                    final photo = photos[index];
-                    final picked = photo.id == _picked;
-                    return MergeSemantics(
-                      key: ValueKey(photo.id),
-                      child: Semantics(
-                        selected: picked,
-                        child: EventPhotoTile(
-                          photo: photo,
-                          radius: 0,
-                          semanticLabel: strings.eventCoverPhotoLabel(
-                            index + 1,
-                            photos.length,
+                SliverPadding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.paddingOf(context).bottom,
+                  ),
+                  sliver: SliverPhotoGrid(
+                    count: photos.length,
+                    tile: (context, index) {
+                      final photo = photos[index];
+                      final picked = photo.id == _picked;
+                      return MergeSemantics(
+                        key: ValueKey(photo.id),
+                        child: Semantics(
+                          selected: picked,
+                          child: EventPhotoTile(
+                            photo: photo,
+                            radius: 0,
+                            semanticLabel: strings.eventCoverPhotoLabel(
+                              index + 1,
+                              photos.length,
+                            ),
+                            over: CoverPickMark(picked: picked),
+                            onTap: (_) => setState(() => _picked = photo.id),
                           ),
-                          over: CoverPickMark(picked: picked),
-                          onTap: (_) => setState(() => _picked = photo.id),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -155,7 +182,7 @@ class _CoverPickScreenState extends ConsumerState<CoverPickScreen> {
   }
 
   EventPhoto? get _pickedPhoto {
-    for (final photo in widget.photos) {
+    for (final photo in _photos) {
       if (photo.id == _picked) return photo;
     }
     return null;

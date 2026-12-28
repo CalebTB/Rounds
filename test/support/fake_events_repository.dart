@@ -721,13 +721,14 @@ class FakeEventsRepository implements EventsRepository {
     return stored;
   }
 
-  /// Whether [person] reaches [event]: a member of its group, or, for a
-  /// one-off, its host or a claimed guest on it (Sprint 17).
+  /// Whether [person] reaches [event]: a member of its group, a claimed
+  /// guest on it, or, for a one-off, its host (Sprint 17).
   bool reaches(String person, Event event) {
+    if (oneOffGuests[event.id]?.contains(person) ?? false) return true;
     final groupId = event.groupId;
-    if (groupId != null) return isMember(person, groupId);
-    return event.creatorId == person ||
-        (oneOffGuests[event.id]?.contains(person) ?? false);
+    return groupId == null
+        ? event.creatorId == person
+        : isMember(person, groupId);
   }
 
   /// The server's checks on what is saved (23514).

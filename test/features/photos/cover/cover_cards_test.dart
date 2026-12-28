@@ -1,6 +1,8 @@
 // An event's cover on Home and the Events tab (V2HomeUpNextCover,
 // V2HomeOnNow, V2HomeCover, V2EventsCovers, V2EventsPastCover), and a card
 // with one growing into its event (Motion 61 · A cover opens its event).
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
@@ -69,6 +71,21 @@ class _Covers {
   late final String lake;
 }
 
+/// Covers that are asked for and don't come until [answer] is complete;
+/// everything else answers.
+class _SlowCovers extends FakeEventPhotos {
+  _SlowCovers(FakeEventPhotos all)
+    : super(byEvent: all.byEvent, albums: all.albums, passes: all.passes);
+
+  final answer = Completer<void>();
+
+  @override
+  Future<Map<String, String>> covers() async {
+    await answer.future;
+    return super.covers();
+  }
+}
+
 final _upNext = find.byType(UpNextCard);
 final _last = find.byType(LastEventSection);
 Finder _row(String title) =>
@@ -119,6 +136,25 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(_upNext, findsOneWidget);
       expect(coversIn(_row('Game night')), findsNothing);
+    });
+
+    testWidgets('Home doesn\'t wait for ever for covers that never come: it '
+        'shows without them, and they show if they do', (tester) async {
+      final covers = _Covers();
+      final slow = _SlowCovers(covers.world.photos);
+      await pumpPhotos(tester, covers.world, photos: slow);
+      expect(_upNext, findsOneWidget);
+      expect(coversIn(_upNext).hitTestable(), findsNothing);
+      expect(find.text(strings.errorStateTryAgain), findsNothing);
+
+      // Asked again, and still not there: Home stays as it is.
+      slow.heard(null);
+      await tester.pumpAndSettle();
+      expect(_upNext, findsOneWidget);
+
+      slow.answer.complete();
+      await tester.pumpAndSettle();
+      expect(coversIn(_upNext).hitTestable(), findsOneWidget);
     });
 
     testWidgets('a cover changed on another phone follows while Home shows', (
@@ -259,6 +295,31 @@ void main() {
         find.descendant(of: card, matching: find.text('2 went · 18 photos')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('Rounds+ ending while the app is away takes the photo count '
+        'off a past card', (tester) async {
+      final covers = _Covers();
+      await pumpPhotos(tester, covers.world);
+      await openTab(tester, strings.tabEvents);
+      await tester.tap(find.text(strings.eventsViewPast));
+      await tester.pumpAndSettle();
+      expect(find.text('2 went · 18 photos').hitTestable(), findsOneWidget);
+
+      covers.world.photos.passes = {covers.world.groupId: lapsedPlus};
+      for (final state in const [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('2 went').hitTestable(), findsOneWidget);
+      expect(find.textContaining('photos').hitTestable(), findsNothing);
     });
 
     testWidgets('a free group\'s past card has its cover, and says nothing '
