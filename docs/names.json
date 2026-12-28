@@ -87,6 +87,7 @@
   "event_photos",
   "event_photo_trash",
   "pass_charges",
+  "group_nudge_voices",
   "group_themes"
  ],
  "server_functions": [
@@ -358,6 +359,10 @@
   "unsplit_pass_cost",
   "close_pass_split_ask",
   "allow_place_search",
+  "set_nudge_voice",
+  "nudge_voice",
+  "nudge_voice_now",
+  "voice_nudge",
   "set_group_theme"
  ],
  "notification_kinds": [
