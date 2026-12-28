@@ -15,6 +15,7 @@ import 'new_event_button.dart';
 import 'past_events_view.dart';
 import 'upcoming_events_view.dart';
 import '../groups/selector/group_selector.dart';
+import '../photos/cover/event_covers.dart';
 import '../search/search_from.dart';
 import '../search/search_glass.dart';
 
@@ -32,7 +33,8 @@ import '../search/search_glass.dart';
 /// rows until Sprint 7.
 ///
 /// While the tab shows, answers are heard live, and Upcoming's counts
-/// follow without a pull down (`liveGroupAnswersProvider`, `WhileShown`).
+/// follow without a pull down (`liveGroupAnswersProvider`, `WhileShown`),
+/// and so are the events' covers.
 ///
 /// A group with Rounds+ has the magnifying glass before the "+"
 /// (V2SearchFromEvents, search-1); a group without it has none and nothing
@@ -112,10 +114,13 @@ class EventsScreen extends ConsumerWidget {
           ? body
           : WhileShown(
               listen: liveGroupAnswersProvider(groupId),
-              // The glass follows Rounds+ starting and ending (search-1).
               child: WhileShown(
-                listen: liveGroupLimitsProvider(groupId),
-                child: body,
+                listen: liveEventCoversProvider,
+                // The glass follows Rounds+ starting and ending (search-1).
+                child: WhileShown(
+                  listen: liveGroupLimitsProvider(groupId),
+                  child: body,
+                ),
               ),
             ),
     );

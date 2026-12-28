@@ -137,6 +137,9 @@ extension InboxWords on AppLocalizations {
       PushKind.birthdayHeadsUp => about(inboxBirthdayHeadsUp),
       PushKind.birthdayLastCall => about(inboxBirthdayLastCall),
       PushKind.birthdayToday => about(inboxBirthdayToday),
+      // The event's chat asks for photos (photos-2): nobody is behind it.
+      PushKind.photoAsk =>
+        item.night ? inboxPhotoAsk(title) : inboxPhotoAskDay(title),
       // Never read (`InboxRowReader`): the card's push leaves no row.
       PushKind.birthdayCard => throw StateError(item.kind.serverName),
     };

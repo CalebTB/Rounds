@@ -56,6 +56,7 @@ import 'chat_thread_view.dart';
 import 'chat_top_bar.dart';
 import 'chat_words.dart';
 import 'crew_chat_empty.dart';
+import 'event_chat_days.dart';
 import 'live_chat.dart';
 
 /// Event chat's screen under its toasts (MvpChat and its states): the top
@@ -229,6 +230,17 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     final zone = ref.watch(phoneTimeZoneProvider);
     final now = ref.watch(clockProvider).now();
     final event = detail?.value?.event;
+    // How long this event's chat is kept (photos-2); null until it is read.
+    final days = event == null
+        ? null
+        : ref
+              .watch(
+                eventChatDaysProvider((
+                  groupId: event.groupId,
+                  endsAt: event.endsAt,
+                )),
+              )
+              .value;
     final thread = state.thread;
     final readOnly = _refusedAsCancelled || (event?.isCancelled ?? false);
     final detailFailed = detail != null && detail.hasError && !detail.hasValue;
@@ -310,12 +322,13 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                               else if (event != null &&
                                   (thread != null || limits != null))
                                 ChatNoticeRow(
-                                  notice: limits == null || event.isCancelled
+                                  notice: days == null || event.isCancelled
                                       ? null
                                       : words.chatNotice(
                                           endsAt: event.endsAt,
                                           now: now,
-                                          keepDays: limits.keepDays,
+                                          keepDays: days.keepDays,
+                                          warnDays: days.warnDays,
                                           zone: zone,
                                         ),
                                   muted: thread?.muted ?? false,

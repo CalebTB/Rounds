@@ -23,6 +23,7 @@ class PhotoUpload {
   const PhotoUpload({
     required this.key,
     required this.eventId,
+    this.forCover = false,
     this.step = PhotoUploadStep.waiting,
     this.failure,
     this.preview,
@@ -33,6 +34,10 @@ class PhotoUpload {
   final String key;
 
   final String eventId;
+
+  /// Whether it becomes the event's cover once it lands.
+  final bool forCover;
+
   final PhotoUploadStep step;
 
   /// Why it failed; null unless [step] is `failed`.
@@ -48,6 +53,7 @@ class PhotoUpload {
   }) => PhotoUpload(
     key: key,
     eventId: eventId,
+    forCover: forCover,
     step: step,
     failure: failure,
     preview: preview ?? this.preview,

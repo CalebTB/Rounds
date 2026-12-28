@@ -3,6 +3,10 @@ import 'dart:async';
 import 'package:rounds/core/config/group_limits.dart';
 import 'package:rounds/core/config/group_limits_repository.dart';
 
+/// How long an event's chat is kept with Rounds+ (photos-2): 30 days,
+/// saying so 3 days before the last.
+const fakeEventChatMonth = EventChatMonth(keepDays: 30, warnDays: 3);
+
 /// What `group_limits` answers for a group without Rounds+ that never had
 /// it: the numbers `app_config` has, and a crew chat cleared after a year.
 const fakeFreeGroupLimits = GroupLimits(
@@ -12,6 +16,7 @@ const fakeFreeGroupLimits = GroupLimits(
   pollChoicesMaxCount: 6,
   pollMaxDays: 5,
   crewChat: CrewChatKeep(keepDays: 365),
+  eventChat: EventChatKeep(keepDays: 7),
 );
 
 /// What `group_limits` answers for a group with Rounds+ (limits-1): any
@@ -23,14 +28,17 @@ const fakePlusGroupLimits = GroupLimits(
   pollChoicesMaxCount: 12,
   pollMaxDays: 10,
   crewChat: CrewChatKeep(),
+  eventChat: EventChatKeep(keepDays: 7, month: fakeEventChatMonth),
 );
 
 /// What `group_limits` answers for a group whose Rounds+ ended: the free
 /// numbers again, and its crew messages sent at or before [lockedBefore]
-/// locked until [clearsAt], when they are deleted.
+/// locked until [clearsAt], when they are deleted. The chats of events over
+/// by [endedAt] keep their month; without it none does.
 GroupLimits fakeLapsedGroupLimits({
   required DateTime lockedBefore,
   required DateTime clearsAt,
+  DateTime? endedAt,
 }) => GroupLimits(
   hasPlus: false,
   anyEmoji: false,
@@ -41,6 +49,16 @@ GroupLimits fakeLapsedGroupLimits({
     keepDays: 365,
     lockedBefore: lockedBefore.toUtc(),
     clearsAt: clearsAt.toUtc(),
+  ),
+  eventChat: EventChatKeep(
+    keepDays: 7,
+    month: endedAt == null
+        ? null
+        : EventChatMonth(
+            keepDays: fakeEventChatMonth.keepDays,
+            warnDays: fakeEventChatMonth.warnDays,
+            endedBy: endedAt.toUtc(),
+          ),
   ),
 );
 

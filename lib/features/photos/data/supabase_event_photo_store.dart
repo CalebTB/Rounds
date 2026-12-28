@@ -7,8 +7,8 @@ import 'event_photo_failure.dart';
 import 'event_photo_store.dart';
 
 /// Event photos on Supabase: the server functions `start_event_photo`,
-/// `finish_event_photo`, `remove_event_photo` and `report_event_photo`, and the private bucket
-/// `event-photos`, whose policies let a person upload only into a place
+/// `finish_event_photo`, `remove_event_photo`, `set_event_cover` and
+/// `report_event_photo`, and the private bucket `event-photos`, whose policies let a person upload only into a place
 /// they kept.
 ///
 /// A server function's error is read by its SQLSTATE alone, and Storage's
@@ -26,11 +26,13 @@ class SupabaseEventPhotoStore implements EventPhotoStore {
     required String photoId,
     required int width,
     required int height,
+    required bool forCover,
   }) => _call('start_event_photo', {
     'event_id': eventId,
     'photo_id': photoId,
     'width': width,
     'height': height,
+    'for_cover': forCover,
   });
 
   @override
@@ -76,10 +78,14 @@ class SupabaseEventPhotoStore implements EventPhotoStore {
       _call('remove_event_photo', {'photo_id': photoId});
 
   @override
+  Future<void> setCover({required String eventId, required String? photoId}) =>
+      _call('set_event_cover', {'event_id': eventId, 'photo_id': photoId});
+
+  @override
   Future<void> report(String photoId) =>
       _call('report_event_photo', {'photo_id': photoId});
 
-  Future<void> _call(String function, Map<String, Object> params) async {
+  Future<void> _call(String function, Map<String, Object?> params) async {
     try {
       await _client.rpc<void>(function, params: params);
     } on PostgrestException catch (error) {

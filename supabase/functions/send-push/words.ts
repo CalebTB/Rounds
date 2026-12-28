@@ -68,6 +68,9 @@ export function wordsKey(row: Notification): string | null {
       return "pushSlotRemoved";
     case "guest_answered":
       return guestKey(row.data["answer"]);
+    // photos-2: "last night" only for an event that started in the evening.
+    case "photo_ask":
+      return row.data["night"] === true ? "pushPhotoAsk" : "pushPhotoAskDay";
     // An event_nudge picks its title and body apart (nudge_words.ts).
     case "event_nudge":
       return null;

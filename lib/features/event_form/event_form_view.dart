@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/event_limits.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/list_row/list_group_position.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'event_form.dart';
@@ -12,7 +13,8 @@ import 'event_when_group.dart';
 /// V2CircleCreate), `space-3` above the name; then the name, the day, time
 /// and repeats with the cost per person under them (V2CostCreate,
 /// money-1), where, the note to guests, and under "Add to this event" the
-/// Secret Santa switch, spaced as the boards space them. Edit ends with
+/// Event cover row ([cover], photos-2) and the Bring list and Secret Santa
+/// switches, spaced as the boards space them. Edit ends with
 /// the Cancel event row ([onCancelEvent], MvpEdit, MvpEditCancel; Sprint
 /// 5, decision 9).
 /// The screen's `PinnedActionBody` scrolls it, so it scrolls instead of
@@ -36,6 +38,7 @@ class EventFormView extends StatelessWidget {
     required this.onOpenRepeats,
     this.onOpenCost,
     this.onCancelEvent,
+    this.cover,
     this.who,
     this.banner,
     this.whenKey,
@@ -67,6 +70,11 @@ class EventFormView extends StatelessWidget {
 
   /// Edit only: asks, then cancels the event.
   final VoidCallback? onCancelEvent;
+
+  /// The Event cover row (V2CreateCover), or null for a one-off's Edit: a
+  /// one-off has no cover. On Create it folds away while Who's it for is
+  /// just a guest list.
+  final Widget? cover;
 
   /// Create only, with circles to pick from: the Who's it for field.
   final Widget? who;
@@ -152,16 +160,27 @@ class EventFormView extends StatelessWidget {
           child: AppListGroup(
             label: strings.eventFormAddHeading,
             children: [
-              AppListRow(
-                kind: AppListRowKind.setting,
-                title: strings.eventFormBringList,
-                subtitle: strings.eventFormBringListNote,
-                trailing: ListenableBuilder(
+              if (cover case final cover?)
+                ListenableBuilder(
                   listenable: form,
-                  builder: (context, _) => AppSwitch(
-                    value: form.bringList,
-                    onChanged: form.switchBringList,
-                    semanticLabel: strings.eventFormBringList,
+                  builder: (context, row) =>
+                      Unfold(open: !form.makesOneOff, child: row!),
+                  child: cover,
+                ),
+              ListenableBuilder(
+                listenable: form,
+                builder: (context, _) => ListGroupPosition(
+                  // No line over it while the cover's row is away.
+                  isFirst: cover == null || form.makesOneOff,
+                  child: AppListRow(
+                    kind: AppListRowKind.setting,
+                    title: strings.eventFormBringList,
+                    subtitle: strings.eventFormBringListNote,
+                    trailing: AppSwitch(
+                      value: form.bringList,
+                      onChanged: form.switchBringList,
+                      semanticLabel: strings.eventFormBringList,
+                    ),
                   ),
                 ),
               ),

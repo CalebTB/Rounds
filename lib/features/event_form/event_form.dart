@@ -198,6 +198,7 @@ class EventForm extends ChangeNotifier {
   int? _costPerHeadCents;
   bool _secretSanta;
   bool _bringList;
+  Uint8List? _cover;
   bool _saving = false;
   bool _disposed = false;
 
@@ -230,6 +231,12 @@ class EventForm extends ChangeNotifier {
   /// Whether the Bring list switch is on. Off on Edit only hides the list:
   /// the server keeps its things (Sprint 12, decision 5).
   bool get bringList => _bringList;
+
+  /// The picture picked from the phone for the new event's cover
+  /// (photos-2), kept here until the event is made and it can go up; null
+  /// for none. A one-off has none. Edit's cover changes on its own, never
+  /// through here.
+  Uint8List? get cover => makesOneOff ? null : _cover;
   bool get saving => _saving;
 
   /// Whether it is Create event's form, not Edit's.
@@ -286,6 +293,7 @@ class EventForm extends ChangeNotifier {
         _costPerHeadCents != null ||
         _secretSanta ||
         _bringList ||
+        _cover != null ||
         _circleId != _openedCircleId ||
         whoFor != WhoFor.group;
   }
@@ -315,6 +323,13 @@ class EventForm extends ChangeNotifier {
     if (_circleId == null) return;
     _circleId = null;
     _openedCircleId = null;
+    notifyListeners();
+  }
+
+  /// Makes [jpeg] the new event's cover.
+  void pickCover(Uint8List jpeg) {
+    assert(isNew, 'Edit changes the event\'s own cover');
+    _cover = jpeg;
     notifyListeners();
   }
 

@@ -120,8 +120,9 @@ class PushTarget {
 
   /// Where it opens: a birthday, the Crew tab, where the birthdays are
   /// (Sprint 8); a chat message, the event's chat over the Home tab, with
-  /// no tab bar (Sprint 9), and a crew chat's message its group's crew
-  /// chat the same way (Chat piece 2); a balance marked paid, the Money tab, and a
+  /// no tab bar (Sprint 9), as does an ask for its photos (photos-2), and
+  /// a crew chat's message its group's crew chat the same way (Chat piece
+  /// 2); a balance marked paid, the Money tab, and a
   /// balance nudge, Settle up with whoever nudged inside the Home tab, or
   /// the Money tab when they aren't named (Sprint 10), and the split of a
   /// Rounds+ pass the same with whoever split it (plus-3); a new cost, its
@@ -151,7 +152,8 @@ class PushTarget {
         expense == null
             ? AppRoutes.eventOn(AppRoutes.home, event())
             : AppRoutes.expenseOn(AppRoutes.home, expense),
-      PushKind.chatMessage => AppRoutes.chatOn(AppRoutes.home, event()),
+      PushKind.chatMessage ||
+      PushKind.photoAsk => AppRoutes.chatOn(AppRoutes.home, event()),
       // Always named for a crew chat's message (`fromData`).
       PushKind.crewMessage => AppRoutes.crewChatOn(AppRoutes.home, groupId!),
       PushKind.slotRemoved => AppRoutes.bringOn(AppRoutes.home, event()),

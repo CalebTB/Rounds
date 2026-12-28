@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/photo_save/photo_save_providers.dart';
 import '../../../core/photo_save/photo_saver.dart';
 import '../../../core/share/share_providers.dart';
+import '../cover/event_covers.dart';
 import '../data/event_photo.dart';
 import '../data/event_photo_failure.dart';
 import '../data/event_photo_providers.dart';
@@ -22,7 +23,7 @@ enum PhotoSaved {
   failed,
 }
 
-/// How removing or reporting the open photo went.
+/// How removing or reporting the open photo went, or making it the cover.
 enum PhotoTaken {
   /// Done: it is gone, for everyone or for this person.
   done,
@@ -97,6 +98,17 @@ Future<PhotoTaken> removePhoto(WidgetRef ref, EventPhoto photo) =>
 Future<PhotoTaken> reportPhoto(WidgetRef ref, EventPhoto photo) =>
     _take(() => ref.read(eventPhotoStoreProvider).report(photo.id));
 
+/// Makes [photo] its event's cover, or with [off] stops using it as one.
+Future<PhotoTaken> setPhotoAsCover(
+  WidgetRef ref,
+  EventPhoto photo, {
+  bool off = false,
+}) => _take(
+  () => ref
+      .read(eventCoversProvider.notifier)
+      .choose(photo.eventId, off ? null : photo.id),
+);
+
 Future<PhotoTaken> _take(Future<void> Function() work) async {
   try {
     await work();
@@ -108,9 +120,11 @@ Future<PhotoTaken> _take(Future<void> Function() work) async {
   }
 }
 
-/// Reads an event's photos again, and its group's album, once one has
-/// been removed or reported.
+/// Reads an event's photos again, its group's album and the covers, once
+/// one has been removed or reported: a cover goes with its photo.
 void refreshPhotos(WidgetRef ref, String eventId, {String? groupId}) {
-  ref.invalidate(eventPhotosProvider(eventId));
+  ref
+    ..invalidate(eventPhotosProvider(eventId))
+    ..invalidate(eventCoversProvider);
   if (groupId != null) ref.invalidate(photoAlbumProvider(groupId));
 }

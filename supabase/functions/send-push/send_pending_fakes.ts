@@ -83,6 +83,12 @@ export class FakeStore implements PushStore {
     this.askedForBirthdayVersion++;
     return Promise.resolve(this.birthdayMinVersion);
   }
+  photoMinVersion: string | null = "2.0.0";
+  askedForPhotoVersion = 0;
+  photoAskMinVersion() {
+    this.askedForPhotoVersion++;
+    return Promise.resolve(this.photoMinVersion);
+  }
   passSplitMin: string | null = "2.0.0";
   askedForPassSplitVersion = 0;
   passSplitMinVersion() {

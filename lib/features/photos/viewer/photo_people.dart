@@ -45,6 +45,17 @@ class PhotoPeople {
       (me != null &&
           ((event?.isHostedBy(me) ?? false) || group?.ownerId == me));
 
+  /// Its host sets the event's cover, on a group's event that is on
+  /// (photos-2). A one-off has no cover.
+  bool get canSetCover {
+    final event = this.event;
+    return me != null &&
+        event != null &&
+        event.groupId != null &&
+        !event.isCancelled &&
+        event.isHostedBy(me);
+  }
+
   /// Anyone may report a photo that isn't theirs.
   bool canReport(EventPhoto photo) => !isMine(photo);
 

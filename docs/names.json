@@ -360,6 +360,8 @@
   "close_pass_split_ask",
   "pass_split_charges",
   "allow_place_search",
+  "event_chat_keep_days",
+  "post_photo_asks",
   "keep_split_ask_closed",
   "set_nudge_voice",
   "nudge_voice",
@@ -393,6 +395,7 @@
   "birthday_last_call",
   "birthday_card",
   "birthday_today",
+  "photo_ask",
   "pass_split"
  ]
 }

@@ -195,6 +195,13 @@ Finder get addButton => onEvent(
   ),
 );
 
+/// Collage beside it, once the event is over.
+Finder get collageButton => onEvent(
+  find.byWidgetPredicate(
+    (widget) => widget is AppButton && widget.label == strings.collageTitle,
+  ),
+);
+
 /// Opens Add photos from the count line and chooses from the phone.
 Future<void> addFromPhone(WidgetTester tester) async {
   await tester.tap(addButton);
