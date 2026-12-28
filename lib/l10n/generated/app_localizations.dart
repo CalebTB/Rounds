@@ -12778,6 +12778,210 @@ abstract class AppLocalizations {
   /// **'Without Rounds+, messages over a year old are deleted on {day}.'**
   String limitsChatClearing(DateTime day);
 
+  /// Push, pushRsvpNudgeBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “You nudge someone to reply” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is looking at your empty chair. {when}.'**
+  String pushRsvpNudgeBodyPlayful(String name, String when);
+
+  /// Push, pushRsvpNudgeBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “You nudge someone to reply” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is still waiting on your answer. {when}.'**
+  String pushRsvpNudgeBodyDry(String name, String when);
+
+  /// Push, pushPollNudgeBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “You nudge for a vote” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can’t pick a day without you. Which ones work?'**
+  String pushPollNudgeBodyPlayful(String name);
+
+  /// Push, pushPollNudgeBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “You nudge for a vote” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a poll. You have a calendar.'**
+  String pushPollNudgeBodyDry(String name);
+
+  /// Push, pushSantaNudgeBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Secret Santa” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is passing the Secret Santa hat. Are you in?'**
+  String pushSantaNudgeBodyPlayful(String name);
+
+  /// Push, pushSantaNudgeBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Secret Santa” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Santa needs a yes or a no. {name} would take either.'**
+  String pushSantaNudgeBodyDry(String name);
+
+  /// Push, pushBalanceNudgeBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “What someone owes” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}. Make their day?'**
+  String pushBalanceNudgeBodyPlayful(String name, String amount);
+
+  /// Push, pushBalanceNudgeBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “What someone owes” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}. {name} remembers.'**
+  String pushBalanceNudgeBodyDry(String name, String amount);
+
+  /// Push, pushNudgeAnswerBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “You nudge someone to answer” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is saving you a spot. Are you in?'**
+  String pushNudgeAnswerBodyPlayful(String name);
+
+  /// Push, pushNudgeAnswerBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “You nudge someone to answer” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs a number. Are you one of them?'**
+  String pushNudgeAnswerBodyDry(String name);
+
+  /// Push, pushNudgePayNoteBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Their share of one cost” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s wallet says hi, about {note}. Your share is in Rounds.'**
+  String pushNudgePayNoteBodyPlayful(String name, String note);
+
+  /// Push, pushNudgePayNoteBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Their share of one cost” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s still the matter of {note}. Your share is in Rounds.'**
+  String pushNudgePayNoteBodyDry(String note);
+
+  /// Push, pushNudgePayBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Their share” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s wallet says hi. Your share is in Rounds.'**
+  String pushNudgePayBodyPlayful(String name);
+
+  /// Push, pushNudgePayBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Their share” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share hasn’t paid itself. It’s in Rounds.'**
+  String get pushNudgePayBodyDry;
+
+  /// Push, pushNudgeAnswerAndPayBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “An answer and a share” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has two questions: are you in, and is your share?'**
+  String pushNudgeAnswerAndPayBodyPlayful(String name);
+
+  /// Push, pushNudgeAnswerAndPayBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “An answer and a share” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs an answer and your share. In that order.'**
+  String pushNudgeAnswerAndPayBodyDry(String name);
+
+  /// Push, pushNudgePayAndBringBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “A share and the bring list” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is rounding up shares and the bring list. Take a look?'**
+  String pushNudgePayAndBringBodyPlayful(String name);
+
+  /// Push, pushNudgePayAndBringBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “A share and the bring list” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share and the bring list both remember you.'**
+  String get pushNudgePayAndBringBodyDry;
+
+  /// Push, pushNudgeBringOneBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Something to bring” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} is looking for a ride. Can you bring it?'**
+  String pushNudgeBringOneBodyPlayful(String label);
+
+  /// Push, pushNudgeBringOneBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Something to bring” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: still nobody. Can you bring it?'**
+  String pushNudgeBringOneBodyDry(String label);
+
+  /// Push, pushNudgeBringTwoBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: no row of V2NudgeVoiceWords: it follows its neighbours (plus-plan.md, Decided 25). The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} and {label2} are looking for a ride. Can you bring one?'**
+  String pushNudgeBringTwoBodyPlayful(String label, String label2);
+
+  /// Push, pushNudgeBringTwoBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: no row of V2NudgeVoiceWords: it follows its neighbours (plus-plan.md, Decided 25). The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} and {label2}: still nobody. Can you bring one?'**
+  String pushNudgeBringTwoBodyDry(String label, String label2);
+
+  /// Push, pushNudgeBringMoreBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “A few things to bring” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {label2} and more are looking for a ride. Can you bring one?'**
+  String pushNudgeBringMoreBodyPlayful(String label, String label2);
+
+  /// Push, pushNudgeBringMoreBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “A few things to bring” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {label2} and more: still nobody. Can you bring one?'**
+  String pushNudgeBringMoreBodyDry(String label, String label2);
+
+  /// Push, pushNudgeAutoAnswerBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: no answer yet” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s a you-shaped gap on the list. Are you going?'**
+  String get pushNudgeAutoAnswerBodyPlayful;
+
+  /// Push, pushNudgeAutoAnswerBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: no answer yet” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes or no. Both are answers. Are you going?'**
+  String get pushNudgeAutoAnswerBodyDry;
+
+  /// Push, pushNudgeAutoPayBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: share still open” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share is feeling left out. It’s in Rounds.'**
+  String get pushNudgeAutoPayBodyPlayful;
+
+  /// Push, pushNudgeAutoPayBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: share still open” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share is still open. So is Rounds.'**
+  String get pushNudgeAutoPayBodyDry;
+
+  /// Push, pushNudgeAutoAnswerAndPayBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: both” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Two little things: are you going, and your share is still open.'**
+  String get pushNudgeAutoAnswerAndPayBodyPlayful;
+
+  /// Push, pushNudgeAutoAnswerAndPayBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: both” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer, open share. Are you going?'**
+  String get pushNudgeAutoAnswerAndPayBodyDry;
+
+  /// Push, pushNudgeAutoPayAndBringBody in the Playful voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: share and bring list” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share and the bring list are asking about you. Go say hi.'**
+  String get pushNudgeAutoPayAndBringBodyPlayful;
+
+  /// Push, pushNudgeAutoPayAndBringBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: share and bring list” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share and the bring list are waiting. Quietly.'**
+  String get pushNudgeAutoPayAndBringBodyDry;
+
+  /// Push, the group's Rounds+ pass was split and you're in it (pass_split): the push's title, the group's name (data.group_name) (V2PlusSplitPush). Sent to everyone in the split but the buyer, unless their balance reminders are off or the group is muted, and not to a phone older than pass_split_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPassSplitTitle(String title);
+
+  /// Push, the group's Rounds+ pass was split and you're in it: the buyer's first name, how many people are in the split, the buyer too when they are, and your own share. send-push writes the amount from cents as the money screens do: $3.57, or $3 for whole dollars (V2PlusSplitPush). Tapping it opens Settle up with the buyer. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} split Rounds+ among {count} of you. Your share is {share}.'**
+  String pushPassSplitBody(String name, String count, String share);
+
   /// The magnifying glass on the Events tab, for a screen reader (V2SearchFromEvents). Only a group with Rounds+ has it. Search piece 1, Part B: its words go under this one, all starting search.
   ///
   /// In en, this message translates to:
@@ -12998,6 +13202,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the newest messages'**
   String get searchToNewest;
+
+  /// Group settings' Theme row, and the title of the picker it opens (V2ThemeSettings, V2ThemePick). Only a group with Rounds+ has either.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get groupThemeTitle;
+
+  /// The app's own look, as Group settings and the theme picker name it (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get groupThemeOriginal;
+
+  /// A theme a group can wear (themes-1): deep blue on a sky blue page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get groupThemeOcean;
+
+  /// A theme a group can wear (themes-1): dark green on a sage page.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get groupThemeForest;
+
+  /// A theme a group can wear (themes-1): burnt orange on a peach page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get groupThemeSunset;
+
+  /// A theme a group can wear (themes-1): black, white and gray.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get groupThemeMono;
+
+  /// Theme picker: the line under the title (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'How Rounds looks for everyone in {group}.'**
+  String groupThemeIntro(String group);
+
+  /// Theme picker: the line under Original (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'The look everyone has'**
+  String get groupThemeOriginalDetail;
+
+  /// Theme picker: the line under Ocean (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Deep blue with a sandy accent'**
+  String get groupThemeOceanDetail;
+
+  /// Theme picker: the line under Forest (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Dark green with a clay accent'**
+  String get groupThemeForestDetail;
+
+  /// Theme picker: the line under Sunset (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Burnt orange with soft pink'**
+  String get groupThemeSunsetDetail;
+
+  /// Theme picker: the line under Mono (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Black, white and gray'**
+  String get groupThemeMonoDetail;
+
+  /// Theme picker, screen readers: the row of the theme the group wears now.
+  ///
+  /// In en, this message translates to:
+  /// **'{theme}, on now'**
+  String groupThemeOnNow(String theme);
+
+  /// Theme picker: the note under the themes (V2ThemePick). Only a group with Rounds+ reads it.
+  ///
+  /// In en, this message translates to:
+  /// **'Themes come with Rounds+. If it ends, the group goes back to Original.'**
+  String get groupThemeFoot;
+
+  /// Theme picker: the toast when a pick couldn't be saved and the look has gone back (V2ThemeFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change the theme. Try again.'**
+  String get groupThemeFailed;
+
+  /// Group settings, member, in a group with Rounds+: the note under the group's rows (V2ThemeMember). Without Rounds+ it is manageOnlyOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can rename the group, change its photo or theme, or remove members.'**
+  String get groupThemeOnlyOwner;
 
   /// Buy screen: its title, the plus in sunny (V2PlusBuy). Rounds+ piece 1, Part B: its words go under this one.
   ///

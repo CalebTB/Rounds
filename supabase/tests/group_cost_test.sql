@@ -478,8 +478,8 @@ select results_eq(
             (pg_temp.person(3), 625, false, null),
             (pg_temp.person(4), 624, false, null) $$,
   'each with the share Sam gave them; Sam''s own is born paid');
-select is(pg_temp.bell_rows(), current_setting('test.bell_before')::int,
-  'nobody is told: no bell row is written');
+select is(pg_temp.bell_rows(), current_setting('test.bell_before')::int + 3,
+  'the three others are told, and not Sam (pass_split_notice_test.sql has the rows)');
 select throws_ok(
   $$ select public.split_pass_cost(pg_temp.id('c1'), jsonb_build_array(pg_temp.share(2, 2499))) $$,
   'RD108', 'pass_cost_split', 'a charge is split once');

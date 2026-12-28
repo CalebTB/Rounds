@@ -2,7 +2,8 @@
 // group's theme have names of their own. Three avatar colours and the
 // heart used to borrow the brand's `plum`, `coral` and `lavender`; they
 // read `member-plum`, `member-coral` and `member-lavender` now, at the
-// same values, so no screen changes look (Done when 1).
+// same values, so no screen changes look (Done when 1). Part B's four
+// real themes are what the group wears here.
 import 'dart:convert';
 import 'dart:io';
 
@@ -28,24 +29,27 @@ void main() {
         expect(c.onMemberLavender, c.text);
       });
 
-      test('no avatar ground moves when a group wears a theme', () {
-        final worn = wornTheme(c);
-        expect(worn.plum, isNot(c.plum));
-        expect(worn.coral, isNot(c.coral));
-        expect(worn.lavender, isNot(c.lavender));
-        for (final color in AvatarColor.values) {
-          expect(color.ground(worn), color.ground(c), reason: color.name);
-        }
-      });
+      for (final theme in groupThemes) {
+        test('no avatar ground moves when a group wears ${theme.name}', () {
+          final worn = wornTheme(c, theme);
+          expect(worn.plum, isNot(c.plum));
+          expect(worn.coral, isNot(c.coral));
+          expect(worn.lavender, isNot(c.lavender));
+          for (final color in AvatarColor.values) {
+            expect(color.ground(worn), color.ground(c), reason: color.name);
+          }
+        });
 
-      test('the letter on plum, coral and lavender stays too', () {
-        final worn = wornTheme(c);
-        expect(worn.text, isNot(c.text));
-        expect(worn.onCoral, isNot(c.onCoral));
-        expect(AvatarColor.plum.ink(worn), c.onPlum);
-        expect(AvatarColor.coral.ink(worn), c.onMemberCoral);
-        expect(AvatarColor.lavender.ink(worn), c.onMemberLavender);
-      });
+        test('the letter on plum, coral and lavender stays in '
+            '${theme.name} too', () {
+          final worn = wornTheme(c, theme);
+          expect(worn.text, isNot(c.text));
+          expect(worn.onCoral, isNot(c.onCoral));
+          expect(AvatarColor.plum.ink(worn), c.onPlum);
+          expect(AvatarColor.coral.ink(worn), c.onMemberCoral);
+          expect(AvatarColor.lavender.ink(worn), c.onMemberLavender);
+        });
+      }
     });
   }
 

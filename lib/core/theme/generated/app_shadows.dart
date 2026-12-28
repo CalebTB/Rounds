@@ -6,7 +6,10 @@ import 'package:material_ui/material_ui.dart';
 /// The shadow tokens. Read them with `context.shadows`.
 @immutable
 class AppShadows extends ThemeExtension<AppShadows> {
-  const AppShadows({required this.shadowControl, required this.shadowFloat});
+  const AppShadows({
+    required this.shadowControl,
+    required this.shadowFloat,
+  });
 
   /// Segmented thumb and switch knob.
   final List<BoxShadow> shadowControl;
@@ -22,11 +25,7 @@ class AppShadows extends ThemeExtension<AppShadows> {
       BoxShadow(color: Color(0x262A1745), offset: Offset(0, 1), blurRadius: 3),
     ],
     shadowFloat: [
-      BoxShadow(
-        color: Color(0x332A1745),
-        offset: Offset(0, 10),
-        blurRadius: 30,
-      ),
+      BoxShadow(color: Color(0x332A1745), offset: Offset(0, 10), blurRadius: 30),
     ],
   );
 
@@ -36,11 +35,7 @@ class AppShadows extends ThemeExtension<AppShadows> {
       BoxShadow(color: Color(0x66000000), offset: Offset(0, 1), blurRadius: 3),
     ],
     shadowFloat: [
-      BoxShadow(
-        color: Color(0x80000000),
-        offset: Offset(0, 10),
-        blurRadius: 30,
-      ),
+      BoxShadow(color: Color(0x80000000), offset: Offset(0, 10), blurRadius: 30),
     ],
   );
 

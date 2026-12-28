@@ -12,7 +12,7 @@ Built Dec 28, 2026 on `plus-1/buy`, with no pull request of its own: the Join (`
 
 ## What was left out, and why
 
-- "Pick a theme" in good first things: Decided 19 gives it to the Join, once themes-1 is in `dev`.
+- "Pick a theme" in good first things: Decided 19 gives it to the Join, now that the theme picker is in `dev`.
 - Goldens and `docs/built-boards.json`: the Join adds them.
 
 ## Schema changes
@@ -80,4 +80,4 @@ For the Join, on an iPhone simulator with a debug build and the test switch on:
 
 ## Checks
 
-See the end of the note's commit: `check_all`, `flutter analyze`, this part's tests, the Rounds+ words test and the route tests, all on the branch with the latest `dev` merged in. The full suite runs on GitHub with the Join's pull request.
+On the branch with `dev` as of Dec 28 merged in (pull requests 196 and 197, and the themes): `check_all` clean, `flutter analyze` clean, and 207 tests passed: all of Rounds+ (`test/features/plus`), the strings and the Rounds+ words list (`test/l10n`), and the Rounds+ routes. A fresh-eyes check against the boards found the rise curve and four small things, which are fixed. No database tests: nothing there changed. The full suite was not run here; it runs on GitHub with the Join's pull request.
