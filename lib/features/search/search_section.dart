@@ -14,6 +14,7 @@ class SearchSectionHeading extends StatelessWidget {
     this.action,
     this.onAction,
     this.centred = false,
+    this.announced = false,
   });
 
   final String title;
@@ -25,6 +26,10 @@ class SearchSectionHeading extends StatelessWidget {
   /// The name and the action sit in the middle of the heading's height,
   /// as V2SearchAll draws "Show fewer", rather than at its foot.
   final bool centred;
+
+  /// Whether a screen reader says the name as it comes, as it does the
+  /// first one's when results land.
+  final bool announced;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +55,7 @@ class SearchSectionHeading extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
+                  liveRegion: announced,
                   child: Text(
                     title.toUpperCase(),
                     style: AppTextStyles.overline.copyWith(color: c.textMuted),

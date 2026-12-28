@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/board_shots/board_shots.dart';
+import '../test/board_shots/theme_shots.dart';
 
 /// The integration binding, with the test text input the goldens use, so
 /// typing into a field never raises the simulator's own keyboard, which the
@@ -28,25 +29,37 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final only = _only.isEmpty ? const <String>{} : _only.split(',').toSet();
 
+  void take(
+    String side,
+    String name,
+    Brightness brightness,
+    Future<void> Function(WidgetTester tester) open,
+  ) {
+    if (only.isNotEmpty && !only.contains(name)) return;
+    testWidgets(name, (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      await open(tester);
+      // The shot list sets the boards' 390x844 at 1x, as the goldens
+      // need. Here the simulator's own size and scale draw it instead.
+      tester.view.reset();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await binding.takeScreenshot('$side/$name');
+    });
+  }
+
   for (final shot in boardShots) {
-    for (final (theme, name, brightness) in [
-      ('light', shot.board, Brightness.light),
-      if (shot.dark case final dark?) ('dark', dark, Brightness.dark),
-    ]) {
-      if (only.isNotEmpty && !only.contains(name)) continue;
-      testWidgets(name, (tester) async {
-        SharedPreferences.setMockInitialValues({});
-        tester.platformDispatcher.platformBrightnessTestValue = brightness;
-        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-        await shot.open(tester);
-        // The shot list sets the boards' 390x844 at 1x, as the goldens
-        // need. Here the simulator's own size and scale draw it instead.
-        tester.view.reset();
-        for (var i = 0; i < 10; i++) {
-          await tester.pump(const Duration(milliseconds: 50));
-        }
-        await binding.takeScreenshot('$theme/$name');
-      });
+    take('light', shot.board, Brightness.light, shot.open);
+    if (shot.dark case final dark?) {
+      take('dark', dark, Brightness.dark, shot.open);
+    }
+  }
+  for (final shot in themeShots) {
+    for (final side in Brightness.values) {
+      take(side.name, shot.nameOn(side), side, shot.open);
     }
   }
 }

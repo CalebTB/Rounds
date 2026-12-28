@@ -2,6 +2,7 @@
 // shows before typing, three of each kind with Show all, nothing found,
 // offline, a search that didn't load, a place's sheet, an event opened
 // over the results, and closing when Rounds+ ends.
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/maps/maps_app.dart';
@@ -286,16 +287,26 @@ void main() {
     expect(find.byType(FoundEventRow), findsNWidgets(3));
   });
 
-  testWidgets('a message does not open yet: that is Part C', (tester) async {
-    await openLake(tester);
+  testWidgets('a screen reader hears what came of a search', (tester) async {
+    final handle = tester.ensureSemantics();
+    final world = await openLake(tester);
+    SemanticsNode node(String words) =>
+        tester.getSemantics(find.text(words, skipOffstage: false).last);
+    Matcher said({required bool live}) =>
+        isSemantics(isHeader: true, isLiveRegion: live);
+
+    // Results: their first heading, and only that one.
     await typeSearch(tester, 'lake');
+    expect(node(strings.searchKindEvents.toUpperCase()), said(live: true));
+    expect(node(strings.searchKindMessages.toUpperCase()), said(live: false));
 
-    await tester.tap(find.byType(FoundMessageRow).first);
-    await tester.pumpAndSettle();
+    await typeSearch(tester, 'zebra');
+    expect(node(strings.searchNothingTitle('zebra')), said(live: true));
 
-    expect(searchPage, findsOneWidget);
-    expect(find.byType(FoundMessageRow), findsNWidgets(3));
-    expect(find.byType(AppToastView), findsNothing);
+    world.search.problem = SearchProblem.failed;
+    await typeSearch(tester, 'jetty');
+    expect(node(strings.searchFailedTitle), said(live: true));
+    handle.dispose();
   });
 
   testWidgets('a place opens a sheet with Directions and the latest event', (
