@@ -7,6 +7,7 @@ import '../crew/crew_group.dart';
 import '../crew/crew_roster.dart';
 import '../group_theme/group_theme_manage_row.dart';
 import '../photos/album/album_manage_row.dart';
+import '../plus/manage/manage_plus_row.dart';
 import 'manage_controller.dart';
 import 'manage_header.dart';
 import 'manage_leave_row.dart';
@@ -89,6 +90,7 @@ class ManageOwnerBody extends StatelessWidget {
                         ? strings.manageChangePhotoLabel
                         : strings.manageAddPhotoLabel,
                   ),
+                  ManagePlusRow(groupId: group.id),
                   AppListGroup(
                     children: [
                       AppListRow(

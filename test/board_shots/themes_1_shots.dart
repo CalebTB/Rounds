@@ -1,7 +1,7 @@
 // Themes piece 1 (the join) · The theme picker: Group settings with its
 // Theme row, as Sam who owns The Usuals and as a member reads it, and the
 // picker with each look picked and with a save that failed. The Usuals has
-// Rounds+ and the boards' album of 85 photos. The boards' Jordan owns the
+// Rounds+, which Sam bought, and the boards' album of 85 photos. The boards' Jordan owns the
 // group on the member's board; here it is Sam, and Taylor reads it.
 //
 // The four themes on the app's own screens are `theme_shots.dart`'s.
@@ -12,11 +12,13 @@ import 'package:rounds/core/theme/theme.dart';
 import '../features/group_theme/group_theme_kit.dart'
     show openPicker, sam, themeRow;
 import '../features/manage/manage_test_kit.dart' show openManage;
+import '../features/plus/manage/plus_row_kit.dart' show passOf;
 import '../features/photos/album/album_test_kit.dart'
     show AlbumWorld, boardAlbum, taylor, zone;
 import '../support/app_harness.dart';
 import '../support/fake_group_limits_repository.dart';
 import '../support/fake_group_theme_repository.dart';
+import '../support/fake_pass_repository.dart';
 import 'board_shot.dart';
 
 /// Group settings as [me] opens it, The Usuals wearing [theme]. Gives the
@@ -41,6 +43,7 @@ Future<FakeGroupThemeRepository> _settings(
     eventPhotos: photos,
     groupLimits: FakeGroupLimitsRepository(limits: fakePlusGroupLimits),
     groupThemes: themes,
+    passes: FakePassRepository()..byGroup[groupId] = passOf(sam, me: me),
   );
   await openManage(tester);
   return themes;

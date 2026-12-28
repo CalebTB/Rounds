@@ -49,6 +49,25 @@ const _mayShow = {
   'plusBuyThanksWho': 'lib/features/plus/buy/thanks_view.dart',
   'plusBuyThanksFoot': 'lib/features/plus/buy/thanks_view.dart',
   'plusBuyRestored': 'lib/features/plus/buy/buy_screen.dart',
+  // Group settings' one plain row: the only Rounds+ a free group reads
+  // outside the Buy screen (plus-1).
+  'plusPassRow': 'lib/features/plus/manage/plus_row.dart',
+  // The same row in a group that has it, and the line once it has ended.
+  'plusPassRowYouRenews': 'lib/features/plus/manage/plus_row_words.dart',
+  'plusPassRowOtherRenews': 'lib/features/plus/manage/plus_row_words.dart',
+  'plusPassEndedOn': 'lib/features/plus/manage/plus_ended_line.dart',
+  'plusPassEnded': 'lib/features/plus/manage/plus_ended_line.dart',
+  'plusPassRenew': 'lib/features/plus/manage/plus_ended_line.dart',
+  // The pass page, which only a group with Rounds+ has.
+  'plusPassTitle': 'lib/features/plus/pass_page/pass_title.dart',
+  'plusPassIsOnYou': 'lib/features/plus/pass_page/pass_buyer_card.dart',
+  'plusPassIsOnName': 'lib/features/plus/pass_page/pass_buyer_card.dart',
+  'plusPassIsOnNobody': 'lib/features/plus/pass_page/pass_buyer_card.dart',
+  'plusPassRenews': 'lib/features/plus/pass_page/pass_details.dart',
+  'plusPassManageDetail': 'lib/features/plus/pass_page/pass_details.dart',
+  'plusPassKeep': 'lib/features/plus/pass_page/pass_details.dart',
+  'plusPassKeepDetail': 'lib/features/plus/pass_page/pass_details.dart',
+  'plusPassGraceDetail': 'lib/features/plus/pass_page/pass_view.dart',
 };
 
 /// The pushes that say it. `send-push` sends them, and only to a group with
