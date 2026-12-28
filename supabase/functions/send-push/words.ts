@@ -5,6 +5,7 @@
 import pushWords from "./push_words.json" with { type: "json" };
 import { nudgeKeys, nudgeValues } from "./nudge_words.ts";
 import type { Notification, Words } from "./types.ts";
+import { voicedBody } from "./voice.ts";
 import { eventWhen } from "./when.ts";
 
 export type WordList = Record<string, string>;
@@ -197,7 +198,8 @@ function reminderKey(lead: unknown): string | null {
  * row can't be written: an unknown kind, or a word it needs that it lacks.
  * A time is written in the phone's zone, then the event's. [key], when
  * given, is the key its words start with in place of its wordsKey: an older
- * phone's (versions.ts olderWordsKey).
+ * phone's (versions.ts olderWordsKey). A nudge's body is in the voice the
+ * row was written with (voice.ts).
  */
 export function wordsFor(
   row: Notification,
@@ -227,7 +229,7 @@ export function wordsFor(
     ...(row.kind === "event_nudge" ? nudgeValues(row) : {}),
   };
   const title = fill(words[keys.title], values);
-  const body = fill(words[keys.body], values);
+  const body = fill(words[voicedBody(row, keys.body, words)], values);
   return title === null || body === null ? null : { title, body };
 }
 
