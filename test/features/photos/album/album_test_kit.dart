@@ -10,6 +10,8 @@ import 'package:rounds/features/photos/album/photo_album_screen.dart';
 import 'package:rounds/features/photos/data/photo_album.dart';
 import 'package:rounds/features/photos/data/photos_pass.dart';
 
+import '../../../support/fake_group_limits_repository.dart';
+import '../../../support/fake_pass_repository.dart';
 import '../../../support/app_harness.dart';
 import '../../../support/fake_event_photos.dart';
 import '../../event/event_test_kit.dart';
@@ -71,10 +73,22 @@ class AlbumWorld {
       albums: {world.groupId: ?album},
       passes: {world.groupId: ?pass},
     );
+    final hasPlus = pass == null || pass.state == PhotosPassState.on;
+    groupLimits = FakeGroupLimitsRepository(
+      limits: hasPlus ? fakePlusGroupLimits : fakeFreeGroupLimits,
+    );
   }
 
   final EventWorld world;
   late final FakeEventPhotos photos;
+
+  /// Rounds+ as Group settings' rows read it, on or not as the photos' own
+  /// pass is.
+  late final FakeGroupLimitsRepository groupLimits;
+
+  /// Who bought it, for the shots that show Group settings; nobody unless
+  /// one says.
+  final passes = FakePassRepository();
 
   String get groupId => world.groupId;
 
@@ -90,6 +104,8 @@ class AlbumWorld {
     clock: world.clock,
     timeZone: zone,
     eventPhotos: photos,
+    groupLimits: groupLimits,
+    passes: passes,
     phone: phone,
     textScale: textScale,
   );

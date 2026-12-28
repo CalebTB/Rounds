@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/group_shows_plus.dart';
 import '../../../core/widgets/list_row/list_group_position.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/photo_reads.dart';
-import '../data/photos_pass.dart';
 import 'album_route.dart';
 import 'album_words.dart';
 
@@ -18,11 +18,11 @@ import 'album_words.dart';
 /// nothing in the album yet it reads "No photos yet", and the album opens
 /// on its empty state (V2AlbumEmpty).
 ///
-/// It is there for a group that has Rounds+ (`photosPassProvider`), and
-/// once that has ended for as long as there are photos: a group without
-/// it gets no row for an album nobody can add to (hidden-1). It reads the
-/// pass and the album itself, and opens under the rows above once both
-/// are in (`Unfold`).
+/// It is there for a group that has Rounds+, from once the Buy screen has
+/// closed on the phone that bought it (`groupShowsPlusProvider`), and once
+/// that has ended for as long as there are photos: a group without it gets
+/// no row for an album nobody can add to (hidden-1). It reads both itself,
+/// and opens under the rows above once they are in (`Unfold`).
 ///
 /// [then] is the row under it when the album's row would be its group's
 /// first, as on a member's Group settings: a group's first row has no
@@ -37,12 +37,9 @@ class AlbumManageRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
-    final pass = ref.watch(photosPassProvider(groupId)).value;
+    final hasPlus = ref.watch(groupShowsPlusProvider(groupId)).value ?? false;
     final album = ref.watch(photoAlbumProvider(groupId)).value;
-    final shows =
-        album != null &&
-        pass != null &&
-        (pass.state == PhotosPassState.on || album.events.isNotEmpty);
+    final shows = album != null && (hasPlus || album.events.isNotEmpty);
     final row = Unfold(
       open: shows,
       child: album == null

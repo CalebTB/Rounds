@@ -10,17 +10,22 @@ import 'package:rounds/features/nudge_voice/nudge_voice_row.dart';
 
 import '../features/manage/manage_test_kit.dart' show openManage;
 import '../features/nudge_voice/nudge_voice_kit.dart';
+import '../features/photos/album/album_test_kit.dart' show boardAlbum;
+import '../features/plus/manage/plus_row_kit.dart' show passOf;
 import '../support/fake_group_limits_repository.dart';
 import 'board_shot.dart';
 import 'board_world.dart';
 
-/// Sam's app, The Usuals with Rounds+ and its nudges in [voice].
+/// Sam's app, The Usuals with Rounds+ that Sam bought, the boards' album
+/// and its nudges in [voice].
 Future<BoardWorld> _app(
   WidgetTester tester, {
   NudgeVoice voice = NudgeVoice.standard,
 }) async {
   final world = BoardWorld()..groupLimits.limits = fakePlusGroupLimits;
   world.nudgeVoices.byGroup[world.groupId] = voice;
+  world.passes.byGroup[world.groupId] = passOf(sam, me: sam);
+  world.photos.albums = {world.groupId: boardAlbum};
   await world.pump(tester);
   return world;
 }

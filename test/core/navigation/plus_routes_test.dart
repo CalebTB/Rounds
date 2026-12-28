@@ -9,22 +9,31 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/nudge_voice/nudge_voice_screen.dart';
 import 'package:rounds/features/plus/buy/buy_screen.dart';
+import 'package:rounds/features/plus/pass/group_pass.dart';
 import 'package:rounds/features/plus/pass_page/pass_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_group_limits_repository.dart';
+import '../../support/fake_pass_repository.dart';
 
 /// The harness' one group, The Usuals.
 const _usuals = 'group-1';
 
 void main() {
   Future<GoRouter> open(WidgetTester tester) async {
+    // With Rounds+: the pass page is only for a group that has it, and
+    // closes for one that doesn't. Nudge voice is only there with it too.
     await pumpApp(
       tester,
       auth: FakeAuth.signedInAs(testPeople.first),
-      // Nudge voice is only there while the group has Rounds+.
       groupLimits: FakeGroupLimitsRepository(limits: fakePlusGroupLimits),
+      passes: FakePassRepository()
+        ..byGroup[_usuals] = const GroupPass(
+          state: PassState.active,
+          plan: PassPlan.yearly,
+          renews: true,
+        ),
     );
     return GoRouter.of(tester.element(find.byType(AppTabBar)));
   }

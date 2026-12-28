@@ -95,15 +95,17 @@ Future<List<Uint8List>> loadShotPictures(WidgetTester tester) async {
     for (final picture in _pictures) {
       final file = (await rootBundle.load(picture)).buffer.asUint8List();
       files.add(file);
-      await _read(AssetImage(picture));
-      await _read(MemoryImage(file));
+      await readShotPicture(AssetImage(picture));
+      await readShotPicture(MemoryImage(file));
     }
     return files;
   });
   return files!;
 }
 
-Future<void> _read(ImageProvider picture) {
+/// Reads [picture] to the end, so the app has it on its first frame. Runs
+/// outside the test's own clock, in `tester.runAsync`.
+Future<void> readShotPicture(ImageProvider picture) {
   final done = Completer<void>();
   final stream = picture.resolve(ImageConfiguration.empty);
   late final ImageStreamListener listener;

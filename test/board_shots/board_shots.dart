@@ -29,6 +29,7 @@ import 'photos_2_collage_shots.dart';
 import 'photos_2_cover_shots.dart';
 import 'photos_2_cover_tabs_shots.dart';
 import 'plus_1_leaving_shots.dart';
+import 'plus_1_pass_shots.dart';
 import 'plus_2_app_icons_shots.dart';
 import 'plus_2_nudge_voice_shots.dart';
 import 'search_1_shots.dart';
@@ -110,4 +111,5 @@ final List<BoardShot> boardShots = [
   ...photos2CoverTabsShots,
   ...themes1Shots,
   ...plus1LeavingShots,
+  ...plus1PassShots,
 ];

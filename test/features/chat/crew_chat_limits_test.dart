@@ -21,11 +21,11 @@ import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_thread_view.dart';
 import 'package:rounds/features/chat/crew_chat_empty.dart';
 import 'package:rounds/features/home/home_screen.dart';
+import 'package:rounds/features/plus/buy/buy_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_group_limits_repository.dart';
 import '../../support/memory_group_plus.dart';
-import '../../support/router_path.dart';
 import 'chat_test_kit.dart';
 import 'crew_chat_kit.dart';
 
@@ -355,15 +355,16 @@ void main() {
       );
     });
 
-    testWidgets('a tap opens Group settings, where Rounds+ will be', (
-      tester,
-    ) async {
+    testWidgets('a tap opens the group\'s Buy screen', (tester) async {
       final world = lapsedWorld();
       await world.openCrewChat(tester);
 
       await tester.tap(find.byType(ChatLockedLine));
       await tester.pumpAndSettle();
-      expect(routerPath(tester), AppRoutes.crewManage);
+      expect(
+        tester.widget<BuyScreen>(find.byType(BuyScreen)).groupId,
+        world.groupId,
+      );
     });
 
     testWidgets('no other chat shows it: not the group\'s event chats', (

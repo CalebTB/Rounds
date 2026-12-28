@@ -35,6 +35,7 @@ import '../support/fake_event_photos.dart';
 import '../support/fake_events_repository.dart';
 import '../support/fake_groups_repository.dart';
 import '../support/fake_nudge_voice_repository.dart';
+import '../support/fake_pass_repository.dart';
 import '../support/fake_online_status.dart';
 import '../support/fake_photos.dart';
 import '../support/fake_saved_groups_store.dart';
@@ -136,6 +137,9 @@ class BoardWorld {
   /// What each group has: a free group's limits unless a shot says
   /// otherwise (limits-1).
   final groupLimits = FakeGroupLimitsRepository();
+
+  /// Who bought Rounds+ for a group, no one unless a shot says so.
+  final passes = FakePassRepository();
 
   /// The groups' nudge voices: Standard unless a shot picks one (plus-2).
   final nudgeVoices = FakeNudgeVoiceRepository();
@@ -412,6 +416,7 @@ class BoardWorld {
     birthdays: birthdays,
     wishlists: wishlists,
     groupLimits: groupLimits,
+    passes: passes,
     nudgeVoices: nudgeVoices,
     chipIns: chipIns,
     you: you,

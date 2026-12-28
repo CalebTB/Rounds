@@ -13443,6 +13443,726 @@ abstract class AppLocalizations {
   /// **'Open Apple'**
   String get plusLeavingOpen;
 
+  /// Buy screen: its title, the plus in sunny (V2PlusBuy). Rounds+ piece 1, Part B: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get plusBuyTitle;
+
+  /// Buy screen: finds a Rounds+ this Apple account already paid for (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get plusBuyRestore;
+
+  /// Buy screen: the line under its title (V2PlusBuy). No board draws a group of one or two.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You pay, everyone who joins {group} gets it.} =2{One of you pays, both of {group} get it.} other{One of you pays, all {count} of {group} get it.}}'**
+  String plusBuyWho(int count, String group);
+
+  /// Buy screen: the line under its title once someone else has bought it (V2PlusTaken).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It’s on for {group}.} =2{It’s on for both of {group}.} other{It’s on for all {count} of {group}.}}'**
+  String plusBuyWhoTaken(int count, String group);
+
+  /// Buy screen: the line under its title after Rounds+ has ended (V2PlusBuyAgain).
+  ///
+  /// In en, this message translates to:
+  /// **'It ended on {day}. Everything’s still here.'**
+  String plusBuyWhoEnded(String day);
+
+  /// Buy screen on a phone that can’t buy: the line under its title (V2PlusDroidBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You get it, everyone who joins {group} has it.} =2{One of you gets it, both of {group} have it.} other{One of you gets it, all {count} of {group} have it.}}'**
+  String plusBuyWhoOnlyIphone(int count, String group);
+
+  /// Buy screen: what a screen reader calls the list of what Rounds+ brings (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get plusBuyGets;
+
+  /// Buy screen, what you get (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Photos on every event'**
+  String get plusBuyGetsPhotos;
+
+  /// Buy screen, what you get: the line under “Photos on every event” (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Past ones too, all kept in one album.'**
+  String get plusBuyGetsPhotosDetail;
+
+  /// Buy screen, what you get (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'A theme for the group'**
+  String get plusBuyGetsTheme;
+
+  /// Buy screen, what you get: the line under “A theme for the group” (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean, Forest, Sunset or Mono.'**
+  String get plusBuyGetsThemeDetail;
+
+  /// Buy screen, what you get (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Chats that stay longer'**
+  String get plusBuyGetsChats;
+
+  /// Buy screen, what you get: the line under “Chats that stay longer” (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'A month for events. The crew chat is kept.'**
+  String get plusBuyGetsChatsDetail;
+
+  /// Buy screen, what you get (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get plusBuyGetsSearch;
+
+  /// Buy screen, what you get: the line under “Search” (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Find an address, an old plan or a message.'**
+  String get plusBuyGetsSearchDetail;
+
+  /// Buy screen, what you get (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Room for more'**
+  String get plusBuyGetsRoom;
+
+  /// Buy screen, what you get: the line under “Room for more” (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Any emoji, longer wishlists, bigger polls.'**
+  String get plusBuyGetsRoomDetail;
+
+  /// Buy screen, what you get (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'App icons and nudge voices'**
+  String get plusBuyGetsExtras;
+
+  /// Buy screen, what you get: the line under “App icons and nudge voices” (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Small extras for all of you.'**
+  String get plusBuyGetsExtrasDetail;
+
+  /// Buy screen: what a screen reader calls the two plans (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'How to pay'**
+  String get plusBuyPlans;
+
+  /// Buy screen: the plan paid once a year (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get plusBuyYearly;
+
+  /// Buy screen: the plan paid once a month (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get plusBuyMonthly;
+
+  /// Buy screen: after the yearly plan’s price (V2PlusBuy: $24.99 a year).
+  ///
+  /// In en, this message translates to:
+  /// **'a year'**
+  String get plusBuyAYear;
+
+  /// Buy screen: after the monthly plan’s price (V2PlusBuy: $2.99 a month).
+  ///
+  /// In en, this message translates to:
+  /// **'a month'**
+  String get plusBuyAMonth;
+
+  /// Buy screen: what yearly saves over monthly, worked out from Apple’s two prices (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String plusBuySave(int percent);
+
+  /// Buy screen: its button with the yearly plan picked; the price is Apple’s own words (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Get Rounds+ for {price} a year'**
+  String plusBuyGetYearly(String price);
+
+  /// Buy screen: its button with the monthly plan picked; the price is Apple’s own words (V2PlusBuyMonthly).
+  ///
+  /// In en, this message translates to:
+  /// **'Get Rounds+ for {price} a month'**
+  String plusBuyGetMonthly(String price);
+
+  /// Buy screen: its button while Apple is asked for the two prices. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the prices'**
+  String get plusBuyAsking;
+
+  /// Buy screen: its button from the tap until Rounds+ is on (V2PlusBuying).
+  ///
+  /// In en, this message translates to:
+  /// **'Turning on Rounds+'**
+  String get plusBuyTurningOn;
+
+  /// Buy screen: the small print with the yearly plan picked (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every year until you turn it off, in your Apple account. Apple takes the payment.'**
+  String get plusBuyRenewsYearly;
+
+  /// Buy screen: the small print with the monthly plan picked (V2PlusBuyMonthly).
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every month until you turn it off, in your Apple account. Apple takes the payment.'**
+  String get plusBuyRenewsMonthly;
+
+  /// Buy screen: the end of the small print, with the two pages’ links in it (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'{terms} and {privacy}.'**
+  String plusBuyPages(String terms, String privacy);
+
+  /// Buy screen: opens the terms, in the small print (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get plusBuyTerms;
+
+  /// Buy screen: opens the privacy policy, in the small print (V2PlusBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get plusBuyPrivacy;
+
+  /// Buy screen: over the plans when a purchase fails (V2PlusBuyFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t go through. You weren’t charged.'**
+  String get plusBuyFailed;
+
+  /// Buy screen: in place of the plans when Apple gives no prices, or over them when Restore can’t ask. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reach the App Store.'**
+  String get plusBuyNoStore;
+
+  /// Buy screen: over the plans when Restore finds nothing for this group (V2PlusRestoreNone).
+  ///
+  /// In en, this message translates to:
+  /// **'No Rounds+ found on this Apple account.'**
+  String get plusBuyNoneFound;
+
+  /// Buy screen: its button when Apple gave no prices. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get plusBuyTryAgain;
+
+  /// Buy screen: ten seconds after paying, with Rounds+ not on yet (V2PlusBuySlow).
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve paid, and it’s on its way'**
+  String get plusBuySlowTitle;
+
+  /// Buy screen: under “You’ve paid, and it’s on its way” (V2PlusBuySlow).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ turns on by itself. You can close this.'**
+  String get plusBuySlowDetail;
+
+  /// Buy screen: under Close while a paid Rounds+ is on its way (V2PlusBuySlow).
+  ///
+  /// In en, this message translates to:
+  /// **'Still not on in an hour? Tap Restore, or email {email}.'**
+  String plusBuySlowHelp(String email);
+
+  /// Buy screen: a child’s purchase waits for a parent (V2PlusBuyPending).
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a yes'**
+  String get plusBuyPendingTitle;
+
+  /// Buy screen: under “Waiting for a yes” (V2PlusBuyPending).
+  ///
+  /// In en, this message translates to:
+  /// **'Apple asked your parent or guardian. Rounds+ turns on once they approve it.'**
+  String get plusBuyPendingDetail;
+
+  /// Buy screen: someone else in the group has bought it (V2PlusTaken).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on {name}'**
+  String plusBuyTaken(String name);
+
+  /// Buy screen: the signed-in person has bought it already. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on you'**
+  String get plusBuyTakenYou;
+
+  /// Buy screen: the group has it, and who bought it isn’t known. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is already on'**
+  String get plusBuyTakenAlready;
+
+  /// Buy screen: under “Rounds+ is on Jordan”, just after they bought it (V2PlusTaken).
+  ///
+  /// In en, this message translates to:
+  /// **'They got it a minute ago, so there’s nothing to pay.'**
+  String get plusBuyTakenNow;
+
+  /// Buy screen: under “Rounds+ is on Jordan”, later the same day. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'They got it today, so there’s nothing to pay.'**
+  String get plusBuyTakenToday;
+
+  /// Buy screen: under “Rounds+ is on Jordan”, from the next day on. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'They got it on {day}, so there’s nothing to pay.'**
+  String plusBuyTakenOn(String day);
+
+  /// Buy screen: under “Rounds+ is already on” and “Rounds+ is on you”. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s paid for, so there’s nothing to pay.'**
+  String get plusBuyTakenPaid;
+
+  /// Buy screen on a phone that can’t buy (V2PlusDroidBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Buy on an iPhone for now'**
+  String get plusBuyOnlyIphoneTitle;
+
+  /// Buy screen on a phone that can’t buy: under “Buy on an iPhone for now” (V2PlusDroidBuy).
+  ///
+  /// In en, this message translates to:
+  /// **'Once anyone in {group} gets it there, it’s on for everyone here too.'**
+  String plusBuyOnlyIphoneDetail(String group);
+
+  /// Buy screen, the thank-you: the first line of its title (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'This round’s'**
+  String get plusBuyThanksTitle;
+
+  /// Buy screen, the thank-you: the second line of its title, in sunny (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'on you'**
+  String get plusBuyThanksTitleEnd;
+
+  /// Buy screen, the thank-you: the line under its title (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Rounds+ is on for {group}.} =2{Rounds+ is on for both of {group}.} other{Rounds+ is on for all {count} of {group}.}}'**
+  String plusBuyThanksWho(int count, String group);
+
+  /// Buy screen, the thank-you: what a screen reader hears for the faces (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in {group}'**
+  String plusBuyThanksFaces(String group);
+
+  /// Buy screen, the thank-you: the heading over what to do first (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Good first things'**
+  String get plusBuyFirst;
+
+  /// Buy screen, the thank-you: opens the last event on its Photos page (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos to a past event'**
+  String get plusBuyFirstPhotos;
+
+  /// Buy screen, the thank-you: which event “Add photos to a past event” opens (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} was your last one.'**
+  String plusBuyFirstPhotosDetail(String event);
+
+  /// Buy screen, the thank-you: opens the group's theme picker, for its owner (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a theme'**
+  String get plusBuyFirstTheme;
+
+  /// Buy screen, the thank-you: under “Pick a theme” (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group sees it.'**
+  String get plusBuyFirstThemeDetail;
+
+  /// Buy screen, the thank-you: opens the app icons, on an iPhone (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your app icon'**
+  String get plusBuyFirstIcon;
+
+  /// Buy screen, the thank-you: under “Pick your app icon” (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Five new ones, just for your phone.'**
+  String get plusBuyFirstIconDetail;
+
+  /// Buy screen, the thank-you: where the group sees who pays (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'In Group settings, everyone sees “Rounds+ is on {name}”.'**
+  String plusBuyThanksFoot(String name);
+
+  /// Buy screen, the thank-you: closes it (V2PlusThanks).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get plusBuyDone;
+
+  /// The toast in Group settings after Restore on the Buy screen turned Rounds+ on (V2PlusRestored).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is back on for {group}.'**
+  String plusBuyRestored(String group);
+
+  /// Group settings: the row over the first list, for every member, whether the group has Rounds+ or not (V2PlusManageFree, V2PlusManageOn). The product's name, and all a free group sees of it. Rounds+ piece 1, Part C: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get plusPassRow;
+
+  /// The chip beside Rounds+, on its row in Group settings and on the pass page, while the group has it (V2PlusManageOn, V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get plusPassOn;
+
+  /// The Rounds+ row in Group settings: you bought it, with nothing known of when it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'On you'**
+  String get plusPassRowYou;
+
+  /// The Rounds+ row in Group settings: you bought it, and Apple renews it that day (V2PlusManageOn).
+  ///
+  /// In en, this message translates to:
+  /// **'On you · renews {date}'**
+  String plusPassRowYouRenews(String date);
+
+  /// The Rounds+ row in Group settings: you bought it and turned renewal off.
+  ///
+  /// In en, this message translates to:
+  /// **'On you · ends {date}'**
+  String plusPassRowYouEnds(String date);
+
+  /// The Rounds+ row in Group settings, to the person who bought it only: Apple couldn't take the payment and tries again until that day.
+  ///
+  /// In en, this message translates to:
+  /// **'On you · stays on until {date}'**
+  String plusPassRowYouStays(String date);
+
+  /// The Rounds+ row in Group settings: who bought it, by first name, with nothing said of when it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name}'**
+  String plusPassRowOther(String name);
+
+  /// The Rounds+ row in Group settings: who bought it, and the day Apple renews it (V2PlusManageMember).
+  ///
+  /// In en, this message translates to:
+  /// **'On {name} · renews {date}'**
+  String plusPassRowOtherRenews(String name, String date);
+
+  /// The Rounds+ row in Group settings: who bought it, and the day it ends, once renewal is off or they left the group.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name} · ends {date}'**
+  String plusPassRowOtherEnds(String name, String date);
+
+  /// The Rounds+ row in Group settings: the day it ends, once the account of the person who bought it is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String plusPassRowEnds(String date);
+
+  /// Group settings: the yellow line in the row's place once the group's Rounds+ has ended (V2PlusManageLapsed). The year is in it once it isn't this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ ended on {date}'**
+  String plusPassEndedOn(String date);
+
+  /// The same yellow line when the day isn't known.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ ended'**
+  String get plusPassEnded;
+
+  /// Under Rounds+ ended on Nov 15 (V2PlusManageLapsed).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was deleted.'**
+  String get plusPassEndedKept;
+
+  /// The button on that yellow line. It opens the Buy screen (V2PlusManageLapsed).
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get plusPassRenew;
+
+  /// The pass page's title (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get plusPassTitle;
+
+  /// The pass page: its error state's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this page'**
+  String get plusPassLoadFailedTitle;
+
+  /// The pass page: its error state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get plusPassLoadFailedMessage;
+
+  /// The pass page: the yellow chip beside its title once it won't renew (V2PlusPassEnding, V2PlusPassLeft).
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String plusPassEndsChip(String date);
+
+  /// The pass page: you bought it (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on you'**
+  String get plusPassIsOnYou;
+
+  /// The pass page: who bought it, by first name (V2PlusPassMember).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on {name}'**
+  String plusPassIsOnName(String name);
+
+  /// The pass page, beside the Rounds mark: the account of the person who bought it is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on'**
+  String get plusPassIsOnNobody;
+
+  /// The pass page: the day the pass was first bought (V2PlusPassMember).
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}.'**
+  String plusPassSince(String date);
+
+  /// The pass page: the day you first bought it, while it renews (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}. Thanks for this one.'**
+  String plusPassSinceThanks(String date);
+
+  /// The pass page: the person who bought it has left (V2PlusPassLeft).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left the group. It’s paid until {date}.'**
+  String plusPassLeft(String name, String date);
+
+  /// The pass page: the account of the person who bought it is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s paid until {date}.'**
+  String plusPassPaidUntil(String date);
+
+  /// The pass page, to the person who bought it: yearly or monthly, at the row's end (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get plusPassPlan;
+
+  /// The pass page: the plan (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get plusPassYearly;
+
+  /// The pass page: the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get plusPassMonthly;
+
+  /// The pass page: the day Apple renews it is at the row's end (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Renews'**
+  String get plusPassRenews;
+
+  /// The pass page: the day it ends is at the row's end (V2PlusPassEnding).
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get plusPassEnds;
+
+  /// The pass page, to the person who bought it: the day Apple stops trying to take the payment is at the row's end (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Stays on until'**
+  String get plusPassStays;
+
+  /// The pass page, to the person who bought it, on an iPhone: opens Apple's own page for the subscription (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Manage with Apple'**
+  String get plusPassManage;
+
+  /// Under Manage with Apple (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Change the plan or turn off renewal.'**
+  String get plusPassManageDetail;
+
+  /// The pass page, in Manage with Apple's place once renewal is off (V2PlusPassEnding).
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Rounds+'**
+  String get plusPassKeep;
+
+  /// Under Keep Rounds+ (V2PlusPassEnding).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn renewal back on with Apple.'**
+  String get plusPassKeepDetail;
+
+  /// The pass page: the yellow line only the person who bought it sees (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Apple couldn’t take the payment'**
+  String get plusPassGrace;
+
+  /// Under Apple couldn't take the payment (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ stays on until {date}. Only you see this.'**
+  String plusPassGraceDetail(String date);
+
+  /// The button on that yellow line. It opens Apple's own page for the subscription (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it'**
+  String get plusPassFix;
+
+  /// The pass page: the heading over what Rounds+ gives the group (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'What {group} has'**
+  String plusPassHas(String group);
+
+  /// The pass page: what Rounds+ gives the group's chats (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get plusPassChats;
+
+  /// Under Chats (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Event chats stay a month. The crew chat is kept.'**
+  String get plusPassChatsDetail;
+
+  /// The pass page: searching the group (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get plusPassSearch;
+
+  /// Under Search (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Events, the crew chat, and any address.'**
+  String get plusPassSearchDetail;
+
+  /// The pass page: the limits Rounds+ raises (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'More room'**
+  String get plusPassRoom;
+
+  /// Under More room (V2PlusPass). The numbers are the group's own limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Any emoji, {links} wishlist links, {choices} poll choices, {days} days to find a date.'**
+  String plusPassRoomDetail(int links, int choices, int days);
+
+  /// The pass page, under App icon: the icon on this phone now (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Yours is {icon}'**
+  String plusPassIconYours(String icon);
+
+  /// The pass page's foot, to everyone but the person who bought it, on an iPhone (V2PlusPassMember).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} pays Apple. Only {name} can change it.'**
+  String plusPassOnlyBuyer(String name);
+
+  /// The pass page's foot once the person who bought it has left (V2PlusPassLeft).
+  ///
+  /// In en, this message translates to:
+  /// **'After that, anyone here can get it again. Nothing is deleted.'**
+  String get plusPassAfter;
+
+  /// A debug build only, under the Rounds+ row and at the foot of the pass page: gives the group a pass with no purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Test pass'**
+  String get plusPassTest;
+
+  /// Test pass: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get plusPassTestOff;
+
+  /// Test pass: on.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get plusPassTestActive;
+
+  /// Test pass: Apple couldn't take the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace'**
+  String get plusPassTestGrace;
+
+  /// Test pass: it has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapsed'**
+  String get plusPassTestLapsed;
+
+  /// A debug build only: the toast when the server refuses a test pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change the test pass. Its switch may be off on this server.'**
+  String get plusPassTestFailed;
+
   /// The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk.
   ///
   /// In en, this message translates to:
