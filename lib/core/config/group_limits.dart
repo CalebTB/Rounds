@@ -18,6 +18,7 @@ class GroupLimits {
     required this.pollChoicesMaxCount,
     required this.pollMaxDays,
     required this.crewChat,
+    required this.eventChat,
   });
 
   /// The limits in `group_limits`' answer. Throws a [FormatException] or a
@@ -29,6 +30,9 @@ class GroupLimits {
     pollChoicesMaxCount: (json['poll_choices_max_count'] as num).toInt(),
     pollMaxDays: (json['poll_max_days'] as num).toInt(),
     crewChat: CrewChatKeep.fromJson(json['crew_chat'] as Map<String, dynamic>),
+    eventChat: EventChatKeep.fromJson(
+      json['event_chat'] as Map<String, dynamic>,
+    ),
   );
 
   /// Whether the group has Rounds+, its days of grace included.
@@ -52,6 +56,9 @@ class GroupLimits {
   /// What the group's crew chat keeps.
   final CrewChatKeep crewChat;
 
+  /// How long the group's events' chats are kept (photos-2).
+  final EventChatKeep eventChat;
+
   @override
   bool operator ==(Object other) =>
       other is GroupLimits &&
@@ -60,7 +67,8 @@ class GroupLimits {
       other.wishLinksMaxCount == wishLinksMaxCount &&
       other.pollChoicesMaxCount == pollChoicesMaxCount &&
       other.pollMaxDays == pollMaxDays &&
-      other.crewChat == crewChat;
+      other.crewChat == crewChat &&
+      other.eventChat == eventChat;
 
   @override
   int get hashCode => Object.hash(
@@ -70,12 +78,14 @@ class GroupLimits {
     pollChoicesMaxCount,
     pollMaxDays,
     crewChat,
+    eventChat,
   );
 
   @override
   String toString() =>
       'GroupLimits(plus: $hasPlus, emoji: $anyEmoji, $wishLinksMaxCount '
-      'links, $pollChoicesMaxCount choices, $pollMaxDays days, $crewChat)';
+      'links, $pollChoicesMaxCount choices, $pollMaxDays days, $crewChat, '
+      '$eventChat)';
 }
 
 /// What a group's crew chat keeps (limits-1, Builds 6 and 7).
@@ -136,4 +146,98 @@ class CrewChatKeep {
   String toString() =>
       'CrewChatKeep(${keepDays ?? 'all'} days, locked before $lockedBefore, '
       'clears $clearsAt)';
+}
+
+/// How long the chats of a group's events are kept after the event
+/// (photos-2, Part A), as the server's `event_chat_keep_days` counts it.
+///
+/// - A group that never had Rounds+ keeps each [keepDays] days, and has no
+///   [month].
+/// - A group with Rounds+ keeps every event's chat the [month].
+/// - A group whose Rounds+ ended keeps the month for the events that were
+///   over by then ([EventChatMonth.endedBy]), and [keepDays] for the rest.
+@immutable
+class EventChatKeep {
+  const EventChatKeep({required this.keepDays, this.month});
+
+  /// The `event_chat` part of `group_limits`' answer.
+  factory EventChatKeep.fromJson(Map<String, dynamic> json) => EventChatKeep(
+    keepDays: (json['keep_days'] as num).toInt(),
+    month: switch (json['month']) {
+      final Map<String, dynamic> month => EventChatMonth.fromJson(month),
+      _ => null,
+    },
+  );
+
+  /// How many days after its event a chat is kept without Rounds+.
+  final int keepDays;
+
+  /// The longer time Rounds+ gives, or null for a group that never had it.
+  final EventChatMonth? month;
+
+  /// The month if it is the chat's of an event that ended, or ends, at
+  /// [endsAt]; null when that chat has [keepDays]. An event with no day
+  /// yet hasn't ended.
+  EventChatMonth? monthFor(DateTime? endsAt) {
+    final month = this.month;
+    final endedBy = month?.endedBy;
+    if (endedBy == null) return month;
+    return endsAt != null && !endsAt.isAfter(endedBy) ? month : null;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is EventChatKeep &&
+      other.keepDays == keepDays &&
+      other.month == month;
+
+  @override
+  int get hashCode => Object.hash(keepDays, month);
+
+  @override
+  String toString() => 'EventChatKeep($keepDays days, $month)';
+}
+
+/// The longer time a group's Rounds+ keeps an event's chat.
+@immutable
+class EventChatMonth {
+  const EventChatMonth({
+    required this.keepDays,
+    required this.warnDays,
+    this.endedBy,
+  });
+
+  factory EventChatMonth.fromJson(Map<String, dynamic> json) => EventChatMonth(
+    keepDays: (json['keep_days'] as num).toInt(),
+    warnDays: (json['warn_days'] as num).toInt(),
+    endedBy: switch (json['ended_by']) {
+      final String at => DateTime.parse(at).toUtc(),
+      _ => null,
+    },
+  );
+
+  /// How many days after its event a chat is kept.
+  final int keepDays;
+
+  /// How many days before its last one the chat says it clears soon.
+  final int warnDays;
+
+  /// Only events over by this moment, in UTC, have it: the group's Rounds+
+  /// ended then. Null while the group has Rounds+, when they all do.
+  final DateTime? endedBy;
+
+  @override
+  bool operator ==(Object other) =>
+      other is EventChatMonth &&
+      other.keepDays == keepDays &&
+      other.warnDays == warnDays &&
+      other.endedBy == endedBy;
+
+  @override
+  int get hashCode => Object.hash(keepDays, warnDays, endedBy);
+
+  @override
+  String toString() =>
+      'EventChatMonth($keepDays days, warns $warnDays before, '
+      'ended by $endedBy)';
 }

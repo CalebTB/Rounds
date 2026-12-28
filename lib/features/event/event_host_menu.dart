@@ -6,7 +6,9 @@ import '../../l10n/generated/app_localizations.dart';
 /// The host's More menu (MvpEventMenu): a sheet with the event's [title]
 /// and [subtitle], "Sat, Nov 28 · You're hosting" (`EventWhenWords`), in
 /// its header, and its choices, rows in one bordered list
-/// (`AppSheetActions`): Edit event, Copy invite link (Sprint
+/// (`AppSheetActions`): Edit event, Event cover (photos-2,
+/// V2EventMenuUpcoming; [onCover] is null for a one-off, which has none),
+/// Copy invite link (Sprint
 /// 13; [onCopyInviteLink] copies the group's link, or a one-off's own guest
 /// link from Sprint 17), Add to calendar, Add
 /// expense (Sprint 10; no board draws it here), then Cancel event last, in
@@ -15,13 +17,14 @@ import '../../l10n/generated/app_localizations.dart';
 /// A cancelled event has no menu at all: it can't be edited or cancelled
 /// again (MvpEventCancelled draws no More).
 ///
-/// Each action closes the sheet, then calls [onEdit], [onCopyInviteLink],
+/// Each action closes the sheet, then calls [onEdit], [onCover], [onCopyInviteLink],
 /// [onAddToCalendar], [onAddExpense] or [onCancel].
 Future<void> showEventHostMenu(
   BuildContext context, {
   required String title,
   required String subtitle,
   required VoidCallback onEdit,
+  VoidCallback? onCover,
   required VoidCallback onCopyInviteLink,
   required VoidCallback onAddToCalendar,
   required VoidCallback onAddExpense,
@@ -42,6 +45,16 @@ Future<void> showEventHostMenu(
             onEdit();
           },
         ),
+        if (onCover != null)
+          AppSheetAction(
+            label: strings.eventCoverTitle,
+            detail: strings.eventCoverMenuNote,
+            icon: AppIcons.photo,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              onCover();
+            },
+          ),
         AppSheetAction(
           label: strings.eventMenuCopyInviteLink,
           icon: AppIcons.link,
@@ -77,5 +90,53 @@ Future<void> showEventHostMenu(
         ),
       ],
     ),
+  );
+}
+
+/// The host's More menu once a group's event is over (V2EventMenuPast):
+/// the event's [title] and "Sat, Oct 17 · You hosted" ([subtitle]), then
+/// Event cover, Make a collage where the event has photos ([onCollage]),
+/// and Do it again. Each closes the sheet, then calls its own.
+Future<void> showPastEventHostMenu(
+  BuildContext context, {
+  required String title,
+  required String subtitle,
+  required VoidCallback onCover,
+  required VoidCallback? onCollage,
+  required VoidCallback onAgain,
+}) {
+  final strings = AppLocalizations.of(context);
+  return showAppSheet<void>(
+    context: context,
+    title: title,
+    subtitle: subtitle,
+    builder: (sheet) {
+      void choose(VoidCallback act) {
+        Navigator.of(sheet).pop();
+        act();
+      }
+
+      return AppSheetActions(
+        actions: [
+          AppSheetAction(
+            label: strings.eventCoverTitle,
+            detail: strings.eventCoverPastMenuNote,
+            icon: AppIcons.star,
+            onTap: () => choose(onCover),
+          ),
+          if (onCollage != null)
+            AppSheetAction(
+              label: strings.eventCoverMakeCollage,
+              icon: AppIcons.collage,
+              onTap: () => choose(onCollage),
+            ),
+          AppSheetAction(
+            label: strings.pastEventDoItAgain,
+            icon: AppIcons.repeat,
+            onTap: () => choose(onAgain),
+          ),
+        ],
+      );
+    },
   );
 }

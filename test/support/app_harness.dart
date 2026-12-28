@@ -547,6 +547,7 @@ Widget appOnFakes({
         clock: now,
         zone: timeZone ?? const SystemTimeZone(),
       );
+  final thePhotos = eventPhotos ?? FakeEventPhotos();
   return ProviderScope(
     overrides: [
       authServiceProvider.overrideWithValue(auth),
@@ -703,10 +704,8 @@ Widget appOnFakes({
       splitRepositoryProvider.overrideWithValue(
         splits ?? FakeSplitRepository(),
       ),
-      eventPhotosRepositoryProvider.overrideWithValue(
-        eventPhotos ?? FakeEventPhotos(),
-      ),
-      eventPhotoStoreProvider.overrideWithValue(FakeEventPhotoStore()),
+      eventPhotosRepositoryProvider.overrideWithValue(thePhotos),
+      eventPhotoStoreProvider.overrideWithValue(FakeEventPhotoStore(thePhotos)),
       photoShrinkerProvider.overrideWithValue(
         photoShrinker ?? FakePhotoShrinker(),
       ),

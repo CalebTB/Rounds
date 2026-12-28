@@ -15103,5 +15103,409 @@
   "plusLeavingOpen": "Open Apple",
   "@plusLeavingOpen": {
     "description": "The button on the “Apple keeps charging you” line: opens Apple's own page for your subscriptions, where renewal is turned off. iPhone only. plus-1, Part D."
+  },
+  "photosAskTitle": "Got photos from last night?",
+  "@photosAskTitle": {
+    "description": "The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk."
+  },
+  "collageTitle": "Collage",
+  "@collageTitle": {
+    "description": "The button over an event's photos that starts a collage, and the title of the screens that make one (V2CollageStart, V2CollagePick, V2CollageGrid). Photos piece 2, Part B: its words go under this one, all starting collage."
+  },
+  "eventCoverTitle": "Event cover",
+  "@eventCoverTitle": {
+    "description": "The row on the new and edit event screens and in the host's menu that sets an event's cover, and the title of picking one (V2CreateCover, V2EventMenuUpcoming, V2CoverPick). Photos piece 2, Part C: its words go under this one, all starting eventCover."
+  },
+  "photosAskTitleDay": "Got photos from yesterday?",
+  "@photosAskTitleDay": {
+    "description": "The same card for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A."
+  },
+  "photosAskBody": "They go on the event, not in the chat, and they stay after the chat clears.",
+  "@photosAskBody": {
+    "description": "Under Got photos from last night? (V2ChatPhotoAsk). Photos piece 2, Part A."
+  },
+  "photosAskCountTitle": "Photos from last night",
+  "@photosAskCountTitle": {
+    "description": "The card once the event has photos (V2ChatPhotoCount), over how many from whom. Photos piece 2, Part A."
+  },
+  "photosAskCountTitleDay": "Photos from yesterday",
+  "@photosAskCountTitleDay": {
+    "description": "The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A."
+  },
+  "photosAskSeeAll": "See all",
+  "@photosAskSeeAll": {
+    "description": "The card's button that opens the event's photos (V2ChatPhotoCount, V2ChatClearsSoon). Photos piece 2, Part A."
+  },
+  "photosAskClearsTitle": "This chat clears on {day}",
+  "@photosAskClearsTitle": {
+    "description": "The card the event's chat posts three days before its last (V2ChatClearsSoon: This chat clears on Nov 16). day is the last day it can be read, on this phone's calendar. Photos piece 2, Part A.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Nov 16"
+      }
+    }
+  },
+  "photosAskClearsStay": "{count, plural, =1{Your 1 photo stays on the event.} other{Your {count} photos stay on the event.}}",
+  "@photosAskClearsStay": {
+    "description": "Under This chat clears on Nov 16 once Rounds+ has ended, when no more can be added. count is everyone's photos on the event. No board draws it. Photos piece 2, Part A.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photosAskClearsStayAdd": "{count, plural, =1{Your 1 photo stays} other{Your {count} photos stay}} on the event. Still have some on your phone? Add them now.",
+  "@photosAskClearsStayAdd": {
+    "description": "Under This chat clears on Nov 16 (V2ChatClearsSoon). count is everyone's photos on the event. Photos piece 2, Part A.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photosAskClearsAdd": "Still have photos on your phone? Add them to the event now, and they stay.",
+  "@photosAskClearsAdd": {
+    "description": "Under This chat clears on Nov 16 when the event has no photos yet. No board draws it. Photos piece 2, Part A."
+  },
+  "photosAskCardLine": "{app} asked for photos",
+  "@photosAskCardLine": {
+    "description": "The event page's Chat card: the last line when the last message is the card asking for photos. app is the app's name. Photos piece 2, Part A.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photosAskCardLineClears": "This chat clears soon",
+  "@photosAskCardLineClears": {
+    "description": "The event page's Chat card: the last line when the last message is This chat clears on Nov 16. Photos piece 2, Part A."
+  },
+  "inboxPhotoAsk": "Got photos from {title} last night? Add them for everyone.",
+  "@inboxPhotoAsk": {
+    "description": "Notifications: the event's chat asked for photos the morning after (photo_ask), with the event's title. Tapping it opens the chat. No board draws it. Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "inboxPhotoAskDay": "Got photos from {title} yesterday? Add them for everyone.",
+  "@inboxPhotoAskDay": {
+    "description": "The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lake day"
+      }
+    }
+  },
+  "pushPhotoAskTitle": "{title}",
+  "@pushPhotoAskTitle": {
+    "description": "Push, the morning after an event in a group with Rounds+: the title is the event's (V2PhotosPush: Bonfire night). Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "pushPhotoAskBody": "Got photos from last night? Add them for everyone.",
+  "@pushPhotoAskBody": {
+    "description": "Push: the event's chat asks for photos (V2PhotosPush). Tapping it opens the chat. Photos piece 2, Part A."
+  },
+  "pushPhotoAskDayTitle": "{title}",
+  "@pushPhotoAskDayTitle": {
+    "description": "The same for an event that started before 5 PM, or had no time: the event's title. Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lake day"
+      }
+    }
+  },
+  "pushPhotoAskDayBody": "Got photos from yesterday? Add them for everyone.",
+  "@pushPhotoAskDayBody": {
+    "description": "The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A."
+  },
+  "collageNext": "Next",
+  "@collageNext": {
+    "description": "The top bar's button on the page that picks a collage's photos (V2CollagePick): on to laying them out. Off until one is picked."
+  },
+  "collagePicked": "{count} of {limit} picked",
+  "@collagePicked": {
+    "description": "Over the photos to pick from (V2CollagePick). {limit} is six.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "limit": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "collagePickedAll": "{count} of {limit} picked. Tap one to swap it out.",
+  "@collagePickedAll": {
+    "description": "The same line once six are picked and the rest have to wait (V2CollagePickFull).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "limit": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "collagePhotoPicked": "{photo}, number {number}",
+  "@collagePhotoPicked": {
+    "description": "What a screen reader hears for a picked photo: whose it is (photosEventPhoto and the two after it) and its place in the collage.",
+    "placeholders": {
+      "photo": {
+        "type": "String",
+        "example": "Photo from Sam"
+      },
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "collageBack": "Photos",
+  "@collageBack": {
+    "description": "Beside the back arrow on the page that lays a collage out, back to picking its photos (V2CollageGrid)."
+  },
+  "collageLayouts": "Layout",
+  "@collageLayouts": {
+    "description": "What a screen reader hears for the three layouts under a collage, as one group (V2CollageGrid)."
+  },
+  "collageLayoutGrid": "Grid",
+  "@collageLayoutGrid": {
+    "description": "A collage layout: even rows (V2CollageGrid)."
+  },
+  "collageLayoutBig": "Big one",
+  "@collageLayoutBig": {
+    "description": "A collage layout: the first photo picked is the big one (V2CollageBig)."
+  },
+  "collageLayoutPrints": "Prints",
+  "@collageLayoutPrints": {
+    "description": "A collage layout: leaning prints with a white edge (V2CollagePrints)."
+  },
+  "collageDay": "{day}",
+  "@collageDay": {
+    "description": "The event's day on a collage, under its name (V2CollageGrid, “October 17, 2026”).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMMd",
+        "example": "October 17, 2026"
+      }
+    }
+  },
+  "collageLabel": "{count, plural, =1{Collage of 1 photo from {event}} other{Collage of {count} photos from {event}}}",
+  "@collageLabel": {
+    "description": "What a screen reader hears for the collage itself.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "event": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "collageShare": "Share",
+  "@collageShare": {
+    "description": "The main button under a collage: opens the phone's own share sheet with it (V2CollageGrid, V2CollageShare)."
+  },
+  "collageMaking": "Making it…",
+  "@collageMaking": {
+    "description": "On that button while the picture to share is being made."
+  },
+  "collageFileName": "{event} collage",
+  "@collageFileName": {
+    "description": "The shared picture's name, which the phone's share sheet shows and a saved copy keeps (V2CollageShare, “Bonfire night collage”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "collageFailed": "Couldn’t make the collage. Check your connection and try again.",
+  "@collageFailed": {
+    "description": "A toast with Try again, when one of the photos couldn't be read or the picture couldn't be made or shared."
+  },
+  "eventCoverRowNote": "On Home and the event.",
+  "@eventCoverRowNote": {
+    "description": "The line under Event cover on the new and edit event screens (V2CreateCover). Photos piece 2, Part C."
+  },
+  "eventCoverAdd": "Add",
+  "@eventCoverAdd": {
+    "description": "The small button on the Event cover row while there is none (V2CreateCover). Photos piece 2, Part C."
+  },
+  "eventCoverChange": "Change",
+  "@eventCoverChange": {
+    "description": "The small button on the Event cover row once a picture is picked (V2CreateCovered, V2EditCovered). Photos piece 2, Part C."
+  },
+  "eventCoverMenuNote": "A picture for Home and the event",
+  "@eventCoverMenuNote": {
+    "description": "The line under Event cover in the host's menu (V2EventMenuUpcoming). Photos piece 2, Part C."
+  },
+  "eventCoverPastMenuLine": "{day} · You hosted",
+  "@eventCoverPastMenuLine": {
+    "description": "The line under the event's name in the host's menu on a past event (V2EventMenuPast: Sat, Oct 17 · You hosted). Photos piece 2, Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd"
+      }
+    }
+  },
+  "eventCoverPastMenuNote": "Pick the photo on top",
+  "@eventCoverPastMenuNote": {
+    "description": "The line under Event cover in the host's menu on a past event (V2EventMenuPast). Photos piece 2, Part C."
+  },
+  "eventCoverMakeCollage": "Make a collage",
+  "@eventCoverMakeCollage": {
+    "description": "The host's menu on a past event: starts a collage of its photos (V2EventMenuPast). Photos piece 2, Part C."
+  },
+  "eventCoverChoosePhone": "Choose from your phone",
+  "@eventCoverChoosePhone": {
+    "description": "The Event cover menu: a photo from the phone's own library (V2CoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverChooseEvent": "Use a photo from this event",
+  "@eventCoverChooseEvent": {
+    "description": "The Event cover menu: one of the photos already on the event (V2CoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverRemove": "Remove cover",
+  "@eventCoverRemove": {
+    "description": "The Event cover menu: takes the cover off the event (V2CoverChange, V2FreeCoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverRemoveNote": "The photo stays in Photos",
+  "@eventCoverRemoveNote": {
+    "description": "The line under Remove cover while the event has a Photos page (V2CoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverRemoved": "Cover removed.",
+  "@eventCoverRemoved": {
+    "description": "The toast after a cover is removed in a group with no Photos page. Photos piece 2, Part C."
+  },
+  "eventCoverRemovedStays": "Cover removed. The photo stays in Photos.",
+  "@eventCoverRemovedStays": {
+    "description": "The toast after a cover is removed (V2CoverRemoved). Photos piece 2, Part C."
+  },
+  "eventCoverChangeFailed": "The cover didn’t change. Check your connection and try again.",
+  "@eventCoverChangeFailed": {
+    "description": "The toast when a cover couldn't be set or removed, with Retry. Photos piece 2, Part C."
+  },
+  "eventCoverDone": "Done",
+  "@eventCoverDone": {
+    "description": "The top bar of picking a cover from the event's photos: keeps the pick (V2CoverPick). Photos piece 2, Part C."
+  },
+  "eventCoverPickNote": "Everyone in the event sees it.",
+  "@eventCoverPickNote": {
+    "description": "Over the photos to pick a cover from (V2CoverPick). Photos piece 2, Part C."
+  },
+  "eventCoverNone": "No cover",
+  "@eventCoverNone": {
+    "description": "Beside that line: picks no photo, so the event has no cover (V2CoverPick). Photos piece 2, Part C."
+  },
+  "eventCoverPickToday": "Today",
+  "@eventCoverPickToday": {
+    "description": "In place of the day under the event's name while it is on (V2CoverFromEvent: Today · 8 going). Photos piece 2, Part C."
+  },
+  "eventCoverPhotoLabel": "Photo {position} of {count}",
+  "@eventCoverPhotoLabel": {
+    "description": "Picking a cover: what a screen reader says for each photo. Photos piece 2, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "3"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "eventCoverUploading": "The cover is uploading",
+  "@eventCoverUploading": {
+    "description": "What a screen reader hears for the small ring on a cover on its way up (V2CoverUploading). Photos piece 2, Part C."
+  },
+  "eventCoverUploadFailed": "The cover didn’t upload",
+  "@eventCoverUploadFailed": {
+    "description": "On the picture at the top of the event when a new cover didn't go up (V2CoverFailed). Photos piece 2, Part C."
+  },
+  "eventCoverUploadFailedNote": "Only you see this.",
+  "@eventCoverUploadFailedNote": {
+    "description": "Under that line (V2CoverFailed). Photos piece 2, Part C."
+  },
+  "eventCoverTryAgain": "Try again",
+  "@eventCoverTryAgain": {
+    "description": "Sends the cover that failed again (V2CoverFailed). Photos piece 2, Part C."
+  },
+  "eventCoverMake": "Make it the event cover",
+  "@eventCoverMake": {
+    "description": "The host's menu on an open photo (V2PhotoMenuCover). Photos piece 2, Part C."
+  },
+  "eventCoverStop": "Stop using as cover",
+  "@eventCoverStop": {
+    "description": "The host's menu on the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C."
+  },
+  "eventCoverIs": "The event cover",
+  "@eventCoverIs": {
+    "description": "Under the title of the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C."
+  },
+  "eventCoverGoesToo": "The event loses its cover too",
+  "@eventCoverGoesToo": {
+    "description": "Under Remove photo in the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C."
+  },
+  "eventCoverMade": "It’s the event cover now.",
+  "@eventCoverMade": {
+    "description": "The toast after a photo becomes the cover, where its event isn't on the screen to show it. Photos piece 2, Part C."
+  },
+  "eventCoverLastWeekend": "Last weekend",
+  "@eventCoverLastWeekend": {
+    "description": "Home: the heading over the group's last event, for the week after it (V2HomeCover), when it was on the weekend before. Photos piece 2, Part C."
+  },
+  "eventCoverThisWeekend": "This weekend",
+  "@eventCoverThisWeekend": {
+    "description": "The same, while its weekend is still going. Photos piece 2, Part C."
+  },
+  "eventCoverPastWeek": "This past week",
+  "@eventCoverPastWeek": {
+    "description": "The same, for an event on a weekday. Photos piece 2, Part C."
+  },
+  "eventCoverSeePhotos": "See photos",
+  "@eventCoverSeePhotos": {
+    "description": "Beside that heading: opens the event's Photos page (V2HomeCover). Photos piece 2, Part C."
+  },
+  "eventCoverPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@eventCoverPhotoCount": {
+    "description": "After how many went, on a past event's card and on Home's Last weekend (V2EventsPastCover: 8 went · 24 photos). Photos piece 2, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "eventCoverMark": "Cover",
+  "@eventCoverMark": {
+    "description": "On the tile of the photo that is the event's cover, on its Photos page before the event is over (V2EventCoverUpcomingPhotos). Photos piece 2, Part C."
+  },
+  "eventCoverOnNow": "On now",
+  "@eventCoverOnNow": {
+    "description": "In place of Up next on Home while the event is on (V2HomeOnNow). Photos piece 2, Part C."
   }
 }

@@ -2298,6 +2298,279 @@
       "canvas": null
     },
     {
+      "board": "V2ChatPhotoAsk",
+      "dark": "DarkV2ChatPhotoAsk",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ChatPhotoCount",
+      "dark": "DarkV2ChatPhotoCount",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ChatClearsSoon",
+      "dark": "DarkV2ChatClearsSoon",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollageStart",
+      "dark": "DarkV2CollageStart",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollagePick",
+      "dark": "DarkV2CollagePick",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollagePickFull",
+      "dark": "DarkV2CollagePickFull",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollageGrid",
+      "dark": "DarkV2CollageGrid",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollageBig",
+      "dark": "DarkV2CollageBig",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollagePrints",
+      "dark": "DarkV2CollagePrints",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CollageSix",
+      "dark": "DarkV2CollageSix",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCoverUpcoming",
+      "dark": "DarkV2EventCoverUpcoming",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCoverUpcomingPhotos",
+      "dark": "DarkV2EventCoverUpcomingPhotos",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCoverToday",
+      "dark": "DarkV2EventCoverToday",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCoverTodayPhotos",
+      "dark": "DarkV2EventCoverTodayPhotos",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCoverScrolled",
+      "dark": "DarkV2EventCoverScrolled",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventMenuUpcoming",
+      "dark": "DarkV2EventMenuUpcoming",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CoverUploading",
+      "dark": "DarkV2CoverUploading",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CoverFailed",
+      "dark": "DarkV2CoverFailed",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CoverChange",
+      "dark": "DarkV2CoverChange",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CoverFromEvent",
+      "dark": "DarkV2CoverFromEvent",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CoverRemoved",
+      "dark": "DarkV2CoverRemoved",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2FreeEventCover",
+      "dark": "DarkV2FreeEventCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2FreeCoverChange",
+      "dark": "DarkV2FreeCoverChange",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2FreePastCover",
+      "dark": "DarkV2FreePastCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCover",
+      "dark": "DarkV2EventCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventCoverPhotos",
+      "dark": "DarkV2EventCoverPhotos",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventMenuPast",
+      "dark": "DarkV2EventMenuPast",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CoverPick",
+      "dark": "DarkV2CoverPick",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoMenuCover",
+      "dark": "DarkV2PhotoMenuCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PhotoMenuCovered",
+      "dark": "DarkV2PhotoMenuCovered",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2HomeUpNextCover",
+      "dark": "DarkV2HomeUpNextCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2HomeOnNow",
+      "dark": "DarkV2HomeOnNow",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2HomeCoverMixed",
+      "dark": "DarkV2HomeCoverMixed",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2HomeCover",
+      "dark": "DarkV2HomeCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventsCovers",
+      "dark": "DarkV2EventsCovers",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventsPastCover",
+      "dark": "DarkV2EventsPastCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CreateCover",
+      "dark": "DarkV2CreateCover",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CreateCovered",
+      "dark": "DarkV2CreateCovered",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EditCovered",
+      "dark": "DarkV2EditCovered",
+      "sprint": "photos-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
       "board": "V2ThemeSettings",
       "dark": "DarkV2ThemeSettings",
       "sprint": "themes-1",

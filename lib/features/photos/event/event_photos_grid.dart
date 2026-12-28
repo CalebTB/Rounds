@@ -26,6 +26,7 @@ class EventPhotosGrid extends StatelessWidget {
     required this.online,
     required this.labelOf,
     required this.onFailedTap,
+    this.marksCover = false,
   });
 
   final List<EventPhotoEntry> entries;
@@ -38,6 +39,9 @@ class EventPhotosGrid extends StatelessWidget {
   /// What a screen reader says for a photo everyone sees.
   final String Function(EventPhotoEntry entry) labelOf;
   final ValueChanged<String> onFailedTap;
+
+  /// Whether the event's cover says so on its tile.
+  final bool marksCover;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +60,7 @@ class EventPhotosGrid extends StatelessWidget {
             online: online,
             label: labelOf(entry),
             onFailedTap: onFailedTap,
+            marksCover: marksCover,
           ),
         );
       },

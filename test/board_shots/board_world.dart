@@ -2,6 +2,7 @@
 // tabs around them: Sam signed in, in The Usuals with all seven test
 // people, on a clock at noon on Saturday, Nov 28, 2026, in Central, with
 // the boards' events, Casey's birthday and the boards' money.
+import 'package:flutter/painting.dart' show ImageProvider;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
@@ -35,6 +36,7 @@ import '../support/fake_events_repository.dart';
 import '../support/fake_groups_repository.dart';
 import '../support/fake_nudge_voice_repository.dart';
 import '../support/fake_online_status.dart';
+import '../support/fake_photos.dart';
 import '../support/fake_saved_groups_store.dart';
 import '../support/fake_saved_plans_store.dart';
 import '../support/fake_split_repository.dart';
@@ -376,7 +378,8 @@ class BoardWorld {
 
   /// Pumps the app on Home, settled unless [settle] is false, with the
   /// phone's pushes as [pushes] says, at [textScale] times the text size,
-  /// on [phone] (the boards' 390x844 unless said).
+  /// on [phone] (the boards' 390x844 unless said). Photos are drawn as
+  /// [photoImages] makes them and picked from [photoPicker], when given.
   Future<void> pump(
     WidgetTester tester, {
     bool settle = true,
@@ -384,6 +387,8 @@ class BoardWorld {
     PushPermissionState? pushes,
     double textScale = 1,
     Phone phone = everydayPhone,
+    ImageProvider Function(Uri link)? photoImages,
+    FakePhotoPicker? photoPicker,
     List<Override> overrides = const [],
   }) => pumpApp(
     tester,
@@ -402,6 +407,8 @@ class BoardWorld {
     inbox: inbox,
     splits: splits,
     eventPhotos: photos,
+    photoImages: photoImages,
+    photoPicker: photoPicker,
     birthdays: birthdays,
     wishlists: wishlists,
     groupLimits: groupLimits,

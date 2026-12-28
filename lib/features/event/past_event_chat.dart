@@ -7,7 +7,7 @@ import '../../core/clock/time_zone_provider.dart';
 import '../../core/theme/theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../chat/chat_clearing.dart';
-import '../chat/chat_providers.dart';
+import '../chat/event_chat_days.dart';
 import '../events/event.dart';
 import 'event_chat_card.dart';
 
@@ -22,7 +22,8 @@ import 'event_chat_card.dart';
 /// page's (Caleb, Dec 2, Sprint 9's phone finding 6, reversing decision
 /// 25). No board draws the past page before the clear.
 ///
-/// How many days it keeps comes from `app_config` (`chatLimitsProvider`).
+/// How many days it keeps, more for a group with Rounds+ (photos-2), comes
+/// from `eventChatDaysProvider`, which the chat's own notice asks too.
 /// While that loads nothing shows, so the page never shows the card and
 /// then takes it away; if it can't be read, the card shows alone, and the
 /// chat says what it still holds.
@@ -45,10 +46,12 @@ class PastEventChat extends ConsumerWidget {
   /// The cleared note or the card; null while the chat's settings load.
   Widget? _chat(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
-    final limits = ref.watch(chatLimitsProvider);
-    final keepDays = limits.value?.keepDays;
+    final days = ref.watch(
+      eventChatDaysProvider((groupId: event.groupId, endsAt: event.endsAt)),
+    );
+    final keepDays = days.value?.keepDays;
     if (keepDays == null) {
-      return limits.hasError ? EventChatCard(eventId: event.id) : null;
+      return days.hasError ? EventChatCard(eventId: event.id) : null;
     }
     final zone = ref.watch(phoneTimeZoneProvider);
     final clock = ref.watch(clockProvider);

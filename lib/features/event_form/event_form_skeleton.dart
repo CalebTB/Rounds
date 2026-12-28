@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../photos/cover/event_cover_picture.dart';
+import 'event_cover_row.dart';
 
 /// Edit event while the event is read to fill it in (Loading README,
 /// Skeleton): the form's parts as `fill` blocks in their places, shown
@@ -119,6 +121,11 @@ class _Parts extends StatelessWidget {
               _Held(
                 AppListGroup(
                   children: [
+                    const EventCoverRow(
+                      picture: CoverLayers(layers: []),
+                      picked: false,
+                      onChoose: _nothing,
+                    ),
                     AppListRow(
                       kind: AppListRowKind.setting,
                       title: strings.eventFormBringList,

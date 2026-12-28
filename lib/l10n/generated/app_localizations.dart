@@ -13442,6 +13442,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Apple'**
   String get plusLeavingOpen;
+
+  /// The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from last night?'**
+  String get photosAskTitle;
+
+  /// The button over an event's photos that starts a collage, and the title of the screens that make one (V2CollageStart, V2CollagePick, V2CollageGrid). Photos piece 2, Part B: its words go under this one, all starting collage.
+  ///
+  /// In en, this message translates to:
+  /// **'Collage'**
+  String get collageTitle;
+
+  /// The row on the new and edit event screens and in the host's menu that sets an event's cover, and the title of picking one (V2CreateCover, V2EventMenuUpcoming, V2CoverPick). Photos piece 2, Part C: its words go under this one, all starting eventCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cover'**
+  String get eventCoverTitle;
+
+  /// The same card for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from yesterday?'**
+  String get photosAskTitleDay;
+
+  /// Under Got photos from last night? (V2ChatPhotoAsk). Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'They go on the event, not in the chat, and they stay after the chat clears.'**
+  String get photosAskBody;
+
+  /// The card once the event has photos (V2ChatPhotoCount), over how many from whom. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos from last night'**
+  String get photosAskCountTitle;
+
+  /// The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos from yesterday'**
+  String get photosAskCountTitleDay;
+
+  /// The card's button that opens the event's photos (V2ChatPhotoCount, V2ChatClearsSoon). Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get photosAskSeeAll;
+
+  /// The card the event's chat posts three days before its last (V2ChatClearsSoon: This chat clears on Nov 16). day is the last day it can be read, on this phone's calendar. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat clears on {day}'**
+  String photosAskClearsTitle(DateTime day);
+
+  /// Under This chat clears on Nov 16 once Rounds+ has ended, when no more can be added. count is everyone's photos on the event. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your 1 photo stays on the event.} other{Your {count} photos stay on the event.}}'**
+  String photosAskClearsStay(int count);
+
+  /// Under This chat clears on Nov 16 (V2ChatClearsSoon). count is everyone's photos on the event. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your 1 photo stays} other{Your {count} photos stay}} on the event. Still have some on your phone? Add them now.'**
+  String photosAskClearsStayAdd(int count);
+
+  /// Under This chat clears on Nov 16 when the event has no photos yet. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Still have photos on your phone? Add them to the event now, and they stay.'**
+  String get photosAskClearsAdd;
+
+  /// The event page's Chat card: the last line when the last message is the card asking for photos. app is the app's name. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} asked for photos'**
+  String photosAskCardLine(String app);
+
+  /// The event page's Chat card: the last line when the last message is This chat clears on Nov 16. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat clears soon'**
+  String get photosAskCardLineClears;
+
+  /// Notifications: the event's chat asked for photos the morning after (photo_ask), with the event's title. Tapping it opens the chat. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from {title} last night? Add them for everyone.'**
+  String inboxPhotoAsk(String title);
+
+  /// The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from {title} yesterday? Add them for everyone.'**
+  String inboxPhotoAskDay(String title);
+
+  /// Push, the morning after an event in a group with Rounds+: the title is the event's (V2PhotosPush: Bonfire night). Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPhotoAskTitle(String title);
+
+  /// Push: the event's chat asks for photos (V2PhotosPush). Tapping it opens the chat. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from last night? Add them for everyone.'**
+  String get pushPhotoAskBody;
+
+  /// The same for an event that started before 5 PM, or had no time: the event's title. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPhotoAskDayTitle(String title);
+
+  /// The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from yesterday? Add them for everyone.'**
+  String get pushPhotoAskDayBody;
+
+  /// The top bar's button on the page that picks a collage's photos (V2CollagePick): on to laying them out. Off until one is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get collageNext;
+
+  /// Over the photos to pick from (V2CollagePick). {limit} is six.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} picked'**
+  String collagePicked(int count, int limit);
+
+  /// The same line once six are picked and the rest have to wait (V2CollagePickFull).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} picked. Tap one to swap it out.'**
+  String collagePickedAll(int count, int limit);
+
+  /// What a screen reader hears for a picked photo: whose it is (photosEventPhoto and the two after it) and its place in the collage.
+  ///
+  /// In en, this message translates to:
+  /// **'{photo}, number {number}'**
+  String collagePhotoPicked(String photo, int number);
+
+  /// Beside the back arrow on the page that lays a collage out, back to picking its photos (V2CollageGrid).
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get collageBack;
+
+  /// What a screen reader hears for the three layouts under a collage, as one group (V2CollageGrid).
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get collageLayouts;
+
+  /// A collage layout: even rows (V2CollageGrid).
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get collageLayoutGrid;
+
+  /// A collage layout: the first photo picked is the big one (V2CollageBig).
+  ///
+  /// In en, this message translates to:
+  /// **'Big one'**
+  String get collageLayoutBig;
+
+  /// A collage layout: leaning prints with a white edge (V2CollagePrints).
+  ///
+  /// In en, this message translates to:
+  /// **'Prints'**
+  String get collageLayoutPrints;
+
+  /// The event's day on a collage, under its name (V2CollageGrid, “October 17, 2026”).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String collageDay(DateTime day);
+
+  /// What a screen reader hears for the collage itself.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Collage of 1 photo from {event}} other{Collage of {count} photos from {event}}}'**
+  String collageLabel(int count, String event);
+
+  /// The main button under a collage: opens the phone's own share sheet with it (V2CollageGrid, V2CollageShare).
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get collageShare;
+
+  /// On that button while the picture to share is being made.
+  ///
+  /// In en, this message translates to:
+  /// **'Making it…'**
+  String get collageMaking;
+
+  /// The shared picture's name, which the phone's share sheet shows and a saved copy keeps (V2CollageShare, “Bonfire night collage”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} collage'**
+  String collageFileName(String event);
+
+  /// A toast with Try again, when one of the photos couldn't be read or the picture couldn't be made or shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t make the collage. Check your connection and try again.'**
+  String get collageFailed;
+
+  /// The line under Event cover on the new and edit event screens (V2CreateCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'On Home and the event.'**
+  String get eventCoverRowNote;
+
+  /// The small button on the Event cover row while there is none (V2CreateCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get eventCoverAdd;
+
+  /// The small button on the Event cover row once a picture is picked (V2CreateCovered, V2EditCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get eventCoverChange;
+
+  /// The line under Event cover in the host's menu (V2EventMenuUpcoming). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture for Home and the event'**
+  String get eventCoverMenuNote;
+
+  /// The line under the event's name in the host's menu on a past event (V2EventMenuPast: Sat, Oct 17 · You hosted). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · You hosted'**
+  String eventCoverPastMenuLine(DateTime day);
+
+  /// The line under Event cover in the host's menu on a past event (V2EventMenuPast). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the photo on top'**
+  String get eventCoverPastMenuNote;
+
+  /// The host's menu on a past event: starts a collage of its photos (V2EventMenuPast). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a collage'**
+  String get eventCoverMakeCollage;
+
+  /// The Event cover menu: a photo from the phone's own library (V2CoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your phone'**
+  String get eventCoverChoosePhone;
+
+  /// The Event cover menu: one of the photos already on the event (V2CoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a photo from this event'**
+  String get eventCoverChooseEvent;
+
+  /// The Event cover menu: takes the cover off the event (V2CoverChange, V2FreeCoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove cover'**
+  String get eventCoverRemove;
+
+  /// The line under Remove cover while the event has a Photos page (V2CoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo stays in Photos'**
+  String get eventCoverRemoveNote;
+
+  /// The toast after a cover is removed in a group with no Photos page. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover removed.'**
+  String get eventCoverRemoved;
+
+  /// The toast after a cover is removed (V2CoverRemoved). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover removed. The photo stays in Photos.'**
+  String get eventCoverRemovedStays;
+
+  /// The toast when a cover couldn't be set or removed, with Retry. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover didn’t change. Check your connection and try again.'**
+  String get eventCoverChangeFailed;
+
+  /// The top bar of picking a cover from the event's photos: keeps the pick (V2CoverPick). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventCoverDone;
+
+  /// Over the photos to pick a cover from (V2CoverPick). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the event sees it.'**
+  String get eventCoverPickNote;
+
+  /// Beside that line: picks no photo, so the event has no cover (V2CoverPick). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover'**
+  String get eventCoverNone;
+
+  /// In place of the day under the event's name while it is on (V2CoverFromEvent: Today · 8 going). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get eventCoverPickToday;
+
+  /// Picking a cover: what a screen reader says for each photo. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {position} of {count}'**
+  String eventCoverPhotoLabel(int position, int count);
+
+  /// What a screen reader hears for the small ring on a cover on its way up (V2CoverUploading). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover is uploading'**
+  String get eventCoverUploading;
+
+  /// On the picture at the top of the event when a new cover didn't go up (V2CoverFailed). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover didn’t upload'**
+  String get eventCoverUploadFailed;
+
+  /// Under that line (V2CoverFailed). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this.'**
+  String get eventCoverUploadFailedNote;
+
+  /// Sends the cover that failed again (V2CoverFailed). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventCoverTryAgain;
+
+  /// The host's menu on an open photo (V2PhotoMenuCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it the event cover'**
+  String get eventCoverMake;
+
+  /// The host's menu on the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using as cover'**
+  String get eventCoverStop;
+
+  /// Under the title of the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The event cover'**
+  String get eventCoverIs;
+
+  /// Under Remove photo in the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The event loses its cover too'**
+  String get eventCoverGoesToo;
+
+  /// The toast after a photo becomes the cover, where its event isn't on the screen to show it. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s the event cover now.'**
+  String get eventCoverMade;
+
+  /// Home: the heading over the group's last event, for the week after it (V2HomeCover), when it was on the weekend before. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Last weekend'**
+  String get eventCoverLastWeekend;
+
+  /// The same, while its weekend is still going. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get eventCoverThisWeekend;
+
+  /// The same, for an event on a weekday. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This past week'**
+  String get eventCoverPastWeek;
+
+  /// Beside that heading: opens the event's Photos page (V2HomeCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'See photos'**
+  String get eventCoverSeePhotos;
+
+  /// After how many went, on a past event's card and on Home's Last weekend (V2EventsPastCover: 8 went · 24 photos). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String eventCoverPhotoCount(int count);
+
+  /// On the tile of the photo that is the event's cover, on its Photos page before the event is over (V2EventCoverUpcomingPhotos). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get eventCoverMark;
+
+  /// In place of Up next on Home while the event is on (V2HomeOnNow). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'On now'**
+  String get eventCoverOnNow;
 }
 
 class _AppLocalizationsDelegate

@@ -311,7 +311,8 @@ select is(pg_temp.limits(2, 'usuals'),
   '{"has_plus": false, "any_emoji": false, "wish_links_max_count": 10,
     "poll_choices_max_count": 6, "poll_max_days": 5,
     "with_plus": {"wish_links_max_count": 30, "poll_choices_max_count": 12, "poll_max_days": 10},
-    "crew_chat": {"keep_days": 365, "locked_before": null, "clears_at": null}}'::jsonb,
+    "crew_chat": {"keep_days": 365, "locked_before": null, "clears_at": null},
+    "event_chat": {"keep_days": 7, "month": null}}'::jsonb,
   'group_limits, free: today''s limits, and what Rounds+ raises them to');
 select is(pg_temp.try(0, format('select public.group_limits(%L)', pg_temp.t('usuals'))),
   '42501 permission denied for function group_limits', 'signed out: no limits');
@@ -362,7 +363,8 @@ select is(pg_temp.limits(2, 'usuals'),
   '{"has_plus": true, "any_emoji": true, "wish_links_max_count": 30,
     "poll_choices_max_count": 12, "poll_max_days": 10,
     "with_plus": {"wish_links_max_count": 30, "poll_choices_max_count": 12, "poll_max_days": 10},
-    "crew_chat": {"keep_days": null, "locked_before": null, "clears_at": null}}'::jsonb,
+    "crew_chat": {"keep_days": null, "locked_before": null, "clears_at": null},
+    "event_chat": {"keep_days": 7, "month": {"keep_days": 30, "warn_days": 3, "ended_by": null}}}'::jsonb,
   'group_limits, Rounds+: the raised limits, and a crew chat that is kept');
 select is(pg_temp.limits(4, 'book') ->> 'poll_max_days', '5', 'another group stays free');
 
@@ -464,7 +466,7 @@ select pg_temp.said('book_hello2', 'book', 7, interval '1 day');
 
 select pg_temp.pass('usuals', interval '-1 day');
 
-select is(pg_temp.limits(2, 'usuals') - 'crew_chat' - 'with_plus',
+select is(pg_temp.limits(2, 'usuals') - 'crew_chat' - 'event_chat' - 'with_plus',
   '{"has_plus": false, "any_emoji": false, "wish_links_max_count": 10,
     "poll_choices_max_count": 6, "poll_max_days": 5}'::jsonb,
   'lapsed: the limits go back');

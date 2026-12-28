@@ -10,12 +10,14 @@ import 'dart:typed_data';
 abstract interface class EventPhotoStore {
   /// Keeps a place on the event for the photo [photoId], an id the phone
   /// made, [width] by [height] pixels. Only the person adding it sees it
-  /// until [finish].
+  /// until [finish]. With [forCover] it is then the event's cover, which
+  /// only the host adds, with or without Rounds+.
   Future<void> start({
     required String eventId,
     required String photoId,
     required int width,
     required int height,
+    required bool forCover,
   });
 
   /// Uploads one of the photo's two files: the photo, or with [small] its
@@ -33,6 +35,12 @@ abstract interface class EventPhotoStore {
 
   /// Takes the photo and its files away for everyone.
   Future<void> remove(String photoId);
+
+  /// Makes the photo [photoId] the event's cover, in place of the one it
+  /// has, or takes the cover off with null: the host alone. With Rounds+
+  /// the photo that was the cover stays among the event's photos; without
+  /// it a cover is the only picture an event holds, so it is deleted.
+  Future<void> setCover({required String eventId, required String? photoId});
 
   /// Reports a friend's photo to the Rounds team. It is hidden for the
   /// caller from then on, and whoever added it isn't told. Reporting it

@@ -14,6 +14,10 @@ abstract interface class EventPhotosRepository {
   /// An event's photos, newest first.
   Future<List<EventPhoto>> photos(String eventId);
 
+  /// The cover of every event the person can open that has one: the
+  /// photo's id by the event's.
+  Future<Map<String, String>> covers();
+
   /// A group's album, newest event first.
   Future<PhotoAlbum> album(String groupId);
 

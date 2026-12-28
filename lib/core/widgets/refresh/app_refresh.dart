@@ -28,13 +28,23 @@ import 'refresh_mark.dart';
 /// short, so it can always be pulled. The finger's own pull is the phone's:
 /// the bounce on iPhone, the stretch on Android.
 class AppRefresh extends StatefulWidget {
-  const AppRefresh({super.key, required this.onRefresh, required this.child});
+  const AppRefresh({
+    super.key,
+    required this.onRefresh,
+    required this.child,
+    this.under = 0,
+  });
 
   /// Loads the screen again. Throws when it fails.
   final Future<void> Function() onRefresh;
 
   /// The scrolling body.
   final Widget child;
+
+  /// How much of its top is under something else, such as the phone's own
+  /// status bar over an event's cover (photos-2): the mark shows below it,
+  /// and the list drops that much further.
+  final double under;
 
   @override
   State<AppRefresh> createState() => _AppRefreshState();
@@ -145,7 +155,7 @@ class _AppRefreshState extends State<AppRefresh>
     final Widget? mark = _phase == _Phase.idle
         ? null
         : PositionedDirectional(
-            top: AppSpacing.space3,
+            top: widget.under + AppSpacing.space3,
             start: 0,
             end: 0,
             child: IgnorePointer(
@@ -168,7 +178,10 @@ class _AppRefreshState extends State<AppRefresh>
         AnimatedBuilder(
           animation: _drop,
           builder: (context, child) => Transform.translate(
-            offset: Offset(0, MotionAmounts.refreshDrop * _fall.value),
+            offset: Offset(
+              0,
+              (widget.under + MotionAmounts.refreshDrop) * _fall.value,
+            ),
             child: child,
           ),
           child: list,

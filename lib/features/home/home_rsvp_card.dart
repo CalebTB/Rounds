@@ -2,11 +2,13 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/event_cover_amounts.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/answer_chip.dart';
 import '../events/rsvp_response.dart';
+import '../photos/cover/event_cover_card.dart';
 import '../tour/tour_anchor.dart';
 import 'home_answer_chip.dart';
 import 'home_answer_controller.dart';
@@ -35,6 +37,10 @@ import 'home_rsvp_choices.dart';
 /// its words, with "Change your RSVP" as its custom action once you have
 /// answered; the choices are heard on their own. A cancelled event
 /// ([answerable] false) has no choices and its body keeps its own chip.
+///
+/// Up next has its cover at its top while it has one (V2HomeUpNextCover,
+/// `EventCoverCard`); under Coming up the cover is in the row, which
+/// [body] draws.
 ///
 /// The first plan on Home still waiting on you (`homeReplyTargetProvider`)
 /// holds the tour's Reply stop round its choices (tour-1).
@@ -107,42 +113,49 @@ class _HomeRsvpCardState extends ConsumerState<HomeRsvpCard> {
       },
     );
     final replyTarget = ref.watch(homeReplyTargetProvider) == widget.eventId;
-    return AppCard(
-      kind: widget.kind,
-      onTap: widget.onOpen,
-      tapHeard: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MergeSemantics(
-            child: Semantics(
-              button: true,
-              onTap: widget.onOpen,
-              customSemanticsActions: canReopen
-                  ? {
-                      CustomSemanticsAction(label: strings.homeChangeRsvp):
-                          toggle,
-                    }
-                  : null,
-              child: widget.body(context, answer, chip),
+    final inside = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MergeSemantics(
+          child: Semantics(
+            button: true,
+            onTap: widget.onOpen,
+            customSemanticsActions: canReopen
+                ? {CustomSemanticsAction(label: strings.homeChangeRsvp): toggle}
+                : null,
+            child: widget.body(context, answer, chip),
+          ),
+        ),
+        if (widget.answerable)
+          Unfold(
+            open: open,
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: hero ? AppSpacing.space4 : AppSpacing.space3,
+              ),
+              child: replyTarget
+                  ? TourAnchor(id: TourAnchorId.homeReply, child: choices)
+                  : choices,
             ),
           ),
-          if (widget.answerable)
-            Unfold(
-              open: open,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  top: hero ? AppSpacing.space4 : AppSpacing.space3,
-                ),
-                child: replyTarget
-                    ? TourAnchor(id: TourAnchorId.homeReply, child: choices)
-                    : choices,
-              ),
-            ),
-        ],
-      ),
+      ],
     );
+    return hero
+        ? EventCoverCard(
+            eventId: widget.eventId,
+            height: EventCoverAmounts.upNext,
+            kind: widget.kind,
+            onTap: widget.onOpen,
+            tapHeard: false,
+            child: inside,
+          )
+        : AppCard(
+            kind: widget.kind,
+            onTap: widget.onOpen,
+            tapHeard: false,
+            child: inside,
+          );
   }
 
   static Future<void> _answer(
