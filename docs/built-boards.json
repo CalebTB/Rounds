@@ -2534,6 +2534,69 @@
       "sprint": "photos-2",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2ThemeSettings",
+      "dark": "DarkV2ThemeSettings",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemePick",
+      "dark": "DarkV2ThemePick",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemePicked",
+      "dark": "DarkV2ThemePicked",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemeSettingsPicked",
+      "dark": "DarkV2ThemeSettingsPicked",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemeFailed",
+      "dark": "DarkV2ThemeFailed",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemeMember",
+      "dark": "DarkV2ThemeMember",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemePickedForest",
+      "dark": "DarkV2ThemePickedForest",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemePickedSunset",
+      "dark": "DarkV2ThemePickedSunset",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2ThemePickedMono",
+      "dark": "DarkV2ThemePickedMono",
+      "sprint": "themes-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

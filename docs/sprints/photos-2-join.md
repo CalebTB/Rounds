@@ -6,7 +6,7 @@ The close folds this note and the parts' notes into the piece's own note.
 
 ## What was joined
 
-- The groundwork `photos-2/more` (`ccbf898`), Part A `photos-2/chat-ask` (`3b04654`), Part B `photos-2/collage` (`ba0a6d0`) and Part C `photos-2/cover` (`7b56b166`), with `dev` merged in up to pull request 196 (hidden Rounds+, search, the Rounds+ groundwork, the nudge voices and the split's notice).
+- The groundwork `photos-2/more` (`ccbf898`), Part A `photos-2/chat-ask` (`3b04654`), Part B `photos-2/collage` (`ba0a6d0`) and Part C `photos-2/cover` (`7b56b166`), with `dev` merged in up to pull request 200 (hidden Rounds+, search and its close, the Rounds+ groundwork, the nudge voices, the split's notice and the group themes).
 - The migrations go in this order: `20261228011000_photo_ask.sql`, `20261228021000_free_event_covers.sql`, `20261228030000_free_covers_out_of_album.sql`, and the Join's own `20261228040000_photo_ask_and_pass_split_kinds.sql`. Only the first one's name changed here: it was `20261227230000_photo_ask.sql`, and pull request 197's migration is in `dev` with that same timestamp. Pull requests 196 and 199 have the next two, so it comes after them. Nothing inside the file changed, and it has run on no shared database.
 - Each part's note is as the part wrote it, but for that file's name in Part A's: `photos-2-part-g.md`, `photos-2-part-a.md`, `photos-2-part-b.md` and `photos-2-part-c.md`.
 
@@ -22,7 +22,7 @@ Where two of them had changed the same lines, both sides are kept:
 
 `lib/features/photos/event/event_photos_page.dart` merged by itself: B's Collage button, and C's "Cover" mark on a tile. Part B's note says two boards draw a Cover button beside Add. They draw the mark on the tile, not a button, so nothing is missing.
 
-Three things merged with `dev`'s newest work the same way: `docs/names.json` (this piece's functions and the nudge voices') and `docs/spec/v1-feature-spec.md` (the `event_photos` row Caleb said yes to, beside the new `group_nudge_voices` row), and `send-push`, where the ask for photos and the split of the pass each have their words, their switch and their own version gate.
+These merged with `dev`'s newest work the same way: `docs/names.json` (this piece's functions and the nudge voices') and `docs/spec/v1-feature-spec.md` (the `event_photos` row Caleb said yes to, beside the new `group_nudge_voices` and `group_themes` rows), and `send-push`, where the ask for photos and the split of the pass each have their words, their switch and their own version gate. The themes and this piece both added to `design/INDEX.md`, `design/index.json`, `docs/built-boards.json` and `test/board_shots/board_shots.dart`: every line of both is there.
 
 ## What the Join built
 
@@ -58,6 +58,8 @@ Changed, 54 goldens: 27 boards, light and dark.
 | V2PollCardTwelve, V2PollCardTwelveOpen, V2PollCardTwelveLarge, V2SearchFoundEvent | "Chat clears 30 days after the event", where it said 7: they are in a group with Rounds+ |
 | V2EventDetails, V2PhotosUploadingEvent | "The chat was cleared on Nov 16, 30 days after the event", where it said 7 (J1) |
 
+The event menu in the four themes, light and dark (`test/goldens/themes/`, eight goldens: OceanMenu, ForestMenu, SunsetMenu, MonoMenu and their dark ones), has the Event cover row too. The other 48 theme goldens didn't change.
+
 ## Where the app differs from its boards
 
 Left as built, for Caleb to see on the phone:
@@ -78,14 +80,14 @@ Left as built, for Caleb to see on the phone:
 - **`/board-shots`** once the piece ships: `shipped` and `canvas` are null for the 39.
 - **On staging, if a `pass_split` row is already in `notifications`** when this merges, Part A's migration stops there: its list doesn't have that kind, and the one that adds it back runs after. No app writes one yet. Deleting those test rows clears it. Live gets them all in one release, with no such rows.
 - The comment on `notifications.kind` lists `pass_split` and not `photo_ask`.
-- **If the themes (pull request 199) are in `dev` by then,** MvpEventMenu's eight theme goldens need the Event cover row too. Whichever of the two merges second makes them again.
 
 ## Checks
 
 Dec 28, 2026, with Flutter 3.50.4:
 
-- `python3 scripts/check_all.py`: clean, with 362 built boards and nine tour stops. `flutter analyze`: no issues.
-- `flutter test` on `test/core`, `test/docs`, `test/l10n`, `test/theme` and the features `chat`, `photos`, `home`, `events`, `event`, `event_form` and `search`: 3,865 passed, 6 skipped, before pull requests 196 to 198 were merged in. After each merge, the tests for what it touched passed.
-- Every board shot, new and old, matched its golden (710), with `dev` in up to pull request 197. The 39 new screens were each looked at beside their boards in light, and every changed golden in light.
-- With pull request 196 in: all 118 database test files on a scratch Postgres, and `send-push`'s 223 tests.
-- Not run here: the rest of the Flutter suite, which GitHub runs on the pull request, and anything on a phone or a real Supabase.
+- `python3 scripts/check_all.py`: clean, with 371 built boards and nine tour stops. `flutter analyze`: no issues.
+- `flutter test` on `test/core`, `test/docs`, `test/l10n`, `test/theme` and the features `chat`, `photos`, `home`, `events`, `event`, `event_form` and `search`: 3,865 passed, 6 skipped, before pull requests 196 to 200 were merged in. After each merge, the tests for what it touched passed.
+- Every board shot, new and old, matches its golden (777), with `dev` in up to pull request 200. The 39 new screens were each looked at beside their boards in light, and every changed golden in light.
+- With pull request 200 in: 2,788 app tests (`test/core`, `test/theme`, `test/docs`, `test/l10n` and the features `group_theme`, `event` and `events`), and all 119 database test files on a scratch Postgres. `send-push`'s 223 tests passed with 196 in; nothing there has changed since.
+- GitHub ran every check on the pull request with 196 in, and all passed.
+- Not run here: the rest of the Flutter suite with 200 in, which GitHub runs on the pull request, and anything on a phone or a real Supabase.

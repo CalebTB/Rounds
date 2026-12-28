@@ -890,6 +890,27 @@ The day after an event its chat asks for photos, in a group with Rounds+; the ph
 | Motion 61 · An event with a cover opens | `design/motion/MotionCoverOpens.dc.html` | Approved Dec 25. Motion 14 with a picture: the card grows into the page and its picture grows to the top, the words fade and never grow; Back returns all of it, from where the picture is if the page was scrolled. Scrolled, the picture goes with the page and the small name fades in. Events with no cover open as they do today. Reduce Motion: a crossfade, nothing grows. Part C. |
 | Motion 62 · Choosing a cover | `design/motion/MotionCoverPick.dc.html` | Approved Dec 25. The phone’s own picker comes and goes, the picture pops into the Event cover row, the row’s words make room and Add becomes Change. Nothing to position: the picture fills each space from its middle (Caleb, Dec 25). Sent with a cover, the event opens with it on top and a small ring until it is uploaded. Reduce Motion: the picture fades in, nothing pops. Part C. |
 
+## Themes piece 1 · Ocean, Forest, Sunset, Mono
+
+The owner of a group with Rounds+ picks how the app looks for everyone in it: the original look or one of four themes, light and dark. A free group has no Theme row, and neither does one whose Rounds+ ended; its pick is kept and comes back with Rounds+ (Caleb, Dec 27, 2026). Boards approved by Caleb on Dec 27, 2026; the plan is `docs/sprints/themes-plan.md`. Drawn on the canvas Rounds Themes. The colors are in `design/system/themes.md`.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Group settings, Theme is a new row | `design/screens/light/V2ThemeSettings.dc.html` | Dark: `design/screens/dark/DarkV2ThemeSettings.dc.html`. The Theme row shows only with Rounds+. |
+| Pick a theme | `design/screens/light/V2ThemePick.dc.html` | Dark: `design/screens/dark/DarkV2ThemePick.dc.html`. Each row wears its own theme, in the phone’s light or dark side. |
+| Ocean picked, and the app wears it | `design/screens/light/V2ThemePicked.dc.html` | Dark: `design/screens/dark/DarkV2ThemePicked.dc.html` |
+| Back in Group settings | `design/screens/light/V2ThemeSettingsPicked.dc.html` | Dark: `design/screens/dark/DarkV2ThemeSettingsPicked.dc.html` |
+| It couldn’t save, so it goes back | `design/screens/light/V2ThemeFailed.dc.html` | Dark: `design/screens/dark/DarkV2ThemeFailed.dc.html` |
+| A member’s Group settings, to read only | `design/screens/light/V2ThemeMember.dc.html` | Dark: `design/screens/dark/DarkV2ThemeMember.dc.html`. The line under the rows says “or theme” only while the Theme row shows. |
+| Forest picked | `design/screens/light/V2ThemePickedForest.dc.html` | Dark: `design/screens/dark/DarkV2ThemePickedForest.dc.html` |
+| Sunset picked | `design/screens/light/V2ThemePickedSunset.dc.html` | Dark: `design/screens/dark/DarkV2ThemePickedSunset.dc.html` |
+| Mono picked | `design/screens/light/V2ThemePickedMono.dc.html` | Dark: `design/screens/dark/DarkV2ThemePickedMono.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 72 · Changing the theme | `design/motion/MotionThemeChange.dc.html` | Approved Dec 27. The new check pops in (duration-fast, ease-pop) as the old one fades to a ring (duration-fast), and every color fades to the new look (duration-base, ease-settle), tab bar and all. A member’s phone plays the same fade a few seconds later. If it can’t save, the same fade takes it back and a toast says so. Only colors and shadows change. Reduce Motion: a plain cut. |
+| Motion 73 · Switching groups | `design/motion/MotionThemeGroups.dc.html` | Approved Dec 27. Motion 18 as it is, with the colors fading to the new group’s look from the tap (duration-base, ease-settle). Two groups with the same look: no fade. A one-off always has the original look. Reduce Motion: the look cuts, and the new Home fades in without moving. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

@@ -168,11 +168,8 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       _found = found;
       unawaited(_openOn(found, id));
     } else {
-      // Opened over a screen that has it in the past, as from a push.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _past) {
-          unawaited(ref.read(thread.notifier).showNewest());
-        }
+        if (mounted) ref.read(thread.notifier).openedAtNewest();
       });
     }
   }

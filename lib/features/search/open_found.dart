@@ -72,16 +72,20 @@ class FoundMessageOpener {
       if (eventId != null)
         container.listen(eventDetailProvider(eventId), (_, _) {}),
     ];
+    final chat = container.read(thread.notifier);
+    // Not once they have gone on to something else, an event, a place or
+    // back: nothing opens over it.
+    bool wanted() =>
+        context.mounted && (ModalRoute.of(context)?.isCurrent ?? true);
     try {
-      final found = await container
-          .read(thread.notifier)
-          .showAround(message.id);
+      final found = await chat.showAround(message.id, wanted: wanted);
       if (found == ChatFound.shown && eventId != null) {
         await _read(container.read(eventDetailProvider(eventId).future));
       }
-      // Gone on to something else meanwhile, an event or a place: nothing
-      // opens over it.
-      if (!context.mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+      if (!context.mounted || !wanted()) {
+        // Gone while its event was read: the chat, if another screen has
+        // it open too, goes back to its newest.
+        if (found == ChatFound.shown) chat.leavePast();
         return _letGo(held);
       }
       switch (found) {

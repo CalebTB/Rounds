@@ -2876,6 +2876,63 @@
    "file": "design/screens/light/V2HomeCover.dc.html",
    "piece": "photos-2",
    "dark": "design/screens/dark/DarkV2HomeCover.dc.html"
+  },
+  {
+   "title": "Group settings, Theme is a new row",
+   "file": "design/screens/light/V2ThemeSettings.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemeSettings.dc.html",
+   "note": "The Theme row shows only with Rounds+."
+  },
+  {
+   "title": "Pick a theme",
+   "file": "design/screens/light/V2ThemePick.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemePick.dc.html",
+   "note": "Each row wears its own theme, in the phone’s light or dark side."
+  },
+  {
+   "title": "Ocean picked, and the app wears it",
+   "file": "design/screens/light/V2ThemePicked.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemePicked.dc.html"
+  },
+  {
+   "title": "Back in Group settings",
+   "file": "design/screens/light/V2ThemeSettingsPicked.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemeSettingsPicked.dc.html"
+  },
+  {
+   "title": "It couldn’t save, so it goes back",
+   "file": "design/screens/light/V2ThemeFailed.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemeFailed.dc.html"
+  },
+  {
+   "title": "A member’s Group settings, to read only",
+   "file": "design/screens/light/V2ThemeMember.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemeMember.dc.html",
+   "note": "The line under the rows says “or theme” only while the Theme row shows."
+  },
+  {
+   "title": "Forest picked",
+   "file": "design/screens/light/V2ThemePickedForest.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemePickedForest.dc.html"
+  },
+  {
+   "title": "Sunset picked",
+   "file": "design/screens/light/V2ThemePickedSunset.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemePickedSunset.dc.html"
+  },
+  {
+   "title": "Mono picked",
+   "file": "design/screens/light/V2ThemePickedMono.dc.html",
+   "piece": "themes-1",
+   "dark": "design/screens/dark/DarkV2ThemePickedMono.dc.html"
   }
  ],
  "motion": [
@@ -3506,6 +3563,24 @@
     "search-1"
    ],
    "note": "Approved Dec 27. The chat slides in already on that message, a ring grows around it and fades as in Motion 41 (duration-slow, twice), and the arrow to the newest messages pops in. Newest crossfades the chat to today; Back slides to the results where you left them. Reduce Motion: pages crossfade, and the ring fades in and out without growing."
+  },
+  {
+   "number": 72,
+   "title": "Changing the theme",
+   "file": "design/motion/MotionThemeChange.dc.html",
+   "pieces": [
+    "themes-1"
+   ],
+   "note": "Approved Dec 27. The new check pops in (duration-fast, ease-pop) as the old one fades to a ring (duration-fast), and every color fades to the new look (duration-base, ease-settle), tab bar and all. A member’s phone plays the same fade a few seconds later. If it can’t save, the same fade takes it back and a toast says so. Only colors and shadows change. Reduce Motion: a plain cut."
+  },
+  {
+   "number": 73,
+   "title": "Switching groups",
+   "file": "design/motion/MotionThemeGroups.dc.html",
+   "pieces": [
+    "themes-1"
+   ],
+   "note": "Approved Dec 27. Motion 18 as it is, with the colors fading to the new group’s look from the tap (duration-base, ease-settle). Two groups with the same look: no fade. A one-off always has the original look. Reduce Motion: the look cuts, and the new Home fades in without moving."
   }
  ],
  "dark_only": [
@@ -3529,6 +3604,7 @@
   "limits-1": "Limits piece 1: Rounds+ opens the limits",
   "search-1": "Search piece 1: search",
   "photos-1": "Photos piece 1: event photos and the album",
-  "photos-2": "Photos piece 2: more from the photos"
+  "photos-2": "Photos piece 2: more from the photos",
+  "themes-1": "Themes piece 1: Ocean, Forest, Sunset, Mono"
  }
 }

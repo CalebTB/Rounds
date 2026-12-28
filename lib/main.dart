@@ -24,6 +24,9 @@ import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
 import 'features/chat/shared_preferences_chat_thread_copies.dart';
 import 'core/setup/saved_setup.dart';
+import 'features/group_theme/group_theme_memory.dart';
+import 'features/group_theme/group_theme_providers.dart';
+import 'features/group_theme/prefs_group_theme_memory.dart';
 import 'features/groups/groups_providers.dart';
 import 'features/groups/shared_preferences_last_group_store.dart';
 import 'features/groups/shared_preferences_saved_groups_store.dart';
@@ -75,6 +78,9 @@ Future<void> main() async {
   // Settings' Appearance choice: read before the first frame, so the app
   // opens in it.
   final themeChoice = await const PrefsThemeChoiceStore().read();
+  // What each group wore when the phone last knew (themes-1): read before
+  // the first frame, so the app opens in the group's theme.
+  final groupThemes = await _groupThemesAtStart();
   // The launch's connection check (Sprint 15): read before the first
   // frame, and a phone that can't say counts as online.
   final onlineAtStart = await ConnectivityPlusOnlineStatus()
@@ -103,6 +109,9 @@ Future<void> main() async {
         // A real start plays Motion 25 when someone is signed in.
         startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),
+        // The theme each group's owner picked (themes-1), heard live.
+        ...groupThemeOverrides,
+        groupThemesAtStartProvider.overrideWithValue(groupThemes),
         // The connection, then the version, before sign-in (Sprint 15).
         onlineAtStartProvider.overrideWithValue(onlineAtStart),
         launchCheckOnProvider.overrideWithValue(true),
@@ -185,6 +194,18 @@ Future<String?> _seenInvite() async {
   } catch (error) {
     debugPrint('No seen invite: it could not be read ($error).');
     return null;
+  }
+}
+
+/// What each of the signed-in person's groups wore when the phone last knew
+/// (themes-1). Nothing when it can't be read: the app opens in its own look
+/// until the server answers.
+Future<KeptGroupThemes> _groupThemesAtStart() async {
+  try {
+    return await const PrefsGroupThemeMemory().read();
+  } catch (error) {
+    debugPrint('No group themes: they could not be read ($error).');
+    return noKeptGroupThemes;
   }
 }
 

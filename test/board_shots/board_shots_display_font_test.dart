@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/real_font.dart';
 import 'board_shot_goldens.dart';
 import 'board_shots.dart';
+import 'theme_shots.dart';
 
 void main() {
   setUpAll(() async {
@@ -22,4 +23,5 @@ void main() {
   });
 
   testBoardShots(boardShots.where((shot) => shot.displayFont));
+  testThemeShots(themeShots.where((shot) => shot.shot.displayFont));
 }

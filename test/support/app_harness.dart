@@ -54,6 +54,7 @@ import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
+import 'package:rounds/features/group_theme/group_theme_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
 import 'package:rounds/features/one_offs/claim/pending_guest_claim.dart';
 import 'package:rounds/features/one_offs/one_offs_providers.dart';
@@ -69,6 +70,7 @@ import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
+import 'every_group_wears.dart';
 import 'fake_auth.dart';
 import 'fake_birthday_repository.dart';
 import 'fake_chip_in_repository.dart';
@@ -95,6 +97,7 @@ import 'fake_polls_repository.dart';
 import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_group_limits_repository.dart';
+import 'fake_group_theme_repository.dart';
 import 'fake_limits_repository.dart';
 import 'fake_calendar_adder.dart';
 import 'fake_calendar_feed_repository.dart';
@@ -233,7 +236,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// A group's limits are [groupLimits] (`FakeGroupLimitsRepository`, a
 /// group without Rounds+ by default), and whether a group had Rounds+ is
 /// remembered in [groupPlus] (`MemoryGroupPlus`, nothing remembered;
-/// limits-1). A group's pass is in [passes] (`FakePassRepository`, no pass
+/// limits-1). The themes the owners picked are [groupThemes]
+/// (`FakeGroupThemeRepository`, none by default), and what the phone kept
+/// of them before it started is [groupThemeMemory] (nothing by default;
+/// themes-1). A group's pass is in [passes] (`FakePassRepository`, no pass
 /// by default), and Rounds+ is bought in [plusStore] (plus-1; without one,
 /// what a debug build has: the stand-in on an iPhone, nothing on Android).
 ///
@@ -262,6 +268,8 @@ Future<void> pumpApp(
   FakeLimitsRepository? limits,
   FakeGroupLimitsRepository? groupLimits,
   GroupPlusMemory? groupPlus,
+  FakeGroupThemeRepository? groupThemes,
+  MemoryGroupThemes? groupThemeMemory,
   FakePassRepository? passes,
   PlusStore? plusStore,
   FakeShareSheet? share,
@@ -344,6 +352,8 @@ Future<void> pumpApp(
       limits: limits,
       groupLimits: groupLimits,
       groupPlus: groupPlus,
+      groupThemes: groupThemes,
+      groupThemeMemory: groupThemeMemory,
       passes: passes,
       plusStore: plusStore,
       share: share,
@@ -444,6 +454,8 @@ Widget appOnFakes({
   FakeLimitsRepository? limits,
   FakeGroupLimitsRepository? groupLimits,
   GroupPlusMemory? groupPlus,
+  FakeGroupThemeRepository? groupThemes,
+  MemoryGroupThemes? groupThemeMemory,
   FakePassRepository? passes,
   PlusStore? plusStore,
   FakeShareSheet? share,
@@ -556,6 +568,16 @@ Widget appOnFakes({
         groupLimits ?? FakeGroupLimitsRepository(),
       ),
       groupPlusMemoryProvider.overrideWithValue(groupPlus ?? MemoryGroupPlus()),
+      ...groupThemeOverrides,
+      ...everyGroupWearsOverrides(),
+      groupThemeRepositoryProvider.overrideWithValue(
+        groupThemes ?? FakeGroupThemeRepository(),
+      ),
+      groupThemeMemoryProvider.overrideWithValue(
+        groupThemeMemory ?? MemoryGroupThemes(),
+      ),
+      if (groupThemeMemory != null)
+        groupThemesAtStartProvider.overrideWithValue(groupThemeMemory.kept),
       passRepositoryProvider.overrideWithValue(passes ?? FakePassRepository()),
       if (plusStore != null) plusStoreProvider.overrideWithValue(plusStore),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),

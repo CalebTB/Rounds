@@ -13203,6 +13203,102 @@ abstract class AppLocalizations {
   /// **'Go to the newest messages'**
   String get searchToNewest;
 
+  /// Group settings' Theme row, and the title of the picker it opens (V2ThemeSettings, V2ThemePick). Only a group with Rounds+ has either.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get groupThemeTitle;
+
+  /// The app's own look, as Group settings and the theme picker name it (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get groupThemeOriginal;
+
+  /// A theme a group can wear (themes-1): deep blue on a sky blue page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get groupThemeOcean;
+
+  /// A theme a group can wear (themes-1): dark green on a sage page.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get groupThemeForest;
+
+  /// A theme a group can wear (themes-1): burnt orange on a peach page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get groupThemeSunset;
+
+  /// A theme a group can wear (themes-1): black, white and gray.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get groupThemeMono;
+
+  /// Theme picker: the line under the title (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'How Rounds looks for everyone in {group}.'**
+  String groupThemeIntro(String group);
+
+  /// Theme picker: the line under Original (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'The look everyone has'**
+  String get groupThemeOriginalDetail;
+
+  /// Theme picker: the line under Ocean (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Deep blue with a sandy accent'**
+  String get groupThemeOceanDetail;
+
+  /// Theme picker: the line under Forest (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Dark green with a clay accent'**
+  String get groupThemeForestDetail;
+
+  /// Theme picker: the line under Sunset (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Burnt orange with soft pink'**
+  String get groupThemeSunsetDetail;
+
+  /// Theme picker: the line under Mono (V2ThemePick).
+  ///
+  /// In en, this message translates to:
+  /// **'Black, white and gray'**
+  String get groupThemeMonoDetail;
+
+  /// Theme picker, screen readers: the row of the theme the group wears now.
+  ///
+  /// In en, this message translates to:
+  /// **'{theme}, on now'**
+  String groupThemeOnNow(String theme);
+
+  /// Theme picker: the note under the themes (V2ThemePick). Only a group with Rounds+ reads it.
+  ///
+  /// In en, this message translates to:
+  /// **'Themes come with Rounds+. If it ends, the group goes back to Original.'**
+  String get groupThemeFoot;
+
+  /// Theme picker: the toast when a pick couldn't be saved and the look has gone back (V2ThemeFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change the theme. Try again.'**
+  String get groupThemeFailed;
+
+  /// Group settings, member, in a group with Rounds+: the note under the group's rows (V2ThemeMember). Without Rounds+ it is manageOnlyOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can rename the group, change its photo or theme, or remove members.'**
+  String get groupThemeOnlyOwner;
+
   /// The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk.
   ///
   /// In en, this message translates to:
