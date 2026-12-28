@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Search piece 1:
+
+- **Spec:** the two `app_config` keys, `search_results_max_count` (20) and `search_query_max_length` (100), are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with `search_group` and its RD105 `plus_only`.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for search. The behavior is in the part notes: the page, its states and the place's sheet (B1 to B19), the glass in the crew chat, a found message and the arrow (C1 to C16).
+- **The canvas** Rounds · Search holds these boards until `/board-shots` runs after 2.0. Where the app differs from them: the toast's picture (C7), day lines without the weekday (C10), a cancelled event's tile (B9), and "clears 30 days after the event" on `V2SearchFoundEvent`, which is `photos-2`'s.
+- **Notion:** done once this close is merged.
+
 From Hidden piece 1:
 
 - **Build notes and spec:** neither describes the locked states, so nothing to take out. If the photos, app icons or themes get their set in the claude.ai build notes, a free group has none of them and no word of it.

@@ -2,6 +2,16 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Search piece 1 (the plan's Decided list with amendment 1, Caleb's calls of Dec 25 and 27, and the decisions in `docs/sprints/search-1.md`):
+
+- **Search is one server function,** `search_group(group_id, query)`. It runs with the owner's rights, so every rule about who sees what is written inside it. A new rule that hides an event, a message or a place from someone is added there too, in the same migration, with a line in `supabase/tests/search_test.sql`. It refuses a group without Rounds+ (RD105), after checking the caller is in the group.
+- **What search will look at next needs its own index** and its own yes: event notes, poll questions, one-offs and search across groups are out (the plan's "Not yet").
+- **The glass is `SearchGlass`** (`lib/features/search/`), shown where `hasSearch` says so. It hides and shows like every other thing only Rounds+ gives.
+- **A chat can open on any message,** not only its newest: `showAround(messageId, wanted: …)` on the thread, reached through `FoundMessageOpener`. `wanted` says whether anyone is still waiting, and a caller always passes it (Z1). Whoever opens a chat at its newest calls `openedAtNewest()` (Z2).
+- **A chat can be "in the past"** (`state.past`): an old stretch is laid out, nothing is marked read, new messages wait for today, and every live change reads that stretch again (Z3). Anything new in the chat has to work in both places.
+- **`chat_thread_controller.dart` (957 lines) and `chat_body.dart` (926) are at the 1,000-line limit.** The next feature that adds to either splits it first; reading the past is the natural piece to move out.
+- **A test can run the app's own repositories against the local stack:** `test/local_stack/`, tag `local_stack`, skipped by a plain `flutter test`. Start the stack with `supabase start`, reset it with `supabase db reset`, then `flutter test --run-skipped --tags local_stack test/local_stack/search_local_stack_test.dart`.
+
 From Hidden piece 1 (the plan's Decided list, Caleb's calls of Dec 27, and `docs/sprints/hidden-1.md`):
 
 - **A free group never sees Rounds+ outside the Buy screen** (Caleb, Dec 27: "stay hidden, only the buy screen of Rounds+ will show what it has to offer"). What it can't use isn't there: no lock, gap, grey row or word. The way in will be one plain Rounds+ row in Group settings (`plus-1`). There is no shared locked state any more, and nobody builds one.
