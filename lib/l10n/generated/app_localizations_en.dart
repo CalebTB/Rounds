@@ -9450,6 +9450,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only the owner can rename the group, change its photo or theme, or remove members.';
 
   @override
+  String get plusLeavingTitle => 'Apple keeps charging you';
+
+  @override
+  String plusLeavingDetail(String appName) {
+    return '$appName can’t stop it. Turn off renewal first.';
+  }
+
+  @override
+  String plusLeavingDetailKeeps(String appName, String groupName, String date) {
+    return '$appName can’t stop it. Turn off renewal first. $groupName keeps Rounds+ until $date.';
+  }
+
+  @override
+  String plusLeavingAccountDetail(int more, String groupName, String appName) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'You pay for $groupName and $more more.',
+      zero: 'You pay for $groupName.',
+    );
+    return '$_temp0 $appName can’t stop it, so turn off renewal first.';
+  }
+
+  @override
+  String get plusLeavingOpen => 'Open Apple';
+
+  @override
   String get passCostTitle => 'Rounds+';
 
   @override

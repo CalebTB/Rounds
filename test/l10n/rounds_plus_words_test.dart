@@ -32,6 +32,13 @@ const _mayShow = {
   'passCostEveryoneHasIt': 'lib/features/money/pass_cost_words.dart',
   'passCostSettleCaption': 'lib/features/money/pass_cost_words.dart',
   'passCostInbox': 'lib/features/money/pass_cost_words.dart',
+  // The one who pays Apple for a group's Rounds+, on their way out of the
+  // group, or deleting it or their account (plus-1 Part D).
+  'plusLeavingDetail': 'lib/features/plus/leaving/group_charging_notice.dart',
+  'plusLeavingDetailKeeps':
+      'lib/features/plus/leaving/group_charging_notice.dart',
+  'plusLeavingAccountDetail':
+      'lib/features/plus/leaving/account_charging_notice.dart',
 };
 
 /// The pushes that say it. `send-push` sends them, and only to a group with
