@@ -89,6 +89,39 @@ void main() {
     expect(request.query['limit'], '30');
   });
 
+  test('messagesFrom reads on from a message, itself first, oldest first, '
+      'one sent at the same moment by its id', () async {
+    final newer = {
+      ...messageRow,
+      'id': 'm2',
+      'created_at': '2026-11-28T17:59:00+00:00',
+    };
+    server.answer = (request) => request.target == 'message_reactions'
+        ? (status: 200, body: <Object>[])
+        : (status: 200, body: [messageRow, newer]);
+    final from = ChatMessage.fromRow({
+      ...messageRow,
+      'created_at': '2026-11-28T17:58:00.123456+00:00',
+    });
+    final messages = await chat.messagesFrom(
+      const ChatRoom.event('e1'),
+      from,
+      limit: 51,
+    );
+
+    expect([for (final message in messages) message.id], ['m1', 'm2']);
+    final request = server.seen.first;
+    expect(request.target, 'event_messages');
+    expect(request.query['event_id'], 'eq.e1');
+    expect(
+      request.query['or'],
+      '(created_at.gt."2026-11-28T17:58:00.123456Z",'
+      'and(created_at.eq."2026-11-28T17:58:00.123456Z",id.gte."m1"))',
+    );
+    expect(request.query['order'], 'created_at.asc.nullslast,id.asc.nullslast');
+    expect(request.query['limit'], '51');
+  });
+
   test('reportedMessageIds reads the caller\'s reports that still name a '
       'message', () async {
     server.answer = (_) => (
