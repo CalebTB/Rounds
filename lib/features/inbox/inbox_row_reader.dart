@@ -19,7 +19,9 @@ import 'inbox_item.dart';
 /// cents, never written out: a new cost (`expense_new`) its `expense_id`,
 /// `amount_cents`, `share_cents` and `note`; a balance marked paid
 /// (`balance_paid`, no event) `amount_cents` and `side`; a balance nudge
-/// (`balance_nudge`, no event) `amount_cents`.
+/// (`balance_nudge`, no event) `amount_cents`; the split of a Rounds+ pass
+/// (`pass_split`, no event, plus-3) `share_cents` and `people_count`, and
+/// its `actor_id` is whoever bought it.
 ///
 /// A thing the host took off the bring list (`slot_removed`, Sprint 12,
 /// the `create_bring_list` migration) holds its `label`.
@@ -70,6 +72,7 @@ abstract final class InboxRowReader {
     if (start == null && InboxItem.hasDay(kind)) return null;
     final amount = _cents(data['amount_cents']);
     final share = _cents(data['share_cents']);
+    final people = _count(data['people_count']);
     final note = _text(data['note']);
     final expenseId = _text(data['expense_id']);
     final label = _text(data['label']);
@@ -83,6 +86,7 @@ abstract final class InboxRowReader {
         amount != null && share != null && note != null && expenseId != null,
       PushKind.balancePaid => amount != null && paidBy != null,
       PushKind.balanceNudge => amount != null,
+      PushKind.passSplit => share != null && people != null,
       PushKind.slotRemoved => label != null,
       // Its crew chat is its group's (Chat piece 2).
       PushKind.crewMessage => row['group_id'] is String,
@@ -132,7 +136,10 @@ abstract final class InboxRowReader {
       },
       expenseId: kind == PushKind.expenseNew ? expenseId : null,
       amountCents: money ? amount : null,
-      shareCents: kind == PushKind.expenseNew ? share : null,
+      shareCents: kind == PushKind.expenseNew || kind == PushKind.passSplit
+          ? share
+          : null,
+      peopleCount: kind == PushKind.passSplit ? people : null,
       note: kind == PushKind.expenseNew ? note : null,
       paidBy: kind == PushKind.balancePaid ? paidBy : null,
       label: kind == PushKind.slotRemoved ? label : null,
@@ -152,6 +159,9 @@ abstract final class InboxRowReader {
   /// A whole number of cents, never below zero.
   static int? _cents(Object? value) =>
       value is int && value >= 0 ? value : null;
+
+  /// How many people: at least one.
+  static int? _count(Object? value) => value is int && value > 0 ? value : null;
 
   static String? _text(Object? value) =>
       value is String && value.trim().isNotEmpty ? value : null;

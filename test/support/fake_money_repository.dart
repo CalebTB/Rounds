@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/features/money/balance.dart';
+import 'package:rounds/features/money/cost_kind.dart';
 import 'package:rounds/features/money/expense.dart';
 import 'package:rounds/features/money/money_repository.dart';
 import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/features/money/balance_side.dart';
 import 'package:rounds/features/money/paid_mark.dart';
+import 'package:rounds/features/money/pass_charge.dart';
 import 'package:rounds/features/money/pay_links.dart';
 
 /// A group to seed with ([FakeMoneyRepository.markPaid] in a test's set
@@ -27,6 +29,9 @@ const seedGroup = 'seed-group';
 /// in one group; a cost on an event it doesn't name counts in every group,
 /// so a test of one group needn't name it. Each group asked for is kept in
 /// [groupsAsked].
+///
+/// A Rounds+ pass's cost ([splitPass], plus-3) is in one group and on no
+/// event, with the server's stand-in for a note, which no screen may show.
 class FakeMoneyRepository implements MoneyRepository {
   FakeMoneyRepository({required this.me, DateTime Function()? now})
     : _now = now ?? DateTime.now;
@@ -98,6 +103,50 @@ class FakeMoneyRepository implements MoneyRepository {
     put(expense);
     return expense;
   }
+
+  /// The note on a pass's cost. The server's stand-in reads as the app's own
+  /// words do; this one doesn't, so a test can tell it is never shown.
+  static const passNote = 'Rounds pass';
+
+  /// A Rounds+ pass's cost in [groupId] that [buyerId] split, with the
+  /// [shares] given, in cents; the buyer's own is born paid. Without a
+  /// [charge] its plan and day aren't known.
+  Expense splitPass({
+    required String id,
+    required String groupId,
+    required String buyerId,
+    required Map<String, int> shares,
+    PassCharge? charge,
+    DateTime? createdAt,
+  }) {
+    final at = createdAt ?? _now().toUtc();
+    final expense = Expense(
+      id: id,
+      kind: CostKind.pass,
+      eventId: null,
+      eventTitle: null,
+      passCharge: charge,
+      payerId: buyerId,
+      amountCents: shares.values.fold(0, (sum, cents) => sum + cents),
+      note: passNote,
+      createdAt: at,
+      shares: [
+        for (final MapEntry(key: person, value: cents) in shares.entries)
+          ExpenseShare(
+            personId: person,
+            amountCents: cents,
+            paidAt: person == buyerId ? at : null,
+            markedBy: person == buyerId ? buyerId : null,
+          ),
+      ],
+    );
+    _passGroups[id] = groupId;
+    put(expense);
+    return expense;
+  }
+
+  /// Which group each pass's cost is in, by its id.
+  final _passGroups = <String, String>{};
 
   void putPayLinks(String personId, PayLinks links) =>
       _payLinks[personId] = links;
@@ -171,11 +220,23 @@ class FakeMoneyRepository implements MoneyRepository {
   final names = <String, String>{};
 
   bool _inGroup(Expense expense, String groupId) =>
-      (eventGroups[expense.eventId] ?? groupId) == groupId;
+      expense.kind == CostKind.pass
+      ? _passGroups[expense.id] == groupId
+      : (eventGroups[expense.eventId] ?? groupId) == groupId;
+
+  static bool _on(Expense expense, String eventId) =>
+      expense.kind == CostKind.event && expense.eventId == eventId;
+
+  /// The title of the event it is on; null for a pass's cost.
+  static String? _titleOf(Expense expense) =>
+      expense.kind == CostKind.event ? expense.eventTitle : null;
+
+  static String? _eventOf(Expense expense) =>
+      expense.kind == CostKind.event ? expense.eventId : null;
 
   /// A one-off's scope holds its own event's costs alone (Sprint 17).
   bool _inScope(Expense expense, MoneyScope scope) => scope.eventId != null
-      ? expense.eventId == scope.eventId
+      ? _on(expense, scope.eventId!)
       : _inGroup(expense, scope.groupId!);
 
   /// What [groupsAsked] notes for [scope]: the group, or the one-off.
@@ -245,8 +306,9 @@ class FakeMoneyRepository implements MoneyRepository {
         for (final expense in mine)
           ActivityItem(
             expenseId: expense.id,
-            eventId: expense.eventId,
-            eventTitle: expense.eventTitle,
+            kind: expense.kind,
+            eventId: _eventOf(expense),
+            eventTitle: _titleOf(expense),
             payerId: expense.payerId,
             payerName: _name(expense.payerId),
             amountCents: expense.amountCents,
@@ -284,8 +346,10 @@ class FakeMoneyRepository implements MoneyRepository {
             if (_owed(expense, share, me, personId, side))
               BalanceItem(
                 expenseId: expense.id,
-                eventId: expense.eventId,
-                eventTitle: expense.eventTitle,
+                kind: expense.kind,
+                eventId: _eventOf(expense),
+                eventTitle: _titleOf(expense),
+                passCharge: expense.passCharge,
                 note: expense.note,
                 expenseCents: expense.amountCents,
                 peopleCount: expense.splitCount,
@@ -302,7 +366,7 @@ class FakeMoneyRepository implements MoneyRepository {
     final expense =
         _expenses[expenseId] ??
         (throw const MoneyFailure(MoneyFailureKind.notFound));
-    return _withShares(expense, [
+    return withShares(expense, [
       for (final share in expense.shares)
         ExpenseShare(
           personId: share.personId,
@@ -317,7 +381,7 @@ class FakeMoneyRepository implements MoneyRepository {
   @override
   Future<List<Expense>> eventCosts(String eventId) async {
     await _ready();
-    return _newestFirst.where((e) => e.eventId == eventId).toList();
+    return _newestFirst.where((e) => _on(e, eventId)).toList();
   }
 
   /// The title [addExpense] gives a cost on an event it has never seen.
@@ -402,6 +466,7 @@ class FakeMoneyRepository implements MoneyRepository {
     final titles = <String>[];
     var total = 0;
     var count = 0;
+    var passes = 0;
     for (final expense in _newestFirst) {
       if (!_inScope(expense, scope)) continue;
       var changed = false;
@@ -424,8 +489,13 @@ class FakeMoneyRepository implements MoneyRepository {
         }
       }
       if (!changed) continue;
-      if (!titles.contains(expense.eventTitle)) titles.add(expense.eventTitle);
-      put(_withShares(expense, shares));
+      final title = _titleOf(expense);
+      if (title == null) {
+        passes++;
+      } else if (!titles.contains(title)) {
+        titles.add(title);
+      }
+      put(withShares(expense, shares));
     }
     if (count == 0) throw const MoneyFailure(MoneyFailureKind.nothingToMark);
     final mark = PaidMark(
@@ -436,6 +506,7 @@ class FakeMoneyRepository implements MoneyRepository {
       amountCents: total,
       shareCount: count,
       eventTitles: titles,
+      passCount: passes,
     );
     marks.add(mark);
     return mark;
@@ -472,16 +543,19 @@ class FakeMoneyRepository implements MoneyRepository {
               : share,
         );
       }
-      put(_withShares(expense, shares));
+      put(withShares(expense, shares));
     }
     if (count == 0) throw const MoneyFailure(MoneyFailureKind.nothingToMark);
     undone.add(mark);
   }
 
-  static Expense _withShares(Expense e, List<ExpenseShare> shares) => Expense(
+  /// [e] with [shares] for its own.
+  static Expense withShares(Expense e, List<ExpenseShare> shares) => Expense(
     id: e.id,
-    eventId: e.eventId,
-    eventTitle: e.eventTitle,
+    kind: e.kind,
+    eventId: _eventOf(e),
+    eventTitle: _titleOf(e),
+    passCharge: e.passCharge,
     payerId: e.payerId,
     amountCents: e.amountCents,
     note: e.note,

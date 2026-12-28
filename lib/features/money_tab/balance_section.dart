@@ -13,6 +13,7 @@ import '../money/money_face.dart';
 import '../money/money_nudge_link.dart';
 import '../money/money_pay_button.dart';
 import '../money/money_words.dart';
+import '../money/pass_cost_words.dart';
 
 /// "You owe" or "Owed to you" on the Money tab (MvpMoney): the `overline`
 /// label, `space-5` under what is above it, over one row per person with
@@ -80,7 +81,11 @@ class BalanceSection extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final id = balance.personId;
     final amount = strings.amount(balance.centsOn(side));
-    final events = overview.eventTitlesWith(id, side);
+    final events = overview.eventTitlesWith(
+      id,
+      side,
+      pass: strings.passCostName,
+    );
     return BalanceRow(
       key: ValueKey(id),
       leading: MoneyFace(personId: id, name: balance.name, crew: crew),

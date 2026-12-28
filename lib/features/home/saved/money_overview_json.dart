@@ -1,4 +1,5 @@
 import '../../money/balance.dart';
+import '../../money/cost_kind.dart';
 
 /// Balances' money overview as JSON, for the saved plans on the phone:
 /// everyone with something unpaid either way, and the costs that name the
@@ -41,6 +42,7 @@ abstract final class MoneyOverviewJson {
 
   static Map<String, Object?> _itemToJson(ActivityItem item) => {
     'expense_id': item.expenseId,
+    'kind': item.kind.name,
     'event_id': item.eventId,
     'event_title': item.eventTitle,
     'payer_id': item.payerId,
@@ -57,8 +59,9 @@ abstract final class MoneyOverviewJson {
 
   static ActivityItem _itemFromJson(Map<String, dynamic> json) => ActivityItem(
     expenseId: json['expense_id'] as String,
-    eventId: json['event_id'] as String,
-    eventTitle: json['event_title'] as String,
+    kind: CostKind.fromServer(json['kind'] as String?),
+    eventId: json['event_id'] as String?,
+    eventTitle: json['event_title'] as String?,
     payerId: json['payer_id'] as String,
     payerName: json['payer_name'] as String,
     amountCents: json['amount'] as int,

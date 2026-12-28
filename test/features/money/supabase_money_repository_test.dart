@@ -31,8 +31,14 @@ void main() {
   test('the overview reads both lists for the group', () async {
     server.answer = (_) => (status: 200, body: <Object?>[]);
     await money.overview(MoneyScope.group(usuals));
-    expect(seenAt('rpc/money_balances').body, {'target_group_id': usuals});
-    expect(seenAt('rpc/money_activity').body, {'target_group_id': usuals});
+    expect(seenAt('rpc/money_balances').body, {
+      'target_group_id': usuals,
+      'with_group_costs': true,
+    });
+    expect(seenAt('rpc/money_activity').body, {
+      'target_group_id': usuals,
+      'with_group_costs': true,
+    });
   });
 
   test('the shares between two are read in the group', () async {
@@ -41,6 +47,7 @@ void main() {
     expect(seenAt('rpc/balance_items').body, {
       'person_id': jordan,
       'target_group_id': usuals,
+      'with_group_costs': true,
     });
   });
 
@@ -66,6 +73,7 @@ void main() {
       'person_id': jordan,
       'direction': BalanceSide.youOwe.wire,
       'target_group_id': climbers,
+      'with_group_costs': true,
     });
 
     server.answer = (_) => (status: 200, body: 1);
@@ -75,6 +83,7 @@ void main() {
       'direction': BalanceSide.youOwe.wire,
       'paid_at': mark.paidAt.toIso8601String(),
       'target_group_id': climbers,
+      'with_group_costs': true,
     });
   });
 
@@ -84,6 +93,7 @@ void main() {
     expect(seenAt('rpc/send_balance_nudge').body, {
       'person_id': jordan,
       'target_group_id': usuals,
+      'with_group_costs': true,
     });
   });
 

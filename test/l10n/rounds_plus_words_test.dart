@@ -23,6 +23,13 @@ const _mayShow = {
   // is about to be deleted.
   'limitsChatLocked': 'lib/features/chat/chat_locked_line.dart',
   'limitsChatClearing': 'lib/features/chat/chat_line_words.dart',
+  // The people a group's Rounds+ was split between: what the cost is called
+  // in Money, Settle up and the bell (plus-3 Part M).
+  'passCostTitle': 'lib/features/money/pass_cost_words.dart',
+  'passCostTitleIn': 'lib/features/money/pass_cost_words.dart',
+  'passCostEveryoneHasIt': 'lib/features/money/pass_cost_words.dart',
+  'passCostSettleCaption': 'lib/features/money/pass_cost_words.dart',
+  'passCostInbox': 'lib/features/money/pass_cost_words.dart',
 };
 
 /// The pushes that say it. `send-push` sends them, and only to a group with

@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
 
+import 'cost_kind.dart';
+import 'pass_charge.dart';
+
 /// One person's part of a cost (`expense_shares`). The payer's own row is
 /// born paid and carries any leftover cent.
 @immutable
@@ -46,31 +49,48 @@ class ExpenseShare {
 
 /// One cost on an event (`expenses`), with everyone's share. Whoever added
 /// it paid it; it is split evenly between the people who are in.
+///
+/// Or a pass's cost ([CostKind.pass], plus-3), which is the group's own: on
+/// no event, paid by whoever bought Rounds+, with the shares they gave.
 @immutable
 class Expense {
   const Expense({
     required this.id,
-    required this.eventId,
-    required this.eventTitle,
+    this.kind = CostKind.event,
+    required String? eventId,
+    required String? eventTitle,
+    this.passCharge,
     required this.payerId,
     required this.amountCents,
     required this.note,
     required this.createdAt,
     required this.shares,
-  });
+  }) : _eventId = eventId,
+       _eventTitle = eventTitle;
 
   final String id;
-  final String eventId;
+  final CostKind kind;
+  final String? _eventId;
+  final String? _eventTitle;
 
-  /// The event's title, for "Friendsgiving · $96".
-  final String eventTitle;
+  /// The event it is on. A pass's cost has none, and asking throws: ask
+  /// [kind] first wherever one can come.
+  String get eventId => _eventId ?? (throw StateError('no event: $kind'));
+
+  /// The event's title, for "Friendsgiving · $96". As [eventId], a pass's
+  /// cost has none.
+  String get eventTitle => _eventTitle ?? (throw StateError('no event: $kind'));
+
+  /// What Apple charged for, for a pass's cost whose charge was read.
+  final PassCharge? passCharge;
 
   final String payerId;
 
   /// The whole cost, in whole cents.
   final int amountCents;
 
-  /// What it was for: "Groceries".
+  /// What it was for: "Groceries". A pass's cost holds a stand-in from the
+  /// server, which is never shown (`PassCostWords`).
   final String note;
 
   /// When it was added, in UTC: Activity is newest first.
@@ -87,6 +107,14 @@ class Expense {
   int get eachCents => shares.isEmpty
       ? 0
       : shares.map((s) => s.amountCents).reduce((a, b) => a < b ? a : b);
+
+  /// Whether everyone's share is the same, but for the cents that don't
+  /// divide. Always so for an event's cost; a pass's buyer can give each
+  /// person their own amount.
+  bool get splitEvenly {
+    final all = shares.fold(0, (sum, s) => sum + s.amountCents);
+    return shares.isEmpty || all - eachCents * shares.length < shares.length;
+  }
 
   /// The share of [personId], or null when they aren't in.
   ExpenseShare? shareOf(String personId) {
@@ -111,8 +139,10 @@ class Expense {
   bool operator ==(Object other) =>
       other is Expense &&
       other.id == id &&
-      other.eventId == eventId &&
-      other.eventTitle == eventTitle &&
+      other.kind == kind &&
+      other._eventId == _eventId &&
+      other._eventTitle == _eventTitle &&
+      other.passCharge == passCharge &&
       other.payerId == payerId &&
       other.amountCents == amountCents &&
       other.note == note &&
@@ -122,8 +152,10 @@ class Expense {
   @override
   int get hashCode => Object.hash(
     id,
-    eventId,
-    eventTitle,
+    kind,
+    _eventId,
+    _eventTitle,
+    passCharge,
     payerId,
     amountCents,
     note,

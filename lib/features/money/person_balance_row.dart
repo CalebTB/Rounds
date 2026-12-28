@@ -11,6 +11,7 @@ import 'money_face.dart';
 import 'money_nudge_link.dart';
 import 'money_pay_button.dart';
 import 'money_words.dart';
+import 'pass_cost_words.dart';
 
 /// One side of a balance with one person, as a row outside the Money tab
 /// (MvpHome's Balances, MvpMember's "Between you two"): their face, "You
@@ -60,7 +61,11 @@ class PersonBalanceRow extends ConsumerWidget {
     final name = balance.name;
     final owedToYou = side == BalanceSide.owedToYou;
     final amount = strings.amount(balance.centsOn(side));
-    final events = overview.eventTitlesWith(id, side);
+    final events = overview.eventTitlesWith(
+      id,
+      side,
+      pass: strings.passCostName,
+    );
     return BalanceRow(
       leading: MoneyFace(personId: id, name: name, crew: crew),
       title: owedToYou

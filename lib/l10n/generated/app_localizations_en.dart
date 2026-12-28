@@ -9394,4 +9394,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchToNewest => 'Go to the newest messages';
+
+  @override
+  String get passCostTitle => 'Rounds+';
+
+  @override
+  String passCostTitleIn(String group) {
+    return 'Rounds+ for $group';
+  }
+
+  @override
+  String get passCostYearly => 'Yearly';
+
+  @override
+  String get passCostMonthly => 'Monthly';
+
+  @override
+  String passCostDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String passCostDayWithYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String passCostYouPaidOn(String plan, String day) {
+    return '$plan · You paid Apple on $day';
+  }
+
+  @override
+  String passCostTheyPaidOn(String plan, String name, String day) {
+    return '$plan · $name paid Apple on $day';
+  }
+
+  @override
+  String get passCostYouPaid => 'You paid Apple';
+
+  @override
+  String passCostTheyPaid(String name) {
+    return '$name paid Apple';
+  }
+
+  @override
+  String passCostSplit(int count) {
+    return 'Split between $count';
+  }
+
+  @override
+  String get passCostEveryoneHasIt => 'Everyone has Rounds+, paid or not.';
+
+  @override
+  String passCostItemLine(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$total split $count ways',
+      one: '$total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String passCostSettleCaption(String app) {
+    return 'You have Rounds+ either way. $app never touches the money.';
+  }
+
+  @override
+  String passCostPaidMore(int count) {
+    return '$count costs';
+  }
+
+  @override
+  String passCostInbox(int count, String name, String share) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name split Rounds+ among $count of you. Your share is $share.',
+      one: '$name split Rounds+ with you. Your share is $share.',
+    );
+    return '$_temp0';
+  }
 }

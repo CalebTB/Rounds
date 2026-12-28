@@ -4,22 +4,33 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../money/balance.dart';
+import '../money/cost_kind.dart';
+import '../money/cost_mark.dart';
 import '../money/money_words.dart';
 import 'settle_words.dart';
 
 /// The unpaid shares between the two, one row each, in one group
 /// (MvpSettle, MvpOwed): the money icon on its tile, what the cost was for
 /// over "Cabin weekend · $108 split 6 ways", and the share at the end in
-/// `body-strong`.
+/// `body-strong`. A Rounds+ pass's reads "Rounds+ for The Usuals" over
+/// "Yearly · $24.99 split 7 ways", after the Rounds mark (V2PlusSettle).
 ///
 /// The note wraps rather than ending in "…".
 ///
 /// With [onOpen] each row opens its cost's Expense screen, as MvpOwed's
 /// rows do; the board draws no chevron, so none shows.
 class BalanceItemsCard extends StatelessWidget {
-  const BalanceItemsCard({super.key, required this.items, this.onOpen});
+  const BalanceItemsCard({
+    super.key,
+    required this.items,
+    required this.groupName,
+    this.onOpen,
+  });
 
   final List<BalanceItem> items;
+
+  /// The group a pass's cost is for; null inside a one-off.
+  final String? groupName;
   final void Function(BalanceItem item)? onOpen;
 
   @override
@@ -33,7 +44,8 @@ class BalanceItemsCard extends StatelessWidget {
           _tappable(
             open == null ? null : () => open(item),
             _ItemRow(
-              title: item.note,
+              kind: item.kind,
+              title: strings.itemTitle(item, groupName),
               subtitle: strings.itemLine(item),
               amount: strings.amount(item.shareCents),
               textColor: c.text,
@@ -57,6 +69,7 @@ class BalanceItemsCard extends StatelessWidget {
 /// (`WidestWordFits`).
 class _ItemRow extends StatelessWidget {
   const _ItemRow({
+    required this.kind,
     required this.title,
     required this.subtitle,
     required this.amount,
@@ -64,6 +77,7 @@ class _ItemRow extends StatelessWidget {
     required this.mutedColor,
   });
 
+  final CostKind kind;
   final String title;
   final String subtitle;
   final String amount;
@@ -100,7 +114,7 @@ class _ItemRow extends StatelessWidget {
           child: Row(
             spacing: AppSpacing.space3,
             children: [
-              const AppRowIcon(AppIcons.money),
+              CostMark(kind),
               Expanded(
                 child: TextAndEnd(
                   text: words,

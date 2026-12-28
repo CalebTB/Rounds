@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 import 'balance_side.dart';
+import 'cost_kind.dart';
+import 'pass_charge.dart';
 
 /// Where the signed-in person stands with one other person, from unpaid
 /// shares only (`money_balances`). Nothing is netted (build notes, set 7):
@@ -59,8 +61,10 @@ class Balance {
 class BalanceItem {
   const BalanceItem({
     required this.expenseId,
+    this.kind = CostKind.event,
     required this.eventId,
     required this.eventTitle,
+    this.passCharge,
     required this.note,
     required this.expenseCents,
     required this.peopleCount,
@@ -70,10 +74,18 @@ class BalanceItem {
   });
 
   final String expenseId;
-  final String eventId;
-  final String eventTitle;
+  final CostKind kind;
 
-  /// What the cost was for.
+  /// The event it is on, and its title. Null for a pass's cost, which is
+  /// on none.
+  final String? eventId;
+  final String? eventTitle;
+
+  /// What Apple charged for, for a pass's cost whose charge was read.
+  final PassCharge? passCharge;
+
+  /// What the cost was for. A pass's holds a stand-in from the server,
+  /// which is never shown (`PassCostWords`).
   final String note;
 
   /// The whole cost, in cents.
@@ -94,8 +106,10 @@ class BalanceItem {
   bool operator ==(Object other) =>
       other is BalanceItem &&
       other.expenseId == expenseId &&
+      other.kind == kind &&
       other.eventId == eventId &&
       other.eventTitle == eventTitle &&
+      other.passCharge == passCharge &&
       other.note == note &&
       other.expenseCents == expenseCents &&
       other.peopleCount == peopleCount &&
@@ -106,8 +120,10 @@ class BalanceItem {
   @override
   int get hashCode => Object.hash(
     expenseId,
+    kind,
     eventId,
     eventTitle,
+    passCharge,
     note,
     expenseCents,
     peopleCount,
@@ -124,6 +140,7 @@ class BalanceItem {
 class ActivityItem {
   const ActivityItem({
     required this.expenseId,
+    this.kind = CostKind.event,
     required this.eventId,
     required this.eventTitle,
     required this.payerId,
@@ -139,8 +156,12 @@ class ActivityItem {
   });
 
   final String expenseId;
-  final String eventId;
-  final String eventTitle;
+  final CostKind kind;
+
+  /// The event it is on, and its title. Null for a pass's cost, which is
+  /// on none.
+  final String? eventId;
+  final String? eventTitle;
   final String payerId;
 
   /// The payer's first name, read even after they left the group.
@@ -149,7 +170,8 @@ class ActivityItem {
   /// The whole cost, in cents.
   final int amountCents;
 
-  /// What it was for.
+  /// What it was for. A pass's cost holds a stand-in from the server,
+  /// which is never shown (`PassCostWords`).
   final String note;
 
   /// When it was added, in UTC: Activity is newest first.
@@ -185,6 +207,7 @@ class ActivityItem {
   bool operator ==(Object other) =>
       other is ActivityItem &&
       other.expenseId == expenseId &&
+      other.kind == kind &&
       other.eventId == eventId &&
       other.eventTitle == eventTitle &&
       other.payerId == payerId &&
@@ -201,6 +224,7 @@ class ActivityItem {
   @override
   int get hashCode => Object.hash(
     expenseId,
+    kind,
     eventId,
     eventTitle,
     payerId,
@@ -251,8 +275,13 @@ class MoneyOverview {
 
   /// The events of the costs where [side] is owed with [personId], each
   /// once, newest cost first: a balance row's second line ("Cabin
-  /// weekend").
-  List<String> eventTitlesWith(String personId, BalanceSide side) {
+  /// weekend"). [pass] stands for a pass's cost, which is on no event
+  /// ("Rounds+").
+  List<String> eventTitlesWith(
+    String personId,
+    BalanceSide side, {
+    required String pass,
+  }) {
     final titles = <String>[];
     for (final item in activity) {
       final owed = switch (side) {
@@ -260,9 +289,8 @@ class MoneyOverview {
         BalanceSide.owedToYou =>
           item.owedToMeCents > 0 && item.unpaidPersonIds.contains(personId),
       };
-      if (owed && !titles.contains(item.eventTitle)) {
-        titles.add(item.eventTitle);
-      }
+      final title = item.eventTitle ?? pass;
+      if (owed && !titles.contains(title)) titles.add(title);
     }
     return titles;
   }
