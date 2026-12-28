@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../photos/data/photo_reads.dart';
+import '../plus/manage/read_pass_again.dart';
 import 'manage_controller.dart';
 import 'manage_flows.dart';
 import 'manage_member_body.dart';
@@ -103,6 +106,8 @@ class _ManageLoad extends ConsumerWidget {
           ..invalidate(groupOwedProvider(groupId))
           ..invalidate(photoAlbumProvider(groupId))
           ..invalidate(photosPassProvider(groupId));
+        // And Rounds+ on top (plus-1).
+        unawaited(readPassAgain(ref, groupId));
         return ref.refresh(crewGroupProvider(groupId).future);
       },
       content: (context) =>

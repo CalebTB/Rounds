@@ -1,0 +1,97 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/config/group_limits_providers.dart';
+import '../../../core/navigation/app_routes.dart';
+import '../../../core/navigation/tab_of_page.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../app_icon/app_icon_choice.dart';
+import '../../app_icon/app_icon_providers.dart';
+import '../../photos/album/album_route.dart';
+import '../../photos/album/album_words.dart';
+import '../../photos/data/photo_reads.dart';
+
+/// "What The Usuals has", on the pass page (V2PlusPass): what Rounds+
+/// gives the group, each line with its icon. Album and App icon open
+/// something, so each is there only where it leads somewhere (Decided 19):
+/// App icon on a phone that can swap its icon. The rest only say it. More
+/// room's numbers are the group's own limits.
+///
+/// The board's Theme line comes with the theme picker (`themes-1`).
+class PassHas extends ConsumerWidget {
+  const PassHas({super.key, required this.groupId, required this.groupName});
+
+  final String groupId;
+  final String groupName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    final album = ref.watch(photoAlbumProvider(groupId)).value;
+    final limits = ref.watch(groupLimitsProvider(groupId)).value;
+    final swapsIcon = ref.watch(appIconOfferedProvider).value ?? false;
+    return AppListGroup(
+      label: strings.plusPassHas(groupName),
+      children: [
+        AppListRow(
+          leading: const AppRowIcon(AppIcons.photo),
+          title: strings.photosAlbumTitle,
+          subtitle: album == null ? null : strings.albumCounts(album),
+          kind: AppListRowKind.setting,
+          onTap: () =>
+              unawaited(openAlbum(context, groupId, from: AlbumFrom.settings)),
+        ),
+        AppListRow(
+          leading: const AppRowIcon(AppIcons.chatSquare),
+          title: strings.plusPassChats,
+          subtitle: strings.plusPassChatsDetail,
+          kind: AppListRowKind.setting,
+        ),
+        AppListRow(
+          leading: const AppRowIcon(AppIcons.search),
+          title: strings.plusPassSearch,
+          subtitle: strings.plusPassSearchDetail,
+          kind: AppListRowKind.setting,
+        ),
+        AppListRow(
+          leading: const AppRowIcon(AppIcons.moreRoom),
+          title: strings.plusPassRoom,
+          subtitle: limits == null || !limits.hasPlus
+              ? null
+              : strings.plusPassRoomDetail(
+                  limits.wishLinksMaxCount,
+                  limits.pollChoicesMaxCount,
+                  limits.pollMaxDays,
+                ),
+          kind: AppListRowKind.setting,
+        ),
+        if (swapsIcon) const _AppIconLine(),
+      ],
+    );
+  }
+}
+
+/// App icon, with the one this phone wears now. It opens the picker, in
+/// the tab the pass page is in.
+class _AppIconLine extends ConsumerWidget {
+  const _AppIconLine();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    final picked =
+        ref.watch(appIconPickedProvider).value ?? AppIconChoice.standard;
+    return AppListRow(
+      leading: const AppRowIcon(AppIcons.twinkle),
+      title: strings.settingsAppIcon,
+      subtitle: strings.plusPassIconYours(picked.label(strings)),
+      kind: AppListRowKind.setting,
+      onTap: () =>
+          unawaited(context.push(AppRoutes.appIconOn(tabOfPage(context).path))),
+    );
+  }
+}

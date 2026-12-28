@@ -175,7 +175,8 @@ def expect(label, got, want):
 GUARDED = ["lib/core/config/app_config.dart", "lib/core/auth/auth_providers.dart",
            "lib/core/navigation/app_router.dart",
            "lib/core/navigation/app_routes.dart", "lib/features/sign_in/welcome_actions.dart",
-           "lib/features/plus/store/plus_store_providers.dart"]
+           "lib/features/plus/store/plus_store_providers.dart",
+           "lib/features/plus/manage/test_pass_slot.dart"]
 BROKEN_GUARDS = [
     ("the password with no release check", "lib/core/config/app_config.dart",
      "static const testPeoplePassword = kReleaseMode", "static const testPeoplePassword = false"),
@@ -198,6 +199,10 @@ BROKEN_GUARDS = [
     ("the stand-in store from a second provider", "lib/features/plus/store/plus_store_providers.dart",
      "final plusStoreWatchProvider",
      "final other = Provider<PlusStore>((ref) => StandInPlusStore(passes));\n\nfinal plusStoreWatchProvider"),
+    ("Test pass whatever the build", "lib/features/plus/manage/test_pass_slot.dart",
+     "final testPass = !kReleaseMode &&", "final testPass = kProfileMode ||"),
+    ("Test pass outside its flag", "lib/features/plus/manage/test_pass_slot.dart",
+     "if (testPass)", "if (true)"),
 ]
 LEAK_DART = """import '../../core/auth/stand_in/test_people.dart';
 
@@ -206,6 +211,10 @@ final everyone = testPeople.length;
 LEAK_STORE_DART = """import '../plus/store/stand_in_plus_store.dart';
 
 final store = StandInPlusStore.new;
+"""
+LEAK_TEST_PASS_DART = """import '../plus/manage/test_pass_control.dart';
+
+final control = TestPassControl.new;
 """
 
 
@@ -231,6 +240,9 @@ def release_guards(tmp):
     leak = tmp / "lib/features/demo/leak.dart"
     leak.write_text(LEAK_STORE_DART)
     expect("the stand-in store made where no guard is listed is rejected",
+           run(tmp, "check_release_guards.py")[0], 1)
+    leak.write_text(LEAK_TEST_PASS_DART)
+    expect("Test pass placed where no guard is listed is rejected",
            run(tmp, "check_release_guards.py")[0], 1)
     leak.write_text(LEAK_DART)
     expect("the test people read where no guard is listed are rejected",

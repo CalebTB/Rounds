@@ -14527,5 +14527,355 @@
   "searchToNewest": "Go to the newest messages",
   "@searchToNewest": {
     "description": "Chat: what a screen reader hears for the round arrow over the message box of a chat a search result opened on an old message (V2SearchFoundCrew, Motion 77). Tapping it takes the chat to its newest messages. Search piece 1, Part C."
+  },
+  "plusPassRow": "Rounds+",
+  "@plusPassRow": {
+    "description": "Group settings: the row over the first list, for every member, whether the group has Rounds+ or not (V2PlusManageFree, V2PlusManageOn). The product's name, and all a free group sees of it. Rounds+ piece 1, Part C: its words go under this one."
+  },
+  "plusPassOn": "On",
+  "@plusPassOn": {
+    "description": "The chip beside Rounds+, on its row in Group settings and on the pass page, while the group has it (V2PlusManageOn, V2PlusPass)."
+  },
+  "plusPassRowYou": "On you",
+  "@plusPassRowYou": {
+    "description": "The Rounds+ row in Group settings: you bought it, with nothing known of when it ends."
+  },
+  "plusPassRowYouRenews": "On you · renews {date}",
+  "@plusPassRowYouRenews": {
+    "description": "The Rounds+ row in Group settings: you bought it, and Apple renews it that day (V2PlusManageOn).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2028"
+      }
+    }
+  },
+  "plusPassRowYouEnds": "On you · ends {date}",
+  "@plusPassRowYouEnds": {
+    "description": "The Rounds+ row in Group settings: you bought it and turned renewal off.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2028"
+      }
+    }
+  },
+  "plusPassRowYouStays": "On you · stays on until {date}",
+  "@plusPassRowYouStays": {
+    "description": "The Rounds+ row in Group settings, to the person who bought it only: Apple couldn't take the payment and tries again until that day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 25, 2028"
+      }
+    }
+  },
+  "plusPassRowOther": "On {name}",
+  "@plusPassRowOther": {
+    "description": "The Rounds+ row in Group settings: who bought it, by first name, with nothing said of when it ends.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "plusPassRowOtherRenews": "On {name} · renews {date}",
+  "@plusPassRowOtherRenews": {
+    "description": "The Rounds+ row in Group settings: who bought it, and the day Apple renews it (V2PlusManageMember).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2028"
+      }
+    }
+  },
+  "plusPassRowOtherEnds": "On {name} · ends {date}",
+  "@plusPassRowOtherEnds": {
+    "description": "The Rounds+ row in Group settings: who bought it, and the day it ends, once renewal is off or they left the group.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2028"
+      }
+    }
+  },
+  "plusPassRowEnds": "Ends {date}",
+  "@plusPassRowEnds": {
+    "description": "The Rounds+ row in Group settings: the day it ends, once the account of the person who bought it is gone.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2028"
+      }
+    }
+  },
+  "plusPassEndedOn": "Rounds+ ended on {date}",
+  "@plusPassEndedOn": {
+    "description": "Group settings: the yellow line in the row's place once the group's Rounds+ has ended (V2PlusManageLapsed). The year is in it once it isn't this one.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Nov 15"
+      }
+    }
+  },
+  "plusPassEnded": "Rounds+ ended",
+  "@plusPassEnded": {
+    "description": "The same yellow line when the day isn't known."
+  },
+  "plusPassEndedKept": "Nothing was deleted.",
+  "@plusPassEndedKept": {
+    "description": "Under Rounds+ ended on Nov 15 (V2PlusManageLapsed)."
+  },
+  "plusPassRenew": "Renew",
+  "@plusPassRenew": {
+    "description": "The button on that yellow line. It opens the Buy screen (V2PlusManageLapsed)."
+  },
+  "plusPassTitle": "Rounds+",
+  "@plusPassTitle": {
+    "description": "The pass page's title (V2PlusPass)."
+  },
+  "plusPassLoadFailedTitle": "Couldn’t load this page",
+  "@plusPassLoadFailedTitle": {
+    "description": "The pass page: its error state's title."
+  },
+  "plusPassLoadFailedMessage": "Check your connection and try again.",
+  "@plusPassLoadFailedMessage": {
+    "description": "The pass page: its error state's line."
+  },
+  "plusPassEndsChip": "Ends {date}",
+  "@plusPassEndsChip": {
+    "description": "The pass page: the yellow chip beside its title once it won't renew (V2PlusPassEnding, V2PlusPassLeft).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9"
+      }
+    }
+  },
+  "plusPassIsOnYou": "Rounds+ is on you",
+  "@plusPassIsOnYou": {
+    "description": "The pass page: you bought it (V2PlusPass)."
+  },
+  "plusPassIsOnName": "Rounds+ is on {name}",
+  "@plusPassIsOnName": {
+    "description": "The pass page: who bought it, by first name (V2PlusPassMember).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "plusPassIsOnNobody": "Rounds+ is on",
+  "@plusPassIsOnNobody": {
+    "description": "The pass page, beside the Rounds mark: the account of the person who bought it is gone."
+  },
+  "plusPassSince": "Since {date}.",
+  "@plusPassSince": {
+    "description": "The pass page: the day the pass was first bought (V2PlusPassMember).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2027"
+      }
+    }
+  },
+  "plusPassSinceThanks": "Since {date}. Thanks for this one.",
+  "@plusPassSinceThanks": {
+    "description": "The pass page: the day you first bought it, while it renews (V2PlusPass).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9, 2027"
+      }
+    }
+  },
+  "plusPassLeft": "{name} left the group. It’s paid until {date}.",
+  "@plusPassLeft": {
+    "description": "The pass page: the person who bought it has left (V2PlusPassLeft).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "date": {
+        "type": "String",
+        "example": "Jan 9"
+      }
+    }
+  },
+  "plusPassPaidUntil": "It’s paid until {date}.",
+  "@plusPassPaidUntil": {
+    "description": "The pass page: the account of the person who bought it is gone.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 9"
+      }
+    }
+  },
+  "plusPassPlan": "Plan",
+  "@plusPassPlan": {
+    "description": "The pass page, to the person who bought it: yearly or monthly, at the row's end (V2PlusPass)."
+  },
+  "plusPassYearly": "Yearly",
+  "@plusPassYearly": {
+    "description": "The pass page: the plan (V2PlusPass)."
+  },
+  "plusPassMonthly": "Monthly",
+  "@plusPassMonthly": {
+    "description": "The pass page: the plan."
+  },
+  "plusPassRenews": "Renews",
+  "@plusPassRenews": {
+    "description": "The pass page: the day Apple renews it is at the row's end (V2PlusPass)."
+  },
+  "plusPassEnds": "Ends",
+  "@plusPassEnds": {
+    "description": "The pass page: the day it ends is at the row's end (V2PlusPassEnding)."
+  },
+  "plusPassStays": "Stays on until",
+  "@plusPassStays": {
+    "description": "The pass page, to the person who bought it: the day Apple stops trying to take the payment is at the row's end (V2PlusPassGrace)."
+  },
+  "plusPassManage": "Manage with Apple",
+  "@plusPassManage": {
+    "description": "The pass page, to the person who bought it, on an iPhone: opens Apple's own page for the subscription (V2PlusPass)."
+  },
+  "plusPassManageDetail": "Change the plan or turn off renewal.",
+  "@plusPassManageDetail": {
+    "description": "Under Manage with Apple (V2PlusPass)."
+  },
+  "plusPassKeep": "Keep Rounds+",
+  "@plusPassKeep": {
+    "description": "The pass page, in Manage with Apple's place once renewal is off (V2PlusPassEnding)."
+  },
+  "plusPassKeepDetail": "Turn renewal back on with Apple.",
+  "@plusPassKeepDetail": {
+    "description": "Under Keep Rounds+ (V2PlusPassEnding)."
+  },
+  "plusPassGrace": "Apple couldn’t take the payment",
+  "@plusPassGrace": {
+    "description": "The pass page: the yellow line only the person who bought it sees (V2PlusPassGrace)."
+  },
+  "plusPassGraceDetail": "Rounds+ stays on until {date}. Only you see this.",
+  "@plusPassGraceDetail": {
+    "description": "Under Apple couldn't take the payment (V2PlusPassGrace).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 25"
+      }
+    }
+  },
+  "plusPassFix": "Fix it",
+  "@plusPassFix": {
+    "description": "The button on that yellow line. It opens Apple's own page for the subscription (V2PlusPassGrace)."
+  },
+  "plusPassHas": "What {group} has",
+  "@plusPassHas": {
+    "description": "The pass page: the heading over what Rounds+ gives the group (V2PlusPass).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusPassChats": "Chats",
+  "@plusPassChats": {
+    "description": "The pass page: what Rounds+ gives the group's chats (V2PlusPass)."
+  },
+  "plusPassChatsDetail": "Event chats stay a month. The crew chat is kept.",
+  "@plusPassChatsDetail": {
+    "description": "Under Chats (V2PlusPass)."
+  },
+  "plusPassSearch": "Search",
+  "@plusPassSearch": {
+    "description": "The pass page: searching the group (V2PlusPass)."
+  },
+  "plusPassSearchDetail": "Events, the crew chat, and any address.",
+  "@plusPassSearchDetail": {
+    "description": "Under Search (V2PlusPass)."
+  },
+  "plusPassRoom": "More room",
+  "@plusPassRoom": {
+    "description": "The pass page: the limits Rounds+ raises (V2PlusPass)."
+  },
+  "plusPassRoomDetail": "Any emoji, {links} wishlist links, {choices} poll choices, {days} days to find a date.",
+  "@plusPassRoomDetail": {
+    "description": "Under More room (V2PlusPass). The numbers are the group's own limits.",
+    "placeholders": {
+      "links": {
+        "type": "int",
+        "example": "30"
+      },
+      "choices": {
+        "type": "int",
+        "example": "12"
+      },
+      "days": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "plusPassIconYours": "Yours is {icon}",
+  "@plusPassIconYours": {
+    "description": "The pass page, under App icon: the icon on this phone now (V2PlusPass).",
+    "placeholders": {
+      "icon": {
+        "type": "String",
+        "example": "Standard"
+      }
+    }
+  },
+  "plusPassOnlyBuyer": "{name} pays Apple. Only {name} can change it.",
+  "@plusPassOnlyBuyer": {
+    "description": "The pass page's foot, to everyone but the person who bought it, on an iPhone (V2PlusPassMember).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "plusPassAfter": "After that, anyone here can get it again. Nothing is deleted.",
+  "@plusPassAfter": {
+    "description": "The pass page's foot once the person who bought it has left (V2PlusPassLeft)."
+  },
+  "plusPassTest": "Test pass",
+  "@plusPassTest": {
+    "description": "A debug build only, under the Rounds+ row and at the foot of the pass page: gives the group a pass with no purchase."
+  },
+  "plusPassTestOff": "Off",
+  "@plusPassTestOff": {
+    "description": "Test pass: none."
+  },
+  "plusPassTestActive": "Active",
+  "@plusPassTestActive": {
+    "description": "Test pass: on."
+  },
+  "plusPassTestGrace": "Grace",
+  "@plusPassTestGrace": {
+    "description": "Test pass: Apple couldn't take the payment."
+  },
+  "plusPassTestLapsed": "Lapsed",
+  "@plusPassTestLapsed": {
+    "description": "Test pass: it has ended."
+  },
+  "plusPassTestFailed": "Couldn’t change the test pass. Its switch may be off on this server.",
+  "@plusPassTestFailed": {
+    "description": "A debug build only: the toast when the server refuses a test pass."
   }
 }

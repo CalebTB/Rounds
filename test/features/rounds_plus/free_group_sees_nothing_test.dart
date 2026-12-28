@@ -2,6 +2,9 @@
 // nor a padlock, anywhere it plans (Caleb, Dec 27, 2026). Each screen is
 // opened on a phone tall enough to build all of it, and every word on it,
 // drawn or read out, is looked through.
+//
+// Group settings alone has the one plain word, on the row that opens the
+// Buy screen (plus-1).
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
@@ -60,13 +63,15 @@ void _expectNothing(WidgetTester tester, Type screen) {
   // The screen is there and was read.
   expect(_said(tester).length, greaterThan(10));
   expect(_aboutPlus(tester), isEmpty);
-  expect(
-    find.byWidgetPredicate(
-      (widget) => widget is AppIcon && widget.icon == AppIcons.lock,
-    ),
-    findsNothing,
-  );
+  _expectNoLock();
 }
+
+void _expectNoLock() => expect(
+  find.byWidgetPredicate(
+    (widget) => widget is AppIcon && widget.icon == AppIcons.lock,
+  ),
+  findsNothing,
+);
 
 /// Not on the screen, nor built and kept out of sight.
 void _expectNowhere(Type widget) =>
@@ -145,8 +150,14 @@ void main() {
       _expectNothing(tester, CrewScreen);
 
       await go(tester, AppRoutes.crewManage);
-      _expectNothing(tester, ManageScreen);
+      expect(find.byType(ManageScreen), findsOneWidget);
+      // The row's one word, drawn once and read out once, and no more.
+      expect(_aboutPlus(tester), ['Rounds+', 'Rounds+']);
+      _expectNoLock();
       expect(find.text(strings.photosAlbumTitle), findsNothing);
+      // Closed again: a tab keeps its page, and its words, behind the others.
+      await go(tester, AppRoutes.crew);
+      _expectNothing(tester, CrewScreen);
 
       await go(tester, AppRoutes.settingsOn(AppRoutes.home));
       _expectNothing(tester, SettingsScreen);

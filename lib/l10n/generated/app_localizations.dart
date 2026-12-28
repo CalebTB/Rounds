@@ -12998,6 +12998,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the newest messages'**
   String get searchToNewest;
+
+  /// Group settings: the row over the first list, for every member, whether the group has Rounds+ or not (V2PlusManageFree, V2PlusManageOn). The product's name, and all a free group sees of it. Rounds+ piece 1, Part C: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get plusPassRow;
+
+  /// The chip beside Rounds+, on its row in Group settings and on the pass page, while the group has it (V2PlusManageOn, V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get plusPassOn;
+
+  /// The Rounds+ row in Group settings: you bought it, with nothing known of when it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'On you'**
+  String get plusPassRowYou;
+
+  /// The Rounds+ row in Group settings: you bought it, and Apple renews it that day (V2PlusManageOn).
+  ///
+  /// In en, this message translates to:
+  /// **'On you · renews {date}'**
+  String plusPassRowYouRenews(String date);
+
+  /// The Rounds+ row in Group settings: you bought it and turned renewal off.
+  ///
+  /// In en, this message translates to:
+  /// **'On you · ends {date}'**
+  String plusPassRowYouEnds(String date);
+
+  /// The Rounds+ row in Group settings, to the person who bought it only: Apple couldn't take the payment and tries again until that day.
+  ///
+  /// In en, this message translates to:
+  /// **'On you · stays on until {date}'**
+  String plusPassRowYouStays(String date);
+
+  /// The Rounds+ row in Group settings: who bought it, by first name, with nothing said of when it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name}'**
+  String plusPassRowOther(String name);
+
+  /// The Rounds+ row in Group settings: who bought it, and the day Apple renews it (V2PlusManageMember).
+  ///
+  /// In en, this message translates to:
+  /// **'On {name} · renews {date}'**
+  String plusPassRowOtherRenews(String name, String date);
+
+  /// The Rounds+ row in Group settings: who bought it, and the day it ends, once renewal is off or they left the group.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name} · ends {date}'**
+  String plusPassRowOtherEnds(String name, String date);
+
+  /// The Rounds+ row in Group settings: the day it ends, once the account of the person who bought it is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String plusPassRowEnds(String date);
+
+  /// Group settings: the yellow line in the row's place once the group's Rounds+ has ended (V2PlusManageLapsed). The year is in it once it isn't this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ ended on {date}'**
+  String plusPassEndedOn(String date);
+
+  /// The same yellow line when the day isn't known.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ ended'**
+  String get plusPassEnded;
+
+  /// Under Rounds+ ended on Nov 15 (V2PlusManageLapsed).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was deleted.'**
+  String get plusPassEndedKept;
+
+  /// The button on that yellow line. It opens the Buy screen (V2PlusManageLapsed).
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get plusPassRenew;
+
+  /// The pass page's title (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get plusPassTitle;
+
+  /// The pass page: its error state's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this page'**
+  String get plusPassLoadFailedTitle;
+
+  /// The pass page: its error state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get plusPassLoadFailedMessage;
+
+  /// The pass page: the yellow chip beside its title once it won't renew (V2PlusPassEnding, V2PlusPassLeft).
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String plusPassEndsChip(String date);
+
+  /// The pass page: you bought it (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on you'**
+  String get plusPassIsOnYou;
+
+  /// The pass page: who bought it, by first name (V2PlusPassMember).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on {name}'**
+  String plusPassIsOnName(String name);
+
+  /// The pass page, beside the Rounds mark: the account of the person who bought it is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ is on'**
+  String get plusPassIsOnNobody;
+
+  /// The pass page: the day the pass was first bought (V2PlusPassMember).
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}.'**
+  String plusPassSince(String date);
+
+  /// The pass page: the day you first bought it, while it renews (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}. Thanks for this one.'**
+  String plusPassSinceThanks(String date);
+
+  /// The pass page: the person who bought it has left (V2PlusPassLeft).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left the group. It’s paid until {date}.'**
+  String plusPassLeft(String name, String date);
+
+  /// The pass page: the account of the person who bought it is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s paid until {date}.'**
+  String plusPassPaidUntil(String date);
+
+  /// The pass page, to the person who bought it: yearly or monthly, at the row's end (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get plusPassPlan;
+
+  /// The pass page: the plan (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get plusPassYearly;
+
+  /// The pass page: the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get plusPassMonthly;
+
+  /// The pass page: the day Apple renews it is at the row's end (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Renews'**
+  String get plusPassRenews;
+
+  /// The pass page: the day it ends is at the row's end (V2PlusPassEnding).
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get plusPassEnds;
+
+  /// The pass page, to the person who bought it: the day Apple stops trying to take the payment is at the row's end (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Stays on until'**
+  String get plusPassStays;
+
+  /// The pass page, to the person who bought it, on an iPhone: opens Apple's own page for the subscription (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Manage with Apple'**
+  String get plusPassManage;
+
+  /// Under Manage with Apple (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Change the plan or turn off renewal.'**
+  String get plusPassManageDetail;
+
+  /// The pass page, in Manage with Apple's place once renewal is off (V2PlusPassEnding).
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Rounds+'**
+  String get plusPassKeep;
+
+  /// Under Keep Rounds+ (V2PlusPassEnding).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn renewal back on with Apple.'**
+  String get plusPassKeepDetail;
+
+  /// The pass page: the yellow line only the person who bought it sees (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Apple couldn’t take the payment'**
+  String get plusPassGrace;
+
+  /// Under Apple couldn't take the payment (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ stays on until {date}. Only you see this.'**
+  String plusPassGraceDetail(String date);
+
+  /// The button on that yellow line. It opens Apple's own page for the subscription (V2PlusPassGrace).
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it'**
+  String get plusPassFix;
+
+  /// The pass page: the heading over what Rounds+ gives the group (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'What {group} has'**
+  String plusPassHas(String group);
+
+  /// The pass page: what Rounds+ gives the group's chats (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get plusPassChats;
+
+  /// Under Chats (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Event chats stay a month. The crew chat is kept.'**
+  String get plusPassChatsDetail;
+
+  /// The pass page: searching the group (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get plusPassSearch;
+
+  /// Under Search (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Events, the crew chat, and any address.'**
+  String get plusPassSearchDetail;
+
+  /// The pass page: the limits Rounds+ raises (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'More room'**
+  String get plusPassRoom;
+
+  /// Under More room (V2PlusPass). The numbers are the group's own limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Any emoji, {links} wishlist links, {choices} poll choices, {days} days to find a date.'**
+  String plusPassRoomDetail(int links, int choices, int days);
+
+  /// The pass page, under App icon: the icon on this phone now (V2PlusPass).
+  ///
+  /// In en, this message translates to:
+  /// **'Yours is {icon}'**
+  String plusPassIconYours(String icon);
+
+  /// The pass page's foot, to everyone but the person who bought it, on an iPhone (V2PlusPassMember).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} pays Apple. Only {name} can change it.'**
+  String plusPassOnlyBuyer(String name);
+
+  /// The pass page's foot once the person who bought it has left (V2PlusPassLeft).
+  ///
+  /// In en, this message translates to:
+  /// **'After that, anyone here can get it again. Nothing is deleted.'**
+  String get plusPassAfter;
+
+  /// A debug build only, under the Rounds+ row and at the foot of the pass page: gives the group a pass with no purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Test pass'**
+  String get plusPassTest;
+
+  /// Test pass: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get plusPassTestOff;
+
+  /// Test pass: on.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get plusPassTestActive;
+
+  /// Test pass: Apple couldn't take the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace'**
+  String get plusPassTestGrace;
+
+  /// Test pass: it has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapsed'**
+  String get plusPassTestLapsed;
+
+  /// A debug build only: the toast when the server refuses a test pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change the test pass. Its switch may be off on this server.'**
+  String get plusPassTestFailed;
 }
 
 class _AppLocalizationsDelegate

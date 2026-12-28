@@ -9234,4 +9234,208 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchToNewest => 'Go to the newest messages';
+
+  @override
+  String get plusPassRow => 'Rounds+';
+
+  @override
+  String get plusPassOn => 'On';
+
+  @override
+  String get plusPassRowYou => 'On you';
+
+  @override
+  String plusPassRowYouRenews(String date) {
+    return 'On you · renews $date';
+  }
+
+  @override
+  String plusPassRowYouEnds(String date) {
+    return 'On you · ends $date';
+  }
+
+  @override
+  String plusPassRowYouStays(String date) {
+    return 'On you · stays on until $date';
+  }
+
+  @override
+  String plusPassRowOther(String name) {
+    return 'On $name';
+  }
+
+  @override
+  String plusPassRowOtherRenews(String name, String date) {
+    return 'On $name · renews $date';
+  }
+
+  @override
+  String plusPassRowOtherEnds(String name, String date) {
+    return 'On $name · ends $date';
+  }
+
+  @override
+  String plusPassRowEnds(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String plusPassEndedOn(String date) {
+    return 'Rounds+ ended on $date';
+  }
+
+  @override
+  String get plusPassEnded => 'Rounds+ ended';
+
+  @override
+  String get plusPassEndedKept => 'Nothing was deleted.';
+
+  @override
+  String get plusPassRenew => 'Renew';
+
+  @override
+  String get plusPassTitle => 'Rounds+';
+
+  @override
+  String get plusPassLoadFailedTitle => 'Couldn’t load this page';
+
+  @override
+  String get plusPassLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String plusPassEndsChip(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String get plusPassIsOnYou => 'Rounds+ is on you';
+
+  @override
+  String plusPassIsOnName(String name) {
+    return 'Rounds+ is on $name';
+  }
+
+  @override
+  String get plusPassIsOnNobody => 'Rounds+ is on';
+
+  @override
+  String plusPassSince(String date) {
+    return 'Since $date.';
+  }
+
+  @override
+  String plusPassSinceThanks(String date) {
+    return 'Since $date. Thanks for this one.';
+  }
+
+  @override
+  String plusPassLeft(String name, String date) {
+    return '$name left the group. It’s paid until $date.';
+  }
+
+  @override
+  String plusPassPaidUntil(String date) {
+    return 'It’s paid until $date.';
+  }
+
+  @override
+  String get plusPassPlan => 'Plan';
+
+  @override
+  String get plusPassYearly => 'Yearly';
+
+  @override
+  String get plusPassMonthly => 'Monthly';
+
+  @override
+  String get plusPassRenews => 'Renews';
+
+  @override
+  String get plusPassEnds => 'Ends';
+
+  @override
+  String get plusPassStays => 'Stays on until';
+
+  @override
+  String get plusPassManage => 'Manage with Apple';
+
+  @override
+  String get plusPassManageDetail => 'Change the plan or turn off renewal.';
+
+  @override
+  String get plusPassKeep => 'Keep Rounds+';
+
+  @override
+  String get plusPassKeepDetail => 'Turn renewal back on with Apple.';
+
+  @override
+  String get plusPassGrace => 'Apple couldn’t take the payment';
+
+  @override
+  String plusPassGraceDetail(String date) {
+    return 'Rounds+ stays on until $date. Only you see this.';
+  }
+
+  @override
+  String get plusPassFix => 'Fix it';
+
+  @override
+  String plusPassHas(String group) {
+    return 'What $group has';
+  }
+
+  @override
+  String get plusPassChats => 'Chats';
+
+  @override
+  String get plusPassChatsDetail =>
+      'Event chats stay a month. The crew chat is kept.';
+
+  @override
+  String get plusPassSearch => 'Search';
+
+  @override
+  String get plusPassSearchDetail => 'Events, the crew chat, and any address.';
+
+  @override
+  String get plusPassRoom => 'More room';
+
+  @override
+  String plusPassRoomDetail(int links, int choices, int days) {
+    return 'Any emoji, $links wishlist links, $choices poll choices, $days days to find a date.';
+  }
+
+  @override
+  String plusPassIconYours(String icon) {
+    return 'Yours is $icon';
+  }
+
+  @override
+  String plusPassOnlyBuyer(String name) {
+    return '$name pays Apple. Only $name can change it.';
+  }
+
+  @override
+  String get plusPassAfter =>
+      'After that, anyone here can get it again. Nothing is deleted.';
+
+  @override
+  String get plusPassTest => 'Test pass';
+
+  @override
+  String get plusPassTestOff => 'Off';
+
+  @override
+  String get plusPassTestActive => 'Active';
+
+  @override
+  String get plusPassTestGrace => 'Grace';
+
+  @override
+  String get plusPassTestLapsed => 'Lapsed';
+
+  @override
+  String get plusPassTestFailed =>
+      'Couldn’t change the test pass. Its switch may be off on this server.';
 }

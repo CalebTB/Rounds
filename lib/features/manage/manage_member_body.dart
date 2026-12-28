@@ -5,6 +5,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../photos/album/album_manage_row.dart';
+import '../plus/manage/manage_plus_row.dart';
 import 'manage_header.dart';
 import 'manage_leave_row.dart';
 import 'manage_mute_row.dart';
@@ -55,6 +56,7 @@ class ManageMemberBody extends StatelessWidget {
                         ? strings.crewMemberCount(count)
                         : strings.manageOwnedBy(owner.firstName, count),
                   ),
+                  ManagePlusRow(groupId: group.id),
                   AppListGroup(
                     children: [
                       AppListRow(

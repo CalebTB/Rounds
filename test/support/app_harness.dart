@@ -35,6 +35,7 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/photos/data/event_photo_providers.dart';
 import 'package:rounds/features/photos/data/photo_reads.dart';
 import 'package:rounds/features/photos/data/photo_shrinker.dart';
+import 'package:rounds/features/plus/manage/test_pass_slot.dart';
 import 'package:rounds/features/plus/pass/pass_providers.dart';
 import 'package:rounds/features/plus/store/plus_store.dart';
 import 'package:rounds/features/plus/store/plus_store_providers.dart';
@@ -236,6 +237,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// limits-1). A group's pass is in [passes] (`FakePassRepository`, no pass
 /// by default), and Rounds+ is bought in [plusStore] (plus-1; without one,
 /// what a debug build has: the stand-in on an iPhone, nothing on Android).
+/// Only with [testPassOffered] is Test pass on the screens a debug build has
+/// it on, so every other test sees them as a release build does.
 ///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
@@ -264,6 +267,7 @@ Future<void> pumpApp(
   GroupPlusMemory? groupPlus,
   FakePassRepository? passes,
   PlusStore? plusStore,
+  bool testPassOffered = false,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -346,6 +350,7 @@ Future<void> pumpApp(
       groupPlus: groupPlus,
       passes: passes,
       plusStore: plusStore,
+      testPassOffered: testPassOffered,
       share: share,
       santa: santa,
       nudges: nudges,
@@ -446,6 +451,7 @@ Widget appOnFakes({
   GroupPlusMemory? groupPlus,
   FakePassRepository? passes,
   PlusStore? plusStore,
+  bool testPassOffered = false,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -556,6 +562,7 @@ Widget appOnFakes({
       ),
       groupPlusMemoryProvider.overrideWithValue(groupPlus ?? MemoryGroupPlus()),
       passRepositoryProvider.overrideWithValue(passes ?? FakePassRepository()),
+      testPassOfferedProvider.overrideWithValue(testPassOffered),
       if (plusStore != null) plusStoreProvider.overrideWithValue(plusStore),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
