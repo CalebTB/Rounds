@@ -23,7 +23,7 @@ const _usuals = 'group-1';
 void main() {
   Future<GoRouter> open(WidgetTester tester) async {
     // With Rounds+: the pass page is only for a group that has it, and
-    // closes for one that doesn't.
+    // closes for one that doesn't. Nudge voice is only there with it too.
     await pumpApp(
       tester,
       auth: FakeAuth.signedInAs(testPeople.first),

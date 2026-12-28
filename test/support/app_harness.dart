@@ -57,6 +57,7 @@ import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/group_theme/group_theme_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
+import 'package:rounds/features/nudge_voice/nudge_voice_providers.dart';
 import 'package:rounds/features/one_offs/claim/pending_guest_claim.dart';
 import 'package:rounds/features/one_offs/one_offs_providers.dart';
 import 'package:rounds/features/places/places_providers.dart';
@@ -112,6 +113,7 @@ import 'fake_pass_repository.dart';
 import 'fake_photos.dart';
 import 'fake_plus_store.dart';
 import 'fake_nudge_repository.dart';
+import 'fake_nudge_voice_repository.dart';
 import 'fake_money_repository.dart';
 import 'fake_split_repository.dart';
 import 'fake_waiting_repository.dart';
@@ -246,7 +248,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// what a debug build has while Apple has no products: the stand-in on an
 /// iPhone, nothing on Android). Only with [testPassOffered] is Test pass on
 /// the screens a debug build has it on, so every other test sees them as a
-/// release build does.
+/// release build does. The voice a group's nudges are worded in is in
+/// [nudgeVoices] (`FakeNudgeVoiceRepository`, Standard by default; plus-2).
 ///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
@@ -276,6 +279,7 @@ Future<void> pumpApp(
   FakeGroupThemeRepository? groupThemes,
   MemoryGroupThemes? groupThemeMemory,
   FakePassRepository? passes,
+  FakeNudgeVoiceRepository? nudgeVoices,
   PlusStore? plusStore,
   bool testPassOffered = false,
   FakeShareSheet? share,
@@ -361,6 +365,7 @@ Future<void> pumpApp(
       groupThemes: groupThemes,
       groupThemeMemory: groupThemeMemory,
       passes: passes,
+      nudgeVoices: nudgeVoices,
       plusStore: plusStore,
       testPassOffered: testPassOffered,
       share: share,
@@ -464,6 +469,7 @@ Widget appOnFakes({
   FakeGroupThemeRepository? groupThemes,
   MemoryGroupThemes? groupThemeMemory,
   FakePassRepository? passes,
+  FakeNudgeVoiceRepository? nudgeVoices,
   PlusStore? plusStore,
   bool testPassOffered = false,
   FakeShareSheet? share,
@@ -588,6 +594,9 @@ Widget appOnFakes({
         groupThemesAtStartProvider.overrideWithValue(groupThemeMemory.kept),
       passRepositoryProvider.overrideWithValue(passes ?? FakePassRepository()),
       testPassOfferedProvider.overrideWithValue(testPassOffered),
+      nudgeVoiceRepositoryProvider.overrideWithValue(
+        nudgeVoices ?? FakeNudgeVoiceRepository(),
+      ),
       if (plusStore != null) plusStoreProvider.overrideWithValue(plusStore),
       phonePlusStoreProvider.overrideWith((ref) => phoneStoreWithNothing()),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),

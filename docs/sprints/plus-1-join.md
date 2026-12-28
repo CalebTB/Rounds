@@ -4,7 +4,7 @@ Built December 28, 2026 on `plus-1/pass`, from `docs/sprints/plus-plan.md`, `plu
 
 ## What the Join did
 
-- **The whole way works with the real screens:** the Rounds+ row in Group settings, the Buy screen, the thank-you, and back. Once the Buy screen is down, On pops in on the row (Motion 68). The Theme and Album rows come at that moment too, not behind the thank-you: both now read `groupShowsPlusProvider`. `test/features/plus/whole_way_test.dart` walks it.
+- **The whole way works with the real screens:** the Rounds+ row in Group settings, the Buy screen, the thank-you, and back. Once the Buy screen is down, On pops in on the row (Motion 68). The Theme and Album rows come at that moment too, not behind the thank-you: both now read `groupShowsPlusProvider`, as Nudge voice (pull request 205) already did. `test/features/plus/whole_way_test.dart` walks it.
 - **The crew chat's locked line opens the Buy screen** for that chat's group (`openRoundsPlus`). It used to open Group settings.
 - **"Pick a theme"** is in the thank-you's good first things, for the group's owner.
 - **The Theme line** is on the pass page, after Album, for the group's owner.
@@ -13,7 +13,6 @@ Built December 28, 2026 on `plus-1/pass`, from `docs/sprints/plus-plan.md`, `plu
 
 ## What was left out, and why
 
-- The Nudge voice row, on the boards of Group settings: it comes with `plus-2` A2.
 - The offer to split on the thank-you and the pass page: its empty spots are filled by `plus-3` B.
 - The hand-off files and Notion: the close's.
 
@@ -42,7 +41,9 @@ Changed, each with the new Rounds+ row on top and what is under it moved down:
 - `V2AlbumManage`: the row reads On and the Theme row is there, since its group now has Rounds+
 - `V2PlusLeave`: the same row, on the page behind the question
 
-And their dark twins. No theme golden changed.
+- `V2NudgeVoiceRow` (pull request 205): the Rounds+ row, and the boards' album in the Album row
+
+And their dark twins. None of the seven themed screens' goldens changed.
 
 ## Where the app differs from its boards
 
@@ -63,7 +64,7 @@ As Sam, in The Usuals, with Test pass on Off:
 3. Tap Monthly, then Yearly. The ring, the button and the small print follow.
 4. Pull the screen down a little and let go: it goes back up. Pull it further: it closes, and the row is still plain.
 5. Open it again and tap "Get Rounds+ for $24.99 a year". The plum grows, the confetti falls, the faces pop in, and the phone taps once.
-6. Tap Done. The screen goes down first. Then On pops in on the row, its second line opens, and Theme and Album appear.
+6. Tap Done. The screen goes down first. Then On pops in on the row, its second line opens, and Theme, Album and Nudge voice appear (Album once the group has a photo or a past event).
 7. Tap the row. The pass page opens. Tap Theme, then back: you are on the pass page again.
 8. On the pass page, at the foot, tap Grace on Test pass. A yellow line says Apple couldn't take the payment.
 9. Tap Lapsed. You are back on Group settings, and a yellow line says Rounds+ ended. Tap Renew: the Buy screen says everything is still here. Close it.
@@ -83,4 +84,10 @@ As Sam, in The Usuals, with Test pass on Off:
 
 ## Checks
 
-On the branch with `dev` in it. TODO
+On the branch with `dev` as of pull request 205 in it, December 28, 2026:
+
+- `python3 scripts/check_all.py`, `python3 scripts/selftest.py` and `flutter analyze`: clean.
+- Every board shot. Ten Group settings ones differed once pull request 205 was in, and were made again and looked at.
+- The tests of every feature this touches: Rounds+, Group settings, nudge voices, themes, photos, chat, crew, settings, the bell, navigation and the strings. Chat, crew, settings and the photo screens ran before pull request 205 was merged in, the others after.
+- The rest of the suite was not run here: GitHub runs it on the pull request. No database tests: nothing in `supabase/` changed.
+- Not run on a phone or a simulator.
