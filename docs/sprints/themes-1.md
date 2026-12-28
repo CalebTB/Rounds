@@ -86,7 +86,7 @@ On `dev` at `32b75e5`, with every part in, Dec 28, 2026:
 
 On `themes-1/close`, with the fixes and `dev` at `ba34572` merged in: `check_all.py`, `selftest.py` and `flutter analyze` clean; every board shot; and the tests of themes, Group settings, the album, Secret Santa, the birthday card, the shared widgets, Rounds+ and the strings. The tests for Z1 and Z2 fail without the fixes. GitHub runs the whole suite on the pull request.
 
-**Goldens changed:** `DarkV2BdayCardOpen` and `DarkV2BdayCardThanks`, shipped, for the lighter name; `V2ThemeSettings` and `V2ThemeSettingsPicked`, light and dark, for the Album row's line. None else.
+**Goldens changed:** `DarkV2BdayCardOpen` and `DarkV2BdayCardThanks`, shipped, for the lighter name; `V2ThemeSettings` and `V2ThemeSettingsPicked`, light and dark, for the Album row's line. The birthday card's own three dark pictures (`test/features/birthday/card/goldens/dark/`) changed with the name too. None else.
 
 **The access audit** (`rls-auditor`): no hole. Only members read their group's theme; only the owner of a group with Rounds+ sets it; nobody writes the table straight; someone removed, someone who left, a deleted account and someone signed out get nothing; a pick racing a change of owner waits and is refused. It ran as the seven test people on a stand-in database without the live server. The live half was run after it (Z5): Jordan hears each pick, and Alex, in no group, hears and reads nothing. Not tested: what a listener outside the group hears when a whole group is deleted. By the platform's own rules it is that group's id and nothing else, as the migration says.
 
