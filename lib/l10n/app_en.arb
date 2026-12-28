@@ -14981,5 +14981,383 @@
   "plusLeavingOpen": "Open Apple",
   "@plusLeavingOpen": {
     "description": "The button on the “Apple keeps charging you” line: opens Apple's own page for your subscriptions, where renewal is turned off. iPhone only. plus-1, Part D."
+  },
+  "plusBuyTitle": "Rounds+",
+  "@plusBuyTitle": {
+    "description": "Buy screen: its title, the plus in sunny (V2PlusBuy). Rounds+ piece 1, Part B: its words go under this one."
+  },
+  "plusBuyRestore": "Restore",
+  "@plusBuyRestore": {
+    "description": "Buy screen: finds a Rounds+ this Apple account already paid for (V2PlusBuy)."
+  },
+  "plusBuyWho": "{count, plural, =1{You pay, everyone who joins {group} gets it.} =2{One of you pays, both of {group} get it.} other{One of you pays, all {count} of {group} get it.}}",
+  "@plusBuyWho": {
+    "description": "Buy screen: the line under its title (V2PlusBuy). No board draws a group of one or two.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusBuyWhoTaken": "{count, plural, =1{It’s on for {group}.} =2{It’s on for both of {group}.} other{It’s on for all {count} of {group}.}}",
+  "@plusBuyWhoTaken": {
+    "description": "Buy screen: the line under its title once someone else has bought it (V2PlusTaken).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusBuyWhoEnded": "It ended on {day}. Everything’s still here.",
+  "@plusBuyWhoEnded": {
+    "description": "Buy screen: the line under its title after Rounds+ has ended (V2PlusBuyAgain).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Nov 15"
+      }
+    }
+  },
+  "plusBuyWhoOnlyIphone": "{count, plural, =1{You get it, everyone who joins {group} has it.} =2{One of you gets it, both of {group} have it.} other{One of you gets it, all {count} of {group} have it.}}",
+  "@plusBuyWhoOnlyIphone": {
+    "description": "Buy screen on a phone that can’t buy: the line under its title (V2PlusDroidBuy).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusBuyGets": "What you get",
+  "@plusBuyGets": {
+    "description": "Buy screen: what a screen reader calls the list of what Rounds+ brings (V2PlusBuy)."
+  },
+  "plusBuyGetsPhotos": "Photos on every event",
+  "@plusBuyGetsPhotos": {
+    "description": "Buy screen, what you get (V2PlusBuy)."
+  },
+  "plusBuyGetsPhotosDetail": "Past ones too, all kept in one album.",
+  "@plusBuyGetsPhotosDetail": {
+    "description": "Buy screen, what you get: the line under “Photos on every event” (V2PlusBuy)."
+  },
+  "plusBuyGetsTheme": "A theme for the group",
+  "@plusBuyGetsTheme": {
+    "description": "Buy screen, what you get (V2PlusBuy)."
+  },
+  "plusBuyGetsThemeDetail": "Ocean, Forest, Sunset or Mono.",
+  "@plusBuyGetsThemeDetail": {
+    "description": "Buy screen, what you get: the line under “A theme for the group” (V2PlusBuy)."
+  },
+  "plusBuyGetsChats": "Chats that stay longer",
+  "@plusBuyGetsChats": {
+    "description": "Buy screen, what you get (V2PlusBuy)."
+  },
+  "plusBuyGetsChatsDetail": "A month for events. The crew chat is kept.",
+  "@plusBuyGetsChatsDetail": {
+    "description": "Buy screen, what you get: the line under “Chats that stay longer” (V2PlusBuy)."
+  },
+  "plusBuyGetsSearch": "Search",
+  "@plusBuyGetsSearch": {
+    "description": "Buy screen, what you get (V2PlusBuy)."
+  },
+  "plusBuyGetsSearchDetail": "Find an address, an old plan or a message.",
+  "@plusBuyGetsSearchDetail": {
+    "description": "Buy screen, what you get: the line under “Search” (V2PlusBuy)."
+  },
+  "plusBuyGetsRoom": "Room for more",
+  "@plusBuyGetsRoom": {
+    "description": "Buy screen, what you get (V2PlusBuy)."
+  },
+  "plusBuyGetsRoomDetail": "Any emoji, longer wishlists, bigger polls.",
+  "@plusBuyGetsRoomDetail": {
+    "description": "Buy screen, what you get: the line under “Room for more” (V2PlusBuy)."
+  },
+  "plusBuyGetsExtras": "App icons and nudge voices",
+  "@plusBuyGetsExtras": {
+    "description": "Buy screen, what you get (V2PlusBuy)."
+  },
+  "plusBuyGetsExtrasDetail": "Small extras for all of you.",
+  "@plusBuyGetsExtrasDetail": {
+    "description": "Buy screen, what you get: the line under “App icons and nudge voices” (V2PlusBuy)."
+  },
+  "plusBuyPlans": "How to pay",
+  "@plusBuyPlans": {
+    "description": "Buy screen: what a screen reader calls the two plans (V2PlusBuy)."
+  },
+  "plusBuyYearly": "Yearly",
+  "@plusBuyYearly": {
+    "description": "Buy screen: the plan paid once a year (V2PlusBuy)."
+  },
+  "plusBuyMonthly": "Monthly",
+  "@plusBuyMonthly": {
+    "description": "Buy screen: the plan paid once a month (V2PlusBuy)."
+  },
+  "plusBuyAYear": "a year",
+  "@plusBuyAYear": {
+    "description": "Buy screen: after the yearly plan’s price (V2PlusBuy: $24.99 a year)."
+  },
+  "plusBuyAMonth": "a month",
+  "@plusBuyAMonth": {
+    "description": "Buy screen: after the monthly plan’s price (V2PlusBuy: $2.99 a month)."
+  },
+  "plusBuySave": "Save {percent}%",
+  "@plusBuySave": {
+    "description": "Buy screen: what yearly saves over monthly, worked out from Apple’s two prices (V2PlusBuy).",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "plusBuyGetYearly": "Get Rounds+ for {price} a year",
+  "@plusBuyGetYearly": {
+    "description": "Buy screen: its button with the yearly plan picked; the price is Apple’s own words (V2PlusBuy).",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "$24.99"
+      }
+    }
+  },
+  "plusBuyGetMonthly": "Get Rounds+ for {price} a month",
+  "@plusBuyGetMonthly": {
+    "description": "Buy screen: its button with the monthly plan picked; the price is Apple’s own words (V2PlusBuyMonthly).",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "$2.99"
+      }
+    }
+  },
+  "plusBuyAsking": "Getting the prices",
+  "@plusBuyAsking": {
+    "description": "Buy screen: its button while Apple is asked for the two prices. No board draws it."
+  },
+  "plusBuyTurningOn": "Turning on Rounds+",
+  "@plusBuyTurningOn": {
+    "description": "Buy screen: its button from the tap until Rounds+ is on (V2PlusBuying)."
+  },
+  "plusBuyRenewsYearly": "Renews every year until you turn it off, in your Apple account. Apple takes the payment.",
+  "@plusBuyRenewsYearly": {
+    "description": "Buy screen: the small print with the yearly plan picked (V2PlusBuy)."
+  },
+  "plusBuyRenewsMonthly": "Renews every month until you turn it off, in your Apple account. Apple takes the payment.",
+  "@plusBuyRenewsMonthly": {
+    "description": "Buy screen: the small print with the monthly plan picked (V2PlusBuyMonthly)."
+  },
+  "plusBuyPages": "{terms} and {privacy}.",
+  "@plusBuyPages": {
+    "description": "Buy screen: the end of the small print, with the two pages’ links in it (V2PlusBuy).",
+    "placeholders": {
+      "terms": {
+        "type": "String",
+        "example": "Terms"
+      },
+      "privacy": {
+        "type": "String",
+        "example": "Privacy"
+      }
+    }
+  },
+  "plusBuyTerms": "Terms",
+  "@plusBuyTerms": {
+    "description": "Buy screen: opens the terms, in the small print (V2PlusBuy)."
+  },
+  "plusBuyPrivacy": "Privacy",
+  "@plusBuyPrivacy": {
+    "description": "Buy screen: opens the privacy policy, in the small print (V2PlusBuy)."
+  },
+  "plusBuyFailed": "That didn’t go through. You weren’t charged.",
+  "@plusBuyFailed": {
+    "description": "Buy screen: over the plans when a purchase fails (V2PlusBuyFailed)."
+  },
+  "plusBuyNoStore": "Couldn’t reach the App Store.",
+  "@plusBuyNoStore": {
+    "description": "Buy screen: in place of the plans when Apple gives no prices, or over them when Restore can’t ask. No board draws it."
+  },
+  "plusBuyNoneFound": "No Rounds+ found on this Apple account.",
+  "@plusBuyNoneFound": {
+    "description": "Buy screen: over the plans when Restore finds nothing for this group (V2PlusRestoreNone)."
+  },
+  "plusBuyTryAgain": "Try again",
+  "@plusBuyTryAgain": {
+    "description": "Buy screen: its button when Apple gave no prices. No board draws it."
+  },
+  "plusBuySlowTitle": "You’ve paid, and it’s on its way",
+  "@plusBuySlowTitle": {
+    "description": "Buy screen: ten seconds after paying, with Rounds+ not on yet (V2PlusBuySlow)."
+  },
+  "plusBuySlowDetail": "Rounds+ turns on by itself. You can close this.",
+  "@plusBuySlowDetail": {
+    "description": "Buy screen: under “You’ve paid, and it’s on its way” (V2PlusBuySlow)."
+  },
+  "plusBuySlowHelp": "Still not on in an hour? Tap Restore, or email {email}.",
+  "@plusBuySlowHelp": {
+    "description": "Buy screen: under Close while a paid Rounds+ is on its way (V2PlusBuySlow).",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "help@roundsapp.net"
+      }
+    }
+  },
+  "plusBuyPendingTitle": "Waiting for a yes",
+  "@plusBuyPendingTitle": {
+    "description": "Buy screen: a child’s purchase waits for a parent (V2PlusBuyPending)."
+  },
+  "plusBuyPendingDetail": "Apple asked your parent or guardian. Rounds+ turns on once they approve it.",
+  "@plusBuyPendingDetail": {
+    "description": "Buy screen: under “Waiting for a yes” (V2PlusBuyPending)."
+  },
+  "plusBuyTaken": "Rounds+ is on {name}",
+  "@plusBuyTaken": {
+    "description": "Buy screen: someone else in the group has bought it (V2PlusTaken).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "plusBuyTakenYou": "Rounds+ is on you",
+  "@plusBuyTakenYou": {
+    "description": "Buy screen: the signed-in person has bought it already. No board draws it."
+  },
+  "plusBuyTakenAlready": "Rounds+ is already on",
+  "@plusBuyTakenAlready": {
+    "description": "Buy screen: the group has it, and who bought it isn’t known. No board draws it."
+  },
+  "plusBuyTakenNow": "They got it a minute ago, so there’s nothing to pay.",
+  "@plusBuyTakenNow": {
+    "description": "Buy screen: under “Rounds+ is on Jordan”, just after they bought it (V2PlusTaken)."
+  },
+  "plusBuyTakenToday": "They got it today, so there’s nothing to pay.",
+  "@plusBuyTakenToday": {
+    "description": "Buy screen: under “Rounds+ is on Jordan”, later the same day. No board draws it."
+  },
+  "plusBuyTakenOn": "They got it on {day}, so there’s nothing to pay.",
+  "@plusBuyTakenOn": {
+    "description": "Buy screen: under “Rounds+ is on Jordan”, from the next day on. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Dec 3"
+      }
+    }
+  },
+  "plusBuyTakenPaid": "It’s paid for, so there’s nothing to pay.",
+  "@plusBuyTakenPaid": {
+    "description": "Buy screen: under “Rounds+ is already on” and “Rounds+ is on you”. No board draws it."
+  },
+  "plusBuyOnlyIphoneTitle": "Buy on an iPhone for now",
+  "@plusBuyOnlyIphoneTitle": {
+    "description": "Buy screen on a phone that can’t buy (V2PlusDroidBuy)."
+  },
+  "plusBuyOnlyIphoneDetail": "Once anyone in {group} gets it there, it’s on for everyone here too.",
+  "@plusBuyOnlyIphoneDetail": {
+    "description": "Buy screen on a phone that can’t buy: under “Buy on an iPhone for now” (V2PlusDroidBuy).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusBuyThanksTitle": "This round’s",
+  "@plusBuyThanksTitle": {
+    "description": "Buy screen, the thank-you: the first line of its title (V2PlusThanks)."
+  },
+  "plusBuyThanksTitleEnd": "on you",
+  "@plusBuyThanksTitleEnd": {
+    "description": "Buy screen, the thank-you: the second line of its title, in sunny (V2PlusThanks)."
+  },
+  "plusBuyThanksWho": "{count, plural, =1{Rounds+ is on for {group}.} =2{Rounds+ is on for both of {group}.} other{Rounds+ is on for all {count} of {group}.}}",
+  "@plusBuyThanksWho": {
+    "description": "Buy screen, the thank-you: the line under its title (V2PlusThanks).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusBuyThanksFaces": "Everyone in {group}",
+  "@plusBuyThanksFaces": {
+    "description": "Buy screen, the thank-you: what a screen reader hears for the faces (V2PlusThanks).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "plusBuyFirst": "Good first things",
+  "@plusBuyFirst": {
+    "description": "Buy screen, the thank-you: the heading over what to do first (V2PlusThanks)."
+  },
+  "plusBuyFirstPhotos": "Add photos to a past event",
+  "@plusBuyFirstPhotos": {
+    "description": "Buy screen, the thank-you: opens the last event on its Photos page (V2PlusThanks)."
+  },
+  "plusBuyFirstPhotosDetail": "{event} was your last one.",
+  "@plusBuyFirstPhotosDetail": {
+    "description": "Buy screen, the thank-you: which event “Add photos to a past event” opens (V2PlusThanks).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "plusBuyFirstIcon": "Pick your app icon",
+  "@plusBuyFirstIcon": {
+    "description": "Buy screen, the thank-you: opens the app icons, on an iPhone (V2PlusThanks)."
+  },
+  "plusBuyFirstIconDetail": "Five new ones, just for your phone.",
+  "@plusBuyFirstIconDetail": {
+    "description": "Buy screen, the thank-you: under “Pick your app icon” (V2PlusThanks)."
+  },
+  "plusBuyThanksFoot": "In Group settings, everyone sees “Rounds+ is on {name}”.",
+  "@plusBuyThanksFoot": {
+    "description": "Buy screen, the thank-you: where the group sees who pays (V2PlusThanks).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "plusBuyDone": "Done",
+  "@plusBuyDone": {
+    "description": "Buy screen, the thank-you: closes it (V2PlusThanks)."
+  },
+  "plusBuyRestored": "Rounds+ is back on for {group}.",
+  "@plusBuyRestored": {
+    "description": "The toast in Group settings after Restore on the Buy screen turned Rounds+ on (V2PlusRestored).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
   }
 }
