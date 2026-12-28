@@ -2,6 +2,14 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Themes piece 1:
+
+- **Spec:** the `group_themes` row is in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 27, C7); copy it to the claude.ai spec, with `set_group_theme`.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for the picker. The behavior is in the part notes (C8 to C13) and the close's (Z1 to Z4).
+- **The design system** is up to date (Dec 28): the themes are marked as in the app, and `accent-on-primary` has its lighter dark value.
+- **The canvases:** the dark birthday card's boards still draw the name in coral. Its goldens win until `/board-shots` runs after 2.0, which also takes the nine picker boards and the 56 themed screens.
+- **Notion:** done once this close is merged.
+
 From Search piece 1:
 
 - **Spec:** the two `app_config` keys, `search_results_max_count` (20) and `search_query_max_length` (100), are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with `search_group` and its RD105 `plus_only`.

@@ -89,12 +89,6 @@ const List<_Pair> _themedPairs = [
   ('accentOnPrimary', 'plum', _Kind.large),
 ];
 
-/// The app's own dark look draws the name on the birthday card in coral on
-/// its violet plum at 1.96 to 1, as it shipped in 1.6.0 (its goldens).
-/// That is why a theme has `accent-on-primary`; the app's own dark value
-/// is Caleb's to change, so the pair is held everywhere else.
-const _shippedUnder = {('dark', 'accentOnPrimary', 'plum')};
-
 /// The accent as a button always carries a word, so it only has to stand
 /// out from the card as coral does in the app's own light look (the design
 /// system's `themes.md`, Readability).
@@ -190,7 +184,6 @@ void main() {
   for (final MapEntry(key: theme, value: colours) in themes.entries) {
     group('in $theme', () {
       for (final (ink, ground, kind) in [..._pairs, ..._themedPairs]) {
-        if (_shippedUnder.contains((theme, ink, ground))) continue;
         test('$ink on $ground reads (${kind.name})', () {
           final fg = _token(colours, ink);
           final bg = _token(colours, ground);
@@ -219,17 +212,6 @@ void main() {
       });
     });
   }
-
-  test('the one pair left out is still under, so the list stays honest', () {
-    for (final (theme, ink, ground) in _shippedUnder) {
-      final colours = themes[theme]!;
-      expect(
-        _ratio(_token(colours, ink), _token(colours, ground)),
-        lessThan(3),
-        reason: '$ink on $ground reads in $theme now: hold it with the rest',
-      );
-    }
-  });
 
   test('every colour a board sets on its own ground is in the list', () {
     // An element that names both its colour and its background (a button,

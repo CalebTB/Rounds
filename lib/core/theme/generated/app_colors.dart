@@ -145,8 +145,8 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color onPlumMuted;
 
   /// The accent where it sits on plum: the name and the coral confetti on the
-  /// opened birthday card. The same as coral in the app's own look (5.7:1
-  /// light; 2.0:1 dark, under 3:1 there, as the card shipped). A theme a group
+  /// opened birthday card. In the app's own look coral in light (5.7:1) and a
+  /// lighter coral in dark (3.3:1), where coral is only 2.0:1. A theme a group
   /// wears sets its own, at least 3:1 on its plum, because its accent can be
   /// too close to its plum to read there.
   final Color accentOnPrimary;
@@ -366,7 +366,7 @@ class AppColors extends ThemeExtension<AppColors> {
     textSubtle: Color(0xFFA99CC3),
     onPlum: Color(0xFFFFFFFF),
     onPlumMuted: Color(0xFFF0E9FC),
-    accentOnPrimary: Color(0xFFFF6B4A),
+    accentOnPrimary: Color(0xFFFFB5A4),
     onCoral: Color(0xFF140B22),
     onSunny: Color(0xFF140B22),
     onMint: Color(0xFF140B22),

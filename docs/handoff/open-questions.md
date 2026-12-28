@@ -2,6 +2,11 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Themes piece 1 (each is in `docs/sprints/themes-1.md` and its part notes):
+
+- **The defaults B2 to B5, B7, B8, C8 to C13, J1 to J3 and the close's Z1 to Z5** wait on Caleb. The ones a person sees: the theme shows on You and Settings too (B2); the toast for a failed pick has Retry, where the board shows words only (C8); the picker closes itself when Rounds+ ends (C9); from Your groups only the check moves (C11); and in the original dark look the toast's line, the brand mark on purple and the match's dots turned the lighter coral with the birthday card's name (Z3). Keep them?
+- **A live change can be missed in the first seconds after the live server wakes:** Supabase says a phone is listening one to three seconds before it is. The phone catches up the next time Rounds comes to the front. Everything live in the app listens the same way. Read once more a few seconds after joining, everywhere, or leave it?
+
 From Search piece 1 (each is in `docs/sprints/search-1.md` and its part notes):
 
 - **Staging setup before the phone steps** (`docs/sprints/search-1-phone-steps.md`, "Before you start"): the test switch on, and one line of SQL that adds 2,900 old crew messages, since staging holds only a few. It sends nobody a notification, and a line at the end takes them away.

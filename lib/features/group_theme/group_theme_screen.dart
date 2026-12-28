@@ -74,14 +74,19 @@ class _Picker extends ConsumerWidget {
           : GroupThemeView(
               groupName: groupName,
               picked: picked,
-              onPick: (theme) => unawaited(
-                _pick(
-                  ToastHost.maybeOf(context),
-                  AppLocalizations.of(context),
-                  ref.read(pickGroupThemeProvider),
-                  theme,
-                ),
-              ),
+              onPick: (theme) {
+                // The last pick's toast goes, so its Retry can't undo this
+                // one.
+                final toasts = ToastHost.maybeOf(context)?..hide();
+                unawaited(
+                  _pick(
+                    toasts,
+                    AppLocalizations.of(context),
+                    ref.read(pickGroupThemeProvider),
+                    theme,
+                  ),
+                );
+              },
             ),
     );
   }

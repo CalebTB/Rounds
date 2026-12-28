@@ -71,11 +71,10 @@ void main() {
         : AppColors.dark;
 
     testWidgets('in the app\'s own ${brightness.name} look the name and '
-        'the confetti are coral, as they shipped', (tester) async {
+        'the confetti are the accent that reads on plum', (tester) async {
       await _open(tester, brightness: brightness);
-      expect(own.accentOnPrimary, own.coral);
-      expect(_name(tester), own.coral);
-      expect(_confetti(tester), contains(own.coral));
+      expect(_name(tester), own.accentOnPrimary);
+      expect(_confetti(tester), contains(own.accentOnPrimary));
     });
 
     for (final theme in groupThemes) {

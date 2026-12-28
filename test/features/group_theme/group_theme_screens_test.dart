@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/appearance/group_theme_providers.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/group_theme/group_theme_mark.dart';
@@ -233,6 +234,24 @@ void main() {
       expect(world.themes.picks, {world.usuals: GroupTheme.mono});
     });
 
+    testWidgets('another pick sends the last one\'s toast away, so its '
+        'Retry can\'t undo it', (tester) async {
+      final world = ThemeWorld(picks: (usuals) => {usuals: GroupTheme.sunset});
+      await world.pump(tester);
+      await openPicker(tester);
+      world.themes.setError = Exception('no connection');
+      await tester.tap(themeRow(GroupTheme.mono));
+      await tester.pumpAndSettle();
+      expect(find.text(strings.groupThemeFailed), findsOneWidget);
+
+      world.themes.setError = null;
+      await tester.tap(themeRow(GroupTheme.forest));
+      await tester.pumpAndSettle();
+      expect(find.text(strings.groupThemeFailed), findsNothing);
+      expect(checked(tester), GroupTheme.forest);
+      expect(world.themes.picks, {world.usuals: GroupTheme.forest});
+    });
+
     testWidgets('each row wears its own theme, on the side the phone is on', (
       tester,
     ) async {
@@ -367,6 +386,27 @@ void main() {
       find.descendant(of: settingsRow(), matching: find.text('Sunset')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('a group joined while the app is open wears its theme at '
+      'once', (tester) async {
+    final world = ThemeWorld(me: jordan);
+    await world.pump(tester);
+    expect(coloursOn(tester, ManageScreen), same(AppColors.light));
+
+    // Picked before Jordan was in it, so nothing tells this phone of it.
+    final climbers = world.crew.addGroup(
+      name: 'Climbers',
+      members: [sam.id, jordan.id],
+    );
+    world.limits.byGroup[climbers] = fakePlusGroupLimits;
+    world.themes.picks[climbers] = GroupTheme.ocean;
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(ManageScreen)),
+    );
+    container.read(setupGateProvider.notifier).groupEntered(climbers);
+    await tester.pumpAndSettle();
+    expect(container.read(shownGroupThemeProvider), GroupTheme.ocean);
   });
 
   testWidgets('the picks are heard only while the app is in front, and read '

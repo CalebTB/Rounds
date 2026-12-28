@@ -16,9 +16,10 @@ class MarkColors {
   factory MarkColors.on(AppColors c, Color ground) =>
       MarkColors(left: c.plum, right: c.coral, lens: ground);
 
-  /// On `plum` the left circle turns `on-plum`; coral stays.
+  /// On `plum` the left circle turns `on-plum` and the right one is the
+  /// accent that reads there: coral, in the app's own look.
   factory MarkColors.onPlum(AppColors c) =>
-      MarkColors(left: c.onPlum, right: c.coral, lens: c.plum);
+      MarkColors(left: c.onPlum, right: c.accentOnPrimary, lens: c.plum);
 
   /// On `coral` the right circle turns `on-plum` (Loading and Button
   /// previews, `.r-mark.on-coral`).

@@ -2,6 +2,15 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Themes piece 1 (the plan's Decided list, Caleb's calls of Dec 25, 27 and 28, and the decisions in `docs/sprints/themes-1.md`):
+
+- **One theme a group, picked by its owner, only with Rounds+.** The pick is kept when Rounds+ ends and comes back with it, with nothing said.
+- **Colors come from `context.colors`, as ever, and every screen is themed by that alone.** A new screen reached from a group's tabs wears the theme; setup, one-offs and Welcome don't. A person's color, the heart, and the going, maybe, reply and delete colors never change with a theme.
+- **The accent on `plum` is `accentOnPrimary`, never `coral`** (Z3). In the app's own dark look it is a lighter coral (Caleb, Dec 28).
+- **A change to one of the seven themed screens remakes its eight theme goldens too:** Home, an event, the crew chat, Money, the event menu, the opened birthday card and Settings (`docs/board-shots.md`).
+- **A row in a list that comes and goes is an `UnfoldingRow`** (`lib/core/widgets/list_row/`), so its line isn't cut (Z4).
+- **What is read once and then heard live is read again when the person's groups change** (Z1): joining a group changes no row there.
+
 From Search piece 1 (the plan's Decided list with amendment 1, Caleb's calls of Dec 25 and 27, and the decisions in `docs/sprints/search-1.md`):
 
 - **Search is one server function,** `search_group(group_id, query)`. It runs with the owner's rights, so every rule about who sees what is written inside it. A new rule that hides an event, a message or a place from someone is added there too, in the same migration, with a line in `supabase/tests/search_test.sql`. It refuses a group without Rounds+ (RD105), after checking the caller is in the group.

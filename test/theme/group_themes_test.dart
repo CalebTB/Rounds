@@ -194,9 +194,10 @@ void main() {
     }
   });
 
-  test('accent-on-primary is coral in the app\'s own look', () {
+  test('accent-on-primary is coral in the app\'s own light look, and a '
+      'lighter coral in dark (Caleb, Dec 28, 2026)', () {
     expect(AppColors.light.accentOnPrimary, AppColors.light.coral);
-    expect(AppColors.dark.accentOnPrimary, AppColors.dark.coral);
+    expect(AppColors.dark.accentOnPrimary, AppColors.dark.coralInk);
   });
 
   group('AppTheme.of', () {

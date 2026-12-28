@@ -155,19 +155,30 @@ final liveWornGroupThemesProvider = Provider.autoDispose<void>((ref) {
   if (picked) ref.watch(liveGroupLimitsProvider(groupId));
 });
 
-/// Reads the picks again each time one changes, and when the phone starts
-/// to hear them; and writes what the groups wear to the phone.
+/// Reads the picks again each time one changes, when the phone starts to
+/// hear them, and when the person's groups change: the pick of a group just
+/// joined is older than they are in it, so no change tells of it. And
+/// writes what the groups wear to the phone.
 final _livePicksProvider = Provider.autoDispose<void>((ref) {
   final personId = ref.watch(_personIdProvider);
   if (personId == null) return;
   final picks = groupThemePicksOfProvider(personId);
   // Held while this is, so a read it starts has somewhere to land.
   ref.listen(picks, (_, _) {});
-  final changes = ref.watch(groupThemeRepositoryProvider).changes().listen((_) {
+  void readAgain() {
     if (ref.mounted) unawaited(ref.read(picks.notifier).readAgain());
-  });
+  }
+
+  final changes = ref
+      .watch(groupThemeRepositoryProvider)
+      .changes()
+      .listen((_) => readAgain());
   ref
     ..onDispose(changes.cancel)
+    ..listen(
+      setupGateProvider.select((status) => status.value?.groupIds.join(',')),
+      (_, _) => readAgain(),
+    )
     ..listen(wornGroupThemesProvider, (_, worn) {
       if (worn.settled) unawaited(_keep(ref, personId, worn.themes));
     }, fireImmediately: true);

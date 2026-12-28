@@ -7,9 +7,10 @@ import '../../../core/theme/theme.dart';
 
 /// The dots that burst out from the middle of the match card as your match
 /// turns toward you (Motion 8 · Secret Santa reveal, "Dots burst out from
-/// the card"): ten dots in the brand colours, flying out to
-/// `MotionAmounts.matchBurst` as they grow, in by
-/// `MotionAmounts.matchBurstShownAt` of the run and gone by its end.
+/// the card"): ten dots in the brand colours (coral as the accent that
+/// reads on the card's `plum`), flying out to `MotionAmounts.matchBurst` as
+/// they grow, in by `MotionAmounts.matchBurstShownAt` of the run and gone
+/// by its end.
 ///
 /// [run] goes from 0 to 1 over the burst; at either end nothing shows. It
 /// paints over the card and past its edges, and takes no taps.
@@ -27,15 +28,15 @@ class MatchBurst extends StatelessWidget {
           painter: _BurstPainter(
             run: run,
             colors: [
-              c.coral,
+              c.accentOnPrimary,
               c.sunny,
               c.mint,
               c.lavender,
-              c.coral,
+              c.accentOnPrimary,
               c.sunny,
               c.mint,
               c.lavender,
-              c.coral,
+              c.accentOnPrimary,
               c.mint,
             ],
           ),
