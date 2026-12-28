@@ -75,13 +75,13 @@ None in `docs/names.json`: no table or server function.
 On a debug build with two phones, or a phone and a simulator:
 
 1. Sign in as the owner of a group on phone 1. With no test pass on, open Group settings: there is no Nudge voice row.
-2. Turn a test pass on for the group. Nudge voice opens under Nudges, saying Standard.
+2. Turn a test pass on for the group: `select public.set_test_plus('<group id>', 'active');` in staging's SQL editor, with its test switch on (`docs/RELEASES.md`). Nudge voice opens under Nudges, saying Standard.
 3. Open it and tap Playful. The check pops across, and the three samples change one after another without changing size.
 4. Go back. The row says Playful.
 5. From an event where the person on phone 2 hasn't answered, nudge them. Phone 2's push reads "Sam is saving you a spot. Are you in?" with the event's name over it, and its bell reads "Game night · Sam is saving you a spot. Are you in?", with the owner's own name and event.
 6. On phone 2, open the same group's settings: no Nudge voice row.
 7. Turn on airplane mode on phone 1 and pick Dry. The check goes back to Playful and a toast says it couldn't change.
-8. Turn the test pass off with the page open. The page closes, the row is gone, and the next nudge is in the usual words. The one from step 5 keeps its Playful words.
+8. Turn the test pass off with the page open (the same line with `'off'`). The page closes, the row is gone, and the next nudge is in the usual words. The one from step 5 keeps its Playful words.
 
 ## Checks
 
