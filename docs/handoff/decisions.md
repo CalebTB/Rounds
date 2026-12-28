@@ -2,6 +2,17 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Photos piece 2 (the plan's Decided list with amendment 1, Caleb's calls of Dec 25, 27 and 28, and the decisions in `docs/sprints/photos-2.md`):
+
+- **An event's cover is free for every group; other photos are Rounds+.** A free group has one picture on an event (`event_photos.free`), replaced and deleted with the cover. It is never counted as a photo or listed in the album until the group has Rounds+ (C17). Anything new that counts or lists photos leaves the free ones out the same way.
+- **Everything that shows a cover uses `EventCoverPicture(eventId)`,** and everything that sets one calls `pickEventCover` (`lib/features/photos/cover/`). All covers come in one read, `eventCoversProvider`. A screen of cards waits for `eventCoversKnownProvider`, which gives up after three seconds (Z1), so covers never hold a screen back.
+- **How long an event's chat is kept has one answer,** `event_chat_keep_days` on the server and `eventChatDaysProvider` on the phone: 30 days with Rounds+, 7 without. Nothing else counts the days itself.
+- **Rounds' own cards in a chat** are system lines with a shape held by a check, at most one of each per event (`photos_ask`, `photos_last_call`). An app that doesn't know one leaves it out.
+- **A notification kind is added to the newest list.** Two migrations each wrote the whole list and the later took the other's kind out, with no conflict in Git. Start from `20261228040000_photo_ask_and_pass_split_kinds.sql` or whatever is newer.
+- **A guest from outside the group has no photos,** so nothing asks them for any (Z5). `event_audience` has guests in it; join `group_members` when a message is only for people who can act on it.
+- **The app needs `event_chat` in what `group_limits` answers,** so 2.0's migrations are live before its app is.
+- **The scratch Postgres misses ownership errors:** renaming a policy on `storage.objects` passes there and is refused by Supabase. A migration that touches storage or auth is tried on a real local Supabase, which runs in a cloud thread (`dockerd`, then `supabase start`).
+
 From Search piece 1 (the plan's Decided list with amendment 1, Caleb's calls of Dec 25 and 27, and the decisions in `docs/sprints/search-1.md`):
 
 - **Search is one server function,** `search_group(group_id, query)`. It runs with the owner's rights, so every rule about who sees what is written inside it. A new rule that hides an event, a message or a place from someone is added there too, in the same migration, with a line in `supabase/tests/search_test.sql`. It refuses a group without Rounds+ (RD105), after checking the caller is in the group.

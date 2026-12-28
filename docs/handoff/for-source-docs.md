@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Photos piece 2:
+
+- **Spec:** in `docs/spec/v1-feature-spec.md` on Caleb's yes, to copy to the claude.ai spec: the two new `event_photos` columns (Dec 27), and the six lines on how long an event's chat is kept, 30 days with Rounds+ (Dec 28). Not in it yet: the `app_config` keys `plus_chat_keep_days` (30), `photos_ask_hour` (10), `photos_ask_min_going` (2), `photos_last_call_days` (3) and `photo_ask_min_app_version` (2.0.0), the notification kind `photo_ask`, and the two system lines `photos_ask` and `photos_last_call`.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for these screens. The behavior is in the part notes: the ask and the last call (A1 to A13), the collage (B1 to B10), covers (C1 to C17).
+- **The canvas** Rounds · Photos holds these boards until `/board-shots` runs after 2.0. The app differs from them in the five ways `photos-2-join.md` lists, and `V2FreePastCoverLocked` and the switch on `V2FreePastCover` aren't built (C1).
+- **Notion:** updated once this close is merged.
+
 From Search piece 1:
 
 - **Spec:** the two `app_config` keys, `search_results_max_count` (20) and `search_query_max_length` (100), are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with `search_group` and its RD105 `plus_only`.

@@ -2,6 +2,15 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Photos piece 2 (each is in `docs/sprints/photos-2.md` and its part notes):
+
+- **Staging setup before the phone steps** (`docs/sprints/photos-2-phone-steps.md`, "Before you start"): the test switch on, the Vault secrets for pushes, a build that calls itself 2.0.0 or later so the push comes, and an event the day before.
+- **See all on the ask's card leaves the chat,** and Back goes to the tab (A10). The chat covers the tabs, and a tab's page can't be put on top of it, so staying in the chat needs a way to open the photos over it. Keep it, or build that? The default most worth your look.
+- **The other defaults, A1 to A13, B1 to B10, C3 to C17, G4, J1 to J4 and the close's Z1 to Z5,** wait on Caleb. The ones a person sees: "last night" only for an event from 5 PM, otherwise "yesterday" (A1); the push goes to who was Going (A2); no push below 2.0.0 (A3); when Rounds+ ends, events already over keep their month (A6); the cards can't be held or replied to (A7); one photo is enough for a collage (B2), placed in the order picked (B3), always in light colors (B4), with square corners when shared (B6); closing the collage drops the picks (B9); a group whose Rounds+ ended can still change its covers (C3); Last weekend shows for seven days, and only while something is coming up (C5); On now lasts until the event's day is over (C6); only the host has a More on a past event (C7); no cover while the day is being picked (C8); on the edit form a cover changes at once and Cancel doesn't undo it (C11); a cover made from the album shows a toast instead of flying (C13); a circle's Coming up has the small cover (C16); Home and Events wait three seconds at most for covers (Z1); a guest from outside the group isn't asked for photos (Z5). Keep them?
+- **A guest from outside the group reads "7 days"** in a Rounds+ group's event chat that is kept 30, and after day 7 can read that it was cleared while it is still there. Let the server tell a guest how long the chat is kept? It takes a small migration.
+- **A photo added from the chat's card that fails** says so only on the event's Photos page. Say it on the card too? It needs a board.
+- **The app differs from its boards** in five small ways (`docs/sprints/photos-2-join.md`, "Where the app differs from its boards"): the past event's line about the chat, the date line on an event's own day, Photos' count while a cover goes up, long lines cut beside a small cover, and the chat's Back. Change the app, or let the boards become its screenshots?
+
 From Search piece 1 (each is in `docs/sprints/search-1.md` and its part notes):
 
 - **Staging setup before the phone steps** (`docs/sprints/search-1-phone-steps.md`, "Before you start"): the test switch on, and one line of SQL that adds 2,900 old crew messages, since staging holds only a few. It sends nobody a notification, and a line at the end takes them away.
