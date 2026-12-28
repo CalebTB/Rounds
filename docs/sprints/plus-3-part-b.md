@@ -11,7 +11,7 @@ It fills the four empty spots Part G left in `lib/features/pass_split/`.
 - **The split screen** (`V2PlusSplit`, `V2PlusSplitLeftOut`, `V2PlusSplitUneven`, `V2PlusSplitOne`, `V2PlusSplitFailed`, `V2PlusSplitLarge`; Motion 70): what Apple charged, everyone as a tile, a tap leaves someone out, "Change the shares" types one amount and evens out the rest, "Make it even" goes back. `openPassSplit` raises it.
 - **`PassSplitOffer`** for the thank-you (`V2PlusThanksSplit`, `V2PlusThanksDone`).
 - **`PassSplitRow`** for the pass page (`V2PlusPassSplit`, `V2PlusPassShares`). Split, it opens the cost in the Money tab.
-- **`PassSplitAsksSlot`** on Home (`V2PlusRenewAsk`; Motion 71's second half). It is on Home already, so this is the piece that shows now.
+- **`PassSplitAsksSlot`** on Home (`V2PlusRenewAsk`; Motion 71's second half). It is on Home already, so this is the piece that shows now. The server lists only charges in groups that have Rounds+ now, so Home doesn't read the group's limits for it. It is read again when Rounds comes back to the front and when the day turns, as the split offers are.
 - **`PassCostMenu`** for the opened cost: "Change the split" and "Undo the split" (Decided 32).
 - The page under the split screen changes only once the screen is all the way down (Caleb's pick on Motion 70).
 

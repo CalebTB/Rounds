@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/config/group_limits_providers.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../crew/crew_providers.dart';
@@ -17,14 +16,15 @@ import 'pass_split_providers.dart';
 /// the split offers, for [groupId]: one card for each renewal the buyer
 /// hasn't answered about (Decided 30). With cards, [padding] is around
 /// them. For anyone else, in a group without Rounds+, and with nobody to
-/// split with, it takes no room; a group without Rounds+ isn't even asked
-/// about.
+/// split with, it takes no room: the server lists only the charges of the
+/// person asking, in groups that have Rounds+ now. So the group's limits
+/// aren't read here, which Home, under every other page, would keep doing.
 ///
 /// The cards come and go as the split offers beside them do
 /// (`PassSplitAskSlot`). While a split screen is up nothing changes here;
 /// once it is all the way down the card of what was split folds away
 /// (Motion 71).
-class PassSplitAsksSlot extends ConsumerWidget {
+class PassSplitAsksSlot extends StatelessWidget {
   const PassSplitAsksSlot({
     super.key,
     required this.groupId,
@@ -35,9 +35,7 @@ class PassSplitAsksSlot extends ConsumerWidget {
   final EdgeInsets padding;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final hasPlus = ref.watch(groupHasPlusProvider(groupId)).value ?? false;
-    if (!hasPlus) return const SizedBox.shrink();
+  Widget build(BuildContext context) {
     return WhileShown(
       listen: livePassSplitAsksProvider,
       child: _Cards(key: ValueKey(groupId), groupId: groupId, padding: padding),

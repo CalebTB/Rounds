@@ -2,6 +2,7 @@
 // sees it, Split it, Not this time, and how it leaves.
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/pass_split/pass_split_card.dart';
@@ -14,9 +15,9 @@ import 'pass_split_kit.dart';
 
 Finder get card => find.byType(PassSplitCard);
 
-BoardWorld renewed({bool plus = true, DateTime? chargedAt}) {
+BoardWorld renewed({DateTime? chargedAt}) {
   final world = BoardWorld();
-  if (plus) world.groupLimits.limits = fakePlusGroupLimits;
+  world.groupLimits.limits = fakePlusGroupLimits;
   world.passSplits.charge(
     world.groupId,
     buyerId: sam.id,
@@ -129,8 +130,11 @@ void main() {
     await tester.tap(passButton(strings.passSplitNotThisTime));
     await tester.pumpAndSettle();
 
+    // Rounds comes back to the front after Apple charged again.
     world.passSplits.charge(world.groupId, buyerId: sam.id, renewal: true);
-    world.groupLimits.passChanged();
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
     expect(card, findsOneWidget);
     expect(find.text(strings.passSplitCharged(r'$24.99')), findsOneWidget);
@@ -144,14 +148,14 @@ void main() {
     expect(card, findsNothing);
   });
 
-  testWidgets('a group without Rounds+ isn\'t even asked about', (
-    tester,
-  ) async {
-    final world = renewed(plus: false);
+  testWidgets('a group without Rounds+ has no card, and its limits aren\'t '
+      'read for one', (tester) async {
+    final world = BoardWorld();
     await world.pump(tester);
     expect(card, findsNothing);
-    expect(world.passSplits.askReads, 0);
     expect(find.textContaining('Rounds+'), findsNothing);
+    expect(world.groupLimits.reads, isEmpty);
+    expect(world.groupLimits.listening, 0);
   });
 
   testWidgets('another group\'s renewal shows only on that group\'s Home', (

@@ -85,16 +85,13 @@ final passSplitAsksProvider = FutureProvider.autoDispose<List<PassSplitAsk>>((
 }, retry: noAutomaticRetry);
 
 /// Keeps the asks current while something watches it (`WhileShown`): they
-/// are read again as a pass changes live, as a renewal does, when Rounds
-/// comes back to the front, and when the day turns.
+/// are read again when Rounds comes back to the front and when the day
+/// turns, as the split offers are.
 final livePassSplitAsksProvider = Provider.autoDispose<void>((ref) {
-  void readAgain() => ref.invalidate(passSplitAsksProvider);
-  ref.listen(freshnessProvider, (_, _) => readAgain());
-  final passes = ref
-      .watch(groupLimitsRepositoryProvider)
-      .passChanges()
-      .listen((_) => readAgain());
-  ref.onDispose(passes.cancel);
+  ref.listen(
+    freshnessProvider,
+    (_, _) => ref.invalidate(passSplitAsksProvider),
+  );
 });
 
 /// The charges answered on this phone, and how.
