@@ -3,6 +3,7 @@
 // event's Photos page from it (Motion 56).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/list_row/list_group_position.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
@@ -172,6 +173,44 @@ void main() {
         lessThanOrEqualTo(
           tester.getTopLeft(onManage(find.byType(ManageMuteRow))).dy,
         ),
+      );
+    });
+
+    testWidgets('the owner’s row has a hairline on its top edge', (
+      tester,
+    ) async {
+      // The one drawn round the row: nothing may clip it, and the row draws
+      // none of its own, which `Unfold` would cut.
+      Finder lines() => find.descendant(
+        of: onManage(find.byType(AlbumManageRow)),
+        matching: find.byType(Divider),
+      );
+      final album = AlbumWorld(me: sam, album: boardAlbum);
+      await album.pump(tester);
+      await openManage(tester);
+      expect(lines(), findsOneWidget);
+      expect(
+        find.ancestor(of: lines(), matching: find.byType(Unfold)),
+        findsNothing,
+      );
+      expect(tester.getRect(lines()).top, tester.getRect(row()).top);
+    });
+
+    testWidgets('a member’s row is the first of its group, so it has no '
+        'hairline', (tester) async {
+      final album = AlbumWorld(album: boardAlbum);
+      await album.pump(tester);
+      await openManage(tester);
+      // Mute this group's own is under it, in the same widget.
+      expect(
+        find.descendant(
+          of: find.descendant(
+            of: onManage(find.byType(AlbumManageRow)),
+            matching: find.byType(UnfoldingRow),
+          ),
+          matching: find.byType(Divider),
+        ),
+        findsNothing,
       );
     });
 

@@ -22,7 +22,7 @@ import 'album_words.dart';
 /// once that has ended for as long as there are photos: a group without
 /// it gets no row for an album nobody can add to (hidden-1). It reads the
 /// pass and the album itself, and opens under the rows above once both
-/// are in (`Unfold`).
+/// are in (`UnfoldingRow`).
 ///
 /// [then] is the row under it when the album's row would be its group's
 /// first, as on a member's Group settings: a group's first row has no
@@ -43,9 +43,9 @@ class AlbumManageRow extends ConsumerWidget {
         album != null &&
         pass != null &&
         (pass.state == PhotosPassState.on || album.events.isNotEmpty);
-    final row = Unfold(
+    final row = UnfoldingRow(
       open: shows,
-      child: album == null
+      row: album == null
           ? const SizedBox.shrink()
           : AppListRow(
               title: strings.photosAlbumTitle,

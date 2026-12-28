@@ -109,7 +109,7 @@ class AppToastView extends StatelessWidget {
                       widthFactor: drain.value,
                       child: SizedBox(
                         height: Hairlines.drain,
-                        child: ColoredBox(color: c.coral),
+                        child: ColoredBox(color: c.accentOnPrimary),
                       ),
                     ),
                   ),
