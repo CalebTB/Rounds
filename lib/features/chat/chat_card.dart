@@ -6,10 +6,13 @@ import 'package:flutter/foundation.dart';
 /// (the `headcounts_and_chat_polls` migration), so the phone reads the
 /// card itself by its id. An event chat's poll is a grey line instead
 /// (`event_messages` kind `system`, `data.line` `poll`), which
-/// `ChatMessage.fromRow` reads as a poll card.
+/// `ChatMessage.fromRow` reads as a poll card, and so are the two cards
+/// Rounds itself posts there about the event's photos ([ChatPhotoCard],
+/// photos-2).
 ///
 /// A screen tells the kinds apart with a switch: `switch (card) {
-/// ChatHeadcountCard() => …, ChatEventCard() => …, ChatPollCard() => … }`.
+/// ChatHeadcountCard() => …, ChatEventCard() => …, ChatPollCard() => …,
+/// ChatPhotoCard() => … }`.
 @immutable
 sealed class ChatCard {
   const ChatCard();
@@ -31,6 +34,8 @@ sealed class ChatCard {
         return eventId == null
             ? null
             : ChatEventCard(eventId: eventId, headcountId: headcountId);
+      case 'photos':
+        return ChatPhotoCard.fromLine(data);
       default:
         return null;
     }
@@ -106,4 +111,76 @@ final class ChatPollCard extends ChatCard {
 
   @override
   int get hashCode => pollId.hashCode;
+}
+
+/// A card Rounds itself posts in an event's chat about the event's photos,
+/// in a group with Rounds+ (photos-2, Part A; `post_photo_asks`): nobody
+/// wrote it, and each is posted once per event. The photos aren't in it:
+/// the card reads the event's (`eventPhotosProvider`).
+sealed class ChatPhotoCard extends ChatCard {
+  const ChatPhotoCard();
+
+  /// The card in an `event_messages` system line's [data], or null when
+  /// it is another line, or one whose parts can't be read.
+  static ChatPhotoCard? fromLine(Map<String, dynamic> data) {
+    switch (data['line']) {
+      case ChatPhotoAskCard._line:
+        final night = data['night'];
+        return night is bool ? ChatPhotoAskCard(night: night) : null;
+      case ChatPhotoLastCallCard._line:
+        final at = data['clears_at'];
+        final clearsAt = at is String ? DateTime.tryParse(at) : null;
+        return clearsAt == null
+            ? null
+            : ChatPhotoLastCallCard(clearsAt: clearsAt.toUtc());
+      default:
+        return null;
+    }
+  }
+}
+
+/// The morning after: "Got photos from last night?" (V2ChatPhotoAsk), and
+/// once there are some, how many from whom (V2ChatPhotoCount).
+final class ChatPhotoAskCard extends ChatPhotoCard {
+  const ChatPhotoAskCard({required this.night});
+
+  static const _line = 'photos_ask';
+
+  /// Whether the event started in the evening, when its photos are "from
+  /// last night" and not "from yesterday".
+  final bool night;
+
+  @override
+  Map<String, Object?> toData() => {'line': _line, 'night': night};
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatPhotoAskCard && other.night == night;
+
+  @override
+  int get hashCode => Object.hash(_line, night);
+}
+
+/// Three days before the chat's last: "This chat clears on Nov 16"
+/// (V2ChatClearsSoon).
+final class ChatPhotoLastCallCard extends ChatPhotoCard {
+  const ChatPhotoLastCallCard({required this.clearsAt});
+
+  static const _line = 'photos_last_call';
+
+  /// The moment the server clears the chat, in UTC.
+  final DateTime clearsAt;
+
+  @override
+  Map<String, Object?> toData() => {
+    'line': _line,
+    'clears_at': clearsAt.toIso8601String(),
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatPhotoLastCallCard && other.clearsAt == clearsAt;
+
+  @override
+  int get hashCode => Object.hash(_line, clearsAt);
 }

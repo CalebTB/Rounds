@@ -37,6 +37,7 @@ class EventPagesTop {
   const EventPagesTop({
     required this.stays,
     required this.room,
+    this.hasSwitch = true,
     required EventPagesTopRoom heights,
   }) : _heights = heights;
 
@@ -46,6 +47,10 @@ class EventPagesTop {
   /// The heading, and the room the switch takes under it
   /// (`EventPagesTopSpace`).
   final Widget room;
+
+  /// Whether the switch is under the heading: not on an event with a cover
+  /// and Details alone.
+  final bool hasSwitch;
 
   final EventPagesTopRoom _heights;
 

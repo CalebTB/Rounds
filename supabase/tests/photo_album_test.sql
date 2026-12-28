@@ -12,7 +12,7 @@
 --   Book Club: Taylor, Sam.  Chapter one, 1 of Taylor's
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(24);
 
 insert into public.profiles (id, display_name, birth_month, birth_day)
 select format('00000000-0000-4000-8000-%s', lpad(p.n::text, 12, '0'))::uuid, p.name, 7, p.n
@@ -153,6 +153,23 @@ update public.events set status = 'cancelled', cancelled_at = now() where id = p
 set local role authenticated;
 select is(pg_temp.titles(), 'Cabin 1, Poll 1, Dinner 8', 'a cancelled event keeps its photos');
 select is((select count(*)::int from public.photo_album(null)), 0, 'no group is no album');
+reset role;
+
+-- A cover added without Rounds+ is no album (photos-2, Part C; Decided 10 and 16).
+insert into public.event_photos (id, event_id, user_id, width, height, uploaded_at, for_cover, free, is_cover) values
+  (pg_temp.photo(20), pg_temp.id('quiet'), pg_temp.person(1), 2048, 1536, now(), true, true, true);
+update public.app_config set value = 'true' where key = 'plus_test_switch';
+set local role authenticated;
+select is(pg_temp.titles(), 'Cabin 1, Poll 1, Dinner 8', 'a free group''s cover gives it no album');
+select is((select count(*)::int from public.event_photos where id = pg_temp.photo(20)), 1,
+  'though everyone on the event sees the cover itself');
+do $$ begin perform public.set_test_plus(pg_temp.id('usuals'), 'active'); end $$;
+select is(pg_temp.titles(), 'Cabin 1, Poll 1, Quiet 1, Dinner 8', 'with Rounds+ it is the event''s first photo');
+do $$ begin perform public.set_test_plus(pg_temp.id('usuals'), 'lapsed'); end $$;
+select is(pg_temp.titles(), 'Cabin 1, Poll 1, Dinner 8',
+  'and once the pass lapses it is out again, while the photos the group added stay');
+select is((select string_agg(title, ',') from public.photo_album(pg_temp.id('book_club'))), 'Chapter one',
+  'the other group''s album is as it was');
 reset role;
 
 select * from finish();

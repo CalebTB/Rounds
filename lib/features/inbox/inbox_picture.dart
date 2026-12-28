@@ -14,6 +14,7 @@ import 'inbox_item.dart';
 /// tile instead, as MvpNotify draws its reminder row. No board draws a
 /// reminder in the list. An automatic nudge (nudges-1) has nobody behind
 /// it either, and has the bell, as Who hasn't's Automatic nudges row does.
+/// An ask for photos (photos-2) has the camera, as its card in the chat.
 class InboxPicture extends StatelessWidget {
   const InboxPicture({
     super.key,
@@ -36,6 +37,9 @@ class InboxPicture extends StatelessWidget {
     if (item.nudge == InboxNudge.autoAnswer ||
         item.nudge == InboxNudge.autoOther) {
       return const AppRowIcon(AppIcons.bell);
+    }
+    if (item.kind == PushKind.photoAsk) {
+      return const AppRowIcon(AppIcons.camera);
     }
     final actorId = item.actorId;
     final member = actorId == null ? null : crew.member(actorId);

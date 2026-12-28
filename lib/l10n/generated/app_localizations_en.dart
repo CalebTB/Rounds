@@ -9475,4 +9475,288 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plusLeavingOpen => 'Open Apple';
+
+  @override
+  String get photosAskTitle => 'Got photos from last night?';
+
+  @override
+  String get collageTitle => 'Collage';
+
+  @override
+  String get eventCoverTitle => 'Event cover';
+
+  @override
+  String get photosAskTitleDay => 'Got photos from yesterday?';
+
+  @override
+  String get photosAskBody =>
+      'They go on the event, not in the chat, and they stay after the chat clears.';
+
+  @override
+  String get photosAskCountTitle => 'Photos from last night';
+
+  @override
+  String get photosAskCountTitleDay => 'Photos from yesterday';
+
+  @override
+  String get photosAskSeeAll => 'See all';
+
+  @override
+  String photosAskClearsTitle(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'This chat clears on $dayString';
+  }
+
+  @override
+  String photosAskClearsStay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your $count photos stay on the event.',
+      one: 'Your 1 photo stays on the event.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosAskClearsStayAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your $count photos stay',
+      one: 'Your 1 photo stays',
+    );
+    return '$_temp0 on the event. Still have some on your phone? Add them now.';
+  }
+
+  @override
+  String get photosAskClearsAdd =>
+      'Still have photos on your phone? Add them to the event now, and they stay.';
+
+  @override
+  String photosAskCardLine(String app) {
+    return '$app asked for photos';
+  }
+
+  @override
+  String get photosAskCardLineClears => 'This chat clears soon';
+
+  @override
+  String inboxPhotoAsk(String title) {
+    return 'Got photos from $title last night? Add them for everyone.';
+  }
+
+  @override
+  String inboxPhotoAskDay(String title) {
+    return 'Got photos from $title yesterday? Add them for everyone.';
+  }
+
+  @override
+  String pushPhotoAskTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String get pushPhotoAskBody =>
+      'Got photos from last night? Add them for everyone.';
+
+  @override
+  String pushPhotoAskDayTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String get pushPhotoAskDayBody =>
+      'Got photos from yesterday? Add them for everyone.';
+
+  @override
+  String get collageNext => 'Next';
+
+  @override
+  String collagePicked(int count, int limit) {
+    return '$count of $limit picked';
+  }
+
+  @override
+  String collagePickedAll(int count, int limit) {
+    return '$count of $limit picked. Tap one to swap it out.';
+  }
+
+  @override
+  String collagePhotoPicked(String photo, int number) {
+    return '$photo, number $number';
+  }
+
+  @override
+  String get collageBack => 'Photos';
+
+  @override
+  String get collageLayouts => 'Layout';
+
+  @override
+  String get collageLayoutGrid => 'Grid';
+
+  @override
+  String get collageLayoutBig => 'Big one';
+
+  @override
+  String get collageLayoutPrints => 'Prints';
+
+  @override
+  String collageDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String collageLabel(int count, String event) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Collage of $count photos from $event',
+      one: 'Collage of 1 photo from $event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collageShare => 'Share';
+
+  @override
+  String get collageMaking => 'Making it…';
+
+  @override
+  String collageFileName(String event) {
+    return '$event collage';
+  }
+
+  @override
+  String get collageFailed =>
+      'Couldn’t make the collage. Check your connection and try again.';
+
+  @override
+  String get eventCoverRowNote => 'On Home and the event.';
+
+  @override
+  String get eventCoverAdd => 'Add';
+
+  @override
+  String get eventCoverChange => 'Change';
+
+  @override
+  String get eventCoverMenuNote => 'A picture for Home and the event';
+
+  @override
+  String eventCoverPastMenuLine(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · You hosted';
+  }
+
+  @override
+  String get eventCoverPastMenuNote => 'Pick the photo on top';
+
+  @override
+  String get eventCoverMakeCollage => 'Make a collage';
+
+  @override
+  String get eventCoverChoosePhone => 'Choose from your phone';
+
+  @override
+  String get eventCoverChooseEvent => 'Use a photo from this event';
+
+  @override
+  String get eventCoverRemove => 'Remove cover';
+
+  @override
+  String get eventCoverRemoveNote => 'The photo stays in Photos';
+
+  @override
+  String get eventCoverRemoved => 'Cover removed.';
+
+  @override
+  String get eventCoverRemovedStays =>
+      'Cover removed. The photo stays in Photos.';
+
+  @override
+  String get eventCoverChangeFailed =>
+      'The cover didn’t change. Check your connection and try again.';
+
+  @override
+  String get eventCoverDone => 'Done';
+
+  @override
+  String get eventCoverPickNote => 'Everyone in the event sees it.';
+
+  @override
+  String get eventCoverNone => 'No cover';
+
+  @override
+  String get eventCoverPickToday => 'Today';
+
+  @override
+  String eventCoverPhotoLabel(int position, int count) {
+    return 'Photo $position of $count';
+  }
+
+  @override
+  String get eventCoverUploading => 'The cover is uploading';
+
+  @override
+  String get eventCoverUploadFailed => 'The cover didn’t upload';
+
+  @override
+  String get eventCoverUploadFailedNote => 'Only you see this.';
+
+  @override
+  String get eventCoverTryAgain => 'Try again';
+
+  @override
+  String get eventCoverMake => 'Make it the event cover';
+
+  @override
+  String get eventCoverStop => 'Stop using as cover';
+
+  @override
+  String get eventCoverIs => 'The event cover';
+
+  @override
+  String get eventCoverGoesToo => 'The event loses its cover too';
+
+  @override
+  String get eventCoverMade => 'It’s the event cover now.';
+
+  @override
+  String get eventCoverLastWeekend => 'Last weekend';
+
+  @override
+  String get eventCoverThisWeekend => 'This weekend';
+
+  @override
+  String get eventCoverPastWeek => 'This past week';
+
+  @override
+  String get eventCoverSeePhotos => 'See photos';
+
+  @override
+  String eventCoverPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventCoverMark => 'Cover';
+
+  @override
+  String get eventCoverOnNow => 'On now';
 }

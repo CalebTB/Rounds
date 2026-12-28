@@ -5,9 +5,10 @@ import '../../core/clock/phone_time_zone.dart';
 import '../../core/clock/phone_today.dart';
 import '../events/event.dart';
 
-/// Where an event's chat stands against its 7-day clear, on this phone
-/// (Sprint 9): the server deletes every message `chat_keep_days` after the
-/// event's day is over (`clear_old_chats`, from `ends_at`), and the past
+/// Where an event's chat stands against its clear, on this phone (Sprint
+/// 9): the server deletes every message 7 days after the event's day is
+/// over, or 30 in a group with Rounds+ (photos-2; `eventChatDaysProvider`
+/// says which; `clear_old_chats`, from `ends_at`), and the past
 /// event's page says it is coming, then that it happened (MvpEventPast:
 /// "The chat was cleared on Oct 24, 7 days after the event.").
 ///
@@ -25,7 +26,7 @@ class ChatClearing {
     required this.cleared,
   });
 
-  /// [event]'s clear as of [today], with [keepDays] from `app_config`.
+  /// [event]'s clear as of [today], with the [keepDays] its chat has.
   /// Only for an event with a day.
   factory ChatClearing.of(
     Event event, {
@@ -72,13 +73,23 @@ class ChatClearing {
     required PhoneTimeZone zone,
   }) {
     final clears = momentOf(endsAt: endsAt, keepDays: keepDays);
-    final clearsAtMidnight = zone
-        .momentAt(zone.dayOf(clears))
-        .isAtSameMomentAs(clears);
-    final left =
-        zone.dayOf(now).daysUntil(zone.dayOf(clears)) -
-        (clearsAtMidnight ? 1 : 0);
+    final left = zone.dayOf(now).daysUntil(lastDayOf(clears, zone: zone));
     return left < 0 ? 0 : left;
+  }
+
+  /// The last day on this phone's calendar a chat can be read that the
+  /// server clears at [clearsAt]: the day before, when that is the very
+  /// start of a day here. The chat's "This chat clears on Nov 16" names it
+  /// (photos-2), so it agrees with [daysLeftOf]'s count beside it.
+  static CalendarDay lastDayOf(
+    DateTime clearsAt, {
+    required PhoneTimeZone zone,
+  }) {
+    final day = zone.dayOf(clearsAt);
+    final atItsStart = zone.momentAt(day).isAtSameMomentAs(clearsAt);
+    return atItsStart
+        ? CalendarDay.of(day.toDateTime().subtract(const Duration(days: 1)))
+        : day;
   }
 
   /// The day it clears, as the board counts it.

@@ -42,7 +42,8 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
   bool _readying = false;
 
   /// Each photo from this phone as everyone can see it, just before it
-  /// leaves the list: to keep its place in a grid, or to make it the cover.
+  /// leaves the list, so a grid can keep its place and a cover its
+  /// picture.
   Stream<PhotoLanded> get landed => _landed.stream;
 
   @override
@@ -60,7 +61,30 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
   /// Adds [photos] to the event, in order, and returns each one's key. The
   /// caller has checked that the person may add photos; the server checks
   /// again. Nothing is added when nobody is signed in.
-  List<String> add(String eventId, List<ReadPhoto> photos) {
+  List<String> add(String eventId, List<ReadPhoto> photos) =>
+      _add(eventId, photos, forCover: false);
+
+  /// Adds a photo that becomes the event's cover once it lands, and returns
+  /// its key, or null when nobody is signed in. A cover still on its way to
+  /// the event is given up for it, so the last one picked is the one shown.
+  /// For the host only, with or without Rounds+.
+  String? addCover(String eventId, ReadPhoto photo) {
+    giveUpCover(eventId);
+    return _add(eventId, [photo], forCover: true).firstOrNull;
+  }
+
+  /// Gives up a cover still on its way to the event, or that failed.
+  void giveUpCover(String eventId) {
+    for (final upload in state) {
+      if (upload.eventId == eventId && upload.forCover) giveUp(upload.key);
+    }
+  }
+
+  List<String> _add(
+    String eventId,
+    List<ReadPhoto> photos, {
+    required bool forCover,
+  }) {
     if (ref.read(currentPersonProvider) == null) return const [];
     final ids = ref.read(idMakerProvider);
     final added = [
@@ -73,7 +97,7 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
     state = [
       ...state,
       for (final (:key, work: _) in added)
-        PhotoUpload(key: key, eventId: eventId),
+        PhotoUpload(key: key, eventId: eventId, forCover: forCover),
     ];
     _next();
     _readyNext();
@@ -223,6 +247,7 @@ class PhotoUploads extends Notifier<List<PhotoUpload>> {
       photoId: photoId,
       width: shrunk.width,
       height: shrunk.height,
+      forCover: upload.forCover,
     );
     work.started = true;
     if (!_has(upload.key, work)) {

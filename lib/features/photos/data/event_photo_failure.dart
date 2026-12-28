@@ -18,7 +18,8 @@ enum EventPhotoFailureKind {
   /// nobody is signed in (RD001).
   notFound,
 
-  /// Removing a photo that isn't theirs to remove (RD104).
+  /// Removing a photo that isn't theirs to remove (RD104), or setting the
+  /// cover of an event they don't host (RD056).
   notYours,
 
   /// Too many photos started this hour, or too many still uploading to
@@ -60,7 +61,7 @@ EventPhotoFailureKind eventPhotoFailureKindForCode(String? code) =>
       'RD101' => EventPhotoFailureKind.full,
       'RD015' => EventPhotoFailureKind.cancelled,
       'RD001' || 'RD007' || 'RD102' => EventPhotoFailureKind.notFound,
-      'RD104' => EventPhotoFailureKind.notYours,
+      'RD104' || 'RD056' => EventPhotoFailureKind.notYours,
       'RD047' => EventPhotoFailureKind.tooMany,
       '23505' => EventPhotoFailureKind.placeLost,
       _ => EventPhotoFailureKind.refused,

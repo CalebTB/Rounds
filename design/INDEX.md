@@ -830,6 +830,66 @@ An event is two pages, Details and Photos, side by side under one switch. With R
 | Motion 56 · Through the album | `design/motion/MotionAlbum.dc.html` | Approved Dec 25. From the Crew tab’s card into the album, through its years and into an event’s photos. A picture fades in over its tile as it loads. |
 | Motion 60 · Swipe between Details and Photos | `design/motion/MotionEventPages.dc.html` | Approved Dec 25. An event’s two pages, Details and Photos, side by side under one switch: a swipe or a tap moves between them (Caleb, Dec 25). |
 
+## Photos piece 2 · More from the photos
+
+The day after an event its chat asks for photos, in a group with Rounds+; the photos go on the event, the card counts them, and the chat lasts a month and says so before it clears. Up to six of an event’s photos make one collage to share, in three layouts. The host gives an event a cover, a picture that shows on Home, on its row and at the top of the event before, during and after; covers are free for every group (Caleb, Dec 25). Approved by Caleb on Dec 25, 2026, with the whole Rounds · Photos canvas, and copied here on his yes of Dec 27, 2026, from version `1798252245-22a4`. The boards’ sample pictures stay on the canvas: the boards name them as `./photo-<name>.jpg`. Each note names the part that builds the board. Menus are built with the one bordered list (Caleb, Dec 27), where a board still draws stacked boxes. Nothing here tells a group without Rounds+ what it lacks (Caleb, Dec 27).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Home, covers on what’s next | `design/screens/light/V2HomeUpNextCover.dc.html` | Dark: `design/screens/dark/DarkV2HomeUpNextCover.dc.html`. Part C. |
+| Home, while an event is on | `design/screens/light/V2HomeOnNow.dc.html` | Dark: `design/screens/dark/DarkV2HomeOnNow.dc.html`. Part C. |
+| Home, no cover on what’s next | `design/screens/light/V2HomeCoverMixed.dc.html` | Dark: `design/screens/dark/DarkV2HomeCoverMixed.dc.html`. Part C. |
+| Events, covers on some rows | `design/screens/light/V2EventsCovers.dc.html` | Dark: `design/screens/dark/DarkV2EventsCovers.dc.html`. Part C. |
+| Upcoming event with a cover | `design/screens/light/V2EventCoverUpcoming.dc.html` | Dark: `design/screens/dark/DarkV2EventCoverUpcoming.dc.html`. Part C. |
+| Its Photos page, before the event | `design/screens/light/V2EventCoverUpcomingPhotos.dc.html` | Dark: `design/screens/dark/DarkV2EventCoverUpcomingPhotos.dc.html`. Part C. |
+| While it’s on, with a cover | `design/screens/light/V2EventCoverToday.dc.html` | Dark: `design/screens/dark/DarkV2EventCoverToday.dc.html`. Part C. |
+| While it’s on, its Photos page | `design/screens/light/V2EventCoverTodayPhotos.dc.html` | Dark: `design/screens/dark/DarkV2EventCoverTodayPhotos.dc.html`. Part C. |
+| Scrolled, the cover folds away | `design/screens/light/V2EventCoverScrolled.dc.html` | Dark: `design/screens/dark/DarkV2EventCoverScrolled.dc.html`. Part C. |
+| New event, Event cover is a row | `design/screens/light/V2CreateCover.dc.html` | Dark: `design/screens/dark/DarkV2CreateCover.dc.html`. Part C. |
+| The phone’s own picker, one photo | `design/screens/light/V2CoverPhone.dc.html` | Dark: `design/screens/dark/DarkV2CoverPhone.dc.html`. Part C. The phone’s own screen: drawn to show the step, nothing to build. |
+| Any photo fills the space by itself | `design/screens/light/V2CoverFits.dc.html` | Dark: `design/screens/dark/DarkV2CoverFits.dc.html`. Part C. A sheet of shapes, not a screen: the same photo in each space a cover fills. |
+| New event, with a cover | `design/screens/light/V2CreateCovered.dc.html` | Dark: `design/screens/dark/DarkV2CreateCovered.dc.html`. Part C. |
+| Sent, the cover is still uploading | `design/screens/light/V2CoverUploading.dc.html` | Dark: `design/screens/dark/DarkV2CoverUploading.dc.html`. Part C. |
+| The cover didn’t upload | `design/screens/light/V2CoverFailed.dc.html` | Dark: `design/screens/dark/DarkV2CoverFailed.dc.html`. Part C. |
+| The host’s menu, Event cover is new | `design/screens/light/V2EventMenuUpcoming.dc.html` | Dark: `design/screens/dark/DarkV2EventMenuUpcoming.dc.html`. Part C. Drawn with the older stacked boxes: built with the one bordered list (Caleb, Dec 27), so read it for its rows, icons and words. |
+| Edit event, change its cover | `design/screens/light/V2EditCovered.dc.html` | Dark: `design/screens/dark/DarkV2EditCovered.dc.html`. Part C. |
+| Event cover, once it has one | `design/screens/light/V2CoverChange.dc.html` | Dark: `design/screens/dark/DarkV2CoverChange.dc.html`. Part C. Drawn with the older stacked boxes: built with the one bordered list (Caleb, Dec 27), so read it for its rows, icons and words. |
+| Use a photo already on the event | `design/screens/light/V2CoverFromEvent.dc.html` | Dark: `design/screens/dark/DarkV2CoverFromEvent.dc.html`. Part C. |
+| After the cover is removed | `design/screens/light/V2CoverRemoved.dc.html` | Dark: `design/screens/dark/DarkV2CoverRemoved.dc.html`. Part C. |
+| Free group, an event with a cover | `design/screens/light/V2FreeEventCover.dc.html` | Dark: `design/screens/dark/DarkV2FreeEventCover.dc.html`. Part C. A group without Rounds+: covers are free for everyone (Caleb, Dec 25). |
+| Free group, change or remove it | `design/screens/light/V2FreeCoverChange.dc.html` | Dark: `design/screens/dark/DarkV2FreeCoverChange.dc.html`. Part C. Drawn with the older stacked boxes: built with the one bordered list (Caleb, Dec 27), so read it for its rows, icons and words. |
+| Free group, after the event | `design/screens/light/V2FreePastCover.dc.html` | Dark: `design/screens/dark/DarkV2FreePastCover.dc.html`. Part C. |
+| Free group, its Photos page | `design/screens/light/V2FreePastCoverLocked.dc.html` | Dark: `design/screens/dark/DarkV2FreePastCoverLocked.dc.html`. Part C. The locked Photos page under the cover is `photos-1`’s, as built. |
+| The ask, as a notification | `design/screens/light/V2PhotosPush.dc.html` | Dark: `design/screens/dark/DarkV2PhotosPush.dc.html`. Part A. A notification on the lock screen: the words are what is built. |
+| The ask, the morning after | `design/screens/light/V2ChatPhotoAsk.dc.html` | Dark: `design/screens/dark/DarkV2ChatPhotoAsk.dc.html`. Part A. |
+| The ask once photos are in | `design/screens/light/V2ChatPhotoCount.dc.html` | Dark: `design/screens/dark/DarkV2ChatPhotoCount.dc.html`. Part A. |
+| Three days before the chat clears | `design/screens/light/V2ChatClearsSoon.dc.html` | Dark: `design/screens/dark/DarkV2ChatClearsSoon.dc.html`. Part A. |
+| Make a collage from the photos | `design/screens/light/V2CollageStart.dc.html` | Dark: `design/screens/dark/DarkV2CollageStart.dc.html`. Part B. |
+| Pick up to six | `design/screens/light/V2CollagePick.dc.html` | Dark: `design/screens/dark/DarkV2CollagePick.dc.html`. Part B. |
+| Six picked, the rest wait | `design/screens/light/V2CollagePickFull.dc.html` | Dark: `design/screens/dark/DarkV2CollagePickFull.dc.html`. Part B. |
+| Collage, grid | `design/screens/light/V2CollageGrid.dc.html` | Dark: `design/screens/dark/DarkV2CollageGrid.dc.html`. Part B. |
+| Collage, big one | `design/screens/light/V2CollageBig.dc.html` | Dark: `design/screens/dark/DarkV2CollageBig.dc.html`. Part B. |
+| Collage, prints | `design/screens/light/V2CollagePrints.dc.html` | Dark: `design/screens/dark/DarkV2CollagePrints.dc.html`. Part B. |
+| Collage of six | `design/screens/light/V2CollageSix.dc.html` | Dark: `design/screens/dark/DarkV2CollageSix.dc.html`. Part B. |
+| Sharing a collage, the phone’s own sheet | `design/screens/light/V2CollageShare.dc.html` | Dark: `design/screens/dark/DarkV2CollageShare.dc.html`. Part B. The share sheet is the phone’s own. |
+| Each layout with one to six photos | `design/screens/light/V2CollageSizes.dc.html` | Dark: `design/screens/dark/DarkV2CollageSizes.dc.html`. Part B. A sheet of layouts, not a screen: each of the three with one to six photos. |
+| Past event menu, for the host | `design/screens/light/V2EventMenuPast.dc.html` | Dark: `design/screens/dark/DarkV2EventMenuPast.dc.html`. Part C. Drawn with the older stacked boxes: built with the one bordered list (Caleb, Dec 27), so read it for its rows, icons and words. |
+| Pick the event’s cover | `design/screens/light/V2CoverPick.dc.html` | Dark: `design/screens/dark/DarkV2CoverPick.dc.html`. Part C. |
+| Make a photo the cover | `design/screens/light/V2PhotoMenuCover.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenuCover.dc.html`. Part C. Drawn with the older stacked boxes: built with the one bordered list (Caleb, Dec 27), so read it for its rows, icons and words. |
+| Photo menu, on the cover photo | `design/screens/light/V2PhotoMenuCovered.dc.html` | Dark: `design/screens/dark/DarkV2PhotoMenuCovered.dc.html`. Part C. Drawn with the older stacked boxes: built with the one bordered list (Caleb, Dec 27), so read it for its rows, icons and words. |
+| Past event with a cover, Details | `design/screens/light/V2EventCover.dc.html` | Dark: `design/screens/dark/DarkV2EventCover.dc.html`. Part C. |
+| Past event with a cover, Photos | `design/screens/light/V2EventCoverPhotos.dc.html` | Dark: `design/screens/dark/DarkV2EventCoverPhotos.dc.html`. Part C. |
+| Past events with covers | `design/screens/light/V2EventsPastCover.dc.html` | Dark: `design/screens/dark/DarkV2EventsPastCover.dc.html`. Part C. |
+| Home, the week after an event | `design/screens/light/V2HomeCover.dc.html` | Dark: `design/screens/dark/DarkV2HomeCover.dc.html`. Part C. “Last weekend” shows for a week, in a group with Rounds+ only. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 57 · The ask in the chat | `design/motion/MotionPhotoAsk.dc.html` | Approved Dec 25. The ask settles into the event’s chat as every card does (Motion 51) and is one card, updated in place: the question becomes a count, a row of photos opens in it and each photo pops into its spot. The clock chip turns yellow before the chat clears. Reduce Motion: the card and photos crossfade in. Part A. |
+| Motion 58 · Making a collage | `design/motion/MotionCollage.dc.html` | Approved Dec 25. A number pops on a picked photo, the picked photos move into the collage in the order they were picked, and a new layout moves every photo; prints tilt as they land. The name, date and mark never move or change size. Reduce Motion: layouts crossfade. Part B. |
+| Motion 59 · A photo becomes the cover | `design/motion/MotionCover.dc.html` | Approved Dec 25. From an open photo’s menu the photo moves to the top of its event, and a past event with a cover opens from its row and shrinks back into it, Home’s Last weekend card too. Picking another cover crossfades the picture in place. Reduce Motion: the photo crossfades between places. Part C. |
+| Motion 61 · An event with a cover opens | `design/motion/MotionCoverOpens.dc.html` | Approved Dec 25. Motion 14 with a picture: the card grows into the page and its picture grows to the top, the words fade and never grow; Back returns all of it, from where the picture is if the page was scrolled. Scrolled, the picture goes with the page and the small name fades in. Events with no cover open as they do today. Reduce Motion: a crossfade, nothing grows. Part C. |
+| Motion 62 · Choosing a cover | `design/motion/MotionCoverPick.dc.html` | Approved Dec 25. The phone’s own picker comes and goes, the picture pops into the Event cover row, the row’s words make room and Add becomes Change. Nothing to position: the picture fills each space from its middle (Caleb, Dec 25). Sent with a cover, the event opens with it on top and a small ring until it is uploaded. Reduce Motion: the picture fades in, nothing pops. Part C. |
+
 ## Themes piece 1 · Ocean, Forest, Sunset, Mono
 
 The owner of a group with Rounds+ picks how the app looks for everyone in it: the original look or one of four themes, light and dark. A free group has no Theme row, and neither does one whose Rounds+ ended; its pick is kept and comes back with Rounds+ (Caleb, Dec 27, 2026). Boards approved by Caleb on Dec 27, 2026; the plan is `docs/sprints/themes-plan.md`. Drawn on the canvas Rounds Themes. The colors are in `design/system/themes.md`.

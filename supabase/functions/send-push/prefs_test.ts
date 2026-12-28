@@ -15,6 +15,7 @@ Deno.test("everything goes out with every switch on, or with no settings row", (
     "event_new", "event_changed", "event_cancelled", "rsvp_nudge", "santa_nudge", "santa_drawn", "reminder",
     "poll_new", "poll_nudge", "poll_picked", "birthday", "chat_message",
     "expense_new", "balance_paid", "balance_nudge", "slot_removed", "chat_reaction", "chat_mention",
+    "photo_ask",
   ]) {
     assertEquals(allowsPush(kind, ALL_ON), true, kind);
     assertEquals(allowsPush(kind, undefined), true, kind);
@@ -44,6 +45,7 @@ Deno.test("chat messages off stops the chat push only", () => {
   assertEquals(allowsPush("chat_message", prefs), false);
   assertEquals(allowsPush("chat_reaction", prefs), false);
   assertEquals(allowsPush("chat_mention", prefs), false);
+  assertEquals(allowsPush("photo_ask", prefs), false, "photos-2: it lands in the chat");
   assertEquals(allowsPush("event_new", prefs), true);
   assertEquals(allowsPush("reminder", prefs), true);
   assertEquals(allowsPush("rsvp_nudge", prefs), true);

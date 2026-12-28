@@ -15,7 +15,11 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../event/event_when_words.dart';
+import '../cover/cover_place.dart';
+import '../cover/event_covers.dart';
 import '../data/event_photo.dart';
+import '../data/photo_reads.dart';
+import '../data/photos_pass.dart';
 import '../shared/photo_places.dart';
 import 'photo_flight.dart';
 import 'photo_menu_sheet.dart';
@@ -50,6 +54,7 @@ class PhotoViewerView extends ConsumerStatefulWidget {
     required this.startId,
     required this.places,
     required this.tileGround,
+    this.coverPlace,
   });
 
   final String eventId;
@@ -68,6 +73,10 @@ class PhotoViewerView extends ConsumerStatefulWidget {
   /// What covers the open photo's tile on the screen under while it is
   /// open: a tile's own empty ground, in that screen's theme.
   final Color tileGround;
+
+  /// Where the event's cover goes on the screen under, or null where it
+  /// doesn't show.
+  final CoverPlace? coverPlace;
 
   @override
   ConsumerState<PhotoViewerView> createState() => _PhotoViewerViewState();
@@ -120,6 +129,9 @@ class _PhotoViewerViewState extends ConsumerState<PhotoViewerView>
   bool _measuring = false;
   Rect _full = Rect.zero;
   Rect? _tile;
+
+  /// Where a photo just made the cover is going, in place of its tile.
+  Rect? _coverBox;
 
   @override
   void initState() {
@@ -408,6 +420,7 @@ class _PhotoViewerViewState extends ConsumerState<PhotoViewerView>
     if (_working) return;
     final strings = AppLocalizations.of(context);
     final name = _people.nameOf(photo);
+    final covers = ref.read(eventCoversProvider).value;
     final choice = await showPhotoMenu(
       context,
       title: _people.isMine(photo)
@@ -421,8 +434,68 @@ class _PhotoViewerViewState extends ConsumerState<PhotoViewerView>
       reportMessage: name == null
           ? strings.photoOpenReportMessageSomeone(AppConfig.appName)
           : strings.photoOpenReportMessage(AppConfig.appName, name),
+      canSetCover: _people.canSetCover,
+      isCover: covers == null
+          ? photo.isCover
+          : covers[widget.eventId] == photo.id,
     );
-    if (choice != null && mounted) await _takeAway(photo, choice);
+    if (choice == null || !mounted) return;
+    await switch (choice) {
+      PhotoMenuChoice.makeCover => _cover(photo, off: false),
+      PhotoMenuChoice.stopCover => _cover(photo, off: true),
+      PhotoMenuChoice.remove ||
+      PhotoMenuChoice.report => _takeAway(photo, choice),
+    };
+  }
+
+  /// Makes [photo] the event's cover. Done, it flies to the top of the
+  /// event (Motion 59 · A photo becomes the cover), or from the album back
+  /// into its tile, which says so. With [off] it stops being the cover, and
+  /// goes back into its tile. With Reduce Motion on it fades instead.
+  Future<void> _cover(EventPhoto photo, {required bool off}) async {
+    if (_working || _leaving != null) return;
+    final strings = AppLocalizations.of(context);
+    final PhotoTaken went;
+    _working = true;
+    try {
+      went = await setPhotoAsCover(ref, photo, off: off);
+    } finally {
+      _working = false;
+    }
+    if (!mounted) return;
+    switch (went) {
+      case PhotoTaken.done:
+        final groupId = _people.event?.groupId;
+        final stays =
+            groupId != null &&
+            ref.read(photosPassProvider(groupId)).value?.state ==
+                PhotosPassState.on;
+        _coverBox = off ? null : widget.coverPlace?.makeReady();
+        final PhotoLeft? left;
+        if (off) {
+          left = stays ? PhotoLeft.coverOffStays : PhotoLeft.coverOff;
+        } else {
+          left = _coverBox == null ? PhotoLeft.madeCover : null;
+        }
+        _close(
+          left: left,
+          how: _still || (_coverBox ?? _tile) == null
+              ? PhotoLeaving.fading
+              : PhotoLeaving.landing,
+        );
+      case PhotoTaken.gone:
+        _close(left: PhotoLeft.gone, how: PhotoLeaving.taken);
+        refreshPhotos(ref, widget.eventId, groupId: _people.event?.groupId);
+      case PhotoTaken.failed:
+        _toasts?.show(
+          AppToastMessage.problem(
+            strings.eventCoverChangeFailed,
+            onRetry: () {
+              if (mounted) unawaited(_cover(photo, off: off));
+            },
+          ),
+        );
+    }
   }
 
   /// Removes or reports [photo]. Done, it shrinks and fades away and the
@@ -572,7 +645,9 @@ class _PhotoViewerViewState extends ConsumerState<PhotoViewerView>
         // The tile it would land on: the last one seen while it leaves,
         // should the tile go mid-way.
         final tile = _tile =
-            widget.places?.of(_currentId) ?? (_leaving == null ? null : _tile);
+            _coverBox ??
+            widget.places?.of(_currentId) ??
+            (_leaving == null ? null : _tile);
         final stage = PhotoStage.at(
           status: _run.status,
           run: _run.value,

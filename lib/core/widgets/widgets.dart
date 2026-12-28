@@ -52,6 +52,7 @@ export 'list_row/row_parts.dart';
 export 'list_row/unfolding_row.dart';
 export 'max_characters.dart';
 export 'motion/arrival_cue.dart';
+export 'motion/card_open_picture.dart' show CardOpenPicture;
 export 'motion/card_opener.dart';
 export 'motion/dim.dart';
 export 'motion/held_unfold.dart';
