@@ -25,6 +25,7 @@ import '../../support/fake_chat_repository.dart';
 import '../../support/fake_chat_thread_copies.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
+import '../../support/fake_event_photos.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_chat_poll_repository.dart';
 import '../../support/fake_headcount_repository.dart';
@@ -32,6 +33,7 @@ import '../../support/fake_id_maker.dart';
 import '../../support/fake_group_limits_repository.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_online_status.dart';
+import '../../support/fake_photos.dart';
 import '../../support/fake_pushes.dart';
 import '../../support/fake_time_zone.dart';
 import '../../support/memory_group_plus.dart';
@@ -108,6 +110,15 @@ class ChatWorld {
   /// What the group has (limits-1): no Rounds+, unless a test says so.
   final groupLimits = FakeGroupLimitsRepository();
 
+  /// The events' photos (photos-1): none, unless a test adds some.
+  final eventPhotos = FakeEventPhotos();
+
+  /// The phone's photo picker, when a test chooses photos.
+  FakePhotoPicker? picker;
+
+  /// The picture each photo's link shows, when a shot draws real ones.
+  ImageProvider Function(Uri link)? photoImages;
+
   /// What the phone remembers of each group's Rounds+: nothing, unless a
   /// test says so.
   final groupPlus = MemoryGroupPlus();
@@ -176,6 +187,9 @@ class ChatWorld {
     limits: limits,
     groupLimits: groupLimits,
     groupPlus: groupPlus,
+    eventPhotos: eventPhotos,
+    photoPicker: picker,
+    photoImages: photoImages,
     chat: chat,
     headcounts: headcounts,
     chatPolls: chatPolls,

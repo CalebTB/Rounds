@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
+import '../../core/theme/event_cover_amounts.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../photos/cover/event_cover_card.dart';
 import 'event_summary.dart';
 import 'event_words.dart';
 
@@ -12,6 +14,10 @@ import 'event_words.dart';
 /// standard card that opens the event's page, holding the date tile in the
 /// Past tone, the title in `body-strong`, and "8 went" in `footnote` and
 /// `text-muted` under it, `space-3` from the tile. Nobody went: no line.
+///
+/// One with a cover has it across its top (V2EventsPastCover,
+/// `EventCoverCard`), and one with photos says how many: "8 went · 18
+/// photos".
 ///
 /// The board's "all settled" and "You owe $18" are Money's (Sprint 10) and
 /// aren't shown yet.
@@ -32,6 +38,7 @@ class PastEventCard extends StatelessWidget {
     required this.zone,
     required this.went,
     required this.onOpen,
+    this.photos = 0,
     this.cancelledLine,
   });
 
@@ -43,6 +50,9 @@ class PastEventCard extends StatelessWidget {
 
   /// Everyone who said Going, with their guests (`goingHeadcount`).
   final int went;
+
+  /// How many photos it has (`eventPhotoCountsProvider`).
+  final int photos;
   final VoidCallback onOpen;
 
   /// For a cancelled event, who cancelled it (`eventCancelledLine`).
@@ -57,9 +67,10 @@ class PastEventCard extends StatelessWidget {
     final cancelled = event.isCancelled;
     final line = cancelled
         ? cancelledLine
-        : went > 0
-        ? strings.eventsPastWent(went)
-        : null;
+        : eventDetailsLine(strings, [
+            if (went > 0) strings.eventsPastWent(went),
+            if (photos > 0) strings.eventCoverPhotoCount(photos),
+          ]);
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -87,7 +98,9 @@ class PastEventCard extends StatelessWidget {
       ],
     );
     return MergeSemantics(
-      child: AppCard(
+      child: EventCoverCard(
+        eventId: event.id,
+        height: EventCoverAmounts.pastCard,
         onTap: onOpen,
         child: TextAndEnd(
           endLeads: true,

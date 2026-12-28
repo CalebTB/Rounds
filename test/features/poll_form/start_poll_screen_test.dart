@@ -199,6 +199,7 @@ void main() {
       pollChoicesMaxCount: 6,
       pollMaxDays: 3,
       crewChat: CrewChatKeep(keepDays: 365),
+      eventChat: EventChatKeep(keepDays: 7),
     );
     await world.pump(tester);
     await openPoll(tester);

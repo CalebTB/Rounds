@@ -115,7 +115,7 @@ class EventPage extends StatelessWidget {
           else
             // The details sit `space-4` under the switch
             // (V2EventDetailsUpcoming), which keeps `space-3` itself.
-            const SizedBox(height: AppSpacing.space1),
+            SizedBox(height: top.hasSwitch ? AppSpacing.space1 : 0),
           rising(2, EventDetails(view: view, when: when)),
           rising(
             3,

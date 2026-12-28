@@ -24,6 +24,10 @@ import 'nudges_1_auto_shots.dart';
 import 'photos_1_album_shots.dart';
 import 'photos_1_event_shots.dart';
 import 'photos_1_viewer_shots.dart';
+import 'photos_2_ask_shots.dart';
+import 'photos_2_collage_shots.dart';
+import 'photos_2_cover_shots.dart';
+import 'photos_2_cover_tabs_shots.dart';
 import 'plus_1_leaving_shots.dart';
 import 'plus_1_pass_shots.dart';
 import 'plus_2_app_icons_shots.dart';
@@ -99,6 +103,10 @@ final List<BoardShot> boardShots = [
   ...limits1EmojiShots,
   ...limits1ScreensShots,
   ...search1Shots,
+  ...photos2AskShots,
+  ...photos2CollageShots,
+  ...photos2CoverShots,
+  ...photos2CoverTabsShots,
   ...themes1Shots,
   ...plus1LeavingShots,
   ...plus1PassShots,

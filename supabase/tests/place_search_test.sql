@@ -147,7 +147,7 @@ select is(
   (select value from public.app_config where key = 'rate_window_minutes'),
   '60'::jsonb, 'an hour');
 select matches(obj_description('public.app_config'::regclass),
-  'rate_place_searches_max_count \(the most address lookups one person makes in rate_window_minutes, places-1\)\. Readable without signing in\.$',
+  'rate_place_searches_max_count \(the most address lookups one person makes in rate_window_minutes, places-1\).* Readable without signing in\.$',
   'app_config''s comment lists the new key, before its last sentence');
 select matches(obj_description('public.app_config'::regclass),
   'search_results_max_count.*plus_slots.*rate_photos_max_count.*push_buttons_min_app_version',

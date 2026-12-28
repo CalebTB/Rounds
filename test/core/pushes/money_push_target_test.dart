@@ -21,8 +21,8 @@ void main() {
 
   test('only a chat message, a crew chat\'s message (chat piece 2), a '
       'balance marked paid, a thing taken off the bring list, a birthday '
-      'card and a friend\'s birthday today (bday-1) don\'t need you: every '
-      'other kind rings the bell', () {
+      'card, a friend\'s birthday today (bday-1) and an ask for photos '
+      '(photos-2) don\'t need you: every other kind rings the bell', () {
     for (final kind in PushKind.values) {
       expect(
         kind.needsYou,
@@ -33,7 +33,9 @@ void main() {
             // A birthday card waiting, and a friend's birthday today,
             // only tell (bday-1).
             kind != PushKind.birthdayCard &&
-            kind != PushKind.birthdayToday,
+            kind != PushKind.birthdayToday &&
+            // An ask for photos, which nobody owes (photos-2).
+            kind != PushKind.photoAsk,
         reason: '$kind',
       );
     }

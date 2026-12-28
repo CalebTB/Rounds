@@ -3,6 +3,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import 'card_open_picture.dart';
 import 'dim.dart';
 import 'edge_swipe_back.dart';
 import 'keeps_motion_length.dart';
@@ -17,6 +18,12 @@ import 'reduce_motion.dart';
 /// screen behind sinks back to 94% and dims. Back plays it in reverse,
 /// shrinking the page into its card. The page's own title and details rise
 /// in, in order, as the page does that part (`EventScreen.opening`).
+///
+/// With a picture on the card and on the page (Motion 61 · Card with a
+/// cover; `CardOpenPicture`), the picture itself moves and grows from the
+/// one to the other, its corners with it, above everything else in the
+/// box, and all of it runs on `easeSettle`. The page's own takes over as
+/// it lands. Back takes it home the same way.
 ///
 /// On iPhone a swipe in from the left edge takes it back, following the
 /// finger; Android's back gesture pops it as any screen. With Reduce Motion
@@ -41,8 +48,9 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
     required this.builder,
     this.radius = AppRadii.radiusMd,
     this.onCovered,
+    CardPictureSlot? cardPicture,
     super.settings,
-  });
+  }) : _cardPicture = cardPicture ?? CardPictureSlot();
 
   /// The card on screen, measured when the page opens and closes.
   final GlobalKey card;
@@ -61,6 +69,23 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
   /// Called once the box has first been drawn over the card, so the card
   /// can hide without a frame of neither.
   final VoidCallback? onCovered;
+
+  /// The card's picture, the copy's and the page's, when they have one.
+  final CardPictureSlot _cardPicture;
+  final _copyPicture = CardPictureSlot();
+  final _pagePicture = CardPictureSlot();
+
+  /// The picture on its way between them, or null while there isn't one
+  /// at both ends.
+  final _move = ValueNotifier<CardPictureMove?>(null);
+
+  /// What says when the copy's and the page's own picture hide.
+  late final Listenable _moves = Listenable.merge([animation, _move]);
+
+  /// Whether this open or this Back has a picture to move, which runs it
+  /// on `easeSettle`. Read as it starts, so the curve never changes under
+  /// way.
+  bool _settles = false;
 
   /// Where the card is in the navigator, at its full size, or null when
   /// there is no card to grow from or shrink into.
@@ -83,6 +108,11 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
     curve: AppEasing.easeGlide,
     reverseCurve: AppEasing.easeGlide.flipped,
   );
+  late final CurvedAnimation _settle = CurvedAnimation(
+    parent: animation!,
+    curve: AppEasing.easeSettle,
+    reverseCurve: AppEasing.easeSettle.flipped,
+  );
 
   /// The share of `durationBase` a `durationFast` fade takes.
   static final double _fastShare =
@@ -96,6 +126,12 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
     curve: Interval(0, _fastShare, curve: AppEasing.easeSettle),
     reverseCurve: Interval(1 - _fastShare, 1, curve: AppEasing.easeSettle),
   );
+
+  /// How much of the moving picture shows: all of it until it is about to
+  /// land, then it gives way to the page's own, already under it, so what
+  /// lies on that one comes in rather than appearing.
+  double get _moving =>
+      ((1 - animation!.value) / (_fastShare / 2)).clamp(0.0, 1.0);
 
   @override
   Duration get transitionDuration => AppDurations.durationBase;
@@ -114,12 +150,16 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
 
   @override
   TickerFuture didPush() {
+    _settles = _cardPicture.hasPicture;
     _follow();
+    // The page is laid out after its first frame.
+    _followAfterFrame();
     return super.didPush();
   }
 
   @override
   bool didPop(T? result) {
+    if (!popGestureInProgress) _settles = _pagePicture.hasPicture;
     _follow();
     return super.didPop(result);
   }
@@ -133,9 +173,31 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
     _copy = closed();
     if (_copy == null) {
       _from = null;
+      _move.value = null;
       return;
     }
-    _from = _measure() ?? _from;
+    _from = _measure(card.currentContext?.findRenderObject()) ?? _from;
+    _move.value = _findMove();
+  }
+
+  /// The picture's two ends as they are now, or null without both.
+  CardPictureMove? _findMove() {
+    final from = _measure(_cardPicture.box);
+    final landing = _pagePicture.box;
+    final area = navigator?.context.findRenderObject();
+    final picture = _pagePicture.picture;
+    if (from == null || landing == null || picture == null) return null;
+    if (area is! RenderBox) return null;
+    return CardPictureMove(
+      from: from,
+      to: MatrixUtils.transformRect(
+        landing.getTransformTo(area),
+        Offset.zero & landing.size,
+      ),
+      fromCorners: _cardPicture.corners,
+      toCorners: _pagePicture.corners,
+      picture: picture,
+    );
   }
 
   /// [_follow] once the frame being built is done.
@@ -153,18 +215,19 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
   void dispose() {
     _gone = true;
     _glide.dispose();
+    _settle.dispose();
+    _move.dispose();
     _fade.dispose();
     super.dispose();
   }
 
-  /// The card's box in the navigator at its full size, or null once the
-  /// card has gone.
+  /// The box of the card, or of its picture, in the navigator at its full
+  /// size, or null once it has gone.
   ///
   /// While the screen behind is sunk it is measured inside the sink, which
   /// fills the navigator from its top left: so it is the same whether the
   /// sink is running on its curve or following a finger.
-  Rect? _measure() {
-    final box = card.currentContext?.findRenderObject();
+  Rect? _measure(RenderObject? box) {
     final area = navigator?.context.findRenderObject();
     if (box is! RenderBox || area is! RenderBox) return null;
     if (!box.attached || !box.hasSize || !area.hasSize) return null;
@@ -207,10 +270,18 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
         builder: (context, area) {
           final whole = Offset.zero & area.biggest;
           return AnimatedBuilder(
-            animation: animation,
+            animation: _moves,
             // The page keeps one place in the tree all the way, so it
             // keeps its state when the box has filled the screen.
-            child: FadeTransition(opacity: _fade, child: child),
+            child: FadeTransition(
+              opacity: _fade,
+              child: CardPictureScope(
+                slot: _pagePicture,
+                moves: _moves,
+                hidden: () => !still && _move.value != null && _moving >= 1,
+                child: child,
+              ),
+            ),
             builder: (context, page) {
               // Going back, on its own or following a finger.
               if (animation.status == AnimationStatus.reverse ||
@@ -224,12 +295,13 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
                   ? 1.0
                   : popGestureInProgress
                   ? animation.value
-                  : _glide.value;
+                  : (_settles ? _settle : _glide).value;
               final box = Rect.lerp(from ?? whole, whole, grown)!;
               final corners = BorderRadius.circular(
                 lerpDouble(radius, 0, grown)!,
               );
               final card = _copy;
+              final move = from == null || _moving <= 0 ? null : _move.value;
               if (from != null) _announceCovered();
               // A Material, for the card's words: on a navigator over the
               // tab bar (the crew chat's) nothing above gives them the
@@ -277,7 +349,27 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
                                       child: ExcludeSemantics(
                                         child: FadeTransition(
                                           opacity: ReverseAnimation(_fade),
-                                          child: card,
+                                          child: CardPictureScope(
+                                            slot: _copyPicture,
+                                            moves: _moves,
+                                            hidden: () => _move.value != null,
+                                            child: card,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                if (move != null)
+                                  Positioned.fromRect(
+                                    rect: move.at(grown).shift(-box.topLeft),
+                                    child: IgnorePointer(
+                                      child: ExcludeSemantics(
+                                        child: Opacity(
+                                          opacity: _moving,
+                                          child: ClipRRect(
+                                            borderRadius: move.cornersAt(grown),
+                                            child: move.picture,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -328,10 +420,11 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
     Animation<double> along(double end) => secondaryAnimation.drive(
       followsFinger
           ? Tween<double>(begin: 1, end: end)
-          : Tween<double>(
-              begin: 1,
-              end: end,
-            ).chain(CurveTween(curve: AppEasing.easeGlide)),
+          : Tween<double>(begin: 1, end: end).chain(
+              CurveTween(
+                curve: _settles ? AppEasing.easeSettle : AppEasing.easeGlide,
+              ),
+            ),
     );
     return ScaleTransition(
       scale: along(MotionAmounts.cardOpenSinkScale),

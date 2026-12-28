@@ -5,6 +5,7 @@ import '../../core/clock/phone_time_zone.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../photos/cover/event_cover_card.dart';
 import 'answer_chip.dart';
 import 'event_summary.dart';
 import 'event_words.dart';
@@ -88,6 +89,9 @@ class EventCard extends StatelessWidget {
 /// The tile is coral for the soonest event ([upNext]), `coral-tint` for one
 /// waiting on your answer, and `bg` for one you've answered (DateTile
 /// README).
+///
+/// One with a cover has it small at the row's end, after the chip
+/// (V2EventsCovers, `EventCoverRow`).
 ///
 /// Only for an event with a day: a date poll's card is `PollCardBody`.
 ///
@@ -178,11 +182,14 @@ class EventCardBody extends StatelessWidget {
                 answered: summary.myAnswer != null,
               ),
       ),
-      text: TextAndEnd(
-        text: words,
-        end: cancelled
-            ? AppChip(label: strings.eventChipCancelled, compact: true)
-            : chip ?? AnswerChip(answer: summary.myAnswer),
+      text: EventCoverRow(
+        eventId: event.id,
+        child: TextAndEnd(
+          text: words,
+          end: cancelled
+              ? AppChip(label: strings.eventChipCancelled, compact: true)
+              : chip ?? AnswerChip(answer: summary.myAnswer),
+        ),
       ),
     );
   }

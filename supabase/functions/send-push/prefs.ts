@@ -5,7 +5,8 @@
 //   chat_messages    gates chat_message (Sprint 9), and chat_reaction and
 //                    chat_mention (chat-1); and the crew chat's
 //                    crew_message (chat-2). A mention gets past a muted
-//                    chat, and from notify-1 past this switch too
+//                    chat, and from notify-1 past this switch too;
+//                    and photo_ask, the event chat's ask (photos-2)
 //   event_nudge      (nudges-1) follows rsvp_nudges, unless it asks only
 //                    for a payment: then balance_reminders
 //   balance_reminders  gates balance_nudge (Sprint 10) and balance_paid,
@@ -36,6 +37,7 @@ export function allowsPush(kind: string, prefs: Prefs | undefined, row?: Notific
     case "crew_message":
     case "chat_reaction":
     case "chat_mention":
+    case "photo_ask":
       return prefs?.chat_messages ?? true;
     case "balance_nudge":
     case "balance_paid":

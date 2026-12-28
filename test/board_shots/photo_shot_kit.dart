@@ -29,6 +29,7 @@ import 'package:rounds/features/photos/data/photos_pass.dart';
 import '../features/photos/event/event_photos_kit.dart';
 import '../features/photos/viewer/photo_viewer_kit.dart' show FakePhotoSaver;
 import '../support/app_harness.dart';
+import '../support/fake_group_limits_repository.dart';
 import '../support/fake_id_maker.dart';
 
 export '../features/photos/event/event_photos_kit.dart';
@@ -47,7 +48,37 @@ const _pictures = [
 ImageProvider shotPicture(Uri link) {
   final id = link.pathSegments.last.split('.').first;
   final sum = id.codeUnits.fold(0, (sum, unit) => sum + unit);
-  return AssetImage(_pictures[_mix[sum % _mix.length] % _pictures.length]);
+  return _ShotPicture(
+    link,
+    AssetImage(_pictures[_mix[sum % _mix.length] % _pictures.length]),
+  );
+}
+
+/// The app's [picture] standing for [link]: one of its own for each link,
+/// as a phone has, since a cover tells its layers apart by their pictures.
+@immutable
+class _ShotPicture extends ImageProvider<AssetBundleImageKey> {
+  const _ShotPicture(this.link, this.picture);
+
+  final Uri link;
+  final AssetImage picture;
+
+  @override
+  Future<AssetBundleImageKey> obtainKey(ImageConfiguration configuration) =>
+      picture.obtainKey(configuration);
+
+  @override
+  ImageStreamCompleter loadImage(
+    AssetBundleImageKey key,
+    ImageDecoderCallback decode,
+  ) => picture.loadImage(key, decode);
+
+  @override
+  bool operator ==(Object other) =>
+      other is _ShotPicture && other.link == link && other.picture == picture;
+
+  @override
+  int get hashCode => Object.hash(link, picture);
 }
 
 /// Which picture each photo in a row of ids shows, mixed so a grid three
@@ -194,6 +225,10 @@ class BonfireShot {
     );
     world.photos.passes = {world.groupId: pass};
     if (photos != null) world.photos.byEvent = {id: photos(id)};
+    // With Rounds+ the event's chat was kept a month (photos-2).
+    if (pass.state == PhotosPassState.on) {
+      world.groupLimits.byGroup[world.groupId] = fakePlusGroupLimits;
+    }
   }
 
   final EventWorld world;
@@ -248,6 +283,7 @@ Future<void> pumpPhotoShot(
     chat: world.chat,
     money: world.money,
     limits: world.limits,
+    groupLimits: world.groupLimits,
     clock: world.clock,
     timeZone: zone,
     links: world.links,

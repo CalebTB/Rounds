@@ -11,6 +11,8 @@ import '../../core/navigation/tab_scroll.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../photos/cover/event_covers.dart';
+import '../photos/cover/event_photo_counts.dart';
 import 'events_providers.dart';
 import 'events_skeleton.dart';
 import 'no_plans_state.dart';
@@ -47,16 +49,22 @@ class PastEventsView extends ConsumerWidget {
     ref.listen(freshnessProvider, (_, _) {
       ref
         ..invalidate(pastEventsProvider(groupId))
-        ..invalidate(upcomingEventsProvider(groupId));
+        ..invalidate(upcomingEventsProvider(groupId))
+        ..invalidate(eventCoversProvider);
     });
     final loads = [events, crew];
+    // The cards wait for their covers, and show without them if they fail.
+    final coversKnown = ref.watch(eventCoversKnownProvider);
     return LoadView(
-      hasContent: loads.every((load) => load.hasValue),
+      hasContent: coversKnown && loads.every((load) => load.hasValue),
       failed: loads.any((load) => load.hasError && !load.hasValue),
-      working: loads.any((load) => load.isLoading),
+      working: !coversKnown || loads.any((load) => load.isLoading),
       onRefresh: () {
         // What moved here leaves Upcoming the next time it shows.
-        ref.invalidate(upcomingEventsProvider(groupId));
+        ref
+          ..invalidate(upcomingEventsProvider(groupId))
+          ..invalidate(eventCoversProvider);
+        refreshEventPhotoCounts(ref, groupId);
         return Future.wait([
           ref.refresh(pastEventsProvider(groupId).future),
           ref.refresh(crewGroupProvider(groupId).future),
@@ -81,6 +89,7 @@ class PastEventsView extends ConsumerWidget {
           today: today,
           zone: zone,
           personId: personId,
+          photoCounts: ref.watch(eventPhotoCountsProvider(groupId)),
           controller: scroll,
         );
       },

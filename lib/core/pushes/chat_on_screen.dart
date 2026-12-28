@@ -46,12 +46,13 @@ class ChatOnScreen {
   }
 
   /// Whether [target] is a message for the chat on screen: an event's
-  /// chat message for its event, or a crew chat's message for its group.
+  /// chat message for its event, or its ask for photos, whose card has
+  /// just landed there (photos-2), or a crew chat's message for its group.
   /// A reaction or a mention reads as its chat's message
   /// (`PushTarget.fromData`), so it is left out too.
   bool shown(PushTarget target) => switch (target.kind) {
-    PushKind.chatMessage =>
-      target.eventId != null && target.eventId == _eventId,
+    PushKind.chatMessage ||
+    PushKind.photoAsk => target.eventId != null && target.eventId == _eventId,
     PushKind.crewMessage =>
       target.groupId != null && target.groupId == _groupId,
     _ => false,

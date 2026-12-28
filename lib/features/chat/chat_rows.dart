@@ -74,9 +74,11 @@ final class ChatUnknownRow extends ChatRow {
 }
 
 /// A card in a crew chat (Chat piece 2): a headcount, or the event one
-/// became. A headcount that became an event the thread also shows is
-/// [folded]: it folds away as the event's card rises in its place (Motion
-/// 43), and stays folded.
+/// became; a poll in either chat; or, in an event's, one of the cards
+/// Rounds posts about its photos (photos-2), which is nobody's own. A
+/// headcount that became an event the thread also shows is [folded]: it
+/// folds away as the event's card rises in its place (Motion 43), and
+/// stays folded.
 final class ChatCardRow extends ChatRow {
   const ChatCardRow(this.message, {required this.own, this.folded = false});
 

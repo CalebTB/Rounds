@@ -19,10 +19,13 @@ import 'package:rounds/features/chat_cards/chat_room_cards.dart';
 import 'package:rounds/features/chat_suggest/card_waiting.dart';
 import 'package:rounds/features/chat_suggest/card_waiting_providers.dart';
 import 'package:rounds/features/events/event_start.dart';
+import 'package:rounds/features/photos/data/event_photo_failure.dart';
+import 'package:rounds/features/photos/data/photo_reads.dart';
 
 import '../../support/fake_auth.dart';
 import '../../support/fake_card_waiting_repository.dart';
 import '../../support/fake_clock.dart';
+import '../../support/fake_event_photos.dart';
 import '../../support/fake_time_zone.dart';
 import '../chat/chat_test_kit.dart';
 
@@ -86,12 +89,14 @@ class _Cards implements ChatCardsRepository {
 void main() {
   late _Cards cards;
   late FakeCardWaitingRepository waiting;
+  late FakeEventPhotos photos;
   late ProviderContainer container;
   late ProviderSubscription<Map<String, KeptChatCard>> open;
 
   setUp(() {
     final clock = FakeClock(noonInCentral);
     cards = _Cards();
+    photos = FakeEventPhotos();
     waiting = FakeCardWaitingRepository(
       clock,
       held: {
@@ -107,6 +112,7 @@ void main() {
         phoneTimeZoneProvider.overrideWithValue(FakeTimeZone.central),
         chatCardsRepositoryProvider.overrideWithValue(cards),
         cardWaitingRepositoryProvider.overrideWithValue(waiting),
+        eventPhotosRepositoryProvider.overrideWithValue(photos),
       ],
     );
     addTearDown(container.dispose);
@@ -160,6 +166,72 @@ void main() {
     await tester.pump();
     expect(kept()['a']?.card?.title, 'a');
     await tester.pump(LoadingTiming.giveUpAfter);
+  });
+
+  testWidgets('a card about the event\'s photos waits for their first read, '
+      'at most the quiet wait, and asks for no plan\'s card (photos-2)', (
+    tester,
+  ) async {
+    const eventRoom = ChatRoom.event('e1');
+    container.listen(chatRoomCardsProvider(eventRoom), (_, _) {});
+    final eventCards = container.read(
+      chatRoomCardsProvider(eventRoom).notifier,
+    );
+    final ask = ChatMessage(
+      id: 'ask',
+      room: eventRoom,
+      kind: ChatMessageKind.photos,
+      body: '',
+      sentAt: noonInCentral.toUtc(),
+      card: const ChatPhotoAskCard(night: true),
+    );
+    photos.hold = Completer<void>();
+    var shown = false;
+    unawaited(eventCards.readWith([ask]).then((_) => shown = true));
+    await tester.pump(LoadingTiming.quietFor - const Duration(milliseconds: 1));
+    expect(shown, isFalse);
+    photos.hold!.complete();
+    await tester.pump();
+    await tester.pump();
+    expect(shown, isTrue);
+    expect(cards.reads, isEmpty);
+
+    // Once read, the page read again waits for nothing.
+    shown = false;
+    unawaited(eventCards.readWith([ask]).then((_) => shown = true));
+    await tester.pump();
+    expect(shown, isTrue);
+  });
+
+  testWidgets('photos that can\'t be read, or are slow, never keep the chat '
+      'from showing (photos-2)', (tester) async {
+    for (final slow in [true, false]) {
+      final room = ChatRoom.event('slow $slow');
+      container.listen(chatRoomCardsProvider(room), (_, _) {});
+      photos
+        ..hold = slow ? Completer<void>() : null
+        ..failure = slow ? null : EventPhotoFailureKind.offline;
+      var shown = false;
+      unawaited(
+        container
+            .read(chatRoomCardsProvider(room).notifier)
+            .readWith([
+              ChatMessage(
+                id: 'last call',
+                room: room,
+                kind: ChatMessageKind.photos,
+                body: '',
+                sentAt: noonInCentral.toUtc(),
+                card: ChatPhotoLastCallCard(clearsAt: DateTime.utc(2026, 12)),
+              ),
+            ])
+            .then((_) => shown = true),
+      );
+      await tester.pump(LoadingTiming.quietFor);
+      await tester.pump();
+      expect(shown, isTrue, reason: 'slow: $slow');
+    }
+    photos.hold = null;
   });
 
   testWidgets('a card read before is read again behind the page', (

@@ -31,6 +31,7 @@ class PastEventsList extends StatelessWidget {
     required this.today,
     required this.zone,
     required this.personId,
+    this.photoCounts = const {},
     this.controller,
   });
 
@@ -44,6 +45,9 @@ class PastEventsList extends StatelessWidget {
 
   /// Who is signed in, for "Cancelled by you".
   final String? personId;
+
+  /// How many photos each event has (`eventPhotoCountsProvider`).
+  final Map<String, int> photoCounts;
 
   /// The tab's scroll position, so tapping Events again goes to the top.
   final ScrollController? controller;
@@ -71,6 +75,7 @@ class PastEventsList extends StatelessWidget {
                 today: today,
                 zone: zone,
                 went: goingHeadcount(summary, crew),
+                photos: photoCounts[summary.event.id] ?? 0,
                 cancelledLine: summary.event.isCancelled
                     ? eventCancelledLine(
                         strings,

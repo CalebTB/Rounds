@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/core/config/group_limits.dart';
 import 'package:rounds/features/chat/chat_body.dart';
+import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/chat/chat_thread_copy.dart';
 
 import '../../support/fake_group_limits_repository.dart';
@@ -27,6 +28,7 @@ void main() {
       pollChoicesMaxCount: 6,
       pollMaxDays: 5,
       crewChat: CrewChatKeep(keepDays: 30),
+      eventChat: EventChatKeep(keepDays: 7),
     );
     final sent = noonInCentral.subtract(const Duration(days: 3));
     world.sayInCrew(alex, 'Who is around Saturday?', sent);
@@ -130,11 +132,41 @@ void main() {
     expect(copy.clearsAt, noonInCentral.toUtc().add(year));
   });
 
-  testWidgets('opening an event\'s chat asks for no group\'s limits: it '
-      'asks only once its hold menu opens', (tester) async {
+  testWidgets('an event\'s chat asks for its group\'s limits, which say how '
+      'long it is kept (photos-2), and stops hearing pass changes once it is '
+      'closed', (tester) async {
     final world = ChatWorld(sam);
     final id = world.friendsgiving();
     world.say(id, jordan, 'Door’s open.', central(11, 28, 11));
+    await world.open(tester, id);
+
+    expect(world.groupLimits.reads.toSet(), {world.groupId});
+    expect(world.groupLimits.listening, 1);
+
+    // Reading the chat again, and writing its copy, asks nothing more.
+    final asked = world.groupLimits.reads.length;
+    world.say(id, alex, 'On my way.', central(11, 28, 11, 30));
+    world.chat.announce(id);
+    await tester.pumpAndSettle();
+    expect(inChat(find.text('On my way.')), findsOneWidget);
+    expect(world.groupLimits.reads, hasLength(asked));
+
+    GoRouter.of(tester.element(find.byType(ChatBody))).pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatBody), findsNothing);
+    expect(world.groupLimits.listening, 0);
+  });
+
+  testWidgets('a one-off\'s chat never asks for a group\'s limits', (
+    tester,
+  ) async {
+    final world = ChatWorld(sam);
+    final id = world.events.addEvent(
+      groupId: null,
+      creatorId: sam.id,
+      title: 'Coffee',
+      start: StartsAt(central(11, 28, 17)),
+    );
     await world.open(tester, id);
 
     expect(world.groupLimits.reads, isEmpty);
