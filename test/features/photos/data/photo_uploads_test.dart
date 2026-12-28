@@ -304,6 +304,34 @@ void main() {
     });
   });
 
+  group('a cover', () {
+    test('goes up as one, and the photos beside it don\'t', () async {
+      final phone = _Phone(ids: ['k1', 'a', 'k2', 'b']);
+      await phone.settle();
+      expect(phone.queue.addCover(event, photo), 'k1');
+      phone.queue.add(event, [photo]);
+      expect([for (final one in phone.shown) one.forCover], [true, false]);
+      await phone.settle();
+      expect(phone.store.steps, containsAll(['start a as cover', 'start b']));
+      expect(phone.landed, unorderedEquals(['a', 'b']));
+    });
+
+    test('picked again before it landed: only the last one goes on', () async {
+      final phone = _Phone(ids: ['k1', 'a', 'k2', 'b', 'k3', 'c']);
+      await phone.settle();
+      final hold = phone.store.holds['upload a small'] = Completer<void>();
+      phone.store.holds['upload b small'] = hold;
+      phone.queue.addCover(event, photo);
+      phone.queue.addCover('bowling', photo);
+      await phone.settle();
+      phone.queue.addCover(event, photo);
+      hold.complete();
+      await phone.settle();
+      expect(phone.store.steps, contains('remove a'));
+      expect(phone.landed, unorderedEquals(['b', 'c']));
+    });
+  });
+
   group('offline', () {
     test('photos wait, and go when the phone is back', () async {
       final phone = _Phone(online: false, ids: ['k1', 'a']);

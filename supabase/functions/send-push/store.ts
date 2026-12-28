@@ -87,6 +87,12 @@ export interface PushStore {
   birthdayPlanMinVersion(): Promise<string | null>;
 
   /**
+   * app_config's photo_ask_min_app_version (photos-2): the first app
+   * version that opens an ask for photos. Null when it isn't set.
+   */
+  photoAskMinVersion(): Promise<string | null>;
+
+  /**
    * app_config's pass_split_min_app_version (plus-3): the first app version
    * that opens the push about a split of the pass. Null when it isn't set.
    */

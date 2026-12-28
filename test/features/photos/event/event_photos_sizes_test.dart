@@ -58,100 +58,105 @@ void main() {
     for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
-      testWidgets('V2PhotosFailed: the line, Add, the card and Try again; '
-          'and the switch: nothing is clipped $where', (tester) async {
-        final (world, id) = photosWorld(
-          photos: (id) => photosFrom(id, 3, [sam, alex]),
-        );
-        await pumpPhotos(
-          tester,
-          world,
-          phone: phone,
-          textScale: scale,
-          picker: FakePhotoPicker()..several = [testPhotoBytes, testPhotoBytes],
-          ids: ['k1', 'n1', 'k2', 'n2'],
-        );
-        await openEventPhotos(tester, id);
-        expect(tester.takeException(), isNull);
-        final store = storeOf(tester);
-        store.fails['start n1'] = [EventPhotoFailureKind.refused];
-        store.fails['start n2'] = [EventPhotoFailureKind.refused];
+      testWidgets(
+        'V2PhotosFailed: the line, Collage, Add, the card and Try again; '
+        'and the switch: nothing is clipped $where',
+        (tester) async {
+          final (world, id) = photosWorld(
+            photos: (id) => photosFrom(id, 3, [sam, alex]),
+          );
+          await pumpPhotos(
+            tester,
+            world,
+            phone: phone,
+            textScale: scale,
+            picker: FakePhotoPicker()
+              ..several = [testPhotoBytes, testPhotoBytes],
+            ids: ['k1', 'n1', 'k2', 'n2'],
+          );
+          await openEventPhotos(tester, id);
+          expect(tester.takeException(), isNull);
+          final store = storeOf(tester);
+          store.fails['start n1'] = [EventPhotoFailureKind.refused];
+          store.fails['start n2'] = [EventPhotoFailureKind.refused];
 
-        await expectReachable(
-          tester,
-          onEvent(find.text('3 photos from Sam and you')),
-          tappable: false,
-        );
-        await expectReachable(tester, addButton, whole: true);
-        await tester.tap(addButton);
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text(strings.photosEventChoose));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(strings.photosEventChoose));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
+          await expectReachable(
+            tester,
+            onEvent(find.text('3 photos from Sam and you')),
+            tappable: false,
+          );
+          await expectReachable(tester, collageButton, whole: true);
+          await expectReachable(tester, addButton, whole: true);
+          await tester.tap(addButton);
+          await tester.pumpAndSettle();
+          await tester.ensureVisible(find.text(strings.photosEventChoose));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(strings.photosEventChoose));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
 
-        await expectReachable(
-          tester,
-          _inCard(find.text(strings.photosEventFailed(2))),
-          tappable: false,
-        );
-        await expectReachable(
-          tester,
-          _inCard(find.text(strings.photosEventFailedNote(2))),
-          tappable: false,
-        );
-        await expectReachable(
-          tester,
-          _inCard(
+          await expectReachable(
+            tester,
+            _inCard(find.text(strings.photosEventFailed(2))),
+            tappable: false,
+          );
+          await expectReachable(
+            tester,
+            _inCard(find.text(strings.photosEventFailedNote(2))),
+            tappable: false,
+          );
+          await expectReachable(
+            tester,
+            _inCard(
+              find.byWidgetPredicate(
+                (widget) =>
+                    widget is AppButton &&
+                    widget.label == strings.photosEventTryAgain,
+              ),
+            ),
+            whole: true,
+          );
+          await expectReachable(tester, addButton, whole: true);
+          // The photos start under the card: scrolled to, as a friend would.
+          final firstTile = onEvent(
             find.byWidgetPredicate(
               (widget) =>
-                  widget is AppButton &&
-                  widget.label == strings.photosEventTryAgain,
+                  widget is EventPhotoEntryTile && widget.entry.key == 'u:k2',
             ),
-          ),
-          whole: true,
-        );
-        await expectReachable(tester, addButton, whole: true);
-        // The photos start under the card: scrolled to, as a friend would.
-        final firstTile = onEvent(
-          find.byWidgetPredicate(
-            (widget) =>
-                widget is EventPhotoEntryTile && widget.entry.key == 'u:k2',
-          ),
-        );
-        await tester.scrollUntilVisible(
-          firstTile,
-          100,
-          scrollable: _pageScroll.first,
-        );
-        await expectReachable(tester, firstTile);
-        expectNoBrokenWords(tester, within: find.byType(EventScreen));
+          );
+          await tester.scrollUntilVisible(
+            firstTile,
+            100,
+            scrollable: _pageScroll.first,
+          );
+          await expectReachable(tester, firstTile);
+          expectNoBrokenWords(tester, within: find.byType(EventScreen));
 
-        // The heading, at the top of what scrolls.
-        await expectReachable(tester, _name, tappable: false);
-        // And the switch, both ways.
-        await _bringSwitchUp(tester);
-        await expectReachable(
-          tester,
-          switchHalf(strings.photosEventDetails),
-          whole: true,
-        );
-        await expectReachable(
-          tester,
-          switchHalf(strings.photosEventPageCount(3)),
-          whole: true,
-        );
-        await tester.tap(switchHalf(strings.photosEventDetails));
-        await tester.pumpAndSettle();
-        expectOnDetails(tester);
-        expectNoBrokenWords(tester, within: find.byType(EventScreen));
-        await _bringSwitchUp(tester);
-        await tester.tap(switchHalf(strings.photosEventPageCount(3)));
-        await tester.pumpAndSettle();
-        expectOnPhotos(tester);
-        expect(tester.takeException(), isNull);
-      });
+          // The heading, at the top of what scrolls.
+          await expectReachable(tester, _name, tappable: false);
+          // And the switch, both ways.
+          await _bringSwitchUp(tester);
+          await expectReachable(
+            tester,
+            switchHalf(strings.photosEventDetails),
+            whole: true,
+          );
+          await expectReachable(
+            tester,
+            switchHalf(strings.photosEventPageCount(3)),
+            whole: true,
+          );
+          await tester.tap(switchHalf(strings.photosEventDetails));
+          await tester.pumpAndSettle();
+          expectOnDetails(tester);
+          expectNoBrokenWords(tester, within: find.byType(EventScreen));
+          await _bringSwitchUp(tester);
+          await tester.tap(switchHalf(strings.photosEventPageCount(3)));
+          await tester.pumpAndSettle();
+          expectOnPhotos(tester);
+          expect(tester.takeException(), isNull);
+        },
+      );
 
       testWidgets('V2PhotosEmpty and V2PhotosAdd: the words, Add photos '
           'and the sheet’s two choices: nothing is clipped $where', (

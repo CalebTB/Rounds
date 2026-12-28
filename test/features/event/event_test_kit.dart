@@ -23,6 +23,7 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_event_photos.dart';
 import '../../support/fake_events_repository.dart';
+import '../../support/fake_group_limits_repository.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_link_opener.dart';
 import '../../support/fake_maps_opener.dart';
@@ -99,6 +100,9 @@ class EventWorld {
 
   /// `app_config`'s limits, chat's 7 days among them.
   final limits = FakeLimitsRepository();
+
+  /// What the group has (limits-1): no Rounds+, unless a test says so.
+  final groupLimits = FakeGroupLimitsRepository();
 
   /// The events' chats, read as the signed-in person (Sprint 9).
   late final chat = FakeChatRepository(
@@ -185,6 +189,7 @@ class EventWorld {
     chat: chat,
     money: money,
     limits: limits,
+    groupLimits: groupLimits,
     santa: santa,
     clock: clock,
     timeZone: timeZone,

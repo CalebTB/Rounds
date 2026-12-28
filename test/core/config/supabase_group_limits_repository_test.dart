@@ -35,6 +35,10 @@ void main() {
           'locked_before': null,
           'clears_at': null,
         },
+        'event_chat': {
+          'keep_days': 7,
+          'month': {'keep_days': 30, 'warn_days': 3, 'ended_by': null},
+        },
       },
     );
 
@@ -49,6 +53,10 @@ void main() {
         pollChoicesMaxCount: 12,
         pollMaxDays: 10,
         crewChat: CrewChatKeep(),
+        eventChat: EventChatKeep(
+          keepDays: 7,
+          month: EventChatMonth(keepDays: 30, warnDays: 3),
+        ),
       ),
     );
     final request = server.seen.single;

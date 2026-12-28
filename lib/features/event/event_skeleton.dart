@@ -4,6 +4,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/rsvp_response.dart';
+import '../photos/event/event_pages.dart';
 import '../photos/event/event_photos_states.dart';
 
 /// The event page on its first load (Loading README, Skeleton): its shape
@@ -20,10 +21,23 @@ import '../photos/event/event_photos_states.dart';
 /// that page's shape instead: the title's line, the switch, and the
 /// photos' squares (V2PhotosLoading).
 class EventSkeleton extends StatelessWidget {
-  const EventSkeleton({super.key, this.onPhotos = false});
+  const EventSkeleton({super.key, this.onPhotos = false, this.cover});
 
   /// Whether the event opens on Photos.
   final bool onPhotos;
+
+  /// The event's cover, which is known before the event is: it shows at
+  /// once at the top, with the rest under it (photos-2).
+  final Widget? cover;
+
+  List<Widget> _cover(BuildContext context) {
+    final cover = this.cover;
+    if (cover == null) return const [];
+    return [
+      SizedBox(height: EventPages.coverHeightOf(context), child: cover),
+      const SizedBox(height: EventPages.coverGap),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +48,7 @@ class EventSkeleton extends StatelessWidget {
       return ListView(
         padding: const EdgeInsets.only(bottom: AppSpacing.space6),
         children: [
+          ..._cover(context),
           QuietStart(
             child: Semantics(
               container: true,
@@ -79,6 +94,7 @@ class EventSkeleton extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
+        ..._cover(context),
         QuietStart(
           child: Semantics(
             container: true,

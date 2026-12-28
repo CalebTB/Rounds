@@ -18,6 +18,10 @@
 // friends' pushes: it still gets the week-ahead birthday push, which the
 // database writes for it.
 //
+// photo_ask (photos-2) opens an event's chat at a card asking for photos,
+// which only an app at or above app_config's photo_ask_min_app_version
+// draws. An older phone gets nothing for it.
+//
 // A split of the Rounds+ pass (pass_split, plus-3) opens Settle up with a
 // share only an app at or above app_config's pass_split_min_app_version
 // shows, so it is gated on that. A phone below it gets nothing.
@@ -30,6 +34,9 @@ export const CREW_PUSHES_MIN_VERSION_KEY = "crew_pushes_min_app_version";
 
 /** The app_config key of the first version that opens the birthday plan's pushes (bday-1). */
 export const BIRTHDAY_PLAN_MIN_VERSION_KEY = "birthday_plan_min_app_version";
+
+/** The app_config key of the first version that opens a photo_ask push (photos-2). */
+export const PHOTO_ASK_MIN_VERSION_KEY = "photo_ask_min_app_version";
 
 /** The app_config key of the first version that opens the push about a split of the pass (plus-3). */
 export const PASS_SPLIT_MIN_VERSION_KEY = "pass_split_min_app_version";
@@ -46,11 +53,12 @@ export function isBirthdayPlanKind(kind: string): boolean {
  * a nudge for one event's lists (event_nudge, nudges-1),
  * a reaction or mention on a crew message (no event), a poll in an
  * event chat (a chat_message push whose card is poll), one of the
- * birthday plan's (bday-1), or a split of the pass (pass_split, plus-3).
+ * birthday plan's (bday-1), an ask for photos (photo_ask, photos-2), or a
+ * split of the pass (pass_split, plus-3).
  */
 export function needsNewApp(push: Notification): boolean {
   if (push.kind === "crew_message" || push.kind === "event_nudge" || isBirthdayPlanKind(push.kind)) return true;
-  if (push.kind === "pass_split") return true;
+  if (push.kind === "photo_ask" || push.kind === "pass_split") return true;
   if ((push.kind === "chat_reaction" || push.kind === "chat_mention") && push.event_id === null) return true;
   return push.kind === "chat_message" && push.data["card"] !== undefined;
 }

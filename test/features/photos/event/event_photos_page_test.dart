@@ -11,6 +11,7 @@ import 'package:rounds/core/photos/photo_picker.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/photos/collage/collage_screen.dart';
 import 'package:rounds/features/photos/data/event_photo_failure.dart';
 import 'package:rounds/core/theme/event_pages_amounts.dart';
 import 'package:rounds/features/photos/event/event_pages_bar.dart';
@@ -624,6 +625,68 @@ void main() {
       expect(addButton, findsNothing);
       expect(onEvent(find.byType(EventPhotosStatus)), findsNothing);
     });
+  });
+
+  // photos-2 Part B (V2CollageStart): beside Add, once the event is over.
+  group('Collage', () {
+    testWidgets('opens the collage over a past event’s photos, and Cancel '
+        'comes back to them', (tester) async {
+      final (world, id) = photosWorld(photos: (id) => photosFrom(id, 3, [sam]));
+      await pumpPhotos(tester, world);
+      await openEventPhotos(tester, id);
+      expect(
+        tester.getRect(collageButton).right,
+        lessThan(tester.getRect(addButton).left),
+      );
+      await tester.tap(collageButton);
+      await tester.pumpAndSettle();
+      expect(find.byType(CollageScreen).hitTestable(), findsOneWidget);
+      await tester.tap(find.text(strings.topBarCancel));
+      await tester.pumpAndSettle();
+      expectOnPhotos(tester);
+    });
+
+    testWidgets('stays once the event is full of photos', (tester) async {
+      final (world, id) = photosWorld(
+        photos: (id) => photosFrom(id, 300, [sam]),
+      );
+      await pumpPhotos(tester, world);
+      await openEventPhotos(tester, id);
+      expect(addButton, findsNothing);
+      expect(collageButton, findsOneWidget);
+    });
+
+    for (final (where, make) in [
+      (
+        'on an event still to come',
+        () => photosWorld(
+          upcoming: true,
+          photos: (id) => photosFrom(id, 3, [sam]),
+        ),
+      ),
+      (
+        'after Rounds+ has ended',
+        () => photosWorld(
+          pass: lapsedPlus,
+          photos: (id) => photosFrom(id, 3, [sam]),
+        ),
+      ),
+      (
+        'on a cancelled event',
+        () => photosWorld(
+          cancelled: true,
+          photos: (id) => photosFrom(id, 3, [sam]),
+        ),
+      ),
+      ('with no photos', photosWorld),
+    ]) {
+      testWidgets('isn’t there $where', (tester) async {
+        final (world, id) = make();
+        await pumpPhotos(tester, world);
+        await openEventPhotos(tester, id);
+        expect(collageButton, findsNothing);
+      });
+    }
   });
 
   group('with Reduce Motion on', () {

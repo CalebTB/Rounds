@@ -32,22 +32,28 @@ class HomeLoad {
     required this.group,
     required this.hasAnyEvent,
     required this.upcoming,
+    this.coversKnown = true,
   });
 
   final AsyncValue<CrewGroup> group;
   final AsyncValue<bool> hasAnyEvent;
   final AsyncValue<List<EventSummary>> upcoming;
 
+  /// Whether the events' covers have been read, or can't be
+  /// (`eventCoversKnownProvider`): Home waits for them, so a card doesn't
+  /// grow a picture after it shows, but never fails for them.
+  final bool coversKnown;
+
   List<AsyncValue<Object>> get _reads => [group, hasAnyEvent, upcoming];
 
-  /// All three have something to show.
-  bool get hasContent => _reads.every((read) => read.hasValue);
+  /// All three have something to show, and what their cards show is known.
+  bool get hasContent => coversKnown && _reads.every((read) => read.hasValue);
 
   /// One of them failed and has nothing to show.
   bool get failed => _reads.any((read) => read.hasError && !read.hasValue);
 
   /// One of them is loading, the first time or again.
-  bool get working => _reads.any((read) => read.isLoading);
+  bool get working => !coversKnown || _reads.any((read) => read.isLoading);
 
   /// Whether the group is known to have no event yet, before the rest has
   /// landed: its skeleton is the new group's.

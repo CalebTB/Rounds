@@ -24,11 +24,11 @@ class SupabaseEventPhotosRepository implements EventPhotosRepository {
   final SupabaseEventPhotoChanges _changes;
 
   static const _columns =
-      'id, event_id, user_id, width, height, is_cover, uploaded_at';
+      'id, event_id, user_id, width, height, is_cover, free, uploaded_at';
 
   @override
   Future<List<EventPhoto>> photos(String eventId) => _read(() async {
-    final (rows, reported) = await (
+    final (rows, hidden) = await (
       _client
           .from('event_photos')
           .select(_columns)
@@ -36,14 +36,58 @@ class SupabaseEventPhotosRepository implements EventPhotosRepository {
           .not('uploaded_at', 'is', null)
           .order('uploaded_at', ascending: false)
           .order('id', ascending: true),
-      _client.from('reports').select('photo_id').not('photo_id', 'is', null),
+      _reported(),
     ).wait;
-    final hidden = {for (final row in reported) row['photo_id']};
-    return [
+    final seen = [
       for (final row in rows)
-        if (!hidden.contains(row['id'])) EventPhoto.fromRow(row),
+        if (!hidden.contains(row['id'])) row,
+    ];
+    // A cover added without Rounds+ is one of the event's photos only once
+    // the group has it, as in `photo_album`.
+    final hidesFree =
+        seen.any((row) => row['free'] as bool) && !await _hasPlus(eventId);
+    return [
+      for (final row in seen)
+        if (!(hidesFree && row['free'] as bool)) EventPhoto.fromRow(row),
     ];
   });
+
+  /// Whether the event's group has Rounds+ now.
+  Future<bool> _hasPlus(String eventId) async {
+    final event = await _client
+        .from('events')
+        .select('group_id')
+        .eq('id', eventId)
+        .maybeSingle();
+    final groupId = event?['group_id'] as String?;
+    return groupId != null && (await pass(groupId)).state == PhotosPassState.on;
+  }
+
+  @override
+  Future<Map<String, String>> covers() => _read(() async {
+    final (rows, reported) = await (
+      _client
+          .from('event_photos')
+          .select('id, event_id')
+          .eq('is_cover', true)
+          .not('uploaded_at', 'is', null),
+      _reported(),
+    ).wait;
+    return {
+      for (final row in rows)
+        if (!reported.contains(row['id']))
+          row['event_id'] as String: row['id'] as String,
+    };
+  });
+
+  /// The photos the person reported, which are hidden for them.
+  Future<Set<Object?>> _reported() async {
+    final rows = await _client
+        .from('reports')
+        .select('photo_id')
+        .not('photo_id', 'is', null);
+    return {for (final row in rows) row['photo_id']};
+  }
 
   @override
   Future<PhotoAlbum> album(String groupId) => _read(() async {

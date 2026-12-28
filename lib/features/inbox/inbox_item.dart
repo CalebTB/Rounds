@@ -96,6 +96,7 @@ class InboxItem {
     this.groupName,
     this.nudge,
     this.planId,
+    this.night = false,
   });
 
   final String id;
@@ -166,6 +167,10 @@ class InboxItem {
   /// open (`data.plan_id`). Null for every other kind.
   final String? planId;
 
+  /// For [PushKind.photoAsk] (photos-2): whether the event started in the
+  /// evening, so its photos are "from last night" (`data.night`).
+  final bool night;
+
   /// The group the row is about (Sprint 16): tapping a row about another
   /// group switches to it first. Null on a row from before it was set.
   final String? groupId;
@@ -208,7 +213,8 @@ class InboxItem {
   /// before its pick, a birthday, which is today, a chat row, whose event
   /// may be a poll with no day yet and which says none, and the money
   /// rows, which say amounts instead, a thing taken off the bring list,
-  /// which says the thing, and a birthday plan's rows (bday-1).
+  /// which says the thing, a birthday plan's rows (bday-1), and an ask for
+  /// photos, which says when the event was in its own words (photos-2).
   static bool hasDay(PushKind kind) => switch (kind) {
     PushKind.pollNew ||
     PushKind.pollNudge ||
@@ -222,7 +228,8 @@ class InboxItem {
     PushKind.birthdayHeadsUp ||
     PushKind.birthdayLastCall ||
     PushKind.birthdayCard ||
-    PushKind.birthdayToday => false,
+    PushKind.birthdayToday ||
+    PushKind.photoAsk => false,
     _ => true,
   };
 
@@ -255,6 +262,7 @@ class InboxItem {
       other.groupName == groupName &&
       other.nudge == nudge &&
       other.planId == planId &&
+      other.night == night &&
       other.createdAt == createdAt;
 
   @override
@@ -280,6 +288,7 @@ class InboxItem {
     groupName,
     nudge,
     planId,
+    night,
     createdAt,
   ]);
 

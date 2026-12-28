@@ -10,12 +10,15 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/bring/state/bring_providers.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/photos/data/photo_shrinker.dart';
 
 import '../features/bring/bring_screen_kit.dart' show HeldBringRepository;
 import '../features/event/event_test_kit.dart';
 import '../support/app_harness.dart';
 import '../support/fake_auto_nudges_repository.dart';
+import '../support/fake_id_maker.dart';
 import '../support/fake_online_status.dart';
+import '../support/fake_photos.dart';
 import '../support/fake_waiting_repository.dart';
 
 /// Friendsgiving as [me] sees it (Sam unless said), hosted by [host]
@@ -114,10 +117,15 @@ class FriendsgivingBoard {
   final online = FakeOnlineStatus();
 
   /// Pumps the app on its fakes, this bring list in place of the server's.
-  /// Photos are drawn as [photoImages] makes them, when given.
+  /// Photos are drawn as [photoImages] makes them, when given, and one
+  /// added comes from [photoPicker], made small by [photoShrinker], with
+  /// the [ids] the upload queue hands out: a key, then the photo's id.
   Future<void> pump(
     WidgetTester tester, {
     ImageProvider Function(Uri link)? photoImages,
+    FakePhotoPicker? photoPicker,
+    PhotoShrinker? photoShrinker,
+    List<String>? ids,
   }) => pumpApp(
     tester,
     auth: world.auth,
@@ -131,6 +139,9 @@ class FriendsgivingBoard {
     limits: world.limits,
     eventPhotos: world.photos,
     photoImages: photoImages,
+    photoPicker: photoPicker,
+    photoShrinker: photoShrinker,
+    ids: ids == null ? null : FakeIdMaker(ids),
     waiting: waiting,
     autoNudges: autoNudges,
     online: online,
