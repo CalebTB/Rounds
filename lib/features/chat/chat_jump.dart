@@ -14,6 +14,11 @@ import 'chat_scroll_controller.dart';
 ///
 /// With Reduce Motion on the thread jumps without the glide, and the glow
 /// crossfades.
+///
+/// A chat a search result opens is on its message already as it slides in
+/// ([land]), and once it is in, the message glows the same way and the
+/// round arrow to the newest messages pops in ([glow], [awayOnFound];
+/// Motion 77 · A result opens).
 class ChatJump extends ChangeNotifier {
   ChatJump(this.scroll);
 
@@ -27,6 +32,7 @@ class ChatJump extends ChangeNotifier {
   String? _glowing;
   int _glowRun = 0;
   double? _backTo;
+  bool _awayOnFound = false;
 
   /// Whether the thread lays out rows well beyond what shows, so the
   /// original has a place to glide to.
@@ -39,6 +45,31 @@ class ChatJump extends ChangeNotifier {
 
   /// Where "Back to newest" glides to, or null while it doesn't show.
   double? get backTo => _backTo;
+
+  /// Whether the thread opened on a found message away from the newest
+  /// and hasn't been back to them since: the round arrow shows.
+  bool get awayOnFound => _awayOnFound;
+
+  /// Puts the thread on the found message [messageId] as it opens, in the
+  /// middle of the view where there is room either side, with no motion:
+  /// the chat slides in already there. The thread opens with that message
+  /// at the bottom of the view (`ChatThreadView.openOn`), so it has a
+  /// place by the first frame.
+  Future<void> land(String messageId) async {
+    await WidgetsBinding.instance.endOfFrame;
+    final target = _targets[messageId];
+    if (target == null || !target.mounted) return;
+    await Scrollable.ensureVisible(target, alignment: 0.5);
+  }
+
+  /// The found message [messageId] glows, and away from the newest the
+  /// round arrow shows.
+  void glow(String messageId) {
+    _glowing = messageId;
+    _glowRun++;
+    _awayOnFound = !scroll.restsAtNewest;
+    notifyListeners();
+  }
 
   void register(String messageId, BuildContext context) =>
       _targets[messageId] = context;
@@ -115,8 +146,9 @@ class ChatJump extends ChangeNotifier {
 
   /// The reader is back at the newest: "Back to newest" has done its job.
   void reachedNewest() {
-    if (_backTo == null || _going) return;
+    if ((_backTo == null && !_awayOnFound) || _going) return;
     _backTo = null;
+    _awayOnFound = false;
     notifyListeners();
   }
 }

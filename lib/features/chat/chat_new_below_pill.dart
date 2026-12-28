@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// The pill above the message box (V2ChatNewBelow, Motion 41): an arrow
 /// down and [label] in `label`, `on-plum` on `plum`, at least `tap-min`
@@ -86,6 +87,77 @@ class _Pill extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The round arrow over the message box of a chat a search result opened
+/// (V2SearchFoundCrew, Motion 77 · A result opens): an arrow down on
+/// `surface`, `tap-min` round with `shadow-float`. Tapping it calls
+/// [onTap], which takes the chat to its newest messages.
+///
+/// It pops in (Pop, `durationFast`) when [shown], once the chat is in, and
+/// fades away when it isn't. With Reduce Motion on it only fades.
+class ChatToNewestButton extends StatelessWidget {
+  const ChatToNewestButton({
+    super.key,
+    required this.shown,
+    required this.onTap,
+  });
+
+  final bool shown;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final plan = ReduceMotion.plan(
+      context,
+      duration: AppDurations.durationFast,
+      curve: AppEasing.easePop,
+    );
+    return KeptSwitcher(
+      duration: plan.duration,
+      switchInCurve: plan.curve,
+      switchOutCurve: AppEasing.easeSettle,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: plan.moves
+            ? ScaleTransition(scale: animation, child: child)
+            : child,
+      ),
+      child: !shown
+          ? null
+          : Semantics(
+              key: const ValueKey('to newest'),
+              button: true,
+              label: AppLocalizations.of(context).searchToNewest,
+              child: Pressable(
+                onTap: onTap,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    shape: BoxShape.circle,
+                    boxShadow: context.shadows.shadowFloat,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: AppSizes.tapMin,
+                      minHeight: AppSizes.tapMin,
+                    ),
+                    child: Center(
+                      widthFactor: 1,
+                      heightFactor: 1,
+                      child: AppIcon(
+                        AppIcons.arrowDown,
+                        color: c.text,
+                        size: SearchAmounts.toNewestIcon,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
     );
   }
 }

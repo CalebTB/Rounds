@@ -12969,6 +12969,227 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your share and the bring list are waiting. Quietly.'**
   String get pushNudgeAutoPayAndBringBodyDry;
+
+  /// The magnifying glass on the Events tab, for a screen reader (V2SearchFromEvents). Only a group with Rounds+ has it. Search piece 1, Part B: its words go under this one, all starting search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchGlass;
+
+  /// The back label of a page opened from a search result (V2SearchFoundEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchBack;
+
+  /// Search: the field's words before anything is typed, with the group's name (V2SearchEmpty: Search The Usuals).
+  ///
+  /// In en, this message translates to:
+  /// **'Search {group}'**
+  String searchFieldHint(String group);
+
+  /// Search: closes search, beside the field (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get searchCancel;
+
+  /// Search: the round x in the field, for a screen reader. Empties the field (V2SearchTyping).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
+
+  /// Search: the events row before typing, and the heading over the events found (V2SearchEmpty, V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get searchKindEvents;
+
+  /// Search: the messages row before typing, and the heading over the messages found (V2SearchEmpty, V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get searchKindMessages;
+
+  /// Search: the places row before typing, and the heading over the places found (V2SearchEmpty, V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get searchKindPlaces;
+
+  /// Search, before typing: what it finds among events (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'By name or place, past ones too'**
+  String get searchIntroEvents;
+
+  /// Search, before typing: where it finds messages (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'In the crew chat and event chats'**
+  String get searchIntroMessages;
+
+  /// Search, before typing: what it finds among places (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Anywhere the group has been'**
+  String get searchIntroPlaces;
+
+  /// Search: beside a heading with more than three found, shows them all (V2SearchResults: Show all 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String searchShowAll(int count);
+
+  /// Search: beside the heading while all of one kind show, goes back to three of each (V2SearchAll).
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get searchShowFewer;
+
+  /// Search: under all of one kind when there are more than it shows (V2SearchMore).
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {count}. Add another word to find older ones.'**
+  String searchNewestOnly(int count);
+
+  /// Search: nothing found, with what was typed (V2SearchNothing).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for “{query}”'**
+  String searchNothingTitle(String query);
+
+  /// Search: under the nothing found title (V2SearchNothing).
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer letters or another word. Messages that have cleared can’t be found.'**
+  String get searchNothingBody;
+
+  /// Search with no connection (V2SearchOffline).
+  ///
+  /// In en, this message translates to:
+  /// **'Search needs a connection'**
+  String get searchOfflineTitle;
+
+  /// Search with no connection: under the title (V2SearchOffline).
+  ///
+  /// In en, this message translates to:
+  /// **'Your words stay here. It searches when you’re back.'**
+  String get searchOfflineBody;
+
+  /// Search: the search failed (V2SearchFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'That search didn’t load'**
+  String get searchFailedTitle;
+
+  /// Search: under the failed title (V2SearchFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'Your words are still here.'**
+  String get searchFailedBody;
+
+  /// Search: searches again after a failure (V2SearchFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get searchFailedRetry;
+
+  /// Search: an event's day on this phone's calendar, in its row (V2SearchResults: Fri, Jan 1), in the phone's region's order.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchEventDay(DateTime day);
+
+  /// Search: the same for an event in an earlier year, with its year, so it can't be taken for this year's.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchEventDayOfYear(DateTime day);
+
+  /// Search: the name on a message the person wrote themselves (V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get searchMessageYou;
+
+  /// Search: the name on a message whose writer has left the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get searchMessageSomeone;
+
+  /// Search: under a message found in the crew chat, where it was written (V2SearchResults). A message in an event's chat shows the event's name there.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get searchMessageCrewChat;
+
+  /// Search: when a message of the last week was written (V2SearchResults: Tuesday).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchMessageWeekday(DateTime day);
+
+  /// Search: when an older message of this year was written (V2SearchResults: Jul 19).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchMessageDay(DateTime day);
+
+  /// Search: when a message of an earlier year was written, with its year.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchMessageDayOfYear(DateTime day);
+
+  /// Search: a found message, for a screen reader: who wrote it, when, what it says and where.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {when}. {words} {where}'**
+  String searchMessageSpoken(
+    String name,
+    String when,
+    String words,
+    String where,
+  );
+
+  /// Search: how many events were at a place, at the end of its row (V2SearchResults: 2 events).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event} other{{count} events}}'**
+  String searchPlaceEvents(int count);
+
+  /// Search, a place's sheet: opens the phone's maps app with directions to it (V2SearchPlace).
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get searchPlaceDirections;
+
+  /// Search, a place's sheet: the heading over the latest event there (V2SearchPlace).
+  ///
+  /// In en, this message translates to:
+  /// **'Latest here'**
+  String get searchPlaceLatest;
+
+  /// Search, a place's sheet: how many other events were there, at the end of the latest one's line (V2SearchPlace: 1 more event here).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more event here} other{{count} more events here}}'**
+  String searchPlaceMore(int count);
+
+  /// Search: the toast over the results when a found message was tapped and has been deleted, cleared or blocked since (V2SearchGone). The results stay as they are. Search piece 1, Part C: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'That message isn’t there anymore'**
+  String get searchMessageGone;
+
+  /// Chat: what a screen reader hears for the round arrow over the message box of a chat a search result opened on an old message (V2SearchFoundCrew, Motion 77). Tapping it takes the chat to its newest messages. Search piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the newest messages'**
+  String get searchToNewest;
 }
 
 class _AppLocalizationsDelegate

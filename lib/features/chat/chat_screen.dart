@@ -14,14 +14,20 @@ import 'chat_room.dart';
 /// above the thread, where its problems and a message's menu say what
 /// went wrong.
 class ChatScreen extends StatelessWidget {
-  const ChatScreen({super.key, required this.room});
+  const ChatScreen({super.key, required this.room, this.foundId});
 
   /// The chat it shows.
   final ChatRoom room;
 
+  /// The message a search result opened it for, by its id, which it opens
+  /// on (search-1 Part C); null opens it on its newest.
+  final String? foundId;
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: context.colors.bg,
-    body: ToastHost(child: ChatBody(room: room)),
+    body: ToastHost(
+      child: ChatBody(room: room, foundId: foundId),
+    ),
   );
 }
