@@ -11,6 +11,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
+import '../plus/leaving/account_charging_notice.dart';
 import 'delete_account_flow.dart';
 import 'settings_failure.dart';
 import 'sign_out_flow.dart';
@@ -57,7 +58,8 @@ class SettingsAccountActions {
   /// finding them the owner after all opens the owner's sheet; no answer,
   /// a problem toast whose Retry asks again, with nothing removed. Closing
   /// Apple's sheet, which an Apple account sees first (Sprint 15), is no
-  /// error: the sheet stays, with no toast.
+  /// error: the sheet stays, with no toast. Someone who pays for a group's
+  /// Rounds+ is told Apple keeps charging them (V2PlusDeleteAccount).
   Future<void> deleteAccount() async {
     final strings = _strings;
     final toasts = ToastHost.of(_context);
@@ -81,6 +83,7 @@ class SettingsAccountActions {
       confirmTone: AppButtonTone.danger,
       workingLabel: strings.settingsDeleting,
       stayOpen: (deleted) => deleted == _Deleted.appleClosed,
+      notice: const AccountChargingNotice(),
       onConfirm: () async {
         try {
           await deleting.run(
