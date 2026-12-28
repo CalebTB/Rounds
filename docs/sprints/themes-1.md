@@ -77,7 +77,16 @@ In `docs/names.json`, from Part C: the table `group_themes` and the function `se
 
 ## Checks at the close
 
-@@CHECKS@@
+On `dev` at `32b75e5`, with every part in, Dec 28, 2026:
+
+- `python3 scripts/check_all.py`: clean. `flutter analyze` (Flutter 3.50.4, CI's): no issues.
+- The database tests on a real local Supabase stack: 118 files, 6,115 checks, all passed. `supabase db lint`: no errors.
+- The whole `flutter test`: GitHub's run on that commit, all eight parts green, with the Android build, the Edge Function tests and "Migrations and access tests".
+- **A pick on a real server** (Z5), through the app's own code: heard and read by another member, unheard outside the group, silent when nothing changed, refused before Rounds+, after it, and to anyone but the owner.
+
+On `themes-1/close`, with the fixes and `dev` at `ba34572` merged in: `check_all.py`, `selftest.py` and `flutter analyze` clean; every board shot; and the tests of themes, Group settings, the album, Secret Santa, the birthday card, the shared widgets, Rounds+ and the strings. The tests for Z1 and Z2 fail without the fixes. GitHub runs the whole suite on the pull request.
+
+**Goldens changed:** `DarkV2BdayCardOpen` and `DarkV2BdayCardThanks`, shipped, for the lighter name; `V2ThemeSettings` and `V2ThemeSettingsPicked`, light and dark, for the Album row's line. None else.
 
 **The access audit** (`rls-auditor`): no hole. Only members read their group's theme; only the owner of a group with Rounds+ sets it; nobody writes the table straight; someone removed, someone who left, a deleted account and someone signed out get nothing; a pick racing a change of owner waits and is refused. It ran as the seven test people on a stand-in database without the live server. The live half was run after it (Z5): Jordan hears each pick, and Alex, in no group, hears and reads nothing. Not tested: what a listener outside the group hears when a whole group is deleted. By the platform's own rules it is that group's id and nothing else, as the migration says.
 
