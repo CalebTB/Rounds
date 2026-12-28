@@ -18,6 +18,7 @@ import '../events/event_summary.dart';
 import '../events/going_members.dart';
 import '../events/no_plans_state.dart';
 import '../money/balance.dart';
+import '../pass_split/pass_split_asks_slot.dart';
 import '../split/split_offers_slot.dart';
 import 'coming_up.dart';
 import 'coming_up_section.dart';
@@ -119,13 +120,24 @@ class HomePlans extends ConsumerWidget {
                   ),
                 ),
               ),
-            // These two read on their own, so whether they have cards isn't
+            // These three read on their own, so whether they have cards isn't
             // known yet as the turns are set: they rise with Coming up.
             RiseIn(
               order: soonest == null ? 0 : 1,
               after: wait,
               play: arriving,
               child: SplitOffersSlot(
+                groupId: group.id,
+                padding: EdgeInsets.only(
+                  top: soonest == null ? 0 : AppSpacing.space3,
+                ),
+              ),
+            ),
+            RiseIn(
+              order: soonest == null ? 0 : 1,
+              after: wait,
+              play: arriving,
+              child: PassSplitAsksSlot(
                 groupId: group.id,
                 padding: EdgeInsets.only(
                   top: soonest == null ? 0 : AppSpacing.space3,
@@ -173,6 +185,10 @@ class HomePlans extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SplitOffersSlot(
+                groupId: group.id,
+                padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+              ),
+              PassSplitAsksSlot(
                 groupId: group.id,
                 padding: const EdgeInsets.only(bottom: AppSpacing.space6),
               ),

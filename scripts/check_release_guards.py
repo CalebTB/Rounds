@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Release check: the friends' build can't reach "Sign in as" (Sprint 4, decision 11).
+"""Release check: the friends' build can't reach "Sign in as" (Sprint 4, decision 11)
+or the stand-in for Apple's store (plus-1, Decided 13).
 
 Builds nothing. Reads lib/ for every use of the stand-in sign-in outside its
 own folder (lib/core/auth/stand_in/): the Sign in as screen and its link,
-the test people, their password and TEST_PEOPLE_PASSWORD. Each must sit
-inside a guard on `kReleaseMode`, Flutter's constant that is true in a
-release build, in one of the shapes listed in GUARDS below:
+the test people, their password and TEST_PEOPLE_PASSWORD; and for every use
+of the stand-in store outside its own file. Each must sit inside a guard on
+`kReleaseMode`, Flutter's constant that is true in a release build, in one of
+the shapes listed in GUARDS below:
 
   a ternary   `kReleaseMode ? '' : ...`, the use in its other half;
   a block     whose first statement is `if (kReleaseMode) return` or
@@ -26,7 +28,8 @@ import sys
 
 from _common import ROOT, iter_files, read
 
-STAND_IN = "lib/core/auth/stand_in/"
+# The stand-ins themselves: a folder, and a file.
+STAND_INS = ("lib/core/auth/stand_in/", "lib/features/plus/store/stand_in_plus_store.dart")
 SKIP = ("lib/l10n/",)  # the words alone reach nothing
 
 # What only development and profile builds may reach.
@@ -44,6 +47,7 @@ REACHES = [
     (r"\.(?:go|push|replace|pushReplacement|goNamed|pushNamed)\(\s*AppRoutes\.signInAs\b",
      "a way to the Sign in as place"),
     (r"\bsignInAsSegment\b", "the Sign in as route"),
+    (r"\bStandInPlusStore\b", "the stand-in store"),
 ]
 
 # file: [(kind, pattern)]. Each guard must be found, and every use in the
@@ -69,6 +73,9 @@ GUARDS = {
     "lib/core/navigation/app_routes.dart": [
         ("name", r"static const signInAs = '\$welcome/\$signInAsSegment';"),
         ("name", r"static const signInAsSegment = '[a-z-]+';"),
+    ],
+    "lib/features/plus/store/plus_store_providers.dart": [
+        ("block", r"final plusStoreProvider = Provider<PlusStore>\(\s*\(ref\)\s*\{"),
     ],
 }
 
@@ -163,7 +170,7 @@ def line_of(text, offset):
 def check():
     problems = []
     for path in iter_files("lib"):
-        if not path.endswith(".dart") or path.startswith(STAND_IN) or path.startswith(SKIP):
+        if not path.endswith(".dart") or path.startswith(STAND_INS) or path.startswith(SKIP):
             continue
         code = strip_comments(read(path) or "")
         for own in re.finditer(r"(?:\b(?:const|final|var|bool)\s+kReleaseMode\b|\bkReleaseMode\s*=[^=])", code):
@@ -204,7 +211,8 @@ def main():
     problems = check()
     if problems:
         print("\n".join(problems))
-        print(f"\n{len(problems)} way(s) a release build could reach \"Sign in as\" (Sprint 4, decision 11).")
+        print(f"\n{len(problems)} way(s) a release build could reach a stand-in (\"Sign in as\", Sprint 4, "
+              "decision 11; Apple's store, plus-1, Decided 13).")
         return 1
     print("check_release_guards: clean")
     return 0
