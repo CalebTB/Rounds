@@ -9070,6 +9070,156 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushRsvpNudgeBodyPlayful(String name, String when) {
+    return '$name is looking at your empty chair. $when.';
+  }
+
+  @override
+  String pushRsvpNudgeBodyDry(String name, String when) {
+    return '$name is still waiting on your answer. $when.';
+  }
+
+  @override
+  String pushPollNudgeBodyPlayful(String name) {
+    return '$name can’t pick a day without you. Which ones work?';
+  }
+
+  @override
+  String pushPollNudgeBodyDry(String name) {
+    return '$name has a poll. You have a calendar.';
+  }
+
+  @override
+  String pushSantaNudgeBodyPlayful(String name) {
+    return '$name is passing the Secret Santa hat. Are you in?';
+  }
+
+  @override
+  String pushSantaNudgeBodyDry(String name) {
+    return 'Secret Santa needs a yes or a no. $name would take either.';
+  }
+
+  @override
+  String pushBalanceNudgeBodyPlayful(String name, String amount) {
+    return 'You owe $name $amount. Make their day?';
+  }
+
+  @override
+  String pushBalanceNudgeBodyDry(String name, String amount) {
+    return 'You owe $name $amount. $name remembers.';
+  }
+
+  @override
+  String pushNudgeAnswerBodyPlayful(String name) {
+    return '$name is saving you a spot. Are you in?';
+  }
+
+  @override
+  String pushNudgeAnswerBodyDry(String name) {
+    return '$name needs a number. Are you one of them?';
+  }
+
+  @override
+  String pushNudgePayNoteBodyPlayful(String name, String note) {
+    return '$name’s wallet says hi, about $note. Your share is in Rounds.';
+  }
+
+  @override
+  String pushNudgePayNoteBodyDry(String note) {
+    return 'There’s still the matter of $note. Your share is in Rounds.';
+  }
+
+  @override
+  String pushNudgePayBodyPlayful(String name) {
+    return '$name’s wallet says hi. Your share is in Rounds.';
+  }
+
+  @override
+  String get pushNudgePayBodyDry =>
+      'Your share hasn’t paid itself. It’s in Rounds.';
+
+  @override
+  String pushNudgeAnswerAndPayBodyPlayful(String name) {
+    return '$name has two questions: are you in, and is your share?';
+  }
+
+  @override
+  String pushNudgeAnswerAndPayBodyDry(String name) {
+    return '$name needs an answer and your share. In that order.';
+  }
+
+  @override
+  String pushNudgePayAndBringBodyPlayful(String name) {
+    return '$name is rounding up shares and the bring list. Take a look?';
+  }
+
+  @override
+  String get pushNudgePayAndBringBodyDry =>
+      'Your share and the bring list both remember you.';
+
+  @override
+  String pushNudgeBringOneBodyPlayful(String label) {
+    return '$label is looking for a ride. Can you bring it?';
+  }
+
+  @override
+  String pushNudgeBringOneBodyDry(String label) {
+    return '$label: still nobody. Can you bring it?';
+  }
+
+  @override
+  String pushNudgeBringTwoBodyPlayful(String label, String label2) {
+    return '$label and $label2 are looking for a ride. Can you bring one?';
+  }
+
+  @override
+  String pushNudgeBringTwoBodyDry(String label, String label2) {
+    return '$label and $label2: still nobody. Can you bring one?';
+  }
+
+  @override
+  String pushNudgeBringMoreBodyPlayful(String label, String label2) {
+    return '$label, $label2 and more are looking for a ride. Can you bring one?';
+  }
+
+  @override
+  String pushNudgeBringMoreBodyDry(String label, String label2) {
+    return '$label, $label2 and more: still nobody. Can you bring one?';
+  }
+
+  @override
+  String get pushNudgeAutoAnswerBodyPlayful =>
+      'There’s a you-shaped gap on the list. Are you going?';
+
+  @override
+  String get pushNudgeAutoAnswerBodyDry =>
+      'Yes or no. Both are answers. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayBodyPlayful =>
+      'Your share is feeling left out. It’s in Rounds.';
+
+  @override
+  String get pushNudgeAutoPayBodyDry =>
+      'Your share is still open. So is Rounds.';
+
+  @override
+  String get pushNudgeAutoAnswerAndPayBodyPlayful =>
+      'Two little things: are you going, and your share is still open.';
+
+  @override
+  String get pushNudgeAutoAnswerAndPayBodyDry =>
+      'No answer, open share. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayAndBringBodyPlayful =>
+      'Your share and the bring list are asking about you. Go say hi.';
+
+  @override
+  String get pushNudgeAutoPayAndBringBodyDry =>
+      'Your share and the bring list are waiting. Quietly.';
+
+  @override
   String pushPassSplitTitle(String title) {
     return '$title';
   }
