@@ -40,7 +40,6 @@ Changed, each with the new Rounds+ row on top and what is under it moved down:
 - `V2ThemeSettings`, `V2ThemeSettingsPicked`, `V2ThemeMember`
 - `V2AlbumManage`: the row reads On and the Theme row is there, since its group now has Rounds+
 - `V2PlusLeave`: the same row, on the page behind the question
-
 - `V2NudgeVoiceRow` (pull request 205): the Rounds+ row, and the boards' album in the Album row
 
 And their dark twins. None of the seven themed screens' goldens changed.
