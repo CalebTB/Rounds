@@ -260,7 +260,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushCrewMessage", "pushCrewHeadcount", "pushChatPoll",
     "pushBirthdayHeadsUp", "pushBirthdayLastCall", "pushBirthdayCard", "pushBirthdayCardUpdate",
     "pushBirthdayToday", "pushBirthdayTodayCard", "pushBirthdayTodayCardOne",
-    "pushChatReactionEmoji", "pushPhotoAsk", "pushPhotoAskDay",
+    "pushChatReactionEmoji", "pushPhotoAsk", "pushPhotoAskDay", "pushPassSplit",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

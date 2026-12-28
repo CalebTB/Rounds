@@ -107,6 +107,8 @@
     "pushNudgeTitle": "{title}",
     "pushNudgeTodayTitle": "{title} is today",
     "pushNudgeTomorrowTitle": "{title} is tomorrow",
+    "pushPassSplitBody": "{name} split Rounds+ among {count} of you. Your share is {share}.",
+    "pushPassSplitTitle": "{title}",
     "pushPhotoAskBody": "Got photos from last night? Add them for everyone.",
     "pushPhotoAskDayBody": "Got photos from yesterday? Add them for everyone.",
     "pushPhotoAskDayTitle": "{title}",

@@ -36,6 +36,10 @@
 // friends' pushes follow the group's mute. The birthday person's switch is
 // the database's: it writes no friends' rows with it off.
 //
+// A split of the Rounds+ pass (pass_split, plus-3) goes only to phones at or
+// above its own minimum (versions.ts), and follows the balance reminders
+// switch and the group's mute.
+//
 // Buttons (act-1, buttons.ts): a new plan, a nudge to answer and a crew
 // chat's headcount carry answer buttons on a phone at or above the buttons'
 // own minimum version. Whether a push goes out is decided above, as before;
@@ -121,6 +125,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     crewMin,
     birthdayMin,
     photoAskMin,
+    passSplitMin,
     answers,
     buttonsMin,
     headcounts,
@@ -136,6 +141,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
       rows.some((row) => isBirthdayPlanKind(row.kind)) ? store.birthdayPlanMinVersion() : Promise.resolve(null),
       rows.some((row) => row.kind === "photo_ask") ? store.photoAskMinVersion() : Promise.resolve(null),
+      rows.some((row) => row.kind === "pass_split") ? store.passSplitMinVersion() : Promise.resolve(null),
       answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
       rows.some(mayHaveButtons) ? store.pushButtonsMinVersion() : Promise.resolve(null),
       headcountCards.length > 0 ? store.headcounts(headcountCards) : Promise.resolve(new Map<string, Headcount>()),
@@ -171,6 +177,8 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       const mine = phones.get(row.user_id) ?? [];
       const minVersion = push.kind === "photo_ask"
         ? photoAskMin
+        : push.kind === "pass_split"
+        ? passSplitMin
         : isBirthdayPlanKind(push.kind)
         ? birthdayMin
         : crewMin;
@@ -242,15 +250,17 @@ async function sendToPhones(
  * the tap opens the cost, or Settle up with whoever nudged (Sprint 10);
  * and the row's group_id, so it opens in that group (Sprint 16); a
  * reaction's or mention's message_id, so it opens at that message (chat-1);
- * a birthday plan's plan_id, so it opens that plan (bday-1).
+ * a birthday plan's plan_id, so it opens that plan (bday-1); a split of the
+ * pass's expense_id and the buyer's actor_id, so it opens Settle up with
+ * them (plus-3).
  */
 function pushData(row: Notification): PushMessage["data"] {
   const data: PushMessage["data"] = { kind: row.kind, notification_id: row.id };
   if (row.event_id) data.event_id = row.event_id;
   if (row.group_id) data.group_id = row.group_id;
   const expense = row.data.expense_id;
-  if (row.kind === "expense_new" && typeof expense === "string") data.expense_id = expense;
-  if (row.kind === "balance_nudge" && row.actor_id) data.actor_id = row.actor_id;
+  if ((row.kind === "expense_new" || row.kind === "pass_split") && typeof expense === "string") data.expense_id = expense;
+  if ((row.kind === "balance_nudge" || row.kind === "pass_split") && row.actor_id) data.actor_id = row.actor_id;
   const message = aboutMessageId(row);
   if (message !== null) data.message_id = message;
   const plan = row.data.plan_id;

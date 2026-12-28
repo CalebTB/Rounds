@@ -36,6 +36,8 @@ Deno.test("crew, headcount and poll pushes need a newer app; the rest don't", ()
   assertEquals(needsNewApp(push("chat_mention", "e1")), false);
   assertEquals(needsNewApp(push("event_new", "e1")), false);
   assertEquals(needsNewApp(push("balance_nudge", null)), false);
+  assertEquals(needsNewApp(push("pass_split", null)), true, "a split of the pass (plus-3)");
+  assertEquals(legacyKind(push("pass_split", null)), null, "an older phone gets none of it");
 });
 
 Deno.test("Done when (chat-2, 7): a phone on 1.5 gets no crew, headcount or poll push, and every other push as before", () => {

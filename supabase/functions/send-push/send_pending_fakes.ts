@@ -89,6 +89,12 @@ export class FakeStore implements PushStore {
     this.askedForPhotoVersion++;
     return Promise.resolve(this.photoMinVersion);
   }
+  passSplitMin: string | null = "2.0.0";
+  askedForPassSplitVersion = 0;
+  passSplitMinVersion() {
+    this.askedForPassSplitVersion++;
+    return Promise.resolve(this.passSplitMin);
+  }
   buttonsMinVersion: string | null = "2.0.0";
   askedForButtonsVersion = 0;
   pushButtonsMinVersion() {
