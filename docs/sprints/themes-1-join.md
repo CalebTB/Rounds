@@ -7,7 +7,7 @@ The close folds this note into `docs/sprints/themes-1.md`.
 ## What was joined
 
 - Part C's branch `themes-1/picker` at `17cc32a`, which already holds Part B (`themes-1/engine` at `882a267`) and `dev` at `79a7dd8`. Part A reached `dev` before, in pull request 163.
-- `dev` hadn't moved since, so there was nothing more to merge.
+- `dev` at `2a438ae`, with search in it (pull request 195), on Dec 28. Both added to the end of the strings file, `docs/built-boards.json` and `board_shots.dart`: both are kept, search first, and `lib/l10n/generated/` was made again. No golden of either changed.
 - Each part's note is unchanged: `themes-1-part-a.md` to `themes-1-part-c.md`.
 
 ## What the Join built
@@ -66,8 +66,8 @@ None here. `everyGroupWears` (`test/support/every_group_wears.dart`) puts a them
 
 Dec 27, 2026, on this branch:
 
-- `python3 scripts/check_all.py`: clean, 313 built boards. `python3 scripts/selftest.py`: 174 of 174.
+- `python3 scripts/check_all.py`: clean, 332 built boards. `python3 scripts/selftest.py`: 174 of 174.
 - `flutter analyze`: no issues.
-- Every board shot: 683 tests passed. The folders round themes (`group_theme`, `manage`, `rounds_plus`, `test/theme`, `core/appearance`, `l10n`, `docs`): 840 passed.
+- Every board shot, the folders round themes (`group_theme`, `manage`, `rounds_plus`, `test/theme`, `core/appearance`, `l10n`, `docs`) and search: 1,651 tests passed, run again on Dec 28 with search merged in.
 - The database tests: all 116 files passed, on a scratch Postgres.
 - The whole app suite ran on GitHub, on the pull request. Part C ran it here on the same `lib/`: 8,735 passed.

@@ -92,9 +92,7 @@ void main() {
 
   group('with nothing yet (V2CrewChatEmpty)', () {
     testWidgets('says hi to the group, says who can read it, and shows the '
-        'group\'s faces but yours, and its Ask who\'s free', (
-      tester,
-    ) async {
+        'group\'s faces but yours, and its Ask who\'s free', (tester) async {
       reduceMotion(tester);
       final world = ChatWorld(sam);
       await world.openCrewChat(tester);
