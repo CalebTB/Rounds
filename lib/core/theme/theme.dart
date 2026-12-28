@@ -20,6 +20,7 @@ export 'chat_reply_amounts.dart';
 export 'component_amounts.dart';
 export 'crew_chat_amounts.dart';
 export 'gesture_amounts.dart';
+export 'group_theme_amounts.dart';
 export 'hairlines.dart';
 export 'live_card_amounts.dart';
 export 'menu_amounts.dart';
@@ -34,7 +35,8 @@ export 'system_bars.dart';
 export 'timing.dart';
 export 'tour_amounts.dart';
 export 'whats_new_amounts.dart';
-// Generated from design/tokens.json.
+// Generated from design/tokens.json, and the themes a group can wear from
+// design/system/themes/themes.json.
 export 'generated/app_angles.dart';
 export 'generated/app_colors.dart';
 export 'generated/app_motion.dart';
@@ -43,6 +45,9 @@ export 'generated/app_shadows.dart';
 export 'generated/app_sizes.dart';
 export 'generated/app_spacing.dart';
 export 'generated/app_text_styles.dart';
+export 'generated/group_theme.dart';
+export 'generated/group_theme_colors.dart';
+export 'generated/group_theme_shadows.dart';
 
 /// `context.colors.plum`, `context.shadows.shadowFloat`,
 /// `context.systemLook.bars`.

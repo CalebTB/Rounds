@@ -1,6 +1,6 @@
 # Plus 1 · Part C · The pass in Group settings
 
-Built December 28, 2026 on `plus-1/pass-rows`, from `dev` with pull requests 194 to 198 in it. No pull request of its own: the Join (`plus-1/pass`) brings it into `dev` with Part B. From `docs/sprints/plus-plan.md`, `plus-1` Part C.
+Built December 28, 2026 on `plus-1/pass-rows`, with `dev` as of 11:16 AM Central in it (pull request 199, the theme picker, and 200 included). No pull request of its own: the Join (`plus-1/pass`) brings it into `dev` with Part B. From `docs/sprints/plus-plan.md`, `plus-1` Part C.
 
 The close folds this note into the piece's note.
 
@@ -13,7 +13,7 @@ The close folds this note into the piece's note.
 
 ## What was left out, and why
 
-- The pass page's **Theme line**: `themes-1` (pull request 199) wasn't in `dev`. The Join adds it.
+- The pass page's **Theme line**: the plan gives it to the Join. `themes-1` (pull request 199) merged as this part finished, so the Join can add it.
 - **Goldens for the new boards** and their rows in `docs/built-boards.json`: the Join's.
 - `lib/core/theme/plus_pass_amounts.dart` wasn't needed: every size on these boards is a token already.
 
@@ -47,6 +47,8 @@ Each has the new Rounds+ row on top, and what is under it moved down. Nothing el
 - `MvpManage`, `MvpManagePhoto`, `MvpManageMember`, `MvpManageLeave`, `V2ManageMute`, `V2NudgeDown`, `V2AlbumManage`
 - `DarkManage`, `DarkManagePhoto`, `DarkManageMember`, `DarkManageLeave`, `DarkV2ManageMute`, `DarkV2NudgeDown`, `DarkV2AlbumManage`
 
+- `V2ThemeSettings`, `V2ThemeSettingsPicked`, `V2ThemeMember` and their dark twins. Their row reads On, since their group has Rounds+: `themes_1_shots.dart` now gives it a pass that Sam bought.
+
 ## For the other parts
 
 - **B:** the row listens to `plusBuyOpenProvider`. Without `opened` after the Buy screen's first frame and `closing` on every way out, Motion 68 doesn't play.
@@ -55,12 +57,13 @@ Each has the new Rounds+ row on top, and what is under it moved down. Nothing el
   - `BoardWorld` has no `passes` or `plusStore` yet. The shots of these boards need both.
   - From the pass page, the album's back reads "Group settings" and the app icon picker's "Settings", since each belongs to another part. Both go back to the pass page.
   - The Theme line goes after Album in `pass_has.dart`.
-- **`themes-1` Join (pull request 199):** `manage_owner_body.dart` and `manage_member_body.dart` have one new line and one import each. Keep both sides.
-- **Files touched outside what this part owns or touches in the plan:** `test/support/app_harness.dart` (`testPassOffered`, false unless a test asks), `test/l10n/rounds_plus_words_test.dart`, `scripts/check_release_guards.py`, `scripts/selftest.py`, and `test/core/navigation/plus_routes_test.dart`, whose group now has Rounds+, since the pass page closes for one that doesn't.
+  - The Theme row reads whether the group has Rounds+ directly, not `groupShowsPlusProvider`, so after a purchase it opens behind the Buy screen instead of after it closes (Decided 22).
+- **Files touched outside what this part owns or touches in the plan:** `test/support/app_harness.dart` (`testPassOffered`, false unless a test asks), `test/board_shots/themes_1_shots.dart`, `test/l10n/rounds_plus_words_test.dart`, `scripts/check_release_guards.py`, `scripts/selftest.py`, and `test/core/navigation/plus_routes_test.dart`, whose group now has Rounds+, since the pass page closes for one that doesn't.
 
 ## Known bugs and rough edges
 
-C1's moment of the plain row.
+- C1's moment of the plain row.
+- Not from this part: on the owner's Group settings the line between Transfer ownership and Album is missing in a group with both. It was so in `dev` before this (`V2ThemeSettings`' golden).
 
 ## Done-when checks
 
@@ -82,7 +85,7 @@ For the Join, in a debug build on the local stack or staging:
 ## Checks
 
 - `flutter analyze`, `python3 scripts/check_all.py` and `python3 scripts/selftest.py` (181 of 181): clean.
-- Tests run here, all passing: `test/features/` for plus, manage, crew, rounds_plus, photos, your_groups, you, settings and app_icon; `test/l10n`, `test/core/navigation`, Sprint 16's done-when test and the crew chat limits tests.
-- The board shots were run in full before the merge with `dev`: only the 14 above differed. They were made again and looked at.
+- After the merge with `dev`, all passing: `test/features/` for plus, manage, crew, rounds_plus, group_theme, photos/album, your_groups, settings and app_icon, with `test/l10n` and `test/core/navigation`. Before it: the rest of photos, you, Sprint 16's done-when test and the crew chat limits tests.
+- The board shots, all of them, on top of `dev`: only the six theme ones above still differed, and were made again and looked at.
 - The rest of the suite was not run: GitHub runs it on the Join's pull request.
 - A fresh-eyes review found one thing to fix in the app, the Album line (C7), and it is fixed.

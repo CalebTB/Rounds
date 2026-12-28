@@ -155,6 +155,7 @@ void main() {
       expect(_aboutPlus(tester), ['Rounds+', 'Rounds+']);
       _expectNoLock();
       expect(find.text(strings.photosAlbumTitle), findsNothing);
+      expect(find.text(strings.groupThemeTitle), findsNothing);
       // Closed again: a tab keeps its page, and its words, behind the others.
       await go(tester, AppRoutes.crew);
       _expectNothing(tester, CrewScreen);

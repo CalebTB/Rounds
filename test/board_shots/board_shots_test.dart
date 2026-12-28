@@ -10,16 +10,23 @@
 // pixel differently fails them too: make them again in that pull request,
 // and say so under "Look changes".
 //
+// The approved screens in each of the four themes are checked here too
+// (theme_shots.dart), against test/goldens/themes/.
+//
 // The few shots that draw the display style are checked apart, with the
 // app's display font loaded: board_shots_display_font_test.dart.
 @TestOn('linux')
 library;
+
+import 'dart:io';
+import 'dart:ui' show Brightness;
 
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/real_font.dart';
 import 'board_shot_goldens.dart';
 import 'board_shots.dart';
+import 'theme_shots.dart';
 
 void main() {
   setUpAll(() async {
@@ -28,4 +35,19 @@ void main() {
   });
 
   testBoardShots(boardShots.where((shot) => !shot.displayFont));
+  testThemeShots(themeShots.where((shot) => !shot.shot.displayFont));
+
+  test('every golden in a theme belongs to a theme shot', () {
+    for (final side in Brightness.values) {
+      final pictures = Directory(
+        'test/goldens/themes/${side.name}',
+      ).listSync().map((file) => file.uri.pathSegments.last);
+      expect(
+        pictures,
+        unorderedEquals([
+          for (final shot in themeShots) '${shot.nameOn(side)}.png',
+        ]),
+      );
+    }
+  });
 }
