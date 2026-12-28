@@ -3,8 +3,8 @@
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
 /// Sprint 6's kinds, Sprint 7's date polls, Sprint 8's birthdays,
-/// Sprint 9's chat, Sprint 10's money, Sprint 12's bring list, and the
-/// birthday plan's (bday-1).
+/// Sprint 9's chat, Sprint 10's money, Sprint 12's bring list, the
+/// birthday plan's (bday-1), and the split of a Rounds+ pass (plus-3).
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -95,6 +95,11 @@ enum PushKind {
   /// whose crew chat it opens (Part B). It only tells.
   birthdayToday('birthday_today'),
 
+  /// Whoever bought your group's Rounds+ split what it cost, and you're in
+  /// it (`pass_split`, plus-3): about the group, not an event; the actor is
+  /// the buyer, whom it opens Settle up with.
+  passSplit('pass_split'),
+
   /// The morning after an event you were going to, in a group with Rounds+
   /// (`photo_ask`, photos-2): its chat asks for photos, which it opens. It
   /// has no actor, and its data says whether the event was at night
@@ -121,13 +126,14 @@ enum PushKind {
 
   /// Whether it is about an event, and so carries the event's id. A
   /// birthday isn't, and nor is a balance marked paid or a balance nudge,
-  /// which can span events, or a crew chat's message, which is the
-  /// group's.
+  /// which can span events, or a crew chat's message or the split of a
+  /// Rounds+ pass, which are the group's.
   bool get aboutEvent =>
       this != birthday &&
       this != balancePaid &&
       this != balanceNudge &&
       this != crewMessage &&
+      this != passSplit &&
       !isBirthdayPlan;
 
   /// Whether it is about a birthday plan (bday-1), and so carries the

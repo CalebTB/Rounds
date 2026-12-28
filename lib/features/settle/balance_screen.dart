@@ -89,7 +89,8 @@ class _BalanceScreenState extends ConsumerState<BalanceScreen> {
     final items = ref.watch(balanceItemsProvider(_personId));
     final overview = ref.watch(moneyOverviewProvider);
     // Inside a one-off, its people with accounts (Sprint 17).
-    final crewOf = moneyCrewOf(ref.watch(moneyScopeProvider));
+    final scope = ref.watch(moneyScopeProvider);
+    final crewOf = moneyCrewOf(scope);
     final crew = crewOf == null ? null : ref.watch(crewOf);
     final links = _settling ? ref.watch(payLinksProvider(_personId)) : null;
     final paid = ref.watch(markPaidProvider(_key));
@@ -151,6 +152,8 @@ class _BalanceScreenState extends ConsumerState<BalanceScreen> {
                 links: links?.value,
                 online: online,
                 tab: tab,
+                groupId: scope?.groupId,
+                groupName: scope?.groupId == null ? null : crew?.value?.name,
               );
               return _shown(context, view, paid, balance, back);
             },

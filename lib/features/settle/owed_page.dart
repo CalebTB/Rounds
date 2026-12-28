@@ -70,6 +70,7 @@ class OwedPage extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: AppSpacing.space4),
                 child: BalanceItemsCard(
                   items: view.items,
+                  groupName: view.groupName,
                   onOpen: tab.opensExpenses
                       ? (item) => unawaited(
                           context.push(

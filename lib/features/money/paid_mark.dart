@@ -17,6 +17,7 @@ class PaidMark {
     required this.amountCents,
     required this.shareCount,
     required this.eventTitles,
+    this.passCount = 0,
   });
 
   /// The group the shares were marked in, or the one-off (Sprint 17):
@@ -43,8 +44,12 @@ class PaidMark {
   /// The events those shares were on, each once, newest cost first.
   final List<String> eventTitles;
 
+  /// How many of the costs marked were a pass's, which are on no event.
+  final int passCount;
+
   /// Reads `mark_paid`'s answer: `person_id`, `direction`, `paid_at`,
-  /// `amount_cents`, `share_count` and `event_titles`, in [scope].
+  /// `amount_cents`, `share_count`, `event_titles` and, in a group,
+  /// `pass_count`, in [scope].
   ///
   /// Throws a [FormatException] or a [TypeError] for one it can't read.
   factory PaidMark.fromJson(Map<String, dynamic> json, MoneyScope scope) =>
@@ -59,6 +64,7 @@ class PaidMark {
           for (final title in (json['event_titles'] as List? ?? const []))
             title as String,
         ],
+        passCount: (json['pass_count'] as num? ?? 0).toInt(),
       );
 
   @override
@@ -70,7 +76,8 @@ class PaidMark {
       other.paidAt == paidAt &&
       other.amountCents == amountCents &&
       other.shareCount == shareCount &&
-      listEquals(other.eventTitles, eventTitles);
+      listEquals(other.eventTitles, eventTitles) &&
+      other.passCount == passCount;
 
   @override
   int get hashCode => Object.hash(
@@ -81,5 +88,6 @@ class PaidMark {
     amountCents,
     shareCount,
     Object.hashAll(eventTitles),
+    passCount,
   );
 }

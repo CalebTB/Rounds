@@ -44,26 +44,18 @@ HeldMoney moneyFor(String? Function() me) =>
     HeldMoney(me: me, now: () => testToday);
 
 /// [expense] with [personId]'s share marked paid.
-Expense paidBy(Expense expense, String personId) => Expense(
-  id: expense.id,
-  eventId: expense.eventId,
-  eventTitle: expense.eventTitle,
-  payerId: expense.payerId,
-  amountCents: expense.amountCents,
-  note: expense.note,
-  createdAt: expense.createdAt,
-  shares: [
-    for (final share in expense.shares)
-      share.personId == personId
-          ? ExpenseShare(
-              personId: share.personId,
-              amountCents: share.amountCents,
-              paidAt: testToday.toUtc(),
-              markedBy: share.personId,
-            )
-          : share,
-  ],
-);
+Expense paidBy(Expense expense, String personId) =>
+    FakeMoneyRepository.withShares(expense, [
+      for (final share in expense.shares)
+        share.personId == personId
+            ? ExpenseShare(
+                personId: share.personId,
+                amountCents: share.amountCents,
+                paidAt: testToday.toUtc(),
+                markedBy: share.personId,
+              )
+            : share,
+    ]);
 
 /// MvpMoney for Sam: Sam owes Jordan $18 for the cabin; Alex owes Sam $12
 /// for pizza; and Sam has paid their share of Jordan's groceries.

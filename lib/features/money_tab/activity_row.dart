@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../money/cost_kind.dart';
+import '../money/cost_mark.dart';
 import 'activity_chip.dart';
 import 'activity_end.dart';
 
@@ -10,7 +12,8 @@ import 'activity_end.dart';
 /// its event and whole amount in `footnote` and `text-muted`
 /// ("Friendsgiving · $96", wrapping in full at large text sizes, so the
 /// amount is never cut), and the chip that says where you
-/// stand with it (`ActivityEnd`). `space-2` by `space-4` padding, `space-3`
+/// stand with it (`ActivityEnd`). A Rounds+ pass's cost has the Rounds
+/// mark and its group in their places (`CostMark`, V2PlusMoney). `space-2` by `space-4` padding, `space-3`
 /// between its parts, at least `row-min` tall, with the group's hairline
 /// above it.
 ///
@@ -20,16 +23,20 @@ import 'activity_end.dart';
 class ActivityRow extends StatelessWidget {
   const ActivityRow({
     super.key,
+    this.kind = CostKind.event,
     required this.note,
     required this.detail,
     required this.end,
     required this.onOpen,
   });
 
-  /// What the cost was for: "Groceries".
+  /// Which mark it starts with.
+  final CostKind kind;
+
+  /// What the cost was for: "Groceries", or "Rounds+" for a pass's.
   final String note;
 
-  /// "Friendsgiving · $96".
+  /// "Friendsgiving · $96", or for a pass's, "The Usuals · $24.99".
   final String detail;
   final ActivityEnd end;
   final VoidCallback onOpen;
@@ -67,7 +74,7 @@ class ActivityRow extends StatelessWidget {
         child: Row(
           spacing: AppSpacing.space3,
           children: [
-            const ExcludeSemantics(child: AppRowIcon(AppIcons.money)),
+            CostMark(kind),
             Expanded(
               child: TextAndEnd(
                 text: words,

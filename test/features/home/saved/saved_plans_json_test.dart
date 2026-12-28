@@ -4,7 +4,10 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/home/saved/money_overview_json.dart';
 import 'package:rounds/features/home/saved/saved_plans_json.dart';
+import 'package:rounds/features/money/balance.dart';
+import 'package:rounds/features/money/cost_kind.dart';
 
 import '../../../support/saved_plans_kit.dart';
 
@@ -17,6 +20,37 @@ void main() {
     expect(back.group.members, plans.group.members);
     expect(back.money, plans.money);
     expect(back.savedAt, plans.savedAt);
+  });
+
+  test('a pass\'s cost, on no event, reads back the same; costs saved before '
+      'there were any are events\'', () {
+    final event = savedMoney().activity.first;
+    final pass = ActivityItem(
+      expenseId: 'pass',
+      kind: CostKind.pass,
+      eventId: null,
+      eventTitle: null,
+      payerId: event.payerId,
+      payerName: event.payerName,
+      amountCents: 2499,
+      note: '',
+      createdAt: event.createdAt,
+      peopleCount: 7,
+      myShareCents: 357,
+      myPaidAt: null,
+      owedToMeCents: 0,
+      unpaidPersonIds: const ['someone'],
+    );
+    final money = MoneyOverview(balances: const [], activity: [pass, event]);
+    final json = MoneyOverviewJson.toJson(money);
+    MoneyOverview back() => MoneyOverviewJson.fromJson(
+      jsonDecode(jsonEncode(json)) as Map<String, dynamic>,
+    );
+    expect(back(), money);
+
+    final rows = json['activity']! as List;
+    (rows.last as Map).remove('kind');
+    expect(back(), money);
   });
 
   test('plans with no money and a local saved time read back the same', () {

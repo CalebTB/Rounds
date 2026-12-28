@@ -5,14 +5,19 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/clock/clock_provider.dart';
+import '../../core/clock/phone_time_zone.dart';
+import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/expense_back.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../money/cost_kind.dart';
 import '../money/money_crew.dart';
 import '../money/money_failure.dart';
 import '../money/money_providers.dart';
+import '../pass_split/pass_cost_menu.dart';
 import 'expense_skeleton.dart';
 import 'expense_tab_root.dart';
 import 'expense_view.dart';
@@ -29,6 +34,8 @@ import 'live_expense.dart';
 /// Its payer, while nobody else has paid, has the pencil in the top bar,
 /// opening the form to change or delete it (`AppRoutes.editExpense`); no
 /// board draws that state. Once someone has paid, nobody can change it.
+/// A Rounds+ pass's cost has its own menu there instead, for whoever bought
+/// it (`PassCostMenu`, V2PlusCost).
 ///
 /// The first load shows the skeleton after the quiet wait, and a failed
 /// one the error state with Try again (`LoadView`). A cost that was
@@ -58,21 +65,24 @@ class ExpenseScreen extends ConsumerWidget {
     final balances = ref.watch(moneyOverviewProvider).value;
     final gone = _isGone(expense.error);
     final shown = gone ? null : expense.value;
+    final pass = expense.value?.kind == CostKind.pass;
     final tabTitle = switch (root) {
       AppRoutes.home => strings.tabHome,
       AppRoutes.events => strings.tabEvents,
       _ => strings.tabMoney,
     };
     final backTitle = switch (this.back) {
-      ExpenseBack.event => expense.value?.eventTitle ?? tabTitle,
+      ExpenseBack.event when !pass => expense.value?.eventTitle ?? tabTitle,
       ExpenseBack.owed => strings.expenseScreenBackOwed,
       ExpenseBack.chat => strings.chatTitle,
-      null => tabTitle,
+      ExpenseBack.event || null => tabTitle,
     };
     final expenseFailed = expense.hasError && !expense.hasValue || gone;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = expenseFailed || crewFailed;
-    final editable = shown != null && shown.payerId == me && !shown.locked;
+    final mine = shown != null && shown.payerId == me;
+    final editable = mine && !pass && !shown.locked;
+    final zone = ref.watch(phoneTimeZoneProvider);
 
     void back() {
       final navigator = Navigator.of(context);
@@ -90,6 +100,7 @@ class ExpenseScreen extends ConsumerWidget {
           parentTitle: backTitle,
           onBack: back,
           actions: [
+            if (mine && pass) PassCostMenu(expenseId: expenseId),
             if (editable)
               AppIconButton(
                 icon: AppIcons.edit,
@@ -117,6 +128,9 @@ class ExpenseScreen extends ConsumerWidget {
             me: me!,
             nudgedAt: (id) => balances?.balanceWith(id)?.nudgedAt,
             tabRoot: root,
+            groupId: scope?.groupId,
+            zone: zone,
+            today: zone.dayOf(ref.watch(clockProvider).now()),
           ),
           loading: (context) => const ExpenseSkeleton(),
           failure: (context, {required onRetry, required retrying}) =>

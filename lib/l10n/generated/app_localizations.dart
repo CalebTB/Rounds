@@ -13862,6 +13862,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On now'**
   String get eventCoverOnNow;
+
+  /// Rounds+ piece 3, Part M: what a pass's cost is called in Money's lists, and where a cost's event would be (V2PlusMoney). The first of this part's words, which end the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+'**
+  String get passCostTitle;
+
+  /// Rounds+ piece 3, Part M: a pass's cost once opened, and its line in Settle up and Owed to you (V2PlusCost, V2PlusSettle).
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ for {group}'**
+  String passCostTitleIn(String group);
+
+  /// A pass paid once a year, starting a pass's cost's lines (V2PlusCost: Yearly · You paid Apple on Jan 9).
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get passCostYearly;
+
+  /// A pass paid every month, as passCostYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get passCostMonthly;
+
+  /// The day Apple charged for a pass: Jan 9. The phone's region decides the order and the words.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String passCostDay(DateTime day);
+
+  /// passCostDay, for a day in an earlier year: Jan 9, 2027.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String passCostDayWithYear(DateTime day);
+
+  /// A pass's cost once opened, for whoever bought it, under its title (V2PlusCost).
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · You paid Apple on {day}'**
+  String passCostYouPaidOn(String plan, String day);
+
+  /// A pass's cost once opened, for everyone but whoever bought it (V2PlusCostMember).
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · {name} paid Apple on {day}'**
+  String passCostTheyPaidOn(String plan, String name, String day);
+
+  /// passCostYouPaidOn, when the plan and the day aren't known.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid Apple'**
+  String get passCostYouPaid;
+
+  /// passCostTheyPaidOn, when the plan and the day aren't known.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid Apple'**
+  String passCostTheyPaid(String name);
+
+  /// A pass's cost once opened, under the amount, when its buyer gave people different shares. With even shares it is expenseScreenSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split between {count}'**
+  String passCostSplit(int count);
+
+  /// A pass's cost once opened, under who is in, for whoever bought it, while the group has Rounds+ (V2PlusCost).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has Rounds+, paid or not.'**
+  String get passCostEveryoneHasIt;
+
+  /// A pass's line in Settle up and Owed to you, when its plan isn't known. With it, it is settleItemLine: Yearly · $24.99 split 7 ways (V2PlusSettle).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{total}} other{{total} split {count} ways}}'**
+  String passCostItemLine(int count, String total);
+
+  /// Settle up, under Mark as paid, when a pass's share is owed and the group has Rounds+ (V2PlusSettle).
+  ///
+  /// In en, this message translates to:
+  /// **'You have Rounds+ either way. {app} never touches the money.'**
+  String passCostSettleCaption(String app);
+
+  /// The Paid line's costs when a pass is among three or more, in place of settlePaidEventsMore's count of events.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} costs'**
+  String passCostPaidMore(int count);
+
+  /// The bell: whoever bought Rounds+ split its cost, and this is your share (V2PlusInbox). The count is everyone in the split, the buyer too when they are in it, so 1 is you alone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{name} split Rounds+ with you. Your share is {share}.} other{{name} split Rounds+ among {count} of you. Your share is {share}.}}'**
+  String passCostInbox(int count, String name, String share);
 }
 
 class _AppLocalizationsDelegate

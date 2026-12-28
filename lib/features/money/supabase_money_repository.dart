@@ -9,6 +9,7 @@ import 'money_repository.dart';
 import 'money_rows.dart';
 import 'money_scope.dart';
 import 'paid_mark.dart';
+import 'pass_charge.dart';
 import 'pay_links.dart';
 import 'supabase_money_changes.dart';
 
@@ -20,7 +21,10 @@ import 'supabase_money_changes.dart';
 /// `balance_items`, `money_activity` and `expense_people`, which name people
 /// who have since left). The balance and settle-up functions are Sprint
 /// 16's per-group overloads, always sent `target_group_id`; the group-less
-/// ones are never called. Changes are heard through Realtime
+/// ones are never called. In a group they are asked `with_group_costs` too,
+/// so a Rounds+ pass's cost shared out counts beside the events' (plus-3);
+/// a one-off has none, and `pass_split_charges` says what each was for.
+/// Changes are heard through Realtime
 /// (`SupabaseMoneyChanges`).
 ///
 /// Every error is read by its SQLSTATE alone (`moneyFailureKindForCode`);
@@ -60,8 +64,14 @@ class SupabaseMoneyRepository implements MoneyRepository {
           'balance_items',
           params: {'person_id': personId, ..._scope(scope)},
         );
-        return [for (final row in rows) balanceItemFromRow(_map(row))]
-          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        final items = [for (final row in rows) _map(row)];
+        final charges = items.any((row) => row['event_id'] == null)
+            ? await _passCharges(scope.groupId!)
+            : const <String, PassCharge>{};
+        return [
+          for (final row in items)
+            balanceItemFromRow(row, charge: charges[row['expense_id']]),
+        ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
       });
 
   @override
@@ -69,7 +79,7 @@ class SupabaseMoneyRepository implements MoneyRepository {
     final (rows, people) = await _both(
       _client
           .from('expenses')
-          .select(_expenseColumns)
+          .select('$_expenseColumns, group_id')
           .eq('id', expenseId)
           .limit(1),
       _client.rpc<List<dynamic>>(
@@ -78,11 +88,25 @@ class SupabaseMoneyRepository implements MoneyRepository {
       ),
     );
     if (rows.isEmpty) throw const MoneyFailure(MoneyFailureKind.notFound);
+    final row = rows.single;
     return expenseFromRow(
-      rows.single,
+      row,
       shares: [for (final row in people) namedShareFromRow(_map(row))],
+      charge: row['event_id'] == null
+          ? (await _passCharges(row['group_id'] as String))[expenseId]
+          : null,
     );
   });
+
+  /// What Apple charged for, for each of the group's pass costs, by the
+  /// cost's id. Asked only when a read holds one.
+  Future<Map<String, PassCharge>> _passCharges(String groupId) async =>
+      passChargesFromRows(
+        await _client.rpc<List<dynamic>>(
+          'pass_split_charges',
+          params: {'target_group_id': groupId},
+        ),
+      );
 
   @override
   Future<List<Expense>> eventCosts(String eventId) => _call(() async {
@@ -207,11 +231,12 @@ class SupabaseMoneyRepository implements MoneyRepository {
     throw const MoneyFailure(MoneyFailureKind.notFound);
   }
 
-  /// The money functions' scope: a group, or a one-off's event with no
-  /// group (Sprint 17).
+  /// The money functions' scope: a group with its own costs, or a one-off's
+  /// event with no group (Sprint 17).
   static Map<String, Object?> _scope(MoneyScope scope) => {
     'target_group_id': scope.groupId,
     if (scope.eventId != null) 'target_event_id': scope.eventId,
+    if (scope.groupId != null) 'with_group_costs': true,
   };
 
   Future<PayLinks> _payLinksOf(String personId) async {

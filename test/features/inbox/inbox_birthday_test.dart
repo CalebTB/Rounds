@@ -42,7 +42,8 @@ void main() {
       expect(PushKind.birthday.isSanta, isFalse);
       // Sprint 10's balance kinds span events, so they are about none too,
       // and a crew chat's message (chat piece 2) is the group's; the
-      // birthday card's kinds are about a birthday plan (bday-1).
+      // birthday card's kinds are about a birthday plan (bday-1), and the
+      // split of a Rounds+ pass is the group's (plus-3).
       const noEvent = {
         PushKind.birthday,
         PushKind.balancePaid,
@@ -51,6 +52,7 @@ void main() {
         PushKind.birthdayHeadsUp,
         PushKind.birthdayLastCall,
         PushKind.birthdayCard,
+        PushKind.passSplit,
         PushKind.birthdayToday,
       };
       for (final kind in PushKind.values) {

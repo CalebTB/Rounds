@@ -8,7 +8,9 @@ import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../money/balance.dart';
 import '../money/balance_side.dart';
+import '../money/cost_kind.dart';
 import '../money/money_words.dart';
+import '../money/pass_cost_words.dart';
 import 'activity_end.dart';
 import 'activity_row.dart';
 import 'all_square_card.dart';
@@ -133,9 +135,12 @@ class _MoneyViewState extends State<MoneyView> {
                           for (final item in overview.activity)
                             ActivityRow(
                               key: ValueKey(item.expenseId),
-                              note: item.note,
+                              kind: item.kind,
+                              note: item.kind == CostKind.pass
+                                  ? strings.passCostName
+                                  : item.note,
                               detail: strings.moneyTabActivityDetail(
-                                item.eventTitle,
+                                item.eventTitle ?? widget.crew.name,
                                 strings.amount(item.amountCents),
                               ),
                               end: ActivityEnd.of(

@@ -2653,6 +2653,48 @@
       "sprint": "plus-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2PlusMoney",
+      "dark": "DarkV2PlusMoney",
+      "sprint": "plus-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusMoneyMember",
+      "dark": "DarkV2PlusMoneyMember",
+      "sprint": "plus-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusCost",
+      "dark": "DarkV2PlusCost",
+      "sprint": "plus-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusCostMember",
+      "dark": "DarkV2PlusCostMember",
+      "sprint": "plus-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusSettle",
+      "dark": "DarkV2PlusSettle",
+      "sprint": "plus-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusInbox",
+      "dark": "DarkV2PlusInbox",
+      "sprint": "plus-3",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

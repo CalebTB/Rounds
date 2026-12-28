@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../money/group_plus_now.dart';
+import '../money/pass_cost_words.dart';
 import '../money/pay_links.dart';
 import '../money/pay_links_card.dart';
 import 'balance_header.dart';
@@ -19,6 +21,9 @@ import 'settle_words.dart';
 /// Venmo and Cash App open with the total and the shares' notes filled in;
 /// Copy copies Zelle's handle (`PayLinksCard`). Mark as paid takes the
 /// loader once it is slow (Motion 6). Offline, all of them are off.
+///
+/// With a Rounds+ pass's share among them, the line says they have Rounds+
+/// either way (V2PlusSettle), while the group does.
 class SettlePage extends StatelessWidget {
   const SettlePage({
     super.key,
@@ -37,6 +42,12 @@ class SettlePage extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final links = view.links ?? const PayLinks.none();
     final cents = view.cents;
+    final howToPay = strings.settleCaption(links, cents, view.name);
+    Widget caption(String line) => Text(
+      line,
+      textAlign: TextAlign.center,
+      style: AppTextStyles.caption.copyWith(color: c.textMuted),
+    );
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
@@ -53,7 +64,10 @@ class SettlePage extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space4),
-                child: BalanceItemsCard(items: view.items),
+                child: BalanceItemsCard(
+                  items: view.items,
+                  groupName: view.groupName,
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
@@ -82,11 +96,14 @@ class SettlePage extends StatelessWidget {
                   AppSpacing.space4,
                   0,
                 ),
-                child: Text(
-                  strings.settleCaption(links, cents, view.name),
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.caption.copyWith(color: c.textMuted),
-                ),
+                child: view.hasPass
+                    ? GroupPlusNow(
+                        groupId: view.groupId,
+                        builder: (context, hasPlus) => caption(
+                          hasPlus ? strings.passCostEitherWay : howToPay,
+                        ),
+                      )
+                    : caption(howToPay),
               ),
             ],
           ),

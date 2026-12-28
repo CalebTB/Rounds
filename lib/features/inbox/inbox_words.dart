@@ -4,6 +4,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../event/event_when_words.dart';
 import '../events/event_start.dart';
 import '../money/money_words.dart';
+import '../money/pass_cost_words.dart';
 import '../nudge_voice/nudge_line.dart';
 import '../nudge_voice/voiced_nudge.dart';
 import 'inbox_item.dart';
@@ -147,6 +148,10 @@ extension InboxWords on AppLocalizations {
       ),
       PushKind.balanceNudge => about(
         (n) => inboxBalanceNudge(n, money(item.amountCents)),
+      ),
+      // Read only with how many and your share (`InboxRowReader`).
+      PushKind.passSplit => about(
+        (n) => passCostInboxLine(n, item.peopleCount!, item.shareCents!),
       ),
       // Read only with its thing (`InboxRowReader`).
       PushKind.slotRemoved => about(

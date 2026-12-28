@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/widgets/widgets.dart';
 import '../money/balance.dart';
+import '../money/cost_kind.dart';
 import '../money/pay_links.dart';
 import 'balance_tab.dart';
 
@@ -17,6 +18,8 @@ class BalanceView {
     required this.links,
     required this.online,
     required this.tab,
+    this.groupId,
+    this.groupName,
   });
 
   final String personId;
@@ -40,6 +43,13 @@ class BalanceView {
 
   /// The tab it sits in.
   final BalanceTab tab;
+
+  /// The group it is counted in; both null inside a one-off.
+  final String? groupId;
+  final String? groupName;
+
+  /// Whether a share here is a Rounds+ pass's.
+  bool get hasPass => items.any((item) => item.kind == CostKind.pass);
 
   /// Everything on this side, in cents.
   int get cents => items.fold(0, (sum, item) => sum + item.shareCents);

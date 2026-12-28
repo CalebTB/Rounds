@@ -23,14 +23,15 @@ class PushTarget {
              kind == PushKind.birthday ||
              kind == PushKind.balancePaid ||
              kind == PushKind.balanceNudge ||
+             kind == PushKind.passSplit ||
              (kind == PushKind.crewMessage && groupId != null),
        );
 
   final PushKind kind;
 
   /// The event it is about; null only for a kind about no event: a
-  /// birthday, a balance marked paid, a balance nudge or a crew chat's
-  /// message (`PushKind.aboutEvent`).
+  /// birthday, a balance marked paid, a balance nudge, the split of a pass
+  /// or a crew chat's message (`PushKind.aboutEvent`).
   final String? eventId;
 
   /// For a new cost (`PushKind.expenseNew`): the cost, whose Expense
@@ -38,8 +39,9 @@ class PushTarget {
   /// cost's event instead.
   final String? expenseId;
 
-  /// For a balance nudge (`PushKind.balanceNudge`): who nudged, whom it
-  /// opens Settle up with. Null when the push didn't name them, and it
+  /// For a balance nudge (`PushKind.balanceNudge`) or the split of a pass
+  /// (`PushKind.passSplit`): who nudged or split it, whom it opens Settle
+  /// up with. Null when the push didn't name them, and it
   /// opens the Money tab instead.
   final String? personId;
 
@@ -55,7 +57,7 @@ class PushTarget {
   final String? planId;
 
   /// The target in a push's data: `kind` and `event_id`, a new cost's
-  /// `expense_id` or a balance nudge's `actor_id`, and `group_id`, as
+  /// `expense_id`, a balance nudge's or a pass split's `actor_id`, and `group_id`, as
   /// `send-push` writes them. Null when the kind is unknown, the event is
   /// missing for a kind about an event, or the group for a crew chat's
   /// message.
@@ -80,7 +82,9 @@ class PushTarget {
             : null);
     if (kind == null) return null;
     final expenseId = kind == PushKind.expenseNew ? id(expenseIdKey) : null;
-    final personId = kind == PushKind.balanceNudge ? id(actorIdKey) : null;
+    final personId = kind == PushKind.balanceNudge || kind == PushKind.passSplit
+        ? id(actorIdKey)
+        : null;
     final groupId = id(groupIdKey);
     if (kind.isBirthdayPlan) {
       return PushTarget(kind: kind, groupId: groupId, planId: id(planIdKey));
@@ -120,7 +124,8 @@ class PushTarget {
   /// a crew chat's message its group's crew chat the same way (Chat piece
   /// 2); a balance marked paid, the Money tab, and a
   /// balance nudge, Settle up with whoever nudged inside the Home tab, or
-  /// the Money tab when they aren't named (Sprint 10); a new cost, its
+  /// the Money tab when they aren't named (Sprint 10), and the split of a
+  /// Rounds+ pass the same with whoever split it (plus-3); a new cost, its
   /// Expense screen inside the Home tab, or its event's page when the cost
   /// isn't named; a thing taken off the bring list, the event's Bring list
   /// inside the Home tab (Sprint 12); otherwise, inside the Home tab,
@@ -139,7 +144,7 @@ class PushTarget {
     return switch (kind) {
       PushKind.birthday => AppRoutes.crew,
       PushKind.balancePaid => AppRoutes.money,
-      PushKind.balanceNudge =>
+      PushKind.balanceNudge || PushKind.passSplit =>
         person == null
             ? AppRoutes.money
             : AppRoutes.settleOn(AppRoutes.home, person),
@@ -185,7 +190,8 @@ class PushTarget {
   bool get opensTab =>
       kind == PushKind.birthday ||
       kind == PushKind.balancePaid ||
-      (kind == PushKind.balanceNudge && personId == null);
+      ((kind == PushKind.balanceNudge || kind == PushKind.passSplit) &&
+          personId == null);
 
   @override
   bool operator ==(Object other) =>

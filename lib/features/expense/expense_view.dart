@@ -1,12 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/clock/calendar_day.dart';
+import '../../core/clock/phone_time_zone.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../money/cost_kind.dart';
 import '../money/expense.dart';
 import '../money/money_nudge_link.dart';
 import '../money/money_words.dart';
+import '../money/pass_cost_words.dart';
+import 'expense_footer.dart';
 import 'expense_person_row.dart';
 
 /// One cost once it has loaded (MvpExpense, MvpExpenseMine): what it was
@@ -14,14 +19,12 @@ import 'expense_person_row.dart';
 /// Jordan paid", "Pizza night · You paid"), the hero card with the whole
 /// amount in `amount` and "Split evenly between 6 · $16.00 each", then
 /// Who's in: the payer first, you, those who have paid, then those who
-/// still owe (`ExpensePersonRow`). Under the list, one `footnote` line says
-/// who can change it:
-///   * someone else paid: "Only Jordan can change this expense, and only
-///     until someone pays their share." (MvpExpense);
-///   * you paid and someone has paid you: "Two friends have paid, so this
-///     expense can't be changed or deleted any more." (MvpExpenseMine);
-///   * you paid and nobody has yet: "Only you can change this expense, …",
-///     in MvpExpense's words, as no board draws it.
+/// still owe (`ExpensePersonRow`), and a line under the list
+/// (`ExpenseFooter`).
+///
+/// A Rounds+ pass's cost reads "Rounds+ for The Usuals" over "Yearly · Sam
+/// paid Apple on Jan 9", and its shares may differ: "Split between 7"
+/// (V2PlusCost, V2PlusCostMember).
 ///
 /// When you paid, each row that still owes has Nudge, which sends at once
 /// (`MoneyNudgeLink`), and a tap on it opens Owed to you with them in the
@@ -34,6 +37,9 @@ class ExpenseView extends StatelessWidget {
     required this.me,
     required this.nudgedAt,
     required this.tabRoot,
+    required this.groupId,
+    required this.zone,
+    required this.today,
   });
 
   final Expense expense;
@@ -48,6 +54,13 @@ class ExpenseView extends StatelessWidget {
   /// The root path of the tab the screen is in, where Nudge opens Owed to
   /// you.
   final String tabRoot;
+
+  /// The group it is in; null inside a one-off.
+  final String? groupId;
+
+  /// This phone's zone and day, for the day Apple charged for a pass.
+  final PhoneTimeZone zone;
+  final CalendarDay today;
 
   /// Everyone in, in the boards' order: the payer, you, those who have
   /// paid, then those who still owe.
@@ -77,14 +90,33 @@ class ExpenseView extends StatelessWidget {
         expense.shareOf(id)?.name ??
         crew.member(id)?.firstName ??
         strings.santaSomeoneWhoLeft;
-    final paidYou = expense.shares
-        .where((s) => s.personId != expense.payerId && s.paid)
-        .length;
-    final footer = !mine
-        ? strings.expenseScreenOnlyPayer(nameOf(expense.payerId))
-        : expense.locked
-        ? strings.expenseScreenLocked(paidYou)
-        : strings.expenseScreenOnlyYou;
+    final payerName = nameOf(expense.payerId);
+    final (title, detail, split) = switch (expense.kind) {
+      CostKind.event => (
+        expense.note,
+        mine
+            ? strings.expenseScreenDetailYou(expense.eventTitle)
+            : strings.expenseScreenDetail(expense.eventTitle, payerName),
+        strings.expenseScreenSplit(
+          expense.splitCount,
+          strings.amountWithCents(expense.eachCents),
+        ),
+      ),
+      CostKind.pass => (
+        strings.passCostNameIn(crew.name),
+        strings.passCostPaidApple(
+          expense.passCharge,
+          payer: mine ? null : payerName,
+          zone: zone,
+          today: today,
+        ),
+        strings.passCostSplitLine(
+          expense.splitCount,
+          expense.eachCents,
+          evenly: expense.splitEvenly,
+        ),
+      ),
+    };
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
@@ -103,7 +135,7 @@ class ExpenseView extends StatelessWidget {
                   header: true,
                   child: WidestWordFits(
                     child: Text(
-                      expense.note,
+                      title,
                       style: AppTextStyles.title1.copyWith(color: c.text),
                     ),
                   ),
@@ -118,12 +150,7 @@ class ExpenseView extends StatelessWidget {
                 ),
                 child: WidestWordFits(
                   child: Text(
-                    mine
-                        ? strings.expenseScreenDetailYou(expense.eventTitle)
-                        : strings.expenseScreenDetail(
-                            expense.eventTitle,
-                            nameOf(expense.payerId),
-                          ),
+                    detail,
                     style: AppTextStyles.callout.copyWith(color: c.textMuted),
                   ),
                 ),
@@ -139,10 +166,7 @@ class ExpenseView extends StatelessWidget {
                     ),
                     WidestWordFits(
                       child: Text(
-                        strings.expenseScreenSplit(
-                          expense.splitCount,
-                          strings.amountWithCents(expense.eachCents),
-                        ),
+                        split,
                         style: AppTextStyles.callout.copyWith(
                           color: c.textMuted,
                         ),
@@ -176,17 +200,11 @@ class ExpenseView extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.space4,
-                  AppSpacing.space2,
-                  AppSpacing.space4,
-                  0,
-                ),
-                child: Text(
-                  footer,
-                  style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-                ),
+              ExpenseFooter(
+                expense: expense,
+                mine: mine,
+                payerName: payerName,
+                groupId: groupId,
               ),
             ],
           ),
