@@ -110,6 +110,7 @@ import 'fake_event_photo_store.dart';
 import 'fake_event_photos.dart';
 import 'fake_pass_repository.dart';
 import 'fake_photos.dart';
+import 'fake_plus_store.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_nudge_voice_repository.dart';
 import 'fake_money_repository.dart';
@@ -243,9 +244,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// of them before it started is [groupThemeMemory] (nothing by default;
 /// themes-1). A group's pass is in [passes] (`FakePassRepository`, no pass
 /// by default), and Rounds+ is bought in [plusStore] (plus-1; without one,
-/// what a debug build has: the stand-in on an iPhone, nothing on Android).
-/// The voice a group's nudges are worded in is in [nudgeVoices]
-/// (`FakeNudgeVoiceRepository`, Standard by default; plus-2).
+/// what a debug build has while Apple has no products: the stand-in on an
+/// iPhone, nothing on Android). The voice a group's nudges are worded in is
+/// in [nudgeVoices] (`FakeNudgeVoiceRepository`, Standard by default;
+/// plus-2).
 ///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
@@ -589,6 +591,7 @@ Widget appOnFakes({
         nudgeVoices ?? FakeNudgeVoiceRepository(),
       ),
       if (plusStore != null) plusStoreProvider.overrideWithValue(plusStore),
+      phonePlusStoreProvider.overrideWith((ref) => phoneStoreWithNothing()),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
       nudgeRepositoryProvider.overrideWithValue(
