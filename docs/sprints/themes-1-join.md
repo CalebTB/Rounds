@@ -26,7 +26,7 @@ Pictures and what makes them. Nothing in `lib/` or `supabase/` changed here.
 
 ## Schema changes
 
-None here. Part C's `20261227230000_group_themes.sql` comes with this pull request.
+None here. Part C's migration comes with this pull request, renamed from `20261227230000_group_themes.sql` to `20261227234500_group_themes.sql` (Dec 28). `plus-2` A1's migration (pull request 197) has the same timestamp, and `plus-3` N's (196) is at `20261227231500`, so this one now comes after both. Only the file's name changed; it had not run on any shared database.
 
 ## Decisions made along the way
 
