@@ -1673,6 +1673,180 @@
    "note": "`bday-1` builds the Group card row only."
   },
   {
+   "title": "Rounds+ · The Buy screen",
+   "file": "design/screens/light/V2PlusBuy.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuy.dc.html"
+  },
+  {
+   "title": "Rounds+ · Monthly picked",
+   "file": "design/screens/light/V2PlusBuyMonthly.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyMonthly.dc.html"
+  },
+  {
+   "title": "Rounds+ · Apple’s own payment sheet",
+   "file": "design/screens/light/V2PlusBuyApple.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyApple.dc.html"
+  },
+  {
+   "title": "Rounds+ · Paid, and turning it on",
+   "file": "design/screens/light/V2PlusBuying.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuying.dc.html"
+  },
+  {
+   "title": "Rounds+ · The thank-you",
+   "file": "design/screens/light/V2PlusThanks.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusThanks.dc.html"
+  },
+  {
+   "title": "Rounds+ · Apple couldn’t take it",
+   "file": "design/screens/light/V2PlusBuyFailed.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyFailed.dc.html"
+  },
+  {
+   "title": "Rounds+ · Paid, and it’s taking a while",
+   "file": "design/screens/light/V2PlusBuySlow.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuySlow.dc.html"
+  },
+  {
+   "title": "Rounds+ · A kid buys, and a parent has to say yes",
+   "file": "design/screens/light/V2PlusBuyPending.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyPending.dc.html"
+  },
+  {
+   "title": "Rounds+ · Someone else just bought it",
+   "file": "design/screens/light/V2PlusTaken.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusTaken.dc.html"
+  },
+  {
+   "title": "Rounds+ · Restore, and nothing to bring back",
+   "file": "design/screens/light/V2PlusRestoreNone.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusRestoreNone.dc.html"
+  },
+  {
+   "title": "Rounds+ · Group settings without Rounds+, one plain row",
+   "file": "design/screens/light/V2PlusManageFree.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusManageFree.dc.html"
+  },
+  {
+   "title": "Rounds+ · Group settings, bought, and it’s on you",
+   "file": "design/screens/light/V2PlusManageOn.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusManageOn.dc.html"
+  },
+  {
+   "title": "Rounds+ · Group settings, bought, as anyone else sees it",
+   "file": "design/screens/light/V2PlusManageMember.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusManageMember.dc.html"
+  },
+  {
+   "title": "Rounds+ · Group settings, ended",
+   "file": "design/screens/light/V2PlusManageLapsed.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusManageLapsed.dc.html"
+  },
+  {
+   "title": "Rounds+ · Getting it back",
+   "file": "design/screens/light/V2PlusBuyAgain.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyAgain.dc.html"
+  },
+  {
+   "title": "Rounds+ · Restore, and it’s back",
+   "file": "design/screens/light/V2PlusRestored.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusRestored.dc.html"
+  },
+  {
+   "title": "Rounds+ · The pass, when it’s on you",
+   "file": "design/screens/light/V2PlusPass.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusPass.dc.html"
+  },
+  {
+   "title": "Rounds+ · The pass, as anyone else sees it",
+   "file": "design/screens/light/V2PlusPassMember.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusPassMember.dc.html"
+  },
+  {
+   "title": "Rounds+ · Apple couldn’t charge you",
+   "file": "design/screens/light/V2PlusPassGrace.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusPassGrace.dc.html"
+  },
+  {
+   "title": "Rounds+ · Renewal is off",
+   "file": "design/screens/light/V2PlusPassEnding.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusPassEnding.dc.html"
+  },
+  {
+   "title": "Rounds+ · The buyer has left",
+   "file": "design/screens/light/V2PlusPassLeft.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusPassLeft.dc.html"
+  },
+  {
+   "title": "Rounds+ · Leaving a group you pay for",
+   "file": "design/screens/light/V2PlusLeave.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusLeave.dc.html"
+  },
+  {
+   "title": "Rounds+ · Deleting a group you pay for",
+   "file": "design/screens/light/V2PlusDelete.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusDelete.dc.html"
+  },
+  {
+   "title": "Rounds+ · Deleting your account while you pay",
+   "file": "design/screens/light/V2PlusDeleteAccount.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusDeleteAccount.dc.html"
+  },
+  {
+   "title": "Rounds+ · The same plain row, on Android",
+   "file": "design/screens/light/V2PlusDroidManageFree.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusDroidManageFree.dc.html"
+  },
+  {
+   "title": "Rounds+ · What it is, with nothing to buy, on Android",
+   "file": "design/screens/light/V2PlusDroidBuy.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusDroidBuy.dc.html"
+  },
+  {
+   "title": "Rounds+ · On, seen from Android",
+   "file": "design/screens/light/V2PlusDroidPass.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusDroidPass.dc.html"
+  },
+  {
+   "title": "Rounds+ · The Buy screen, small phone, largest text",
+   "file": "design/screens/light/V2PlusBuyLarge.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyLarge.dc.html"
+  },
+  {
+   "title": "Rounds+ · The same, scrolled down",
+   "file": "design/screens/light/V2PlusBuyLargeEnd.dc.html",
+   "piece": "plus-1",
+   "dark": "design/screens/dark/DarkV2PlusBuyLargeEnd.dc.html"
+  },
+  {
    "title": "App icon · Settings, the App icon row under Appearance",
    "file": "design/screens/light/V2SettingsAppIcon.dc.html",
    "piece": "plus-2",
@@ -1710,6 +1884,162 @@
    "piece": "plus-2",
    "dark": "design/screens/dark/DarkV2AppIconStyles.dc.html",
    "note": "Default, dark, tinted and clear, for the icons’ art (`design/system/assets/AppIcons/`). Not a screen of the app."
+  },
+  {
+   "title": "Rounds+ · Nudge voice in Group settings, for the owner",
+   "file": "design/screens/light/V2NudgeVoiceRow.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoiceRow.dc.html"
+  },
+  {
+   "title": "Rounds+ · Nudge voice, Standard, as today",
+   "file": "design/screens/light/V2NudgeVoice.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoice.dc.html"
+  },
+  {
+   "title": "Rounds+ · Nudge voice, Playful",
+   "file": "design/screens/light/V2NudgeVoicePlayful.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoicePlayful.dc.html"
+  },
+  {
+   "title": "Rounds+ · Nudge voice, Dry",
+   "file": "design/screens/light/V2NudgeVoiceDry.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoiceDry.dc.html"
+  },
+  {
+   "title": "Rounds+ · Nudge voice, it didn’t save",
+   "file": "design/screens/light/V2NudgeVoiceFailed.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoiceFailed.dc.html"
+  },
+  {
+   "title": "Rounds+ · A nudge on a phone, Playful",
+   "file": "design/screens/light/V2NudgeVoicePushPlayful.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoicePushPlayful.dc.html"
+  },
+  {
+   "title": "Rounds+ · A nudge on a phone, Dry",
+   "file": "design/screens/light/V2NudgeVoicePushDry.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoicePushDry.dc.html"
+  },
+  {
+   "title": "Rounds+ · Every nudge in the three voices",
+   "file": "design/screens/light/V2NudgeVoiceWords.dc.html",
+   "piece": "plus-2",
+   "dark": "design/screens/dark/DarkV2NudgeVoiceWords.dc.html"
+  },
+  {
+   "title": "Rounds+ split · The offer, on the thank-you",
+   "file": "design/screens/light/V2PlusThanksSplit.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusThanksSplit.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Even shares, everyone in",
+   "file": "design/screens/light/V2PlusSplit.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplit.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Two people left out",
+   "file": "design/screens/light/V2PlusSplitLeftOut.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplitLeftOut.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Shares you change yourself",
+   "file": "design/screens/light/V2PlusSplitUneven.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplitUneven.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Split, and back on the thank-you",
+   "file": "design/screens/light/V2PlusThanksDone.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusThanksDone.dc.html"
+  },
+  {
+   "title": "Rounds+ split · The offer, on the pass",
+   "file": "design/screens/light/V2PlusPassSplit.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusPassSplit.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Split, seen from the pass",
+   "file": "design/screens/light/V2PlusPassShares.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusPassShares.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Money, for the one who paid",
+   "file": "design/screens/light/V2PlusMoney.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusMoney.dc.html"
+  },
+  {
+   "title": "Rounds+ split · The cost, for the one who paid",
+   "file": "design/screens/light/V2PlusCost.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusCost.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Money, for everyone else",
+   "file": "design/screens/light/V2PlusMoneyMember.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusMoneyMember.dc.html"
+  },
+  {
+   "title": "Rounds+ split · The cost, for everyone else",
+   "file": "design/screens/light/V2PlusCostMember.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusCostMember.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Paying your share",
+   "file": "design/screens/light/V2PlusSettle.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSettle.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Everyone in the split gets one push",
+   "file": "design/screens/light/V2PlusSplitPush.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplitPush.dc.html"
+  },
+  {
+   "title": "Rounds+ split · In the bell",
+   "file": "design/screens/light/V2PlusInbox.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusInbox.dc.html"
+  },
+  {
+   "title": "Rounds+ split · It renewed: split it again?",
+   "file": "design/screens/light/V2PlusRenewAsk.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusRenewAsk.dc.html"
+  },
+  {
+   "title": "Rounds+ split · Nobody else in",
+   "file": "design/screens/light/V2PlusSplitOne.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplitOne.dc.html"
+  },
+  {
+   "title": "Rounds+ split · It didn’t go through",
+   "file": "design/screens/light/V2PlusSplitFailed.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplitFailed.dc.html"
+  },
+  {
+   "title": "Rounds+ split · The split, small phone, largest text",
+   "file": "design/screens/light/V2PlusSplitLarge.dc.html",
+   "piece": "plus-3",
+   "dark": "design/screens/dark/DarkV2PlusSplitLarge.dc.html"
   },
   {
    "title": "Hold a message · any emoji",
@@ -2755,6 +3085,60 @@
    "note": "Approved Dec 25. The row darkens under your finger (duration-press), the new check pops in (duration-fast, ease-pop) as the old one fades to a ring (duration-fast), then the iPhone shows its own message. Back to Settings as in Motion 9, where the row wears the new icon. If the iPhone can’t change it, the check goes back and a toast says so. Reduce Motion: the check fades, nothing pops or slides."
   },
   {
+   "number": 66,
+   "title": "Opening Rounds+",
+   "file": "design/motion/MotionPlusBuy.dc.html",
+   "pieces": [
+    "plus-1"
+   ],
+   "note": "Approved Dec 27. The Rounds+ row in Group settings, or Renew, opens the Buy screen from the bottom, and the three photos fan out as it lands. Tap a plan and the ring, check and button change together. Pulling down closes it, following the finger as in Motion 53. Reduce Motion: it fades in with the photos already fanned."
+  },
+  {
+   "number": 67,
+   "title": "Buying it, to thank you",
+   "file": "design/motion/MotionPlusThanks.dc.html",
+   "pieces": [
+    "plus-1"
+   ],
+   "note": "Approved Dec 27. The button works while Rounds+ turns on, then the plum grows, everyone’s faces pop in and the confetti lands, with one light tap on the phone as the faces start. Still nothing after ten seconds: it says you’ve paid and it’s on its way. Reduce Motion: one fade, confetti already down."
+  },
+  {
+   "number": 68,
+   "title": "Rounds+ turns on",
+   "file": "design/motion/MotionPlusOn.dc.html",
+   "pieces": [
+    "plus-1"
+   ],
+   "note": "Approved Dec 27. Back in Group settings, once the thank-you is all the way down, the row says On and the new rows open. Reduce Motion: the changes fade, nothing slides."
+  },
+  {
+   "number": 69,
+   "title": "Picking a voice",
+   "file": "design/motion/MotionNudgeVoice.dc.html",
+   "pieces": [
+    "plus-2"
+   ],
+   "note": "Approved Dec 27. The check pops in and the three sample nudges change their words, top to bottom, without changing size. Back in Group settings the row has the new name. If it doesn’t save, the check and the words go back and a toast says so. Reduce Motion: the words change together with one fade."
+  },
+  {
+   "number": 70,
+   "title": "Splitting the pass",
+   "file": "design/motion/MotionPlusSplit.dc.html",
+   "pieces": [
+    "plus-3"
+   ],
+   "note": "Approved Dec 27. Split it opens from the bottom. Tap a friend and they fade back while everyone’s share changes in place. After Split the screen goes all the way down, and only then does the offer turn into the receipt (Caleb, Dec 27). Reduce Motion: the screen fades, the card swaps with no slide."
+  },
+  {
+   "number": 71,
+   "title": "Paid back, and renewals",
+   "file": "design/motion/MotionPlusShare.dc.html",
+   "pieces": [
+    "plus-3"
+   ],
+   "note": "Approved Dec 27. A friend marks their share paid: Paid pops in, the row closes and the totals change, as for any other cost. A year later the renewal card on Home asks once. Reduce Motion: things fade and the list closes up at once."
+  },
+  {
    "number": 74,
    "title": "Any emoji",
    "file": "design/motion/MotionAnyEmoji.dc.html",
@@ -2824,7 +3208,9 @@
   "bday-1": "Birthday piece 1: the card",
   "bday-2": "Birthday piece 2: the wishlist",
   "bday-3": "Birthday piece 3: the gift chip-in",
+  "plus-1": "Rounds+ piece 1: the pass",
   "plus-2": "Rounds+ piece 2: the small extras",
+  "plus-3": "Rounds+ piece 3: split the cost of the pass",
   "limits-1": "Limits piece 1: Rounds+ opens the limits",
   "search-1": "Search piece 1: search",
   "photos-1": "Photos piece 1: event photos and the album"
