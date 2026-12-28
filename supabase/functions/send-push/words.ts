@@ -62,6 +62,8 @@ export function wordsKey(row: Notification): string | null {
       return paidKey(row.data["side"]);
     case "balance_nudge":
       return "pushBalanceNudge";
+    case "pass_split":
+      return "pushPassSplit";
     case "slot_removed":
       return "pushSlotRemoved";
     case "guest_answered":
@@ -210,7 +212,8 @@ export function wordsFor(
   const keys = key === undefined ? keysFor(row) : { title: `${key}Title`, body: `${key}Body` };
   if (!keys) return null;
   const values: Record<string, string | null> = {
-    // A crew chat's row (chat-2) has no event: its title is the group's name.
+    // A crew chat's row (chat-2) and a split of the pass (plus-3) have no
+    // event: their title is the group's name.
     title: text(row.data["title"]) ?? (row.event_id === null ? text(row.data["group_name"]) : null),
     // A birthday card's push (bday-1) has no actor: its name is the
     // birthday person's own, person_name.
@@ -218,7 +221,8 @@ export function wordsFor(
     group: text(row.data["group_name"]),
     signed: count(row.data["signed_count"]),
     total: count(row.data["group_size"]),
-    count: count(row.data["note_count"]),
+    // How many notes a birthday card has, or people a split of the pass.
+    count: count(row.data["note_count"] ?? row.data["people_count"]),
     message: text(row.data["message"]),
     emoji: emoji(row.data["reaction"]),
     note: text(row.data["note"]),

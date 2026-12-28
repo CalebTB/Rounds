@@ -105,6 +105,17 @@ Deno.test("the first app version with the birthday plan's pushes is read from ap
   assertEquals(await store.birthdayPlanMinVersion(), null, "not a string");
 });
 
+Deno.test("the first app version sent the push about a split of the pass is read from app_config (plus-3)", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [{ value: "2.0.0" }]), () => jsonResponse(200, [])]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.passSplitMinVersion(), "2.0.0");
+  assertEquals(
+    calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/app_config?select=value&key=eq.pass_split_min_app_version",
+  );
+  assertEquals(await store.passSplitMinVersion(), null, "not set");
+});
+
 Deno.test("no message ids asks nothing", async () => {
   const { fetcher, calls } = scriptedFetch([]);
   assertEquals((await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies([])).size, 0);
