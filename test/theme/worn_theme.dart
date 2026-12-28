@@ -1,28 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 
-/// [base] as a group's theme would change it: another `plum`, `coral` and
-/// `lavender`, and other inks. The stand-ins are tokens too, picked only
-/// to differ from what they replace. The real themes are themes-1 Part B.
-AppColors wornTheme(AppColors base) => base.copyWith(
-  plum: base.ocean,
-  coral: base.sunny,
-  lavender: base.sky,
-  text: base.pine,
-  onCoral: base.onBerry,
-);
+/// The four themes a group can wear (themes-1), without the app's own
+/// look.
+final groupThemes = [
+  for (final theme in GroupTheme.values)
+    if (theme != GroupTheme.original) theme,
+];
+
+/// [base], the app's own light or dark colours, as a group wearing [theme]
+/// shows them: the same side of the theme.
+AppColors wornTheme(AppColors base, [GroupTheme theme = GroupTheme.ocean]) {
+  assert(base == AppColors.light || base == AppColors.dark);
+  return GroupThemeColors.of(
+    theme,
+    base == AppColors.light ? Brightness.light : Brightness.dark,
+  );
+}
 
 /// [child] under [base] worn as [wornTheme] changes it, keeping the rest
 /// of the theme around it.
-Widget wearing(AppColors base, {required Widget child}) => Builder(
+Widget wearing(
+  AppColors base, {
+  GroupTheme theme = GroupTheme.ocean,
+  required Widget child,
+}) => Builder(
   builder: (context) {
-    final theme = Theme.of(context);
+    final around = Theme.of(context);
     return Theme(
-      data: theme.copyWith(
+      data: around.copyWith(
         extensions: [
-          for (final e in theme.extensions.values)
+          for (final e in around.extensions.values)
             if (e is! AppColors) e,
-          wornTheme(base),
+          wornTheme(base, theme),
         ],
       ),
       child: child,

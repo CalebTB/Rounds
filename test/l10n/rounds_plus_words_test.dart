@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 const _mayShow = {
   // A person in a group with Rounds+: the line under the app icons.
   'appIconFoot': 'lib/features/app_icon/app_icon_view.dart',
+  // The owner of a group with Rounds+: the note under the themes.
+  'groupThemeFoot': 'lib/features/group_theme/group_theme_view.dart',
   // A group whose Rounds+ ended, over the photos it keeps.
   'photosLockedEndedOn': 'lib/features/photos/locked/photos_lapsed_line.dart',
   'photosLockedEnded': 'lib/features/photos/locked/photos_lapsed_line.dart',

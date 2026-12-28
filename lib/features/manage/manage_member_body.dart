@@ -1,9 +1,12 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../group_theme/group_theme_manage_row.dart';
+import '../group_theme/group_theme_providers.dart';
 import '../photos/album/album_manage_row.dart';
 import 'manage_header.dart';
 import 'manage_leave_row.dart';
@@ -12,8 +15,9 @@ import 'manage_nudges_row.dart';
 
 /// Group settings for a member (MvpManageMember): the header, "Jordan owns
 /// this group · 8 members"; the group's name, to read only; the Owner row
-/// with their face at `avatar-xs` and first name; under them, `space-2`
-/// down and `space-4` in, "Only the owner can rename the group, change its
+/// with their face at `avatar-xs` and first name; Theme, to read only, for
+/// a group with Rounds+ (`GroupThemeManageRow`, V2ThemeMember); under them,
+/// `space-2` down and `space-4` in, "Only the owner can rename the group, change its
 /// photo or remove members."; then, `space-5` under it, Album, for a group
 /// that has or has had Rounds+ (`AlbumManageRow`, V2AlbumManage,
 /// photos-1), Mute this group
@@ -36,7 +40,6 @@ class ManageMemberBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final strings = AppLocalizations.of(context);
     final owner = group.owner;
     final count = group.members.length;
@@ -71,6 +74,7 @@ class ManageMemberBody extends StatelessWidget {
                           kind: AppListRowKind.setting,
                           trailing: _OwnerValue(owner: owner),
                         ),
+                      GroupThemeManageRow(groupId: group.id, opens: false),
                     ],
                   ),
                   Padding(
@@ -80,12 +84,7 @@ class ManageMemberBody extends StatelessWidget {
                       AppSpacing.space4,
                       0,
                     ),
-                    child: Text(
-                      strings.manageOnlyOwner,
-                      style: AppTextStyles.footnote.copyWith(
-                        color: c.textMuted,
-                      ),
-                    ),
+                    child: _OnlyOwner(groupId: group.id),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.space5),
@@ -109,6 +108,26 @@ class ManageMemberBody extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// What only the owner can do. It names the theme while the Theme row
+/// shows, and says nothing of it in a group without Rounds+.
+class _OnlyOwner extends ConsumerWidget {
+  const _OnlyOwner({required this.groupId});
+
+  final String groupId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    final themed = ref.watch(
+      groupThemePickProvider(groupId).select((picked) => picked != null),
+    );
+    return Text(
+      themed ? strings.groupThemeOnlyOwner : strings.manageOnlyOwner,
+      style: AppTextStyles.footnote.copyWith(color: context.colors.textMuted),
     );
   }
 }
