@@ -14591,6 +14591,34 @@
   "@pushNudgeAutoPayAndBringBodyDry": {
     "description": "Push, pushNudgeAutoPayAndBringBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: share and bring list” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1."
   },
+  "pushPassSplitTitle": "{title}",
+  "@pushPassSplitTitle": {
+    "description": "Push, the group's Rounds+ pass was split and you're in it (pass_split): the push's title, the group's name (data.group_name) (V2PlusSplitPush). Sent to everyone in the split but the buyer, unless their balance reminders are off or the group is muted, and not to a phone older than pass_split_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "pushPassSplitBody": "{name} split Rounds+ among {count} of you. Your share is {share}.",
+  "@pushPassSplitBody": {
+    "description": "Push, the group's Rounds+ pass was split and you're in it: the buyer's first name, how many people are in the split, the buyer too when they are, and your own share. send-push writes the amount from cents as the money screens do: $3.57, or $3 for whole dollars (V2PlusSplitPush). Tapping it opens Settle up with the buyer. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "count": {
+        "type": "String",
+        "example": "7"
+      },
+      "share": {
+        "type": "String",
+        "example": "$3.57"
+      }
+    }
+  },
   "searchGlass": "Search",
   "@searchGlass": {
     "description": "The magnifying glass on the Events tab, for a screen reader (V2SearchFromEvents). Only a group with Rounds+ has it. Search piece 1, Part B: its words go under this one, all starting search."
