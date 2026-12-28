@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/state/no_retry.dart';
+import '../../../core/theme/timing.dart';
 import '../data/event_photo_failure.dart';
 import '../data/event_photo_providers.dart';
 import '../data/photo_reads.dart';
@@ -74,13 +77,28 @@ class EventCovers extends AsyncNotifier<Map<String, String>> {
   }
 }
 
-/// Whether [eventCoversProvider] has been read, or can't be. A screen of
-/// cards waits for it before it first shows, so no card grows a picture
-/// after that; one that fails leaves the covers out.
-final eventCoversKnownProvider = Provider.autoDispose<bool>((ref) {
-  final covers = ref.watch(eventCoversProvider);
-  return covers.hasValue || covers.hasError;
-});
+/// Whether a screen has waited long enough for [eventCoversProvider]: the
+/// covers have been read, can't be, or have taken [LoadingTiming.coversFor].
+/// A screen of cards waits for it before it first shows, so no card grows a
+/// picture after that. One that fails or is slow leaves the covers out, and
+/// they show if they come. Once true it stays so while a screen watches it.
+final eventCoversKnownProvider =
+    NotifierProvider.autoDispose<EventCoversKnown, bool>(EventCoversKnown.new);
+
+class EventCoversKnown extends Notifier<bool> {
+  @override
+  bool build() {
+    final read = ref.watch(
+      eventCoversProvider.select(
+        (covers) => covers.hasValue || covers.hasError,
+      ),
+    );
+    if (read || (stateOrNull ?? false)) return true;
+    final waited = Timer(LoadingTiming.coversFor, () => state = true);
+    ref.onDispose(waited.cancel);
+    return false;
+  }
+}
 
 /// Hears covers change live, while something watches it (`WhileShown`): a
 /// new cover, one changed, and one that went with its photo.

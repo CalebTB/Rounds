@@ -213,6 +213,18 @@ void main() {
       expect(find.byType(CollageScreen), findsOneWidget);
     });
 
+    testWidgets('a group whose Rounds+ ended has no Make a collage', (
+      tester,
+    ) async {
+      final (world, id) = coverWorld(pass: lapsedPlus);
+      await pumpPhotos(tester, world);
+      await openEvent(tester, id);
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.eventCoverTitle), findsOneWidget);
+      expect(find.text(strings.eventCoverMakeCollage), findsNothing);
+    });
+
     testWidgets('a guest has no More', (tester) async {
       final (world, id) = coverWorld(me: alex);
       await pumpPhotos(tester, world);
@@ -300,6 +312,27 @@ void main() {
       await tester.pumpAndSettle();
       expect(_screen, findsNothing);
       expect(world.photos.byEvent[id]!.first.isCover, isTrue);
+    });
+
+    testWidgets('a picked photo removed on another phone leaves the grid, and '
+        'the pick goes back to the cover', (tester) async {
+      final (world, id) = coverWorld();
+      await pumpPhotos(tester, world);
+      await openEvent(tester, id);
+      await openFromMore(tester, strings.eventCoverTitle);
+      await tester.tap(_photo(1, 3));
+      await tester.pumpAndSettle();
+      expect(_marks(tester), [true, false, false]);
+
+      world.photos
+        ..drop('p1')
+        ..heard(null);
+      await tester.pumpAndSettle();
+      expect(_marks(tester), [true, false]);
+      expect(_photo(1, 2), findsOneWidget);
+      await tapFor(tester, find.text(strings.eventCoverDone));
+      expect(_screen, findsNothing);
+      expect(storeOf(tester).steps, isEmpty);
     });
 
     testWidgets('the picked photo is read as selected', (tester) async {

@@ -48,6 +48,8 @@ import 'photo_pops_in.dart';
 ///
 /// Once the group's Rounds+ has ended nothing can be added: the photos
 /// there are still show, and a question nobody can answer isn't asked.
+/// Neither is it of a guest from outside the group, who can't add or see
+/// its photos.
 class EventPhotoAskCard extends ConsumerStatefulWidget {
   const EventPhotoAskCard({
     super.key,
@@ -86,9 +88,12 @@ class _EventPhotoAskCardState extends ConsumerState<EventPhotoAskCard> {
     if (photos != null) _meet(photos);
     final event = ref.watch(eventDetailProvider(widget.eventId)).value?.event;
     final pass = ref.watch(photosPassProvider(widget.crew.id)).value;
+    // A guest reads the chat with a group of their own selected.
+    final inGroup = event == null || event.groupId == widget.crew.id;
     // The card is only posted with Rounds+, so until the pass is read it
     // is taken to be on. The server checks each photo anyway.
     final canAdd =
+        inGroup &&
         !(event?.isCancelled ?? false) &&
         (pass == null || pass.state == PhotosPassState.on);
     return WhileShown(

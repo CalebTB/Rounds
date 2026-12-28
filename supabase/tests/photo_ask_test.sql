@@ -12,7 +12,7 @@
 --   Morgan: no group; a guest nowhere.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(66);
+select plan(69);
 
 insert into public.profiles (id, display_name, birth_month, birth_day) values
   ('00000000-0000-4000-8000-000000000001', 'Sam', 3, 14),
@@ -246,6 +246,20 @@ select results_eq(
   $$ values ('true'::jsonb, 'bonfire'::text, null::uuid, null::timestamptz) $$,
   'by nobody in particular, with whether it was a night, waiting to be pushed');
 select is(pg_temp.told('diwali'), 'Alex, Jordan, Sam', 'and all three who went to the other');
+
+-- Taylor, in another group, is a guest on these two and going.
+select pg_temp.event('mixed', 'usuals', '2030-11-10 20:00 America/Chicago', 'America/Chicago', array[1]);
+select pg_temp.event('guests', 'usuals', '2030-11-10 20:00 America/Chicago', 'America/Chicago', array[]::integer[]);
+insert into public.event_guests (event_id, name, user_id)
+select pg_temp.t(name), 'Guest ' || n, pg_temp.person(n)
+  from (values ('mixed', 7), ('guests', 7), ('guests', 5)) as g(name, n);
+insert into public.rsvps (event_id, user_id, response)
+select pg_temp.t(name), pg_temp.person(n), 'going'
+  from (values ('mixed', 7), ('guests', 7), ('guests', 5)) as g(name, n);
+select is(public.post_photo_asks('2030-11-11 16:00 UTC'), 2,
+  'a guest with an account counts as going, so both ask');
+select is(pg_temp.told('mixed'), 'Sam', 'but isn''t told: only the group adds and sees photos');
+select is(pg_temp.told('guests'), 'nobody', 'and with only guests going nobody is');
 
 -- What the group reads
 select is(pg_temp.run(3, format(

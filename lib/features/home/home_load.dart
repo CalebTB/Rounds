@@ -39,9 +39,10 @@ class HomeLoad {
   final AsyncValue<bool> hasAnyEvent;
   final AsyncValue<List<EventSummary>> upcoming;
 
-  /// Whether the events' covers have been read, or can't be
-  /// (`eventCoversKnownProvider`): Home waits for them, so a card doesn't
-  /// grow a picture after it shows, but never fails for them.
+  /// Whether the events' covers have been read, can't be, or have kept Home
+  /// waiting long enough (`eventCoversKnownProvider`): Home waits for them,
+  /// so a card doesn't grow a picture after it shows, but never fails for
+  /// them.
   final bool coversKnown;
 
   List<AsyncValue<Object>> get _reads => [group, hasAnyEvent, upcoming];

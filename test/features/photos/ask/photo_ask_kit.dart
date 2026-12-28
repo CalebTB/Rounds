@@ -27,23 +27,26 @@ const lastNight = ChatPhotoAskCard(night: true);
 final clearsSoon = ChatPhotoLastCallCard(clearsAt: central(12, 1, 0).toUtc());
 
 /// Alex's phone, with [card] posted at 10 this morning and [photos] on the
-/// event, newest first.
+/// event, newest first. With [groupId] the event is that group's, and Alex
+/// a guest on it.
 ChatWorld askWorld({
   ChatPhotoCard card = lastNight,
   List<EventPhoto> photos = const [],
   bool cancelled = false,
+  String? groupId,
 }) {
   final world = ChatWorld(alex);
   world.groupLimits.byGroup[world.groupId] = fakePlusGroupLimits;
   world.events.addEvent(
     id: askId,
-    groupId: world.groupId,
+    groupId: groupId ?? world.groupId,
     creatorId: jordan.id,
     title: 'Friendsgiving',
     start: StartsAt(central(11, 27, 19)),
     cancelled: cancelled,
     dayZone: zone,
   );
+  if (groupId != null) world.events.oneOffGuests[askId] = {alex.id};
   world.eventPhotos.byEvent = {askId: photos};
   world.chat.addMessage(
     ChatMessage(

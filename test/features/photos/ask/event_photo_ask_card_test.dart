@@ -1,15 +1,16 @@
 // The cards Rounds posts in an event's chat about its photos (photos-2,
 // Part A): the ask (V2ChatPhotoAsk), the count it becomes (V2ChatPhotoCount)
 // and the last call (V2ChatClearsSoon), what each says and where each goes.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/features/chat/chat_hold_menu.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
+import 'package:rounds/features/photos/ask/photo_ask_frame.dart';
 import 'package:rounds/features/photos/data/event_photo_failure.dart';
 import 'package:rounds/features/photos/data/event_photo_providers.dart';
 import 'package:rounds/features/photos/data/photos_pass.dart';
 import 'package:rounds/features/photos/event/event_photos_page.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../support/app_harness.dart';
 import '../../../support/fake_event_photo_store.dart';
@@ -151,6 +152,21 @@ void main() {
     expect(addPhotos, findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  // Alex's own group has Rounds+; the event is another group's.
+  for (final (name, card, frames) in [
+    ('isn\'t asked for photos they can\'t add', lastNight, 0),
+    ('still hears when the chat clears', clearsSoon, 1),
+  ]) {
+    testWidgets('a guest from outside the group $name', (tester) async {
+      final world = askWorld(card: card, groupId: 'another-group');
+      await world.open(tester, askId);
+      expect(tester.takeException(), isNull);
+      expect(onCard(find.byType(PhotoAskFrame)), findsNWidgets(frames));
+      expect(addPhotos, findsNothing);
+      expect(seeAll, findsNothing);
+    });
+  }
 
   testWidgets('photos that can\'t be read leave the ask as it was posted', (
     tester,

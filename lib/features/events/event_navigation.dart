@@ -33,8 +33,9 @@ void openEventAgain(BuildContext context, Event past) {
 
 /// Opens an event on its Photos page (V2PhotosAll, photos-1), pushed
 /// inside the tab at [tabRoot], keeping the tab bar, as the event itself
-/// opens: from the album and, in `photos-2`, Home and the chat's ask. An
-/// event with no Photos page opens on its Details.
+/// opens: from the album and Home's Last weekend. An event with no Photos
+/// page opens on its Details. Not from a chat, which covers the tabs: its
+/// ask goes to `AppRoutes.eventPhotosOn` instead (photos-2, A10).
 void openEventPhotos(
   BuildContext context, {
   required String tabRoot,
