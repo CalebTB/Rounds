@@ -108,5 +108,6 @@ For the close, on a real iPhone with a sandbox account, a build against staging,
 - `python3 scripts/check_all.py`: clean. `python3 scripts/selftest.py`: 178 of 178.
 - `flutter analyze`: no issues.
 - The store's own tests: 54 passed. The pass's tests beside them pass too.
+- With `dev` as it was before pull request 197: the whole-app tests and `test/core`, 1,378 passed, 2 skipped, none failed.
 - The rest of the Flutter tests, the board shots and the Android build are CI's on the pull request. No golden is touched.
 - Not run: anything against Apple, and an iPhone build. No Swift is added; the package came in with Part G.
