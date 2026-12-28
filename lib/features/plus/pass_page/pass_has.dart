@@ -11,6 +11,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../app_icon/app_icon_choice.dart';
 import '../../app_icon/app_icon_providers.dart';
+import '../../events/events_providers.dart';
 import '../../photos/album/album_route.dart';
 import '../../photos/album/album_words.dart';
 import '../../photos/data/photo_reads.dart';
@@ -18,7 +19,8 @@ import '../../photos/data/photo_reads.dart';
 /// "What The Usuals has", on the pass page (V2PlusPass): what Rounds+
 /// gives the group, each line with its icon. Album and App icon open
 /// something, so each is there only where it leads somewhere (Decided 19):
-/// App icon on a phone that can swap its icon. The rest only say it. More
+/// Album once a photo is in it or an event is over to add some from, App
+/// icon on a phone that can swap its icon. The rest only say it. More
 /// room's numbers are the group's own limits.
 ///
 /// The board's Theme line comes with the theme picker (`themes-1`).
@@ -32,19 +34,26 @@ class PassHas extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final album = ref.watch(photoAlbumProvider(groupId)).value;
+    final past = ref.watch(pastEventsProvider(groupId)).value;
+    // Only once both have said so: a line that is there stays put.
+    final noAlbum =
+        (album?.events.isEmpty ?? false) &&
+        (past?.every((summary) => summary.event.isCancelled) ?? false);
     final limits = ref.watch(groupLimitsProvider(groupId)).value;
     final swapsIcon = ref.watch(appIconOfferedProvider).value ?? false;
     return AppListGroup(
       label: strings.plusPassHas(groupName),
       children: [
-        AppListRow(
-          leading: const AppRowIcon(AppIcons.photo),
-          title: strings.photosAlbumTitle,
-          subtitle: album == null ? null : strings.albumCounts(album),
-          kind: AppListRowKind.setting,
-          onTap: () =>
-              unawaited(openAlbum(context, groupId, from: AlbumFrom.settings)),
-        ),
+        if (!noAlbum)
+          AppListRow(
+            leading: const AppRowIcon(AppIcons.photo),
+            title: strings.photosAlbumTitle,
+            subtitle: album == null ? null : strings.albumCounts(album),
+            kind: AppListRowKind.setting,
+            onTap: () => unawaited(
+              openAlbum(context, groupId, from: AlbumFrom.settings),
+            ),
+          ),
         AppListRow(
           leading: const AppRowIcon(AppIcons.chatSquare),
           title: strings.plusPassChats,

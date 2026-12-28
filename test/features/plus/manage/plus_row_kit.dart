@@ -7,9 +7,11 @@ import 'package:flutter/widgets.dart' show Text;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/config/plus_buy_open.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/plus/manage/manage_plus_row.dart';
 import 'package:rounds/features/plus/pass/group_pass.dart';
 import 'package:rounds/features/plus/pass_page/pass_screen.dart';
@@ -19,6 +21,7 @@ import '../../../support/fake_auth.dart';
 import '../../../support/fake_clock.dart';
 import '../../../support/fake_crew_repository.dart';
 import '../../../support/fake_event_photos.dart';
+import '../../../support/fake_events_repository.dart';
 import '../../../support/fake_group_limits_repository.dart';
 import '../../../support/fake_pass_repository.dart';
 import '../../../support/fake_plus_store.dart';
@@ -56,7 +59,8 @@ GroupPass passOf(
 );
 
 /// [me]'s phone, in The Usuals, which Sam owns, and Work Friends, which
-/// Jordan does. Neither has Rounds+ until [has].
+/// Jordan does. Neither has Rounds+ until [has], and neither has had an
+/// event until [hadEvent].
 class PlusPhone {
   PlusPhone({TestPerson? me, bool canBuy = true})
     : me = me ?? sam,
@@ -74,6 +78,12 @@ class PlusPhone {
   final FakePlusStore store;
   late final FakeAuth auth;
   late final FakeCrewRepository crew;
+  late final events = FakeEventsRepository.forCrew(
+    crew,
+    caller: () => auth.current?.id,
+    clock: clock,
+    zone: FakeTimeZone.central,
+  );
   final clock = FakeClock(testToday);
   final limits = FakeGroupLimitsRepository();
   final passes = FakePassRepository();
@@ -92,6 +102,15 @@ class PlusPhone {
     );
   }
 
+  /// Game night, in The Usuals, was two weeks ago.
+  void hadEvent({bool cancelled = false}) => events.addEvent(
+    groupId: group,
+    creatorId: sam.id,
+    title: 'Game night',
+    start: const StartsOn(CalendarDay(2026, 11, 14)),
+    cancelled: cancelled,
+  );
+
   Future<void> open(
     WidgetTester tester, {
     Phone phone = everydayPhone,
@@ -102,6 +121,7 @@ class PlusPhone {
     tester,
     auth: auth,
     crew: crew,
+    events: events,
     clock: clock,
     timeZone: FakeTimeZone.central,
     groupLimits: limits,

@@ -9,6 +9,7 @@ import '../../../core/state/while_shown.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../crew/crew_providers.dart';
+import '../../events/events_providers.dart';
 import '../../photos/data/photo_reads.dart';
 import '../manage/read_pass_again.dart';
 import '../pass/group_pass.dart';
@@ -102,7 +103,9 @@ class _PassLoadState extends ConsumerState<_PassLoad> {
           (read.hasError && shown == null) || (group.hasError && name == null),
       working: read.isLoading || group.isLoading,
       onRefresh: () async {
-        ref.invalidate(photoAlbumProvider(groupId));
+        ref
+          ..invalidate(photoAlbumProvider(groupId))
+          ..invalidate(pastEventsProvider(groupId));
         await readPassAgain(ref, groupId);
       },
       content: (context) =>

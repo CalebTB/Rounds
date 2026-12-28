@@ -10,6 +10,7 @@ import 'package:rounds/features/app_icon/app_icon_screen.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/pass_split/pass_split_row.dart';
 import 'package:rounds/features/photos/album/photo_album_screen.dart';
+import 'package:rounds/features/photos/data/photo_album.dart';
 import 'package:rounds/features/plus/manage/test_pass_control.dart';
 import 'package:rounds/features/plus/pass/group_pass.dart';
 import 'package:rounds/features/plus/pass/pass_failure.dart';
@@ -22,6 +23,7 @@ import 'package:rounds/features/plus/pass_page/pass_title.dart';
 
 import '../../../support/app_harness.dart';
 import '../../app_icon/app_icon_kit.dart';
+import '../../photos/album/album_test_kit.dart' show albumEvent;
 import '../manage/plus_row_kit.dart';
 
 void main() {
@@ -213,8 +215,21 @@ void main() {
   });
 
   group('what the group has', () {
+    /// The titles of its lines, top to bottom.
+    List<String> lines(WidgetTester tester) => [
+      for (final row in tester.widgetList<AppListRow>(
+        find.descendant(
+          of: find.byType(PassHas),
+          matching: find.byType(AppListRow),
+        ),
+      ))
+        row.title,
+    ];
+
     testWidgets('its lines, with the group’s own numbers', (tester) async {
-      final phone = PlusPhone()..has(passOf(sam, me: sam));
+      final phone = PlusPhone()
+        ..hadEvent()
+        ..has(passOf(sam, me: sam));
       await phone.openPass(tester);
       expect(
         tester
@@ -227,18 +242,7 @@ void main() {
             .label,
         'What The Usuals has',
       );
-      expect(
-        [
-          for (final row in tester.widgetList<AppListRow>(
-            find.descendant(
-              of: find.byType(PassHas),
-              matching: find.byType(AppListRow),
-            ),
-          ))
-            row.title,
-        ],
-        ['Album', 'Chats', 'Search', 'More room'],
-      );
+      expect(lines(tester), ['Album', 'Chats', 'Search', 'More room']);
       expect(
         find.text(
           'Any emoji, 30 wishlist links, 12 poll choices, 10 days to find a '
@@ -249,10 +253,40 @@ void main() {
     });
 
     testWidgets('Album opens the group’s album', (tester) async {
-      final phone = PlusPhone()..has(passOf(sam, me: sam));
+      final phone = PlusPhone()
+        ..hadEvent()
+        ..has(passOf(sam, me: sam));
       await phone.openPass(tester);
       await tapAndSettle(tester, onPass(find.text(strings.photosAlbumTitle)));
       expect(find.byType(PhotoAlbumScreen), findsOneWidget);
+    });
+
+    testWidgets('no Album with no photos and no event over to add some '
+        'from', (tester) async {
+      final phone = PlusPhone()..has(passOf(sam, me: sam));
+      await phone.openPass(tester);
+      expect(lines(tester), ['Chats', 'Search', 'More room']);
+    });
+
+    testWidgets('nor where the only one was cancelled', (tester) async {
+      final phone = PlusPhone()
+        ..hadEvent(cancelled: true)
+        ..has(passOf(sam, me: sam));
+      await phone.openPass(tester);
+      expect(lines(tester), isNot(contains('Album')));
+    });
+
+    testWidgets('but there with photos, before any event is over', (
+      tester,
+    ) async {
+      final phone = PlusPhone();
+      phone
+        ..photos.albums = {
+          phone.group: PhotoAlbum([albumEvent('e1', 'Friendsgiving', null, 3)]),
+        }
+        ..has(passOf(sam, me: sam));
+      await phone.openPass(tester);
+      expect(find.text('3 photos from 1 event'), findsOneWidget);
     });
 
     testWidgets('App icon, on a phone that can swap it, opens the picker', (
