@@ -25,6 +25,13 @@ const _mayShow = {
   // is about to be deleted.
   'limitsChatLocked': 'lib/features/chat/chat_locked_line.dart',
   'limitsChatClearing': 'lib/features/chat/chat_line_words.dart',
+  // The one who pays Apple for a group's Rounds+, on their way out of the
+  // group, or deleting it or their account (plus-1 Part D).
+  'plusLeavingDetail': 'lib/features/plus/leaving/group_charging_notice.dart',
+  'plusLeavingDetailKeeps':
+      'lib/features/plus/leaving/group_charging_notice.dart',
+  'plusLeavingAccountDetail':
+      'lib/features/plus/leaving/account_charging_notice.dart',
   // The person who paid for a group's Rounds+: what it cost, on the split
   // screen, and a renewal's card on Home (plus-3 Part B).
   'passSplitFor': 'lib/features/pass_split/pass_split_total.dart',

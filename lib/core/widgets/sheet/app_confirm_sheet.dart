@@ -12,6 +12,10 @@ import 'app_sheet_route.dart';
 /// a ghost [cancelLabel], `space-2` apart. Like every sheet it has the
 /// close button, which the boards leave off.
 ///
+/// [notice] goes between the words and the buttons: Delete account's "Apple
+/// keeps charging you" (plus-1 Part D). It keeps its own space to the
+/// buttons, so one that shows nothing changes nothing.
+///
 /// The confirm button runs [onConfirm]. With a [workingLabel] the button
 /// loads while it runs ("Deleting account"), and the sheet can't be closed
 /// by Cancel, its close button, the scrim or back; the sheet closes once it
@@ -34,6 +38,7 @@ Future<T?> showAppConfirmSheet<T>(
   AppButtonTone confirmTone = AppButtonTone.primary,
   String? workingLabel,
   bool Function(T answer)? stayOpen,
+  Widget? notice,
 }) async {
   final started = _Started<T>();
   await showAppSheet<void>(
@@ -45,6 +50,7 @@ Future<T?> showAppConfirmSheet<T>(
       cancelLabel: cancelLabel,
       confirmTone: confirmTone,
       workingLabel: workingLabel,
+      notice: notice,
       onConfirm: () => started.work = onConfirm(),
       stayOpen: stayOpen == null
           ? null
@@ -72,6 +78,7 @@ class _ConfirmBody<T> extends StatefulWidget {
     required this.workingLabel,
     required this.onConfirm,
     required this.stayOpen,
+    required this.notice,
   });
 
   final String message;
@@ -81,6 +88,7 @@ class _ConfirmBody<T> extends StatefulWidget {
   final String? workingLabel;
   final Future<T> Function() onConfirm;
   final bool Function(T answer)? stayOpen;
+  final Widget? notice;
 
   @override
   State<_ConfirmBody<T>> createState() => _ConfirmBodyState<T>();
@@ -123,20 +131,29 @@ class _ConfirmBodyState<T> extends State<_ConfirmBody<T>> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            spacing: AppSpacing.space2,
             children: [
-              AppButton(
-                label: widget.confirmLabel,
-                tone: widget.confirmTone,
-                loading: _working,
-                loadingLabel: widget.workingLabel,
-                onPressed: _working ? null : _confirm,
-              ),
-              AppButton(
-                label: widget.cancelLabel,
-                size: AppButtonSize.medium,
-                tone: AppButtonTone.ghost,
-                onPressed: _working ? null : () => Navigator.of(context).pop(),
+              ?widget.notice,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSpacing.space2,
+                children: [
+                  AppButton(
+                    label: widget.confirmLabel,
+                    tone: widget.confirmTone,
+                    loading: _working,
+                    loadingLabel: widget.workingLabel,
+                    onPressed: _working ? null : _confirm,
+                  ),
+                  AppButton(
+                    label: widget.cancelLabel,
+                    size: AppButtonSize.medium,
+                    tone: AppButtonTone.ghost,
+                    onPressed: _working
+                        ? null
+                        : () => Navigator.of(context).pop(),
+                  ),
+                ],
               ),
             ],
           ),
