@@ -269,6 +269,40 @@ void main() {
       expect(markOf(tester, AppIconChoice.daylight), AppIconMarkKind.on);
     });
 
+    testWidgets('another pick sends the last one\'s toast away, so its '
+        'Retry can\'t undo it', (tester) async {
+      final phone = FakePhoneAppIcon()..refuses = true;
+      await pump(tester, phone, FakeAppIconRepository(every: true));
+      await openAppIcon(tester);
+      await tapIcon(tester, AppIconChoice.coral);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.appIconFailed), findsOneWidget);
+
+      phone.refuses = false;
+      await tapIcon(tester, AppIconChoice.mono);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.appIconFailed), findsNothing);
+      expect(phone.changes, ['AppIconMono']);
+      expect(markOf(tester, AppIconChoice.mono), AppIconMarkKind.on);
+    });
+
+    testWidgets('Retry still works back on Settings', (tester) async {
+      final phone = FakePhoneAppIcon()..refuses = true;
+      await pump(tester, phone, FakeAppIconRepository(every: true));
+      await openAppIcon(tester);
+      await tapIcon(tester, AppIconChoice.coral);
+      await tester.pumpAndSettle();
+      await tester.tap(topBarText(strings.appIconBack));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppIconScreen), findsNothing);
+
+      phone.refuses = false;
+      await tester.tap(find.text(strings.toastRetry));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(phone.changes, ['AppIconCoral']);
+    });
+
     testWidgets('a swap the phone made but answered with an error counts: '
         'the check stays and no toast shows', (tester) async {
       final phone = FakePhoneAppIcon()..swapsThenErrors = true;

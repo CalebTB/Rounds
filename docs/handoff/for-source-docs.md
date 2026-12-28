@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Rounds+ piece 2:
+
+- **Spec:** the `group_nudge_voices` row is in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 27, amendment 2); copy it to the claude.ai spec, with `set_nudge_voice` and `nudge_voice`.
+- **Build notes** (`docs/plan/v2-screen-build-notes.md`) have no set for the icon picker or the voices. The behavior is in the part notes (B3 to B13, A2-1 to A2-8), `docs/sprints/hidden-1.md` and the close's Z1 to Z4.
+- **The canvas** Rounds · Rounds+ holds these boards until `/board-shots` runs after 2.0. The one difference in the app is Retry on `V2NudgeVoiceFailed`'s toast.
+- **Notion:** done once this close is merged.
+
 From Search piece 1:
 
 - **Spec:** the two `app_config` keys, `search_results_max_count` (20) and `search_query_max_length` (100), are in `docs/spec/v1-feature-spec.md` (Caleb's yes on Dec 25, Part A); copy them to the claude.ai spec, with `search_group` and its RD105 `plus_only`.

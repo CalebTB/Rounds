@@ -136,8 +136,9 @@ class _LoadState extends ConsumerState<_Load> {
 
   Future<void> _pick(NudgeVoice voice) async {
     // Read before the wait: the person may be back in Group settings, or
-    // further, when it fails, and Retry can come later still.
-    final toasts = ToastHost.maybeOf(context);
+    // further, when it fails, and Retry can come later still. The last
+    // pick's toast goes, so its Retry can't undo this one.
+    final toasts = ToastHost.maybeOf(context)?..hide();
     final message = AppLocalizations.of(context).nudgeVoiceFailed;
     final container = ProviderScope.containerOf(context, listen: false);
     final provider = nudgeVoiceProvider(widget.groupId);

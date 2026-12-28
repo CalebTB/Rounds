@@ -2,6 +2,14 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Rounds+ piece 2 (the plan's Decided list with amendment 2, Caleb's calls of Dec 25 and 27, and the decisions in `docs/sprints/plus-2.md`):
+
+- **The app icon is the person's, the nudge voice is the group's.** One group with Rounds+ opens the icons for everyone in it, whichever group they are looking at (Caleb, Dec 25). Only the owner picks the voice, and the pick outlives Rounds+ and a change of owner.
+- **A nudge's voice is written onto its row as it is made** (`notifications.data.voice`, by the trigger `voice_nudge`): missing means Standard. A new kind of nudge joins the trigger's list, gets its `Playful` and `Dry` strings beside today's, and a line in `NudgeLine`; the bell and the samples read the push's own strings.
+- **A picker that saves on a tap sends the last toast away on every tap** (`ToastHost.maybeOf(context)?..hide()`), or an old Retry undoes a newer pick (Z1). And a Retry never uses the page's `context` or `ref`: the page may have gone (Z2).
+- **A check that runs as the app opens asks again,** with `invalidate` before it listens: a page left open keeps an old answer alive (Z3).
+- **A test pass from Supabase's SQL editor** needs the owner's sign-in set first, in one transaction: the block is in `docs/sprints/plus-2-phone-steps.md`. `set_test_plus` alone answers "not signed in" there.
+
 From Search piece 1 (the plan's Decided list with amendment 1, Caleb's calls of Dec 25 and 27, and the decisions in `docs/sprints/search-1.md`):
 
 - **Search is one server function,** `search_group(group_id, query)`. It runs with the owner's rights, so every rule about who sees what is written inside it. A new rule that hides an event, a message or a place from someone is added there too, in the same migration, with a line in `supabase/tests/search_test.sql`. It refuses a group without Rounds+ (RD105), after checking the caller is in the group.

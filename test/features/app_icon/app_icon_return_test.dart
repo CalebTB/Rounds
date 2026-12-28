@@ -5,8 +5,10 @@
 // the server can't be asked.
 import 'dart:ui' show AppLifecycleState;
 
+import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/app_icon/app_icon_choice.dart';
 
 import '../../support/app_harness.dart';
@@ -73,6 +75,33 @@ void main() {
     server.every = false;
     await reopen(tester);
     expect(phone.changes, [null]);
+  });
+
+  testWidgets('it ends with the picker still open, in front or behind another '
+      'tab: the next open asks again, not what the picker knew', (
+    tester,
+  ) async {
+    for (final behind in [false, true]) {
+      final phone = wearing(AppIconChoice.coral);
+      final server = FakeAppIconRepository(every: true);
+      await open(tester, phone, server);
+      await openAppIcon(tester);
+      if (behind) {
+        await tester.tap(
+          find.descendant(
+            of: find.byType(AppTabBar),
+            matching: find.text(strings.tabCrew),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+      expect(phone.changes, isEmpty);
+
+      server.every = false;
+      await reopen(tester);
+      expect(phone.changes, [null], reason: 'behind: $behind');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('a server that can\'t be asked leaves the icon alone, and the '

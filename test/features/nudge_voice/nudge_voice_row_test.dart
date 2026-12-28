@@ -2,6 +2,7 @@
 // right under Nudges, with the voice's name, for the owner of a group with
 // Rounds+ and nobody else. A free group's owner and a member never see it,
 // and it comes and goes by itself with Rounds+.
+import 'package:flutter/widgets.dart' show CustomScrollView, Offset;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -127,5 +128,25 @@ void main() {
       find.descendant(of: row(), matching: find.byType(AppRowValue)),
       findsNothing,
     );
+  });
+
+  testWidgets('a pull down on Group settings reads the voice again', (
+    tester,
+  ) async {
+    final world = await open(
+      tester,
+      voice: NudgeVoice.dry,
+      readFailure: const NudgeVoiceFailure(NudgeVoiceFailureKind.failed),
+    );
+    expect(inRow('Dry'), findsNothing);
+
+    world.nudgeVoices.readFailure = null;
+    await tester.fling(
+      onManage(find.byType(CustomScrollView)).first,
+      const Offset(0, 400),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(inRow('Dry'), findsOneWidget);
   });
 }

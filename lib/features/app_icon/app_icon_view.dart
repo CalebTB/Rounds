@@ -19,7 +19,7 @@ import 'app_icon_row.dart';
 ///
 /// A tap swaps the phone's icon: the check moves at once (Motion 63) and
 /// the iPhone shows its own message. If the phone refuses, the check goes
-/// back and a toast says so, with Retry.
+/// back and a toast says so, with Retry, until another icon is tapped.
 class AppIconView extends ConsumerWidget {
   const AppIconView({super.key, required this.groupName});
 
@@ -87,18 +87,21 @@ class AppIconView extends ConsumerWidget {
     WidgetRef ref,
     AppIconChoice choice,
   ) async {
-    final toasts = ToastHost.maybeOf(context);
-    final strings = AppLocalizations.of(context);
+    // The last pick's toast goes, so its Retry can't undo this one.
+    final toasts = ToastHost.maybeOf(context)?..hide();
+    final message = AppLocalizations.of(context).appIconFailed;
+    // Held here, not asked of the page: Retry may come once it has gone.
     final picker = ref.read(appIconPickedProvider.notifier);
-    try {
-      await picker.pick(choice);
-    } catch (_) {
-      toasts?.show(
-        AppToastMessage.problem(
-          strings.appIconFailed,
-          onRetry: () => unawaited(_pick(context, ref, choice)),
-        ),
-      );
+    Future<void> swap() async {
+      try {
+        await picker.pick(choice);
+      } catch (_) {
+        toasts?.show(
+          AppToastMessage.problem(message, onRetry: () => unawaited(swap())),
+        );
+      }
     }
+
+    await swap();
   }
 }

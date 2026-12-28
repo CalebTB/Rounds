@@ -130,6 +130,21 @@ void main() {
     expect(find.text(_failedWords), findsNothing);
   });
 
+  testWidgets('another pick sends the last one\'s toast away, so its Retry '
+      'can\'t undo it', (tester) async {
+    final world = await open(tester);
+    world.nudgeVoices.failure = _failed;
+    await tapVoice(tester, NudgeVoice.playful);
+    expect(find.text(_failedWords), findsOneWidget);
+
+    world.nudgeVoices.failure = null;
+    await tester.tap(voiceRow(NudgeVoice.dry));
+    await tester.pumpAndSettle();
+    expect(find.text(_failedWords), findsNothing);
+    expectOn(tester, NudgeVoice.dry);
+    expect(world.nudgeVoices.byGroup[world.groupId], NudgeVoice.dry);
+  });
+
   testWidgets('the last tap wins, however fast they come', (tester) async {
     final world = await open(tester);
     final hold = world.nudgeVoices.hold = Completer<void>();
