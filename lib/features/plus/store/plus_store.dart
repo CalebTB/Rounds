@@ -16,10 +16,13 @@ abstract interface class PlusStore {
   Future<PlusProducts> products(String yearlyId, String monthlyId);
 
   /// Opens the store's sheet for [productId], one [products] gave. [token]
-  /// is `PassPurchase.token`, handed on unchanged.
+  /// is `PassPurchase.token`, handed on unchanged. Completes once the sheet
+  /// is gone, and never throws: `cancelled`, `failed` and `waiting` are heard
+  /// before it does. When none is, the person paid.
   Future<void> buy(String productId, String token);
 
-  /// Looks for a Rounds+ this Apple account has already paid for.
+  /// Looks for a Rounds+ this Apple account has already paid for. Completes
+  /// once what came of it was heard on [events], and never throws.
   Future<void> restore();
 
   /// Opens the store's own page for the person's subscriptions.
