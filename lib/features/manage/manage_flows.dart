@@ -8,6 +8,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_roster.dart';
+import '../plus/leaving/group_charging_notice.dart';
 import 'ask_first_sheet.dart';
 import 'manage_controller.dart';
 import 'manage_outcome.dart';
@@ -146,14 +147,19 @@ class ManageFlows {
 
   /// The owner's Delete group: asks first, as Leave group does (no board
   /// draws it; Caleb, Dec 10), then deletes it for everyone, its photo
-  /// with it. The router then moves on as after a leave: to the person's
-  /// next group, or Join or start a group.
+  /// with it. Someone who pays for its Rounds+ is told Apple keeps charging
+  /// them (V2PlusDelete). The router then moves on as after a leave: to the
+  /// person's next group, or Join or start a group.
   Future<void> delete() async {
     final yes = await askFirst(
       context,
       title: _strings.manageDeleteTitle(group.name),
       message: _strings.manageDeleteMessage,
       confirmLabel: _strings.manageDelete,
+      notice: GroupChargingNotice.delete(
+        groupId: group.id,
+        groupName: group.name,
+      ),
     );
     if (yes) await _delete();
   }
@@ -171,6 +177,8 @@ class ManageFlows {
   }
 
   /// A member's Leave group: asks first (MvpManageLeave), then leaves.
+  /// Someone who pays for its Rounds+ is told Apple keeps charging them
+  /// (V2PlusLeave).
   /// The router then sends them to Join or start a group.
   Future<void> leave() async {
     final yes = await askFirst(
@@ -178,6 +186,10 @@ class ManageFlows {
       title: _strings.manageLeaveTitle(group.name),
       message: _strings.manageLeaveMessage,
       confirmLabel: _strings.manageLeave,
+      notice: GroupChargingNotice.leave(
+        groupId: group.id,
+        groupName: group.name,
+      ),
     );
     if (yes) await _leave();
   }

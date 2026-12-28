@@ -2324,6 +2324,27 @@
       "sprint": "themes-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2PlusLeave",
+      "dark": "DarkV2PlusLeave",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusDelete",
+      "dark": "DarkV2PlusDelete",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2PlusDeleteAccount",
+      "dark": "DarkV2PlusDeleteAccount",
+      "sprint": "plus-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }
