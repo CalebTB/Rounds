@@ -1,6 +1,6 @@
 # Rounds+ piece 1 · Part D · Leaving while you pay
 
-Built Dec 28, 2026 on `plus-1/leaving`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part D. Cut from `dev` at `1f72f1a`, with Part G in it. Pull request into `dev`: "Plus 1 · Part D: leaving while you pay".
+Built Dec 28, 2026 on `plus-1/leaving`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part D. Cut from `dev` at `1f72f1a`, with Part G in it. Pull request 204 into `dev`: "Plus 1 · Part D: leaving while you pay".
 
 The close folds this note into the piece's own note.
 
