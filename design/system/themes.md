@@ -1,6 +1,6 @@
 # Themes
 
-Four colour themes a group can wear, each in light and dark. Caleb approved them on December 24, 2026, and on December 27 the softer light side of Ocean, Forest and Sunset: a paler page with plain white cards, like the app's own look. They are for Rounds+ and are not in the app yet. The app's own look stays as it is, in `tokens.json`.
+Four colour themes a group can wear, each in light and dark. Caleb approved them on December 24, 2026, and on December 27 the softer light side of Ocean, Forest and Sunset: a paler page with plain white cards, like the app's own look. They come with Rounds+ and are built into the app, which first ships them in 2.0. The app's own look stays as it is, in `tokens.json`.
 
 A theme only changes colours. It keeps every token name, layout, text style, space, corner and motion, so no screen is drawn again.
 
@@ -16,7 +16,7 @@ The exact values are in `themes/themes.json` for tools and in `themes/ocean.css`
 ## What the build needs first
 
 - Three avatar colours (plum, coral and lavender) and the heart borrowed the brand colours, so they would have changed with the theme. Since December 25, 2026 they have tokens of their own in `tokens.json`: `member-plum`, `member-coral` and `member-lavender`, with `on-member-coral` and `on-member-lavender` for the letter on top. The heart's fill is `member-coral`. The app's avatars and heart must read these before a theme is switched on.
-- `accent-on-primary` is a token of its own, in `tokens.json` since December 25, 2026: `coral` in the app's own look, and each theme's own value below. The plain accent is too close to `plum` in some themes to read on the birthday card, so the card's name and its coral confetti read this one.
+- `accent-on-primary` is a token of its own, in `tokens.json` since December 25, 2026: in the app's own look `coral` in light and, since December 28, 2026, a lighter coral (#ffb5a4) in dark, and each theme's own value below. The plain accent is too close to `plum` in some themes to read on the birthday card, so the card's name and its coral confetti read this one.
 
 ## Ocean
 
