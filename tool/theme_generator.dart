@@ -1,4 +1,6 @@
-/// Turns design/tokens.json into the theme files in lib/core/theme/generated/.
+/// Turns design/tokens.json into the theme files in lib/core/theme/generated/,
+/// and design/system/themes/themes.json into the themes a group can wear
+/// (themes-1).
 ///
 /// Pure functions only, so a test can check the committed files are fresh.
 /// Run it with: dart run tool/generate_theme.dart
@@ -7,6 +9,7 @@ library;
 import 'dart:convert';
 
 part 'theme_generator/colours.dart';
+part 'theme_generator/group_themes.dart';
 part 'theme_generator/numbers.dart';
 part 'theme_generator/text_styles.dart';
 
@@ -15,14 +18,23 @@ const shippedThemes = ['light', 'dark'];
 
 const outputDir = 'lib/core/theme/generated';
 
+/// The tokens, and the themes a group can wear over them.
+const tokensPath = 'design/tokens.json';
+const themesPath = 'design/system/themes/themes.json';
+
 const _header =
     '// GENERATED from design/tokens.json by tool/generate_theme.dart.\n'
     '// Do not edit. Change the token, then run: dart run tool/generate_theme.dart\n';
 
-/// Returns every generated file, keyed by its repo-relative path.
-Map<String, String> generateThemeFiles(String tokensJson) {
+/// Returns every generated file, keyed by its repo-relative path:
+/// [tokensJson] is tokens.json, [themesJson] themes.json.
+Map<String, String> generateThemeFiles(String tokensJson, String themesJson) {
   final tokens = jsonDecode(tokensJson) as Map<String, dynamic>;
+  final themes = _groupThemes(themesJson, tokens);
   return {
+    '$outputDir/group_theme.dart': _groupThemeEnum(themes),
+    '$outputDir/group_theme_colors.dart': _groupThemeColors(tokens, themes),
+    '$outputDir/group_theme_shadows.dart': _groupThemeShadows(tokens, themes),
     '$outputDir/app_colors.dart': _colors(tokens),
     '$outputDir/app_shadows.dart': _shadows(tokens),
     '$outputDir/app_text_styles.dart': _textStyles(tokens),

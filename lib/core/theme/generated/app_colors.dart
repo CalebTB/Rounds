@@ -23,6 +23,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.textSubtle,
     required this.onPlum,
     required this.onPlumMuted,
+    required this.accentOnPrimary,
     required this.onCoral,
     required this.onSunny,
     required this.onMint,
@@ -142,6 +143,13 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// Secondary text on plum (9.3:1 light, 4.7:1 dark).
   final Color onPlumMuted;
+
+  /// The accent where it sits on plum: the name and the coral confetti on the
+  /// opened birthday card. The same as coral in the app's own look (5.7:1
+  /// light; 2.0:1 dark, under 3:1 there, as the card shipped). A theme a group
+  /// wears sets its own, at least 3:1 on its plum, because its accent can be
+  /// too close to its plum to read there.
+  final Color accentOnPrimary;
 
   /// Text and icons on coral (5.7:1 light, 6.8:1 dark). Dark ink in both
   /// themes.
@@ -300,6 +308,7 @@ class AppColors extends ThemeExtension<AppColors> {
     textSubtle: Color(0xFF6B5F80),
     onPlum: Color(0xFFFFFFFF),
     onPlumMuted: Color(0xFFCDBFE3),
+    accentOnPrimary: Color(0xFFFF6B4A),
     onCoral: Color(0xFF2A1745),
     onSunny: Color(0xFF2A1745),
     onMint: Color(0xFF2A1745),
@@ -357,6 +366,7 @@ class AppColors extends ThemeExtension<AppColors> {
     textSubtle: Color(0xFFA99CC3),
     onPlum: Color(0xFFFFFFFF),
     onPlumMuted: Color(0xFFF0E9FC),
+    accentOnPrimary: Color(0xFFFF6B4A),
     onCoral: Color(0xFF140B22),
     onSunny: Color(0xFF140B22),
     onMint: Color(0xFF140B22),
@@ -414,6 +424,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? textSubtle,
     Color? onPlum,
     Color? onPlumMuted,
+    Color? accentOnPrimary,
     Color? onCoral,
     Color? onSunny,
     Color? onMint,
@@ -469,6 +480,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textSubtle: textSubtle ?? this.textSubtle,
       onPlum: onPlum ?? this.onPlum,
       onPlumMuted: onPlumMuted ?? this.onPlumMuted,
+      accentOnPrimary: accentOnPrimary ?? this.accentOnPrimary,
       onCoral: onCoral ?? this.onCoral,
       onSunny: onSunny ?? this.onSunny,
       onMint: onMint ?? this.onMint,
@@ -529,6 +541,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textSubtle: Color.lerp(textSubtle, other.textSubtle, t)!,
       onPlum: Color.lerp(onPlum, other.onPlum, t)!,
       onPlumMuted: Color.lerp(onPlumMuted, other.onPlumMuted, t)!,
+      accentOnPrimary: Color.lerp(accentOnPrimary, other.accentOnPrimary, t)!,
       onCoral: Color.lerp(onCoral, other.onCoral, t)!,
       onSunny: Color.lerp(onSunny, other.onSunny, t)!,
       onMint: Color.lerp(onMint, other.onMint, t)!,

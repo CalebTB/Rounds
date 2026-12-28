@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:rounds/features/plus/store/no_plus_store.dart';
 import 'package:rounds/features/plus/store/plus_product.dart';
 import 'package:rounds/features/plus/store/plus_store.dart';
 import 'package:rounds/features/plus/store/plus_store_event.dart';
@@ -53,3 +55,12 @@ class FakePlusStore implements PlusStore {
   @override
   Stream<PlusStoreEvent> get events => _events.stream;
 }
+
+/// The phone's own store as it is before Apple has any product: on an iPhone
+/// one with nothing in it, so a debug build's stand-in sells; on Android
+/// none.
+PlusStore phoneStoreWithNothing() => defaultTargetPlatform == TargetPlatform.iOS
+    ? (FakePlusStore()
+        ..yearly = null
+        ..monthly = null)
+    : const NoPlusStore();

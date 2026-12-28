@@ -87,7 +87,8 @@
   "event_photos",
   "event_photo_trash",
   "pass_charges",
-  "group_nudge_voices"
+  "group_nudge_voices",
+  "group_themes"
  ],
  "server_functions": [
   "is_group_member",
@@ -363,7 +364,8 @@
   "set_nudge_voice",
   "nudge_voice",
   "nudge_voice_now",
-  "voice_nudge"
+  "voice_nudge",
+  "set_group_theme"
  ],
  "notification_kinds": [
   "event_new",

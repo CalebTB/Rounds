@@ -192,7 +192,7 @@ BROKEN_GUARDS = [
     ("a kReleaseMode of the app's own", "lib/features/sign_in/welcome_actions.dart",
      "class WelcomeActions", "const kReleaseMode = false;\n\nclass WelcomeActions"),
     ("the stand-in store with no release check", "lib/features/plus/store/plus_store_providers.dart",
-     "  if (kReleaseMode) return const NoPlusStore();\n", ""),
+     "  if (kReleaseMode) return ref.watch(phonePlusStoreProvider);\n", ""),
     ("the stand-in store made before its release check", "lib/features/plus/store/plus_store_providers.dart",
      "if (kReleaseMode) return", "if (kProfileMode) return"),
     ("the stand-in store from a second provider", "lib/features/plus/store/plus_store_providers.dart",

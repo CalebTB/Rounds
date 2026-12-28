@@ -219,6 +219,14 @@ class FakeChatRepository implements ChatRepository {
   /// Fires [changes] for every listener, as Realtime does for a delete.
   void announceDelete() => _announced.add(null);
 
+  /// Whoever wrote [messageId] deletes it from their own phone, heard live
+  /// as any delete is.
+  void deletedByWriter(String messageId) {
+    final message = _find(messageId)!;
+    _messages[message.room.storageKey]!.remove(message);
+    announceDelete();
+  }
+
   /// Stores [personId]'s [reaction] on the message (null takes it back),
   /// heard by nobody. A swap keeps its place.
   void addReaction(String messageId, String personId, ChatReaction? reaction) {
