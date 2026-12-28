@@ -169,11 +169,13 @@ def expect(label, got, want):
     print(("  ok    " if ok else "  FAIL  ") + label)
 
 
-# The files that reach "Sign in as", copied from the real lib/, and one way
-# to break each one's guard (Sprint 4, decision 11).
+# The files that reach "Sign in as" (Sprint 4, decision 11) and the stand-in
+# for Apple's store (plus-1, Decided 13), copied from the real lib/, and one
+# way to break each one's guard.
 GUARDED = ["lib/core/config/app_config.dart", "lib/core/auth/auth_providers.dart",
            "lib/core/navigation/app_router.dart",
-           "lib/core/navigation/app_routes.dart", "lib/features/sign_in/welcome_actions.dart"]
+           "lib/core/navigation/app_routes.dart", "lib/features/sign_in/welcome_actions.dart",
+           "lib/features/plus/store/plus_store_providers.dart"]
 BROKEN_GUARDS = [
     ("the password with no release check", "lib/core/config/app_config.dart",
      "static const testPeoplePassword = kReleaseMode", "static const testPeoplePassword = false"),
@@ -189,10 +191,21 @@ BROKEN_GUARDS = [
      "final testPeople = !kReleaseMode &&", "final testPeople = kProfileMode ||"),
     ("a kReleaseMode of the app's own", "lib/features/sign_in/welcome_actions.dart",
      "class WelcomeActions", "const kReleaseMode = false;\n\nclass WelcomeActions"),
+    ("the stand-in store with no release check", "lib/features/plus/store/plus_store_providers.dart",
+     "  if (kReleaseMode) return const NoPlusStore();\n", ""),
+    ("the stand-in store made before its release check", "lib/features/plus/store/plus_store_providers.dart",
+     "if (kReleaseMode) return", "if (kProfileMode) return"),
+    ("the stand-in store from a second provider", "lib/features/plus/store/plus_store_providers.dart",
+     "final plusStoreWatchProvider",
+     "final other = Provider<PlusStore>((ref) => StandInPlusStore(passes));\n\nfinal plusStoreWatchProvider"),
 ]
 LEAK_DART = """import '../../core/auth/stand_in/test_people.dart';
 
 final everyone = testPeople.length;
+"""
+LEAK_STORE_DART = """import '../plus/store/stand_in_plus_store.dart';
+
+final store = StandInPlusStore.new;
 """
 
 
@@ -216,6 +229,9 @@ def release_guards(tmp):
         expect(f"{label} is rejected", run(tmp, "check_release_guards.py")[0], 1)
         (tmp / path).write_text(good)
     leak = tmp / "lib/features/demo/leak.dart"
+    leak.write_text(LEAK_STORE_DART)
+    expect("the stand-in store made where no guard is listed is rejected",
+           run(tmp, "check_release_guards.py")[0], 1)
     leak.write_text(LEAK_DART)
     expect("the test people read where no guard is listed are rejected",
            run(tmp, "check_release_guards.py")[0], 1)

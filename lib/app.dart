@@ -10,6 +10,7 @@ import 'core/navigation/app_pushes.dart';
 import 'core/navigation/app_router.dart';
 import 'core/theme/theme.dart';
 import 'core/widgets/widgets.dart' show appPageTransitions;
+import 'features/plus/store/plus_store_providers.dart';
 import 'l10n/app_locale.dart';
 import 'l10n/generated/app_localizations.dart';
 
@@ -30,6 +31,7 @@ class App extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final themeChoice = ref.watch(themeChoiceProvider);
+    ref.watch(plusStoreWatchProvider);
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
