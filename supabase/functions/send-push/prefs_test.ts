@@ -57,6 +57,7 @@ Deno.test("balance reminders off stops the nudge and paid you back, not a new co
   const prefs = { ...ALL_ON, balance_reminders: false };
   assertEquals(allowsPush("balance_nudge", prefs), false);
   assertEquals(allowsPush("balance_paid", prefs), false);
+  assertEquals(allowsPush("pass_split", prefs), false, "your share of the Rounds+ pass (plus-3)");
   assertEquals(allowsPush("expense_new", prefs), true);
   assertEquals(allowsPush("rsvp_nudge", prefs), true);
   assertEquals(allowsPush("chat_message", prefs), true);

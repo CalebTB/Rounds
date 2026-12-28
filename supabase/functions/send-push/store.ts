@@ -87,6 +87,12 @@ export interface PushStore {
   birthdayPlanMinVersion(): Promise<string | null>;
 
   /**
+   * app_config's pass_split_min_app_version (plus-3): the first app version
+   * that opens the push about a split of the pass. Null when it isn't set.
+   */
+  passSplitMinVersion(): Promise<string | null>;
+
+  /**
    * app_config's push_buttons_min_app_version (act-1): the first app
    * version that draws buttons on a push. Null when it isn't set.
    */
