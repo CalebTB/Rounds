@@ -51,7 +51,7 @@ CalendarDay _on(int month, int day) => CalendarDay(2026, month, day);
 /// Sam's past events as MvpEventsPast has them: Bonfire night and Lake
 /// day in October, all settled; Cabin weekend, where Sam owes Jordan $18,
 /// and the Labor Day cookout, settled, in September.
-BoardWorld _pastWorld() {
+({BoardWorld world, String bonfire, String lake}) pastEventsWorld() {
   final world = BoardWorld(events: false, money: false);
   final all = {for (final p in testPeople) p: RsvpResponse.going};
   final six = {for (final p in testPeople.take(6)) p: RsvpResponse.going};
@@ -94,7 +94,19 @@ BoardWorld _pastWorld() {
     world.money,
     cost('cookout', cookout, 'Labor Day cookout', 7200, sam),
   );
-  return world;
+  return (world: world, bonfire: bonfire, lake: lake);
+}
+
+/// The Events tab on Past.
+Future<void> openPastEvents(WidgetTester tester) async {
+  await openEventsTab(tester);
+  await tester.tap(
+    find.descendant(
+      of: find.byType(AppViewSwitch<EventsView>),
+      matching: find.text(strings.eventsViewPast),
+    ),
+  );
+  await tester.pumpAndSettle();
 }
 
 /// Bonfire night, over, as Alex sees it: Sam's, at Sam's backyard; Alex,
@@ -165,15 +177,8 @@ final sprint05EventsShots = [
     board: 'MvpEventsPast',
     dark: 'DarkEventsPast',
     open: (tester) async {
-      await _pastWorld().pump(tester);
-      await openEventsTab(tester);
-      await tester.tap(
-        find.descendant(
-          of: find.byType(AppViewSwitch<EventsView>),
-          matching: find.text(strings.eventsViewPast),
-        ),
-      );
-      await tester.pumpAndSettle();
+      await pastEventsWorld().world.pump(tester);
+      await openPastEvents(tester);
     },
   ),
   BoardShot(board: 'MvpEventPast', dark: 'DarkEventPast', open: _pastEvent),

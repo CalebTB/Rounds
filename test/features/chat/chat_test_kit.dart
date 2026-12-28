@@ -116,6 +116,9 @@ class ChatWorld {
   /// The phone's photo picker, when a test chooses photos.
   FakePhotoPicker? picker;
 
+  /// The picture each photo's link shows, when a shot draws real ones.
+  ImageProvider Function(Uri link)? photoImages;
+
   /// What the phone remembers of each group's Rounds+: nothing, unless a
   /// test says so.
   final groupPlus = MemoryGroupPlus();
@@ -186,6 +189,7 @@ class ChatWorld {
     groupPlus: groupPlus,
     eventPhotos: eventPhotos,
     photoPicker: picker,
+    photoImages: photoImages,
     chat: chat,
     headcounts: headcounts,
     chatPolls: chatPolls,
