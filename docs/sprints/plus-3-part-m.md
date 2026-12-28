@@ -1,6 +1,6 @@
 # Rounds+ piece 3 · Part M · Money shows the pass's cost
 
-Built Dec 28, 2026 on `plus-3/money`, from the approved plan `plus-plan.md` (approved by Caleb on Dec 27, 2026, 4:54 PM Central), piece `plus-3`, Part M, with one addition he approved in the thread (Dec 28, 11:05 AM Central): a small server read. Cut from `dev` at `917d36b`. Its own pull request into `dev`: "Plus 3 · Part M: Money shows the pass's cost".
+Built Dec 28, 2026 on `plus-3/money`, from the approved plan `plus-plan.md` (approved by Caleb on Dec 27, 2026, 4:54 PM Central), piece `plus-3`, Part M, with one addition he approved in the thread (Dec 28, 11:05 AM Central): a small server read. Cut from `dev` at `917d36b`, with `dev` at `ba34572` (the four themes, search's close, Apple's store) merged in. Its own pull request into `dev`: "Plus 3 · Part M: Money shows the pass's cost".
 
 The close folds this note into `docs/sprints/plus-3.md`.
 
@@ -70,7 +70,7 @@ All defaults, waiting on Caleb, but M1.
 | --- | --- | --- |
 | The buyer and a member each see the boards' Money, opened cost and Settle up | Passed in tests | `pass_cost_screens_test.dart`, and 12 new goldens, looked at beside the boards |
 | Marking paid and Undo work as for an event's cost | Passed in tests | `pass_cost_screens_test.dart`, `supabase_pass_costs_test.dart` |
-| Every existing golden is unchanged | Passed: all 652, none remade | `board_shots_test.dart` |
+| Every existing golden is unchanged | Passed: none remade, the four themes' included | `board_shots_test.dart` |
 | A one-off's Money is unchanged | Passed | `supabase_pass_costs_test.dart`: its calls never ask for a group's costs |
 
 ## Phone steps
@@ -114,7 +114,7 @@ commit;
 
 ## Checks
 
-- Database tests on a scratch Postgres 16 built from every migration: 118 of 118 files pass, `pass_split_charges_test.sql` (17 checks) among them.
+- Database tests on a scratch Postgres 16 built from every migration: 119 of 119 files pass, `pass_split_charges_test.sql` (17 checks) among them.
 - The app's tests for money, Settle up, the bell, pushes, Home, a member's page and the pay sheets pass, and so do all the goldens. The rest are left to CI.
 - `python3 scripts/check_all.py`: clean. `flutter analyze`: no issues.
 - The new function was audited by the `rls-auditor` on a copy of the built database, as the buyer, a member in the split, one left out, one of another group, one who left, one removed, someone in no group and signed out. Nobody reads anything they shouldn't, and nothing needed fixing. It noted that `charged_at` holds the time as well as the day, so a member could read when in the day the buyer paid. The app shows the day alone.
