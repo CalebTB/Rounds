@@ -2,8 +2,7 @@ import 'plus_product.dart';
 import 'plus_store.dart';
 import 'plus_store_event.dart';
 
-/// A phone that sells nothing: Android, and every release build until
-/// Apple's store is in (plus-1 Part S).
+/// A phone that sells nothing: Android.
 class NoPlusStore implements PlusStore {
   const NoPlusStore();
 
