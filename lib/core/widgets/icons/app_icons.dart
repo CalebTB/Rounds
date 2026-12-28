@@ -204,6 +204,21 @@ enum AppIcons {
   /// field (V2SearchFromEvents, V2SearchEmpty; Search piece 1).
   search('search'),
 
+  /// The glass at the lighter stroke V2SearchNothing draws in its circle.
+  searchLight('search_light'),
+
+  /// A speech bubble with square corners: Messages on search before
+  /// typing (V2SearchEmpty; Search piece 1).
+  searchMessages('search_messages'),
+
+  /// A map pin: Places on search, and a found place's row (V2SearchEmpty,
+  /// V2SearchResults; Search piece 1).
+  searchPlace('search_place'),
+
+  /// The heavy x in the search field's round Clear (V2SearchTyping; Search
+  /// piece 1).
+  clear('clear'),
+
   /// A drop of paint: the group's theme (V2PlusBuy, V2PlusPass; Rounds+
   /// piece 1).
   theme('theme'),

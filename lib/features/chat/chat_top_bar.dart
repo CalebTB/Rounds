@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
@@ -17,20 +19,26 @@ import '../../l10n/generated/app_localizations.dart';
 ///
 /// A crew chat's (V2CrewChat, Chat piece 2) has "Crew" to go back to,
 /// [title] "Crew chat" and under it, in `caption` and `text-muted`, the
-/// group's name ([subtitle]).
+/// group's name ([subtitle]). With Rounds+ its magnifying glass sits
+/// before the bell ([glass], V2SearchFromChat).
+///
+/// A chat a search result opened has "Search" to go back to, and an
+/// event's then says whose chat it is in [subtitle] (V2SearchFoundEvent).
 class ChatTopBar extends StatelessWidget {
   const ChatTopBar({
     super.key,
-    required this.eventTitle,
+    required this.back,
     required this.muted,
     required this.onBack,
     required this.onMute,
     this.title,
     this.subtitle,
+    this.glass,
   });
 
-  /// What back goes to: the event's title, or "Crew" for a crew chat.
-  final String? eventTitle;
+  /// What back goes to: the event's title, "Crew" for a crew chat, or
+  /// "Search"; null while it isn't known.
+  final String? back;
 
   /// The title in the middle; "Chat" unless given.
   final String? title;
@@ -43,11 +51,15 @@ class ChatTopBar extends StatelessWidget {
   /// Mutes or unmutes; null while it can't.
   final VoidCallback? onMute;
 
+  /// The magnifying glass before the bell, or null for none, which leaves
+  /// no gap.
+  final Widget? glass;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final words = AppLocalizations.of(context);
-    final parent = eventTitle;
+    final parent = back;
     final middle = Semantics(
       header: true,
       child: Column(
@@ -76,51 +88,102 @@ class ChatTopBar extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: AppSizes.topBar),
             child: LayoutBuilder(
-              builder: (context, bar) => Row(
-                spacing: AppSpacing.space2,
-                children: [
-                  Expanded(
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: parent == null
-                          ? TopBarBackArrow(onBack: onBack)
-                          : TopBarBack(
-                              parent: parent,
-                              onBack: onBack,
-                              nameStyle: AppTextStyles.body,
-                            ),
-                    ),
+              builder: (context, bar) {
+                final bell = AppIconButton(
+                  icon: muted ? AppIcons.bellOff : AppIcons.bell,
+                  semanticLabel: muted ? words.chatUnmute : words.chatMute,
+                  onPressed: onMute,
+                );
+                final buttons = switch (glass) {
+                  null => bell,
+                  final glass => Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [glass, bell],
                   ),
-                  // A group's long name is cut rather than push the sides
-                  // out: the middle takes up to half the row. It is held to
-                  // that, not given a flex share, so the two sides still
-                  // share what it leaves and it stays in the middle, the
-                  // bell at the right edge, as in the event chat.
-                  if (subtitle == null)
-                    middle
-                  else
-                    ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: bar.maxWidth / 2),
-                      child: middle,
-                    ),
-                  Expanded(
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: AppIconButton(
-                        icon: muted ? AppIcons.bellOff : AppIcons.bell,
-                        semanticLabel: muted
-                            ? words.chatUnmute
-                            : words.chatMute,
-                        onPressed: onMute,
+                };
+                // A crew chat's title, and a group's long name, are cut
+                // rather than push the sides
+                // out: the middle takes up to half the row. It is held to
+                // that, not given a flex share, so the two sides still
+                // share what it leaves and it stays in the middle, the
+                // bell at the right edge, as in the event chat.
+                const two = AppSizes.tapMin * 2;
+                final half = bar.maxWidth / 2;
+                final held = title != null || subtitle != null;
+                final most = !held
+                    ? double.infinity
+                    : glass == null
+                    ? half
+                    : min(
+                        half,
+                        bar.maxWidth -
+                            two -
+                            AppSizes.tapMin -
+                            AppSpacing.space2 * 2,
+                      );
+                final centred =
+                    glass == null ||
+                    _sideRoom(context, bar.maxWidth, most) >= two;
+                return Row(
+                  spacing: AppSpacing.space2,
+                  children: [
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: parent == null
+                            ? TopBarBackArrow(onBack: onBack)
+                            : TopBarBack(
+                                parent: parent,
+                                onBack: onBack,
+                                nameStyle: AppTextStyles.body,
+                              ),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                    if (!held)
+                      middle
+                    else
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: most),
+                        child: middle,
+                      ),
+                    // With two buttons and long words beside them the
+                    // middle gives way, so neither is squeezed.
+                    if (centred)
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: buttons,
+                        ),
+                      )
+                    else
+                      buttons,
+                  ],
+                );
+              },
             ),
           ),
         ),
       ),
     );
+  }
+
+  /// What each side gets with the title in the middle of a bar [width]
+  /// wide, the title taking [most] at most.
+  double _sideRoom(BuildContext context, double width, double most) {
+    var middle = 0.0;
+    for (final (words, style) in [
+      (title ?? AppLocalizations.of(context).chatTitle, AppTextStyles.headline),
+      (subtitle ?? '', AppTextStyles.caption),
+    ]) {
+      final painter = TextPainter(
+        text: TextSpan(text: words, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      middle = max(middle, painter.width);
+      painter.dispose();
+    }
+    return (width - min(middle, most)) / 2 - AppSpacing.space2;
   }
 }

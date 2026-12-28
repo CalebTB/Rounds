@@ -1,6 +1,6 @@
 # Rounds+ piece 1 · Part G · Groundwork
 
-Built Dec 27, 2026 on `plus-1/groundwork`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part G. Cut from `dev` at `0ff411a`, with `hidden-1` (pull request 194) merged in at `79a7dd8`: `plus-plan.md` stays this part's, the newer. Pull request into `dev`: "Plus 1 · Part G: groundwork".
+Built Dec 27, 2026 on `plus-1/groundwork`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part G. Cut from `dev` at `0ff411a`, with `hidden-1` (pull request 194) and `search-1` (pull request 195) merged in: `plus-plan.md` stays this part's, the newer, and the navigation files and `app_icons.dart` hold both sets of lines. Pull request into `dev`: "Plus 1 · Part G: groundwork".
 
 The close folds this note into the piece's own note. `plus-1` B, C, D and S, `plus-2` A2, and `plus-3` M and B start once this is in `dev`.
 
@@ -11,7 +11,7 @@ Nothing a person sees. What two or more parts would otherwise both write.
 - **The plan in the repo,** `docs/sprints/plus-plan.md`, unchanged from the project files.
 - **The boards in `design/`.** 55 boards, their dark twins and Motions 66 to 71, copied by script from the live canvas "Rounds · Rounds+" at version `1798410708-fa10`, each checked against the canvas's own checksum. Listed in `design/INDEX.md` and `design/index.json` (pieces `plus-1`, `plus-2`, `plus-3`), and the canvas in `docs/SOURCES.md`.
 - **The package `in_app_purchase_storekit`** (0.4.17+1). Nothing calls it yet.
-- **Six icons:** `theme`, `chatSquare`, `moreRoom`, `twinkle`, `leavesApp`, and `search`, which is pull request 195's file and entry, unchanged.
+- **Six icons:** `theme`, `chatSquare`, `moreRoom`, `twinkle`, `leavesApp`, and `search`, taken unchanged from pull request 195, which has since merged.
 - **The pass as the phone reads it,** in `lib/features/plus/pass/`.
 - **The store,** in `lib/features/plus/store/`: the interface, the stand-in for a debug build on an iPhone, and the store that sells nothing.
 - **What Group settings shows,** in `lib/core/config/`: `plus_buy_open.dart` and `group_shows_plus.dart`.
@@ -74,13 +74,12 @@ None in `docs/names.json`: no table or server function.
 - **Tests:** `pumpApp` and `appOnFakes` take `passes:` (`FakePassRepository`) and `plusStore:` (`FakePlusStore`). `FakePassRepository.onTestPass` lets a test turn the group's limits on, as the server would.
 - **S:** `plusStoreProvider`'s first line must stay `if (kReleaseMode) return …;` or the guard in `scripts/check_release_guards.py` changes with it. `NoPlusStore` is what a release build has until then.
 - **C:** the "Test pass" control needs its own guard in that script (`REACHES` and `GUARDS`).
-- **B:** pull request 195 also has `searchLight`, the glass at the exact weight the Buy screen's board draws. This part adds `search`, as the plan says.
+- **B:** `AppIcons` also has `searchLight`, the glass at the exact weight the Buy screen's board draws. This part adds `search`, as the plan says.
 
 **The second to merge keeps both:**
 
 | With | In |
 | --- | --- |
-| `search-1` (pull request 195) | `app_routes.dart`, `app_router.dart`, `app_tabs.dart`, `app_icons.dart`. `search.svg` and `search` are the same in both: keep one entry |
 | `themes-1` C | `app_routes.dart`, and `app_tabs.dart`: its theme page joins the list in `_overGroupSettings()`, once, instead of its own `routes:` in three places |
 | `photos-2` | `app_icons.dart`, `design/INDEX.md`, `design/index.json`, `home_plans.dart` |
 
@@ -112,4 +111,5 @@ None.
 - The board shots, with every golden unchanged, and the tests of Home, Group settings, Your groups, Your profile, Settings, App icon, navigation, the theme and the docs: 1,477 passed, 4 skipped, none failed.
 - The rest of the suite and the Android debug build were left to CI on the pull request, which was green before `hidden-1` merged.
 - With `hidden-1` merged in: the three checks above again, and the tests of what both touch, 846 passed and 4 skipped.
+- With `search-1` merged in: the three checks again, and the tests of search, navigation, Home and this part. The rest is CI's again.
 - No database change, so no database tests.
