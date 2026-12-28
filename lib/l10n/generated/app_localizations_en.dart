@@ -9329,4 +9329,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pushPhotoAskDayBody =>
       'Got photos from yesterday? Add them for everyone.';
+
+  @override
+  String get collageNext => 'Next';
+
+  @override
+  String collagePicked(int count, int limit) {
+    return '$count of $limit picked';
+  }
+
+  @override
+  String collagePickedAll(int count, int limit) {
+    return '$count of $limit picked. Tap one to swap it out.';
+  }
+
+  @override
+  String collagePhotoPicked(String photo, int number) {
+    return '$photo, number $number';
+  }
+
+  @override
+  String get collageBack => 'Photos';
+
+  @override
+  String get collageLayouts => 'Layout';
+
+  @override
+  String get collageLayoutGrid => 'Grid';
+
+  @override
+  String get collageLayoutBig => 'Big one';
+
+  @override
+  String get collageLayoutPrints => 'Prints';
+
+  @override
+  String collageDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String collageLabel(int count, String event) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Collage of $count photos from $event',
+      one: 'Collage of 1 photo from $event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collageShare => 'Share';
+
+  @override
+  String get collageMaking => 'Making it…';
+
+  @override
+  String collageFileName(String event) {
+    return '$event collage';
+  }
+
+  @override
+  String get collageFailed =>
+      'Couldn’t make the collage. Check your connection and try again.';
 }

@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/connectivity/connectivity_providers.dart';
+import '../../../core/navigation/app_routes.dart';
 import '../../../core/state/while_shown.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -21,8 +23,9 @@ import 'event_photos_status.dart';
 import 'event_photos_words.dart';
 
 /// An event's Photos page, beside its Details (V2PhotosAll): how many
-/// photos from whom, with Add at the end of the line, and under it every
-/// photo, newest first, edge to edge. A tap opens one full screen.
+/// photos from whom, with Add at the end of the line, after Collage once
+/// the event is over (V2CollageStart), and under it every photo, newest
+/// first, edge to edge. A tap opens one full screen.
 ///
 /// While it shows, photos are heard live (`liveEventPhotosProvider`,
 /// `WhileShown`): a friend's land the way this phone's do, with no ring
@@ -267,31 +270,45 @@ class _EventPhotosPageState extends ConsumerState<EventPhotosPage> {
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: AppSizes.buttonSm),
-                child: Row(
-                  spacing: AppSpacing.space3,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        strings.eventPhotosCount(
-                          entries: entries,
-                          personId: widget.personId,
-                          nameOf: widget.nameOf,
-                        ),
-                        style: AppTextStyles.footnote.copyWith(
-                          color: context.colors.textMuted,
-                        ),
-                      ),
+                child: TextAndEnd(
+                  // The buttons go under once the count wouldn't fit.
+                  endMaxShare: null,
+                  text: Text(
+                    strings.eventPhotosCount(
+                      entries: entries,
+                      personId: widget.personId,
+                      nameOf: widget.nameOf,
                     ),
-                    // Not while photos are on their way.
-                    if (canAdd && (adding.going.isEmpty || !online))
-                      AppButton(
-                        label: strings.photosEventAdd,
-                        icon: AppIcons.plus,
-                        size: AppButtonSize.small,
-                        tone: AppButtonTone.secondary,
-                        onPressed: widget.onAdd,
-                      ),
-                  ],
+                    style: AppTextStyles.footnote.copyWith(
+                      color: context.colors.textMuted,
+                    ),
+                  ),
+                  end: Wrap(
+                    spacing: AppSpacing.space2,
+                    runSpacing: AppSpacing.space2,
+                    children: [
+                      // Only once the event is over (V2CollageStart), and
+                      // not after Rounds+ has ended (V2PhotosLapsed).
+                      if (widget.past && access.canAdd && photos.isNotEmpty)
+                        AppButton(
+                          label: strings.collageTitle,
+                          icon: AppIcons.collage,
+                          size: AppButtonSize.small,
+                          tone: AppButtonTone.secondary,
+                          onPressed: () =>
+                              context.push(AppRoutes.collage(eventId)),
+                        ),
+                      // Not while photos are on their way.
+                      if (canAdd && (adding.going.isEmpty || !online))
+                        AppButton(
+                          label: strings.photosEventAdd,
+                          icon: AppIcons.plus,
+                          size: AppButtonSize.small,
+                          tone: AppButtonTone.secondary,
+                          onPressed: widget.onAdd,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
