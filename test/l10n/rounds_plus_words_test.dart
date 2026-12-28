@@ -44,6 +44,13 @@ const _mayShow = {
   'plusPassGraceDetail': 'lib/features/plus/pass_page/pass_view.dart',
 };
 
+/// The pushes that say it. `send-push` sends them, and only to a group with
+/// Rounds+, so no file in the app may show one.
+const _onlySent = {
+  // Everyone in a split of the pass but the buyer (plus-3 Part N).
+  'pushPassSplitBody',
+};
+
 final _saysIt = RegExp(r'rounds\s*\+|\brenew', caseSensitive: false);
 
 void main() {
@@ -52,15 +59,19 @@ void main() {
           as Map<String, dynamic>;
 
   test('only the listed sentences say Rounds+ or Renew', () {
-    expect({
-      for (final MapEntry(:key, :value) in strings.entries)
-        if (!key.startsWith('@') && _saysIt.hasMatch(value as String)) key,
-    }, _mayShow.keys.toSet());
+    expect(
+      {
+        for (final MapEntry(:key, :value) in strings.entries)
+          if (!key.startsWith('@') && _saysIt.hasMatch(value as String)) key,
+      },
+      {..._mayShow.keys, ..._onlySent},
+    );
   });
 
   test('each shows only where the list says', () {
-    final shown = {for (final name in _mayShow.keys) name: <String>{}};
-    final name = RegExp('\\b(${_mayShow.keys.join('|')})\\b');
+    final names = [..._mayShow.keys, ..._onlySent];
+    final shown = {for (final name in names) name: <String>{}};
+    final name = RegExp('\\b(${names.join('|')})\\b');
     for (final file in Directory(
       'lib',
     ).listSync(recursive: true).whereType<File>()) {
@@ -72,6 +83,7 @@ void main() {
     }
     expect(shown, {
       for (final MapEntry(:key, :value) in _mayShow.entries) key: {value},
+      for (final name in _onlySent) name: <String>{},
     });
   });
 }
