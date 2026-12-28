@@ -30,6 +30,7 @@ class LoadView extends StatefulWidget {
     required this.failure,
     required this.onRetry,
     this.onRefresh,
+    this.refreshUnder = 0,
   });
 
   /// True once there is something to show.
@@ -59,6 +60,9 @@ class LoadView extends StatefulWidget {
   /// Loads the content again for a pull down, throwing when that fails.
   /// Null for a screen that isn't pulled down.
   final Future<void> Function()? onRefresh;
+
+  /// As `AppRefresh.under`.
+  final double refreshUnder;
 
   @override
   State<LoadView> createState() => _LoadViewState();
@@ -128,6 +132,7 @@ class _LoadViewState extends State<LoadView> {
     if (refresh == null) return shown;
     return AppRefresh(
       onRefresh: widget.hasContent ? refresh : () async => _retry(),
+      under: widget.refreshUnder,
       child: shown,
     );
   }

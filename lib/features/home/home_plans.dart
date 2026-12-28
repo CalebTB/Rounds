@@ -23,6 +23,7 @@ import 'coming_up.dart';
 import 'coming_up_section.dart';
 import 'home_balances.dart';
 import 'home_load.dart';
+import 'last_event_section.dart';
 import 'new_group_home.dart';
 import 'new_group_progress.dart';
 import 'up_next_card.dart';
@@ -40,7 +41,8 @@ import 'up_next_card.dart';
 ///   decision 2). Then Balances, while anything is owed either way
 ///   (`HomeBalances`, Sprint 10). The host's split offers sit above
 ///   Coming up (`SplitOffersSlot`, money-1), and the birthday cards
-///   under them (`HomeBirthdaySlot`, bday-1);
+///   under them (`HomeBirthdaySlot`, bday-1), then the group's last event
+///   for a week after it (`LastEventSection`, photos-2);
 /// - and once every event is over, the Events tab's "No plans yet" with
 ///   Start an event (Sprint 2, decision 9), centred under the title, the
 ///   host's split offers and the birthday cards above it; with
@@ -142,6 +144,12 @@ class HomePlans extends ConsumerWidget {
                   top: soonest == null ? 0 : AppSpacing.space3,
                 ),
               ),
+            ),
+            RiseIn(
+              order: soonest == null ? 0 : 1,
+              after: wait,
+              play: arriving,
+              child: LastEventSection(crew: group),
             ),
             if (comingUp.isNotEmpty || birthday != null)
               RiseIn(

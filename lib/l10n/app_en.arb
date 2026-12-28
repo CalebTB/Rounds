@@ -14769,5 +14769,167 @@
   "collageFailed": "Couldn’t make the collage. Check your connection and try again.",
   "@collageFailed": {
     "description": "A toast with Try again, when one of the photos couldn't be read or the picture couldn't be made or shared."
+  },
+  "eventCoverRowNote": "On Home and the event.",
+  "@eventCoverRowNote": {
+    "description": "The line under Event cover on the new and edit event screens (V2CreateCover). Photos piece 2, Part C."
+  },
+  "eventCoverAdd": "Add",
+  "@eventCoverAdd": {
+    "description": "The small button on the Event cover row while there is none (V2CreateCover). Photos piece 2, Part C."
+  },
+  "eventCoverChange": "Change",
+  "@eventCoverChange": {
+    "description": "The small button on the Event cover row once a picture is picked (V2CreateCovered, V2EditCovered). Photos piece 2, Part C."
+  },
+  "eventCoverMenuNote": "A picture for Home and the event",
+  "@eventCoverMenuNote": {
+    "description": "The line under Event cover in the host's menu (V2EventMenuUpcoming). Photos piece 2, Part C."
+  },
+  "eventCoverPastMenuLine": "{day} · You hosted",
+  "@eventCoverPastMenuLine": {
+    "description": "The line under the event's name in the host's menu on a past event (V2EventMenuPast: Sat, Oct 17 · You hosted). Photos piece 2, Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd"
+      }
+    }
+  },
+  "eventCoverPastMenuNote": "Pick the photo on top",
+  "@eventCoverPastMenuNote": {
+    "description": "The line under Event cover in the host's menu on a past event (V2EventMenuPast). Photos piece 2, Part C."
+  },
+  "eventCoverMakeCollage": "Make a collage",
+  "@eventCoverMakeCollage": {
+    "description": "The host's menu on a past event: starts a collage of its photos (V2EventMenuPast). Photos piece 2, Part C."
+  },
+  "eventCoverChoosePhone": "Choose from your phone",
+  "@eventCoverChoosePhone": {
+    "description": "The Event cover menu: a photo from the phone's own library (V2CoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverChooseEvent": "Use a photo from this event",
+  "@eventCoverChooseEvent": {
+    "description": "The Event cover menu: one of the photos already on the event (V2CoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverRemove": "Remove cover",
+  "@eventCoverRemove": {
+    "description": "The Event cover menu: takes the cover off the event (V2CoverChange, V2FreeCoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverRemoveNote": "The photo stays in Photos",
+  "@eventCoverRemoveNote": {
+    "description": "The line under Remove cover while the event has a Photos page (V2CoverChange). Photos piece 2, Part C."
+  },
+  "eventCoverRemoved": "Cover removed.",
+  "@eventCoverRemoved": {
+    "description": "The toast after a cover is removed in a group with no Photos page. Photos piece 2, Part C."
+  },
+  "eventCoverRemovedStays": "Cover removed. The photo stays in Photos.",
+  "@eventCoverRemovedStays": {
+    "description": "The toast after a cover is removed (V2CoverRemoved). Photos piece 2, Part C."
+  },
+  "eventCoverChangeFailed": "The cover didn’t change. Check your connection and try again.",
+  "@eventCoverChangeFailed": {
+    "description": "The toast when a cover couldn't be set or removed, with Retry. Photos piece 2, Part C."
+  },
+  "eventCoverDone": "Done",
+  "@eventCoverDone": {
+    "description": "The top bar of picking a cover from the event's photos: keeps the pick (V2CoverPick). Photos piece 2, Part C."
+  },
+  "eventCoverPickNote": "Everyone in the event sees it.",
+  "@eventCoverPickNote": {
+    "description": "Over the photos to pick a cover from (V2CoverPick). Photos piece 2, Part C."
+  },
+  "eventCoverNone": "No cover",
+  "@eventCoverNone": {
+    "description": "Beside that line: picks no photo, so the event has no cover (V2CoverPick). Photos piece 2, Part C."
+  },
+  "eventCoverPickToday": "Today",
+  "@eventCoverPickToday": {
+    "description": "In place of the day under the event's name while it is on (V2CoverFromEvent: Today · 8 going). Photos piece 2, Part C."
+  },
+  "eventCoverPhotoLabel": "Photo {position} of {count}",
+  "@eventCoverPhotoLabel": {
+    "description": "Picking a cover: what a screen reader says for each photo. Photos piece 2, Part C.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "3"
+      },
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "eventCoverUploading": "The cover is uploading",
+  "@eventCoverUploading": {
+    "description": "What a screen reader hears for the small ring on a cover on its way up (V2CoverUploading). Photos piece 2, Part C."
+  },
+  "eventCoverUploadFailed": "The cover didn’t upload",
+  "@eventCoverUploadFailed": {
+    "description": "On the picture at the top of the event when a new cover didn't go up (V2CoverFailed). Photos piece 2, Part C."
+  },
+  "eventCoverUploadFailedNote": "Only you see this.",
+  "@eventCoverUploadFailedNote": {
+    "description": "Under that line (V2CoverFailed). Photos piece 2, Part C."
+  },
+  "eventCoverTryAgain": "Try again",
+  "@eventCoverTryAgain": {
+    "description": "Sends the cover that failed again (V2CoverFailed). Photos piece 2, Part C."
+  },
+  "eventCoverMake": "Make it the event cover",
+  "@eventCoverMake": {
+    "description": "The host's menu on an open photo (V2PhotoMenuCover). Photos piece 2, Part C."
+  },
+  "eventCoverStop": "Stop using as cover",
+  "@eventCoverStop": {
+    "description": "The host's menu on the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C."
+  },
+  "eventCoverIs": "The event cover",
+  "@eventCoverIs": {
+    "description": "Under the title of the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C."
+  },
+  "eventCoverGoesToo": "The event loses its cover too",
+  "@eventCoverGoesToo": {
+    "description": "Under Remove photo in the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C."
+  },
+  "eventCoverMade": "It’s the event cover now.",
+  "@eventCoverMade": {
+    "description": "The toast after a photo becomes the cover, where its event isn't on the screen to show it. Photos piece 2, Part C."
+  },
+  "eventCoverLastWeekend": "Last weekend",
+  "@eventCoverLastWeekend": {
+    "description": "Home: the heading over the group's last event, for the week after it (V2HomeCover), when it was on the weekend before. Photos piece 2, Part C."
+  },
+  "eventCoverThisWeekend": "This weekend",
+  "@eventCoverThisWeekend": {
+    "description": "The same, while its weekend is still going. Photos piece 2, Part C."
+  },
+  "eventCoverPastWeek": "This past week",
+  "@eventCoverPastWeek": {
+    "description": "The same, for an event on a weekday. Photos piece 2, Part C."
+  },
+  "eventCoverSeePhotos": "See photos",
+  "@eventCoverSeePhotos": {
+    "description": "Beside that heading: opens the event's Photos page (V2HomeCover). Photos piece 2, Part C."
+  },
+  "eventCoverPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@eventCoverPhotoCount": {
+    "description": "After how many went, on a past event's card and on Home's Last weekend (V2EventsPastCover: 8 went · 24 photos). Photos piece 2, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "eventCoverMark": "Cover",
+  "@eventCoverMark": {
+    "description": "On the tile of the photo that is the event's cover, on its Photos page before the event is over (V2EventCoverUpcomingPhotos). Photos piece 2, Part C."
+  },
+  "eventCoverOnNow": "On now",
+  "@eventCoverOnNow": {
+    "description": "In place of Up next on Home while the event is on (V2HomeOnNow). Photos piece 2, Part C."
   }
 }

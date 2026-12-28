@@ -338,6 +338,8 @@ class _EventPhotosPageState extends ConsumerState<EventPhotosPage> {
           online: online,
           labelOf: (entry) => _labelOf(entry, strings),
           onFailedTap: controller.tryOrRemove,
+          // Until the event is over (V2EventCoverUpcomingPhotos).
+          marksCover: !widget.past,
         ),
       ],
     );

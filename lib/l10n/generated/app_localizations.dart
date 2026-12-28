@@ -13208,6 +13208,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t make the collage. Check your connection and try again.'**
   String get collageFailed;
+
+  /// The line under Event cover on the new and edit event screens (V2CreateCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'On Home and the event.'**
+  String get eventCoverRowNote;
+
+  /// The small button on the Event cover row while there is none (V2CreateCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get eventCoverAdd;
+
+  /// The small button on the Event cover row once a picture is picked (V2CreateCovered, V2EditCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get eventCoverChange;
+
+  /// The line under Event cover in the host's menu (V2EventMenuUpcoming). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture for Home and the event'**
+  String get eventCoverMenuNote;
+
+  /// The line under the event's name in the host's menu on a past event (V2EventMenuPast: Sat, Oct 17 · You hosted). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · You hosted'**
+  String eventCoverPastMenuLine(DateTime day);
+
+  /// The line under Event cover in the host's menu on a past event (V2EventMenuPast). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the photo on top'**
+  String get eventCoverPastMenuNote;
+
+  /// The host's menu on a past event: starts a collage of its photos (V2EventMenuPast). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a collage'**
+  String get eventCoverMakeCollage;
+
+  /// The Event cover menu: a photo from the phone's own library (V2CoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your phone'**
+  String get eventCoverChoosePhone;
+
+  /// The Event cover menu: one of the photos already on the event (V2CoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a photo from this event'**
+  String get eventCoverChooseEvent;
+
+  /// The Event cover menu: takes the cover off the event (V2CoverChange, V2FreeCoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove cover'**
+  String get eventCoverRemove;
+
+  /// The line under Remove cover while the event has a Photos page (V2CoverChange). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo stays in Photos'**
+  String get eventCoverRemoveNote;
+
+  /// The toast after a cover is removed in a group with no Photos page. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover removed.'**
+  String get eventCoverRemoved;
+
+  /// The toast after a cover is removed (V2CoverRemoved). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover removed. The photo stays in Photos.'**
+  String get eventCoverRemovedStays;
+
+  /// The toast when a cover couldn't be set or removed, with Retry. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover didn’t change. Check your connection and try again.'**
+  String get eventCoverChangeFailed;
+
+  /// The top bar of picking a cover from the event's photos: keeps the pick (V2CoverPick). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventCoverDone;
+
+  /// Over the photos to pick a cover from (V2CoverPick). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the event sees it.'**
+  String get eventCoverPickNote;
+
+  /// Beside that line: picks no photo, so the event has no cover (V2CoverPick). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover'**
+  String get eventCoverNone;
+
+  /// In place of the day under the event's name while it is on (V2CoverFromEvent: Today · 8 going). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get eventCoverPickToday;
+
+  /// Picking a cover: what a screen reader says for each photo. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {position} of {count}'**
+  String eventCoverPhotoLabel(int position, int count);
+
+  /// What a screen reader hears for the small ring on a cover on its way up (V2CoverUploading). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover is uploading'**
+  String get eventCoverUploading;
+
+  /// On the picture at the top of the event when a new cover didn't go up (V2CoverFailed). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover didn’t upload'**
+  String get eventCoverUploadFailed;
+
+  /// Under that line (V2CoverFailed). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this.'**
+  String get eventCoverUploadFailedNote;
+
+  /// Sends the cover that failed again (V2CoverFailed). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventCoverTryAgain;
+
+  /// The host's menu on an open photo (V2PhotoMenuCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it the event cover'**
+  String get eventCoverMake;
+
+  /// The host's menu on the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using as cover'**
+  String get eventCoverStop;
+
+  /// Under the title of the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The event cover'**
+  String get eventCoverIs;
+
+  /// Under Remove photo in the menu of the photo that is the cover (V2PhotoMenuCovered). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The event loses its cover too'**
+  String get eventCoverGoesToo;
+
+  /// The toast after a photo becomes the cover, where its event isn't on the screen to show it. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s the event cover now.'**
+  String get eventCoverMade;
+
+  /// Home: the heading over the group's last event, for the week after it (V2HomeCover), when it was on the weekend before. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Last weekend'**
+  String get eventCoverLastWeekend;
+
+  /// The same, while its weekend is still going. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get eventCoverThisWeekend;
+
+  /// The same, for an event on a weekday. Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This past week'**
+  String get eventCoverPastWeek;
+
+  /// Beside that heading: opens the event's Photos page (V2HomeCover). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'See photos'**
+  String get eventCoverSeePhotos;
+
+  /// After how many went, on a past event's card and on Home's Last weekend (V2EventsPastCover: 8 went · 24 photos). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String eventCoverPhotoCount(int count);
+
+  /// On the tile of the photo that is the event's cover, on its Photos page before the event is over (V2EventCoverUpcomingPhotos). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get eventCoverMark;
+
+  /// In place of Up next on Home while the event is on (V2HomeOnNow). Photos piece 2, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'On now'**
+  String get eventCoverOnNow;
 }
 
 class _AppLocalizationsDelegate

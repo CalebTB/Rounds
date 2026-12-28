@@ -9396,4 +9396,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get collageFailed =>
       'Couldn’t make the collage. Check your connection and try again.';
+
+  @override
+  String get eventCoverRowNote => 'On Home and the event.';
+
+  @override
+  String get eventCoverAdd => 'Add';
+
+  @override
+  String get eventCoverChange => 'Change';
+
+  @override
+  String get eventCoverMenuNote => 'A picture for Home and the event';
+
+  @override
+  String eventCoverPastMenuLine(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · You hosted';
+  }
+
+  @override
+  String get eventCoverPastMenuNote => 'Pick the photo on top';
+
+  @override
+  String get eventCoverMakeCollage => 'Make a collage';
+
+  @override
+  String get eventCoverChoosePhone => 'Choose from your phone';
+
+  @override
+  String get eventCoverChooseEvent => 'Use a photo from this event';
+
+  @override
+  String get eventCoverRemove => 'Remove cover';
+
+  @override
+  String get eventCoverRemoveNote => 'The photo stays in Photos';
+
+  @override
+  String get eventCoverRemoved => 'Cover removed.';
+
+  @override
+  String get eventCoverRemovedStays =>
+      'Cover removed. The photo stays in Photos.';
+
+  @override
+  String get eventCoverChangeFailed =>
+      'The cover didn’t change. Check your connection and try again.';
+
+  @override
+  String get eventCoverDone => 'Done';
+
+  @override
+  String get eventCoverPickNote => 'Everyone in the event sees it.';
+
+  @override
+  String get eventCoverNone => 'No cover';
+
+  @override
+  String get eventCoverPickToday => 'Today';
+
+  @override
+  String eventCoverPhotoLabel(int position, int count) {
+    return 'Photo $position of $count';
+  }
+
+  @override
+  String get eventCoverUploading => 'The cover is uploading';
+
+  @override
+  String get eventCoverUploadFailed => 'The cover didn’t upload';
+
+  @override
+  String get eventCoverUploadFailedNote => 'Only you see this.';
+
+  @override
+  String get eventCoverTryAgain => 'Try again';
+
+  @override
+  String get eventCoverMake => 'Make it the event cover';
+
+  @override
+  String get eventCoverStop => 'Stop using as cover';
+
+  @override
+  String get eventCoverIs => 'The event cover';
+
+  @override
+  String get eventCoverGoesToo => 'The event loses its cover too';
+
+  @override
+  String get eventCoverMade => 'It’s the event cover now.';
+
+  @override
+  String get eventCoverLastWeekend => 'Last weekend';
+
+  @override
+  String get eventCoverThisWeekend => 'This weekend';
+
+  @override
+  String get eventCoverPastWeek => 'This past week';
+
+  @override
+  String get eventCoverSeePhotos => 'See photos';
+
+  @override
+  String eventCoverPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventCoverMark => 'Cover';
+
+  @override
+  String get eventCoverOnNow => 'On now';
 }
