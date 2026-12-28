@@ -1661,6 +1661,41 @@
       "canvas": null
     },
     {
+      "board": "V2NudgeVoiceRow",
+      "dark": "DarkV2NudgeVoiceRow",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoice",
+      "dark": "DarkV2NudgeVoice",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoicePlayful",
+      "dark": "DarkV2NudgeVoicePlayful",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoiceDry",
+      "dark": "DarkV2NudgeVoiceDry",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoiceFailed",
+      "dark": "DarkV2NudgeVoiceFailed",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
       "board": "V2EventDetails",
       "dark": "DarkV2EventDetails",
       "sprint": "photos-1",
@@ -2326,37 +2361,23 @@
       "canvas": null
     },
     {
-      "board": "V2NudgeVoiceRow",
-      "dark": "DarkV2NudgeVoiceRow",
-      "sprint": "plus-2",
+      "board": "V2PlusLeave",
+      "dark": "DarkV2PlusLeave",
+      "sprint": "plus-1",
       "shipped": null,
       "canvas": null
     },
     {
-      "board": "V2NudgeVoice",
-      "dark": "DarkV2NudgeVoice",
-      "sprint": "plus-2",
+      "board": "V2PlusDelete",
+      "dark": "DarkV2PlusDelete",
+      "sprint": "plus-1",
       "shipped": null,
       "canvas": null
     },
     {
-      "board": "V2NudgeVoicePlayful",
-      "dark": "DarkV2NudgeVoicePlayful",
-      "sprint": "plus-2",
-      "shipped": null,
-      "canvas": null
-    },
-    {
-      "board": "V2NudgeVoiceDry",
-      "dark": "DarkV2NudgeVoiceDry",
-      "sprint": "plus-2",
-      "shipped": null,
-      "canvas": null
-    },
-    {
-      "board": "V2NudgeVoiceFailed",
-      "dark": "DarkV2NudgeVoiceFailed",
-      "sprint": "plus-2",
+      "board": "V2PlusDeleteAccount",
+      "dark": "DarkV2PlusDeleteAccount",
+      "sprint": "plus-1",
       "shipped": null,
       "canvas": null
     }

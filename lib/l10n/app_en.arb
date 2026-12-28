@@ -14591,6 +14591,128 @@
   "@pushNudgeAutoPayAndBringBodyDry": {
     "description": "Push, pushNudgeAutoPayAndBringBody in the Dry voice, for a nudge from a group with Rounds+ whose owner picked it: the row “Rounds asks: share and bring list” of V2NudgeVoiceWords. The title doesn't change. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-2 Part A1."
   },
+  "nudgeVoiceTitle": "Nudge voice",
+  "@nudgeVoiceTitle": {
+    "description": "Nudge voice: the row in Group settings, for the owner of a group with Rounds+ (V2NudgeVoiceRow), and the title of the page it opens (V2NudgeVoice). Rounds+ piece 2, Part A2. Its words go under this one, all starting nudgeVoice."
+  },
+  "nudgeVoiceDetail": "How nudges sound.",
+  "@nudgeVoiceDetail": {
+    "description": "Group settings: the line under Nudge voice (V2NudgeVoiceRow). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceIntro": "How {app} words its nudges in {group}.",
+  "@nudgeVoiceIntro": {
+    "description": "Nudge voice: the line under its title (V2NudgeVoice). Rounds+ piece 2, Part A2.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "nudgeVoiceSamplesLabel": "How nudges sound",
+  "@nudgeVoiceSamplesLabel": {
+    "description": "Nudge voice: what a screen reader calls the three sample nudges (V2NudgeVoice). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceSampleEvent": "Game night",
+  "@nudgeVoiceSampleEvent": {
+    "description": "Nudge voice: the made-up event the three sample nudges are about, their title (V2NudgeVoice). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceSampleItem": "Ice",
+  "@nudgeVoiceSampleItem": {
+    "description": "Nudge voice: the made-up thing to bring in the third sample nudge (V2NudgeVoice: Ice still needs someone.). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceStandard": "Standard",
+  "@nudgeVoiceStandard": {
+    "description": "Nudge voice: the first voice, the words nudges always had (V2NudgeVoice), and the row's value in Group settings. Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceStandardDetail": "The words you know",
+  "@nudgeVoiceStandardDetail": {
+    "description": "Nudge voice: the line under Standard (V2NudgeVoice). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoicePlayful": "Playful",
+  "@nudgeVoicePlayful": {
+    "description": "Nudge voice: the second voice (V2NudgeVoicePlayful), and the row's value in Group settings. Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoicePlayfulDetail": "A little silly",
+  "@nudgeVoicePlayfulDetail": {
+    "description": "Nudge voice: the line under Playful (V2NudgeVoice). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceDry": "Dry",
+  "@nudgeVoiceDry": {
+    "description": "Nudge voice: the third voice (V2NudgeVoiceDry), and the row's value in Group settings. Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceDryDetail": "Straight to the point",
+  "@nudgeVoiceDryDetail": {
+    "description": "Nudge voice: the line under Dry (V2NudgeVoice). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceSpoken": "{name}. {detail}",
+  "@nudgeVoiceSpoken": {
+    "description": "Nudge voice: what a screen reader hears for a voice that isn't on. name is the voice, detail the line under it. Rounds+ piece 2, Part A2.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Playful"
+      },
+      "detail": {
+        "type": "String",
+        "example": "A little silly"
+      }
+    }
+  },
+  "nudgeVoiceSpokenOn": "{name}, on now. {detail}",
+  "@nudgeVoiceSpokenOn": {
+    "description": "Nudge voice: what a screen reader hears for the voice that is on. name is the voice, detail the line under it. Rounds+ piece 2, Part A2.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Playful"
+      },
+      "detail": {
+        "type": "String",
+        "example": "A little silly"
+      }
+    }
+  },
+  "nudgeVoiceFoot": "Everyone in {group} gets nudges this way. Only the owner can change it.",
+  "@nudgeVoiceFoot": {
+    "description": "Nudge voice: the line under the three voices (V2NudgeVoice). Rounds+ piece 2, Part A2.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "nudgeVoiceFailed": "Couldn’t change the voice. Try again.",
+  "@nudgeVoiceFailed": {
+    "description": "Nudge voice: the toast when the pick didn't save, beside Retry; the check and the words have gone back (V2NudgeVoiceFailed). Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceLoadFailedTitle": "Couldn’t load the voice",
+  "@nudgeVoiceLoadFailedTitle": {
+    "description": "Nudge voice: the error state's title when the group's voice can't be read. No board draws it. Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceLoadFailedMessage": "Check your connection and try again.",
+  "@nudgeVoiceLoadFailedMessage": {
+    "description": "Nudge voice: the error state's message when the group's voice can't be read. No board draws it. Rounds+ piece 2, Part A2."
+  },
+  "nudgeVoiceBell": "{title} · {sentence}",
+  "@nudgeVoiceBell": {
+    "description": "Notifications: a nudge sent in the Playful or Dry voice: the event's title, then the sentence its push had (plus-plan.md, Decided 26: Game night · Sam is saving you a spot. Are you in?). Rounds+ piece 2, Part A2.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      },
+      "sentence": {
+        "type": "String",
+        "example": "Sam is saving you a spot. Are you in?"
+      }
+    }
+  },
   "pushPassSplitTitle": "{title}",
   "@pushPassSplitTitle": {
     "description": "Push, the group's Rounds+ pass was split and you're in it (pass_split): the push's title, the group's name (data.group_name) (V2PlusSplitPush). Sent to everyone in the split but the buyer, unless their balance reminders are off or the group is muted, and not to a phone older than pass_split_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. plus-3 Part N.",
@@ -14928,126 +15050,58 @@
   "@groupThemeOnlyOwner": {
     "description": "Group settings, member, in a group with Rounds+: the note under the group's rows (V2ThemeMember). Without Rounds+ it is manageOnlyOwner."
   },
-  "nudgeVoiceTitle": "Nudge voice",
-  "@nudgeVoiceTitle": {
-    "description": "Nudge voice: the row in Group settings, for the owner of a group with Rounds+ (V2NudgeVoiceRow), and the title of the page it opens (V2NudgeVoice). Rounds+ piece 2, Part A2. Its words go under this one, all starting nudgeVoice."
+  "plusLeavingTitle": "Apple keeps charging you",
+  "@plusLeavingTitle": {
+    "description": "The yellow line in the Leave group, Delete group and Delete account sheets, shown only to the person who pays Apple for the group's pass while it still renews (V2PlusLeave, V2PlusDelete, V2PlusDeleteAccount). plus-1, Part D: its words go under this one."
   },
-  "nudgeVoiceDetail": "How nudges sound.",
-  "@nudgeVoiceDetail": {
-    "description": "Group settings: the line under Nudge voice (V2NudgeVoiceRow). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceIntro": "How {app} words its nudges in {group}.",
-  "@nudgeVoiceIntro": {
-    "description": "Nudge voice: the line under its title (V2NudgeVoice). Rounds+ piece 2, Part A2.",
+  "plusLeavingDetail": "{appName} can’t stop it. Turn off renewal first.",
+  "@plusLeavingDetail": {
+    "description": "Under “Apple keeps charging you” when a group you pay for is deleted (V2PlusDelete), and when you leave one whose last payment didn't go through. {appName} is the app config's name. plus-1, Part D.",
     "placeholders": {
-      "app": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "plusLeavingDetailKeeps": "{appName} can’t stop it. Turn off renewal first. {groupName} keeps Rounds+ until {date}.",
+  "@plusLeavingDetailKeeps": {
+    "description": "Under “Apple keeps charging you” when you leave a group you pay for (V2PlusLeave). {appName} is the app config's name; {date} is the end of what is paid for, such as Jan 9, with its year when that is a year away. plus-1, Part D.",
+    "placeholders": {
+      "appName": {
         "type": "String",
         "example": "Rounds"
       },
-      "group": {
+      "groupName": {
         "type": "String",
         "example": "The Usuals"
-      }
-    }
-  },
-  "nudgeVoiceSamplesLabel": "How nudges sound",
-  "@nudgeVoiceSamplesLabel": {
-    "description": "Nudge voice: what a screen reader calls the three sample nudges (V2NudgeVoice). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceSampleEvent": "Game night",
-  "@nudgeVoiceSampleEvent": {
-    "description": "Nudge voice: the made-up event the three sample nudges are about, their title (V2NudgeVoice). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceSampleItem": "Ice",
-  "@nudgeVoiceSampleItem": {
-    "description": "Nudge voice: the made-up thing to bring in the third sample nudge (V2NudgeVoice: Ice still needs someone.). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceStandard": "Standard",
-  "@nudgeVoiceStandard": {
-    "description": "Nudge voice: the first voice, the words nudges always had (V2NudgeVoice), and the row's value in Group settings. Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceStandardDetail": "The words you know",
-  "@nudgeVoiceStandardDetail": {
-    "description": "Nudge voice: the line under Standard (V2NudgeVoice). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoicePlayful": "Playful",
-  "@nudgeVoicePlayful": {
-    "description": "Nudge voice: the second voice (V2NudgeVoicePlayful), and the row's value in Group settings. Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoicePlayfulDetail": "A little silly",
-  "@nudgeVoicePlayfulDetail": {
-    "description": "Nudge voice: the line under Playful (V2NudgeVoice). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceDry": "Dry",
-  "@nudgeVoiceDry": {
-    "description": "Nudge voice: the third voice (V2NudgeVoiceDry), and the row's value in Group settings. Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceDryDetail": "Straight to the point",
-  "@nudgeVoiceDryDetail": {
-    "description": "Nudge voice: the line under Dry (V2NudgeVoice). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceSpoken": "{name}. {detail}",
-  "@nudgeVoiceSpoken": {
-    "description": "Nudge voice: what a screen reader hears for a voice that isn't on. name is the voice, detail the line under it. Rounds+ piece 2, Part A2.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Playful"
       },
-      "detail": {
+      "date": {
         "type": "String",
-        "example": "A little silly"
+        "example": "Jan 9"
       }
     }
   },
-  "nudgeVoiceSpokenOn": "{name}, on now. {detail}",
-  "@nudgeVoiceSpokenOn": {
-    "description": "Nudge voice: what a screen reader hears for the voice that is on. name is the voice, detail the line under it. Rounds+ piece 2, Part A2.",
+  "plusLeavingAccountDetail": "{more, plural, =0{You pay for {groupName}.} other{You pay for {groupName} and {more} more.}} {appName} can’t stop it, so turn off renewal first.",
+  "@plusLeavingAccountDetail": {
+    "description": "Under “Apple keeps charging you” when you delete your account (V2PlusDeleteAccount): You pay for The Usuals and 2 more. {groupName} is the group you have paid for longest, {more} how many others you pay for, {appName} the app config's name. plus-1, Part D.",
     "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Playful"
+      "more": {
+        "type": "int",
+        "example": "2"
       },
-      "detail": {
-        "type": "String",
-        "example": "A little silly"
-      }
-    }
-  },
-  "nudgeVoiceFoot": "Everyone in {group} gets nudges this way. Only the owner can change it.",
-  "@nudgeVoiceFoot": {
-    "description": "Nudge voice: the line under the three voices (V2NudgeVoice). Rounds+ piece 2, Part A2.",
-    "placeholders": {
-      "group": {
+      "groupName": {
         "type": "String",
         "example": "The Usuals"
-      }
-    }
-  },
-  "nudgeVoiceFailed": "Couldn’t change the voice. Try again.",
-  "@nudgeVoiceFailed": {
-    "description": "Nudge voice: the toast when the pick didn't save, beside Retry; the check and the words have gone back (V2NudgeVoiceFailed). Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceLoadFailedTitle": "Couldn’t load the voice",
-  "@nudgeVoiceLoadFailedTitle": {
-    "description": "Nudge voice: the error state's title when the group's voice can't be read. No board draws it. Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceLoadFailedMessage": "Check your connection and try again.",
-  "@nudgeVoiceLoadFailedMessage": {
-    "description": "Nudge voice: the error state's message when the group's voice can't be read. No board draws it. Rounds+ piece 2, Part A2."
-  },
-  "nudgeVoiceBell": "{title} · {sentence}",
-  "@nudgeVoiceBell": {
-    "description": "Notifications: a nudge sent in the Playful or Dry voice: the event's title, then the sentence its push had (plus-plan.md, Decided 26: Game night · Sam is saving you a spot. Are you in?). Rounds+ piece 2, Part A2.",
-    "placeholders": {
-      "title": {
-        "type": "String",
-        "example": "Game night"
       },
-      "sentence": {
+      "appName": {
         "type": "String",
-        "example": "Sam is saving you a spot. Are you in?"
+        "example": "Rounds"
       }
     }
+  },
+  "plusLeavingOpen": "Open Apple",
+  "@plusLeavingOpen": {
+    "description": "The button on the “Apple keeps charging you” line: opens Apple's own page for your subscriptions, where renewal is turned off. iPhone only. plus-1, Part D."
   }
 }

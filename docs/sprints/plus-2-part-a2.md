@@ -1,6 +1,6 @@
 # Rounds+ piece 2 · Part A2 · Nudge voices: the row, the picker and the bell
 
-Built Dec 28, 2026 on `plus-2/nudge-voices`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part A2. Cut from `dev` at `29319aa3`, with `plus-3` N (pull request 196), the themes (199) and Search's close (200) merged in. Pull request into `dev`: "Plus 2 · Part A2: nudge voices".
+Built Dec 28, 2026 on `plus-2/nudge-voices`, from `docs/sprints/plus-plan.md` with amendment 2 (approved by Caleb, Dec 27, 2026), Part A2. Cut from `dev` at `29319aa3`, with `plus-3` N (pull request 196), the themes (199), Search's close (200), and `plus-1` S (202) and D (204) merged in. Pull request into `dev`: "Plus 2 · Part A2: nudge voices".
 
 The close folds this note into the piece's own note. Part A1 (`docs/sprints/plus-2-part-a1.md`) is the server half.
 
@@ -50,8 +50,8 @@ None in `docs/names.json`: no table or server function.
 
 ## For the other parts
 
-- **The themes are in:** the row and the page wear the group's theme like the rest of the app. The Theme row and this one now sit in the same list, so four golden pictures of `themes-1` were made again: `V2ThemeSettings`, `V2ThemeSettingsPicked` and their dark twins, with the Nudge voice row added and nothing else changed.
-- **`plus-1` C:** its Rounds+ row goes above this list, so the goldens of `V2NudgeVoiceRow` and those four change with it.
+- **The themes are in:** the row and the page wear the group's theme like the rest of the app. The Theme row and this one now sit in the same list, so four golden pictures of `themes-1` were made again: `V2ThemeSettings`, `V2ThemeSettingsPicked` and their dark twins, with the Nudge voice row added and nothing else changed. `V2PlusDelete` and its dark twin (`plus-1` D) too: the row shows behind the sheet.
+- **`plus-1` C:** its Rounds+ row goes above this list, so the goldens of `V2NudgeVoiceRow` and those six may change with it.
 - **Tests:** `pumpApp(nudgeVoices:)` takes a `FakeNudgeVoiceRepository`.
 
 ## Known bugs and rough edges
@@ -86,5 +86,5 @@ On a debug build with two phones, or a phone and a simulator:
 ## Checks
 
 - `python3 scripts/check_all.py` and `flutter analyze`: clean.
-- The tests this part touches (nudge voice, inbox, manage, navigation, strings, themes, Rounds+) and every board shot pass. The only older goldens that changed are the four above. The full suites run on the pull request.
+- The tests this part touches (nudge voice, inbox, manage, navigation, strings, themes, Rounds+) and every board shot pass. The only older goldens that changed are the six above. The full suites run on the pull request.
 - The database tests were not run here: nothing in `supabase/` changed.

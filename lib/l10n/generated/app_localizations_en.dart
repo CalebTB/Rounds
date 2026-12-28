@@ -9220,6 +9220,74 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your share and the bring list are waiting. Quietly.';
 
   @override
+  String get nudgeVoiceTitle => 'Nudge voice';
+
+  @override
+  String get nudgeVoiceDetail => 'How nudges sound.';
+
+  @override
+  String nudgeVoiceIntro(String app, String group) {
+    return 'How $app words its nudges in $group.';
+  }
+
+  @override
+  String get nudgeVoiceSamplesLabel => 'How nudges sound';
+
+  @override
+  String get nudgeVoiceSampleEvent => 'Game night';
+
+  @override
+  String get nudgeVoiceSampleItem => 'Ice';
+
+  @override
+  String get nudgeVoiceStandard => 'Standard';
+
+  @override
+  String get nudgeVoiceStandardDetail => 'The words you know';
+
+  @override
+  String get nudgeVoicePlayful => 'Playful';
+
+  @override
+  String get nudgeVoicePlayfulDetail => 'A little silly';
+
+  @override
+  String get nudgeVoiceDry => 'Dry';
+
+  @override
+  String get nudgeVoiceDryDetail => 'Straight to the point';
+
+  @override
+  String nudgeVoiceSpoken(String name, String detail) {
+    return '$name. $detail';
+  }
+
+  @override
+  String nudgeVoiceSpokenOn(String name, String detail) {
+    return '$name, on now. $detail';
+  }
+
+  @override
+  String nudgeVoiceFoot(String group) {
+    return 'Everyone in $group gets nudges this way. Only the owner can change it.';
+  }
+
+  @override
+  String get nudgeVoiceFailed => 'Couldn’t change the voice. Try again.';
+
+  @override
+  String get nudgeVoiceLoadFailedTitle => 'Couldn’t load the voice';
+
+  @override
+  String get nudgeVoiceLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String nudgeVoiceBell(String title, String sentence) {
+    return '$title · $sentence';
+  }
+
+  @override
   String pushPassSplitTitle(String title) {
     return '$title';
   }
@@ -9450,70 +9518,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only the owner can rename the group, change its photo or theme, or remove members.';
 
   @override
-  String get nudgeVoiceTitle => 'Nudge voice';
+  String get plusLeavingTitle => 'Apple keeps charging you';
 
   @override
-  String get nudgeVoiceDetail => 'How nudges sound.';
-
-  @override
-  String nudgeVoiceIntro(String app, String group) {
-    return 'How $app words its nudges in $group.';
+  String plusLeavingDetail(String appName) {
+    return '$appName can’t stop it. Turn off renewal first.';
   }
 
   @override
-  String get nudgeVoiceSamplesLabel => 'How nudges sound';
-
-  @override
-  String get nudgeVoiceSampleEvent => 'Game night';
-
-  @override
-  String get nudgeVoiceSampleItem => 'Ice';
-
-  @override
-  String get nudgeVoiceStandard => 'Standard';
-
-  @override
-  String get nudgeVoiceStandardDetail => 'The words you know';
-
-  @override
-  String get nudgeVoicePlayful => 'Playful';
-
-  @override
-  String get nudgeVoicePlayfulDetail => 'A little silly';
-
-  @override
-  String get nudgeVoiceDry => 'Dry';
-
-  @override
-  String get nudgeVoiceDryDetail => 'Straight to the point';
-
-  @override
-  String nudgeVoiceSpoken(String name, String detail) {
-    return '$name. $detail';
+  String plusLeavingDetailKeeps(String appName, String groupName, String date) {
+    return '$appName can’t stop it. Turn off renewal first. $groupName keeps Rounds+ until $date.';
   }
 
   @override
-  String nudgeVoiceSpokenOn(String name, String detail) {
-    return '$name, on now. $detail';
+  String plusLeavingAccountDetail(int more, String groupName, String appName) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'You pay for $groupName and $more more.',
+      zero: 'You pay for $groupName.',
+    );
+    return '$_temp0 $appName can’t stop it, so turn off renewal first.';
   }
 
   @override
-  String nudgeVoiceFoot(String group) {
-    return 'Everyone in $group gets nudges this way. Only the owner can change it.';
-  }
-
-  @override
-  String get nudgeVoiceFailed => 'Couldn’t change the voice. Try again.';
-
-  @override
-  String get nudgeVoiceLoadFailedTitle => 'Couldn’t load the voice';
-
-  @override
-  String get nudgeVoiceLoadFailedMessage =>
-      'Check your connection and try again.';
-
-  @override
-  String nudgeVoiceBell(String title, String sentence) {
-    return '$title · $sentence';
-  }
+  String get plusLeavingOpen => 'Open Apple';
 }
