@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -8,6 +9,7 @@ import UIKit
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     AppSwitcherCard.shared.start()
+    AnswerCategories.register()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -45,6 +47,28 @@ import UIKit
           result(FlutterMethodNotImplemented)
         }
       }
+    }
+  }
+}
+
+/// The two kinds of notification that can be answered where they are
+/// (act-1): a plan, and a crew chat's "who's free". `send-push` sends
+/// them under these names, and the notification content extension
+/// (`ios/NotificationContent/`) draws them once opened, with the answers
+/// in a row. They are registered with no actions: with any, the iPhone
+/// adds its own list of buttons under Rounds' row.
+enum AnswerCategories {
+  static let names = ["answer_plan", "answer_headcount"]
+
+  /// Adds the two to whatever categories are already registered.
+  static func register() {
+    let center = UNUserNotificationCenter.current()
+    center.getNotificationCategories { registered in
+      let ours = names.map {
+        UNNotificationCategory(identifier: $0, actions: [], intentIdentifiers: [], options: [])
+      }
+      center.setNotificationCategories(
+        registered.filter { !names.contains($0.identifier) }.union(ours))
     }
   }
 }

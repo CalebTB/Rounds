@@ -1,0 +1,4 @@
+// The app's version and build-time settings, so the extension's version
+// matches the app's (Apple refuses a mismatch) and `server_settings.sh`
+// reads the same settings the app is built with.
+#include "../Flutter/Generated.xcconfig"
