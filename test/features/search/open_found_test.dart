@@ -7,11 +7,14 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/chat/chat_composer.dart';
 import 'package:rounds/features/chat/chat_new_below_pill.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_thread_controller.dart';
 import 'package:rounds/features/chat/chat_top_bar.dart';
@@ -222,6 +225,25 @@ void main() {
       expect(world.chat.reads, [world.crewKey]);
     });
 
+    testWidgets('over a crew chat already open, the arrow shows what came '
+        'meanwhile and marks it read', (tester) async {
+      final world = FoundWorld();
+      await world.findLake(tester, fromCrewChat: true);
+      await openResult(tester, lakeDayWords);
+      world.chat.addText(
+        world.crewKey,
+        authorId: jordan.id,
+        body: 'Who took the pie?',
+      );
+      world.chat.announce(world.crewKey);
+      await tester.pumpAndSettle();
+      world.chat.reads.clear();
+      await tester.tap(toNewest);
+      await tester.pumpAndSettle();
+      expect(inTopChat(find.text('Who took the pie?')), findsOneWidget);
+      expect(world.chat.reads, [world.crewKey]);
+    });
+
     testWidgets('sending from the past goes to today, where it lands', (
       tester,
     ) async {
@@ -350,6 +372,28 @@ void main() {
       await tester.tap(toNewest);
       await tester.pumpAndSettle();
       expect(inTopChat(find.text('Who took the pie?')), findsOneWidget);
+    });
+
+    testWidgets('a message a friend deletes goes from the past too, and '
+        'nothing is marked read', (tester) async {
+      final world = FoundWorld();
+      await world.findLake(tester);
+      await openResult(tester, lakeDayWords);
+      final before = threadOf(tester, world.crewRoom).thread!.messages;
+      world.chat.reads.clear();
+      world.chat.deletedByWriter(
+        before.singleWhere((m) => m.body == 'Same time next year?').id,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Same time next year?'), findsNothing);
+      expect(bubbleOf(lakeDayWords), findsOneWidget);
+      final now = threadOf(tester, world.crewRoom);
+      expect(now.past, isTrue);
+      expect(now.thread!.messages, hasLength(before.length - 1));
+      expect(now.thread!.messages.last.id, before.last.id);
+      expect(toNewest, findsOneWidget);
+      expect(world.chat.reads, isEmpty);
     });
 
     testWidgets('a message deleted from the past goes, and the rest stay', (
@@ -587,6 +631,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ChatScreen), findsNothing);
     expect(find.byType(EventScreen), findsOneWidget);
+  });
+
+  testWidgets('a crew message slow to read leaves the crew chat as it is '
+      'when search is cancelled meanwhile', (tester) async {
+    final world = FoundWorld();
+    await world.findLake(tester, fromCrewChat: true);
+    await tester.ensureVisible(resultOf(lakeDayWords));
+    await tester.pumpAndSettle();
+    final hold = world.chat.messagesHold = Completer<void>();
+    await tester.tap(resultOf(lakeDayWords));
+    await tester.pump();
+    world.chat.messagesHold = null;
+    await tester.tap(find.text(strings.searchCancel));
+    await tester.pumpAndSettle();
+    hold.complete();
+    await tester.pumpAndSettle();
+
+    expect(searchPage, findsNothing);
+    expect(threadOf(tester, world.crewRoom).past, isFalse);
+    world.chat.addText(
+      world.crewKey,
+      authorId: jordan.id,
+      body: 'Who took the pie?',
+    );
+    world.chat.announce(world.crewKey);
+    await tester.pumpAndSettle();
+    expect(inTopChat(find.text('Who took the pie?')), findsOneWidget);
+  });
+
+  testWidgets('an event\'s chat opened while its found message is still '
+      'being read opens as any does', (tester) async {
+    final world = FoundWorld();
+    await world.findLake(tester);
+    await tester.ensureVisible(resultOf(plungeWords));
+    await tester.pumpAndSettle();
+    final hold = world.chat.messagesHold = Completer<void>();
+    await tester.tap(resultOf(plungeWords));
+    await tester.pump();
+    world.chat.messagesHold = null;
+    GoRouter.of(tester.element(searchPage))
+        .push(AppRoutes.chatOn(AppRoutes.search(world.groupId), world.plunge))
+        .ignore();
+    await tester.pumpAndSettle();
+    expect(inTopChat(find.text('Dry coward.')), findsOneWidget);
+
+    hold.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(inTopChat(find.text('Dry coward.')), findsOneWidget);
+    expect(threadOf(tester, ChatRoom.event(world.plunge)).past, isFalse);
   });
 
   testWidgets('two taps open one chat', (tester) async {

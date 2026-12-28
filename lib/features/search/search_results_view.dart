@@ -46,6 +46,7 @@ class SearchResultsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final shown = all;
+    final first = kinds.where((kind) => results.count(kind) > 0).firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -66,6 +67,7 @@ class SearchResultsView extends StatelessWidget {
                   : null,
               onAction: shown == kind ? onShowFewer : () => onShowAll(kind),
               centred: shown == kind,
+              announced: kind == (shown ?? first),
             ),
             SearchCard(children: _rows(kind, full: shown == kind)),
             if (shown == kind && results.hasMore(kind))

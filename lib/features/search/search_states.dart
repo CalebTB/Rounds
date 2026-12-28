@@ -123,6 +123,8 @@ class _SearchWords extends StatelessWidget {
           ?above,
           Semantics(
             header: true,
+            // What came of the search, said as it comes.
+            liveRegion: true,
             child: Text(
               title,
               textAlign: TextAlign.center,
