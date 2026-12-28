@@ -13190,6 +13190,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the newest messages'**
   String get searchToNewest;
+
+  /// Nudge voice: the row in Group settings, for the owner of a group with Rounds+ (V2NudgeVoiceRow), and the title of the page it opens (V2NudgeVoice). Rounds+ piece 2, Part A2. Its words go under this one, all starting nudgeVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge voice'**
+  String get nudgeVoiceTitle;
+
+  /// Group settings: the line under Nudge voice (V2NudgeVoiceRow). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'How nudges sound.'**
+  String get nudgeVoiceDetail;
+
+  /// Nudge voice: the line under its title (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'How {app} words its nudges in {group}.'**
+  String nudgeVoiceIntro(String app, String group);
+
+  /// Nudge voice: what a screen reader calls the three sample nudges (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'How nudges sound'**
+  String get nudgeVoiceSamplesLabel;
+
+  /// Nudge voice: the made-up event the three sample nudges are about, their title (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Game night'**
+  String get nudgeVoiceSampleEvent;
+
+  /// Nudge voice: the made-up thing to bring in the third sample nudge (V2NudgeVoice: Ice still needs someone.). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice'**
+  String get nudgeVoiceSampleItem;
+
+  /// Nudge voice: the first voice, the words nudges always had (V2NudgeVoice), and the row's value in Group settings. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get nudgeVoiceStandard;
+
+  /// Nudge voice: the line under Standard (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'The words you know'**
+  String get nudgeVoiceStandardDetail;
+
+  /// Nudge voice: the second voice (V2NudgeVoicePlayful), and the row's value in Group settings. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get nudgeVoicePlayful;
+
+  /// Nudge voice: the line under Playful (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'A little silly'**
+  String get nudgeVoicePlayfulDetail;
+
+  /// Nudge voice: the third voice (V2NudgeVoiceDry), and the row's value in Group settings. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry'**
+  String get nudgeVoiceDry;
+
+  /// Nudge voice: the line under Dry (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight to the point'**
+  String get nudgeVoiceDryDetail;
+
+  /// Nudge voice: what a screen reader hears for a voice that isn't on. name is the voice, detail the line under it. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. {detail}'**
+  String nudgeVoiceSpoken(String name, String detail);
+
+  /// Nudge voice: what a screen reader hears for the voice that is on. name is the voice, detail the line under it. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on now. {detail}'**
+  String nudgeVoiceSpokenOn(String name, String detail);
+
+  /// Nudge voice: the line under the three voices (V2NudgeVoice). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in {group} gets nudges this way. Only the owner can change it.'**
+  String nudgeVoiceFoot(String group);
+
+  /// Nudge voice: the toast when the pick didn't save, beside Retry; the check and the words have gone back (V2NudgeVoiceFailed). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change the voice. Try again.'**
+  String get nudgeVoiceFailed;
+
+  /// Nudge voice: the error state's title when the group's voice can't be read. No board draws it. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the voice'**
+  String get nudgeVoiceLoadFailedTitle;
+
+  /// Nudge voice: the error state's message when the group's voice can't be read. No board draws it. Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get nudgeVoiceLoadFailedMessage;
+
+  /// Notifications: a nudge sent in the Playful or Dry voice: the event's title, then the sentence its push had (plus-plan.md, Decided 26: Game night · Sam is saving you a spot. Are you in?). Rounds+ piece 2, Part A2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {sentence}'**
+  String nudgeVoiceBell(String title, String sentence);
 }
 
 class _AppLocalizationsDelegate

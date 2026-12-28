@@ -55,6 +55,7 @@ import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
+import 'package:rounds/features/nudge_voice/nudge_voice_providers.dart';
 import 'package:rounds/features/one_offs/claim/pending_guest_claim.dart';
 import 'package:rounds/features/one_offs/one_offs_providers.dart';
 import 'package:rounds/features/places/places_providers.dart';
@@ -107,6 +108,7 @@ import 'fake_event_photos.dart';
 import 'fake_pass_repository.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
+import 'fake_nudge_voice_repository.dart';
 import 'fake_money_repository.dart';
 import 'fake_split_repository.dart';
 import 'fake_waiting_repository.dart';
@@ -236,6 +238,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// limits-1). A group's pass is in [passes] (`FakePassRepository`, no pass
 /// by default), and Rounds+ is bought in [plusStore] (plus-1; without one,
 /// what a debug build has: the stand-in on an iPhone, nothing on Android).
+/// The voice a group's nudges are worded in is in [nudgeVoices]
+/// (`FakeNudgeVoiceRepository`, Standard by default; plus-2).
 ///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
@@ -263,6 +267,7 @@ Future<void> pumpApp(
   FakeGroupLimitsRepository? groupLimits,
   GroupPlusMemory? groupPlus,
   FakePassRepository? passes,
+  FakeNudgeVoiceRepository? nudgeVoices,
   PlusStore? plusStore,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
@@ -345,6 +350,7 @@ Future<void> pumpApp(
       groupLimits: groupLimits,
       groupPlus: groupPlus,
       passes: passes,
+      nudgeVoices: nudgeVoices,
       plusStore: plusStore,
       share: share,
       santa: santa,
@@ -445,6 +451,7 @@ Widget appOnFakes({
   FakeGroupLimitsRepository? groupLimits,
   GroupPlusMemory? groupPlus,
   FakePassRepository? passes,
+  FakeNudgeVoiceRepository? nudgeVoices,
   PlusStore? plusStore,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
@@ -556,6 +563,9 @@ Widget appOnFakes({
       ),
       groupPlusMemoryProvider.overrideWithValue(groupPlus ?? MemoryGroupPlus()),
       passRepositoryProvider.overrideWithValue(passes ?? FakePassRepository()),
+      nudgeVoiceRepositoryProvider.overrideWithValue(
+        nudgeVoices ?? FakeNudgeVoiceRepository(),
+      ),
       if (plusStore != null) plusStoreProvider.overrideWithValue(plusStore),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),

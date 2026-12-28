@@ -5,6 +5,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_roster.dart';
+import '../nudge_voice/nudge_voice_row.dart';
 import '../photos/album/album_manage_row.dart';
 import 'manage_controller.dart';
 import 'manage_header.dart';
@@ -21,7 +22,8 @@ import 'manage_working.dart';
 /// Transfer ownership; Album, for a group that has or has had Rounds+
 /// (`AlbumManageRow`, V2AlbumManage, photos-1); Mute this group
 /// (`ManageMuteRow`, V2ManageMute);
-/// Nudges (`ManageNudgesRow`, V2NudgeDown);
+/// Nudges (`ManageNudgesRow`, V2NudgeDown); Nudge voice, while the group
+/// has Rounds+ (`NudgeVoiceRow`, V2NudgeVoiceRow);
 /// Leave group turned off with "Transfer ownership first."; and Delete
 /// group (Caleb, Dec 10), turned off with "Settle up first." while anything
 /// in the group is still owed on ([owed]). Then "Members", `space-5` under
@@ -126,6 +128,7 @@ class ManageOwnerBody extends StatelessWidget {
                       AlbumManageRow(groupId: group.id),
                       ManageMuteRow(groupId: group.id, groupName: group.name),
                       ManageNudgesRow(groupId: group.id),
+                      NudgeVoiceRow(groupId: group.id),
                       ManageOffRow(
                         title: strings.manageLeave,
                         detail: strings.manageLeaveOwnerDetail,

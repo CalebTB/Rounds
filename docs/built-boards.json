@@ -2261,6 +2261,41 @@
       "sprint": "search-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2NudgeVoiceRow",
+      "dark": "DarkV2NudgeVoiceRow",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoice",
+      "dark": "DarkV2NudgeVoice",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoicePlayful",
+      "dark": "DarkV2NudgeVoicePlayful",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoiceDry",
+      "dark": "DarkV2NudgeVoiceDry",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2NudgeVoiceFailed",
+      "dark": "DarkV2NudgeVoiceFailed",
+      "sprint": "plus-2",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/pushes/push_kind.dart';
 import '../../core/pushes/push_target.dart';
 import '../events/event_start.dart';
+import '../nudge_voice/voiced_nudge.dart';
 
 /// What an event-changed row says moved: its time, its place, or both.
 enum InboxChange { time, place }
@@ -95,6 +96,7 @@ class InboxItem {
     this.groupId,
     this.groupName,
     this.nudge,
+    this.voiced,
     this.planId,
   });
 
@@ -160,6 +162,11 @@ class InboxItem {
   /// For [PushKind.eventNudge]: what it asks, and whether Rounds sent it
   /// by itself. Null for every other kind.
   final InboxNudge? nudge;
+
+  /// For a nudge sent in the Playful or Dry voice (plus-2): the sentence
+  /// its push had, which its row says again. Null for a Standard nudge,
+  /// which reads as it always did, and for every other kind.
+  final VoicedNudge? voiced;
 
   /// For a friend's birthday plan's rows (`PushKind.isBirthdayPlan`,
   /// bday-1): the plan, which the heads-up's and the last call's rows
@@ -254,6 +261,7 @@ class InboxItem {
       other.groupId == groupId &&
       other.groupName == groupName &&
       other.nudge == nudge &&
+      other.voiced == voiced &&
       other.planId == planId &&
       other.createdAt == createdAt;
 
@@ -279,6 +287,7 @@ class InboxItem {
     groupId,
     groupName,
     nudge,
+    voiced,
     planId,
     createdAt,
   ]);
