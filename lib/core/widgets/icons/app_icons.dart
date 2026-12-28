@@ -217,7 +217,27 @@ enum AppIcons {
 
   /// The heavy x in the search field's round Clear (V2SearchTyping; Search
   /// piece 1).
-  clear('clear');
+  clear('clear'),
+
+  /// A drop of paint: the group's theme (V2PlusBuy, V2PlusPass; Rounds+
+  /// piece 1).
+  theme('theme'),
+
+  /// A speech bubble with square corners: what Rounds+ does for chats
+  /// (V2PlusBuy, V2PlusPass; Rounds+ piece 1).
+  chatSquare('chat_square'),
+
+  /// A plus in a ring: Room for more (V2PlusBuy, V2PlusPass; Rounds+ piece
+  /// 1).
+  moreRoom('more_room'),
+
+  /// One four-pointed star: app icons and nudge voices (V2PlusBuy,
+  /// V2PlusPass; Rounds+ piece 1).
+  twinkle('twinkle'),
+
+  /// An arrow out of a box: a row that leaves Rounds, as Manage with Apple
+  /// does (V2PlusPass; Rounds+ piece 1).
+  leavesApp('leaves_app');
 
   const AppIcons(this._file, {this.hasGround = false});
 

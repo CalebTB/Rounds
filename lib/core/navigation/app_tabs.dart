@@ -26,6 +26,8 @@ import '../../features/member/member_screen.dart';
 import '../../features/money_tab/money_screen.dart';
 import '../../features/photos/album/photo_album_screen.dart';
 import '../../features/photos/event/event_photos_screen.dart';
+import '../../features/nudge_voice/nudge_voice_screen.dart';
+import '../../features/plus/pass_page/pass_screen.dart';
 import '../../features/poll_answers/answers_screen.dart';
 import '../../features/bring/screen/bring_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
@@ -153,7 +155,7 @@ final appTabs = <AppTab>[
       GoRoute(
         path: AppRoutes.manageSegment,
         pageBuilder: (context, state) => pushPage(state, const ManageScreen()),
-        routes: [_groupThemePage()],
+        routes: _overGroupSettings(),
       ),
       GoRoute(
         path: AppRoutes.memberPattern,
@@ -276,7 +278,7 @@ GoRoute _youPage() => GoRoute(
               groupId: state.pathParameters['groupId'],
             ),
           ),
-          routes: [_groupThemePage()],
+          routes: _overGroupSettings(),
         ),
       ],
     ),
@@ -324,18 +326,39 @@ GoRoute _groupSettingsPage({
 }) => GoRoute(
   path: AppRoutes.manageSegment,
   pageBuilder: (context, state) => pushPage(state, ManageScreen(back: back)),
-  routes: [_groupThemePage()],
+  routes: _overGroupSettings(),
 );
 
-/// The theme picker pushed over the Group settings it was opened from, for
-/// the same group: the one Your groups opened, or the selected one.
-GoRoute _groupThemePage() => GoRoute(
-  path: AppRoutes.groupThemeSegment,
-  pageBuilder: (context, state) => pushPage(
-    state,
-    GroupThemeScreen(groupId: state.pathParameters['groupId']),
+/// What Rounds+ opens over a Group settings page, whichever way in, for the
+/// same group: its theme (themes-1), its pass (plus-1) and its nudge voice
+/// (plus-2).
+List<RouteBase> _overGroupSettings() => [
+  GoRoute(
+    path: AppRoutes.groupThemeSegment,
+    pageBuilder: (context, state) => pushPage(
+      state,
+      GroupThemeScreen(
+        groupId: state.pathParameters[AppRoutes.groupIdParameter],
+      ),
+    ),
   ),
-);
+  GoRoute(
+    path: AppRoutes.passSegment,
+    pageBuilder: (context, state) => pushPage(
+      state,
+      PassScreen(groupId: state.pathParameters[AppRoutes.groupIdParameter]),
+    ),
+  ),
+  GoRoute(
+    path: AppRoutes.nudgeVoiceSegment,
+    pageBuilder: (context, state) => pushPage(
+      state,
+      NudgeVoiceScreen(
+        groupId: state.pathParameters[AppRoutes.groupIdParameter],
+      ),
+    ),
+  ),
+];
 
 /// A cost's Expense screen (`AppRoutes.expenseOn`).
 GoRoute _expensePage([GlobalKey<NavigatorState>? over]) => GoRoute(

@@ -35,6 +35,9 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/photos/data/event_photo_providers.dart';
 import 'package:rounds/features/photos/data/photo_reads.dart';
 import 'package:rounds/features/photos/data/photo_shrinker.dart';
+import 'package:rounds/features/plus/pass/pass_providers.dart';
+import 'package:rounds/features/plus/store/plus_store.dart';
+import 'package:rounds/features/plus/store/plus_store_providers.dart';
 import 'package:rounds/features/split/split_providers.dart';
 import 'package:rounds/features/waiting/waiting_providers.dart';
 import 'package:rounds/features/waiting/auto/auto_nudges_providers.dart';
@@ -104,6 +107,7 @@ import 'fake_maps_opener.dart';
 import 'fake_member_actions.dart';
 import 'fake_event_photo_store.dart';
 import 'fake_event_photos.dart';
+import 'fake_pass_repository.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
@@ -235,7 +239,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// limits-1). The themes the owners picked are [groupThemes]
 /// (`FakeGroupThemeRepository`, none by default), and what the phone kept
 /// of them before it started is [groupThemeMemory] (nothing by default;
-/// themes-1).
+/// themes-1). A group's pass is in [passes] (`FakePassRepository`, no pass
+/// by default), and Rounds+ is bought in [plusStore] (plus-1; without one,
+/// what a debug build has: the stand-in on an iPhone, nothing on Android).
 ///
 /// The Where sheet's recent places are [recentPlaces]
 /// (`FakeRecentPlacesRepository`, the places of [events]' events by
@@ -264,6 +270,8 @@ Future<void> pumpApp(
   GroupPlusMemory? groupPlus,
   FakeGroupThemeRepository? groupThemes,
   MemoryGroupThemes? groupThemeMemory,
+  FakePassRepository? passes,
+  PlusStore? plusStore,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -346,6 +354,8 @@ Future<void> pumpApp(
       groupPlus: groupPlus,
       groupThemes: groupThemes,
       groupThemeMemory: groupThemeMemory,
+      passes: passes,
+      plusStore: plusStore,
       share: share,
       santa: santa,
       nudges: nudges,
@@ -446,6 +456,8 @@ Widget appOnFakes({
   GroupPlusMemory? groupPlus,
   FakeGroupThemeRepository? groupThemes,
   MemoryGroupThemes? groupThemeMemory,
+  FakePassRepository? passes,
+  PlusStore? plusStore,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
@@ -565,6 +577,8 @@ Widget appOnFakes({
       ),
       if (groupThemeMemory != null)
         groupThemesAtStartProvider.overrideWithValue(groupThemeMemory.kept),
+      passRepositoryProvider.overrideWithValue(passes ?? FakePassRepository()),
+      if (plusStore != null) plusStoreProvider.overrideWithValue(plusStore),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
       nudgeRepositoryProvider.overrideWithValue(

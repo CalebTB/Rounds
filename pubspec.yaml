@@ -30,6 +30,10 @@ environment:
 # behind lib/core/auth/ (Sprint 14.5, approved Dec 5).
 # package_info_plus reads the installed version for the launch's version
 # check, behind lib/core/launch/ (Sprint 15, approved Dec 6).
+# in_app_purchase_storekit is the iPhone half of Flutter's in-app purchase
+# package, for Apple's store behind lib/features/plus/store/. The whole
+# package would put Google's billing into the Android app, which sells
+# nothing (Rounds+ piece 1, approved Dec 27, 2026).
 # Ask before adding anything else.
 dependencies:
   add_2_calendar: ^3.1.1
@@ -53,6 +57,7 @@ dependencies:
   go_router: ^18.2.1
   image: ^4.14.0
   image_picker: ^1.2.4
+  in_app_purchase_storekit: ^0.4.17+1
   intl: ^0.20.2
   json_annotation: ^4.12.0
   material_ui: ^1.14.0

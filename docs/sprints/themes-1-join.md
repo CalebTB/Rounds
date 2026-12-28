@@ -8,6 +8,7 @@ The close folds this note into `docs/sprints/themes-1.md`.
 
 - Part C's branch `themes-1/picker` at `17cc32a`, which already holds Part B (`themes-1/engine` at `882a267`) and `dev` at `79a7dd8`. Part A reached `dev` before, in pull request 163.
 - `dev` at `2a438ae`, with search in it (pull request 195), on Dec 28. Both added to the end of the strings file, `docs/built-boards.json` and `board_shots.dart`: both are kept, search first, and `lib/l10n/generated/` was made again. No golden of either changed.
+- `dev` at `1f72f1a`, with the Rounds+ groundwork in it (pull request 198), the same day. The picker's page is now in `_overGroupSettings()` in `app_tabs.dart`, the list of pages over Group settings, beside the pass and Nudge voice.
 - Each part's note is unchanged: `themes-1-part-a.md` to `themes-1-part-c.md`.
 
 ## What the Join built
@@ -69,5 +70,6 @@ Dec 27, 2026, on this branch:
 - `python3 scripts/check_all.py`: clean, 332 built boards. `python3 scripts/selftest.py`: 174 of 174.
 - `flutter analyze`: no issues.
 - Every board shot, the folders round themes (`group_theme`, `manage`, `rounds_plus`, `test/theme`, `core/appearance`, `l10n`, `docs`) and search: 1,651 tests passed, run again on Dec 28 with search merged in.
+- With the groundwork merged in: navigation, `group_theme`, `manage`, `rounds_plus`, `plus` and the picker's and themes' board shots, run again on Dec 28, passed.
 - The database tests: all 116 files passed, on a scratch Postgres.
 - The whole app suite ran on GitHub, on the pull request. Part C ran it here on the same `lib/`: 8,735 passed.
