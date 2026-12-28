@@ -264,6 +264,64 @@ abstract final class AppRoutes {
   /// The name of the photo's id in [photoPattern].
   static const photoIdParameter = 'photoId';
 
+  /// Search in the group [groupId] (V2SearchEmpty, search-1): full screen,
+  /// outside the tabs, with no tab bar, over the screen its magnifying
+  /// glass is on. A page a result opens sits under this path
+  /// (`eventOn(search(id), eventId)`), over the search.
+  static String search(String groupId) => '$searchRoot/$groupId';
+
+  /// What every [search] starts with.
+  static const searchRoot = '/search';
+
+  /// [search]'s path, for the router.
+  static const searchPattern = '$searchRoot/:$groupIdParameter';
+
+  /// Which screen's glass opened [search]: its results lead with that
+  /// screen's kind (plan, Decided 15).
+  static const searchFromQuery = 'from';
+
+  /// Whether the page at [location] sits over a search.
+  static bool isOverSearch(String location) =>
+      location.startsWith('$searchRoot/');
+
+  /// The search the page at [location] sits over.
+  static String searchOf(String location) {
+    final end = location.indexOf('/', searchRoot.length + 1);
+    return end < 0 ? location : location.substring(0, end);
+  }
+
+  /// The chat a search result in the group [groupId] opens, on the message
+  /// [messageId] (V2SearchFoundCrew, V2SearchFoundEvent), over that search:
+  /// the chat of the event [eventId], or with none the crew chat.
+  static String foundInChat(
+    String groupId, {
+    required String messageId,
+    String? eventId,
+  }) => Uri(
+    path: eventId == null
+        ? crewChatOn(search(groupId), groupId)
+        : chatOn(search(groupId), eventId),
+    queryParameters: {foundMessageQuery: messageId},
+  ).toString();
+
+  /// The message a chat opens on, in [foundInChat]; a chat without it
+  /// opens on its newest.
+  static const foundMessageQuery = 'at';
+
+  /// The name of the group's id in [foundCrewChatPattern]: not
+  /// [groupIdParameter], which the search under it already uses.
+  static const foundGroupIdParameter = 'foundGroupId';
+
+  /// The crew chat's [foundInChat] path under [searchPattern], for the
+  /// router.
+  static const foundCrewChatPattern =
+      '$crewChatSegment/:$foundGroupIdParameter';
+
+  /// Whether the page at [location] sits over a crew chat, one a search
+  /// result opened too.
+  static bool isOverCrewChat(String location) =>
+      location.contains('/$crewChatSegment/');
+
   /// Making a collage of an event's photos (V2CollagePick, photos-2): full
   /// screen, outside the tabs, with no tab bar, as a form is.
   static String collage(String eventId) => '$collageRoot/$eventId';

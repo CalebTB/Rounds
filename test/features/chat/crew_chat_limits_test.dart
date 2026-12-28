@@ -254,6 +254,37 @@ void main() {
       );
     });
 
+    testWidgets('offline, the oldest of a copy of a longer chat is not '
+        'taken for the oldest there is: no line over it', (tester) async {
+      final world = lapsedWorld()..serverFollowsConnection();
+      for (var i = 0; i < 150; i++) {
+        world.sayInCrew(
+          i.isEven ? alex : casey,
+          'Autumn $i',
+          central(10, 1, 9).add(Duration(minutes: i)),
+        );
+      }
+      await world.openCrewChat(tester);
+      GoRouter.of(tester.element(find.byType(ChatThreadView))).pop();
+      await tester.pumpAndSettle();
+
+      world.online.online = false;
+      final router = GoRouter.of(tester.element(find.byType(HomeScreen)));
+      unawaited(
+        router.push(AppRoutes.crewChatOn(AppRoutes.home, world.groupId)),
+      );
+      await tester.pumpAndSettle();
+      expect(inChat(find.text('On my way.')), findsOneWidget);
+      // Up to the first message the copy holds, the chat's 54th.
+      for (var i = 0; i < 100; i++) {
+        if (inChat(find.text('Autumn 53')).evaluate().isNotEmpty) break;
+        await tester.drag(find.byType(ChatThreadView), const Offset(0, 500));
+        await tester.pumpAndSettle();
+      }
+      expect(inChat(find.text('Autumn 53')), findsOneWidget);
+      expect(find.byType(ChatLockedLine), findsNothing);
+    });
+
     testWidgets('a locked message the phone still holds is left out', (
       tester,
     ) async {
