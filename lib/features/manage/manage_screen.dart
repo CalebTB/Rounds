@@ -9,6 +9,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
+import '../nudge_voice/nudge_voice_providers.dart';
 import '../photos/data/photo_reads.dart';
 import 'manage_controller.dart';
 import 'manage_flows.dart';
@@ -97,12 +98,13 @@ class _ManageLoad extends ConsumerWidget {
       failed: group.hasError && !group.hasValue,
       working: group.isLoading,
       onRefresh: () {
-        // The album's row reads again too, keeping what it shows
-        // meanwhile (photos-1).
+        // The album's row and the nudge voice's read again too, keeping
+        // what they show meanwhile (photos-1, plus-2).
         ref
           ..invalidate(groupOwedProvider(groupId))
           ..invalidate(photoAlbumProvider(groupId))
-          ..invalidate(photosPassProvider(groupId));
+          ..invalidate(photosPassProvider(groupId))
+          ..invalidate(nudgeVoiceProvider(groupId));
         return ref.refresh(crewGroupProvider(groupId).future);
       },
       content: (context) =>

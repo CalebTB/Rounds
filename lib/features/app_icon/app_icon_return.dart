@@ -29,7 +29,10 @@ class AppIconReturnCheck {
       final phone = _ref.read(phoneAppIconProvider);
       if (!await phone.canChange()) return;
       if (await phone.current() == null) return;
-      // Held while it is read: nothing else may be watching it.
+      // Asked now: a picker left open, here or behind another tab, keeps
+      // the answer it had. Held while it is read: nothing else may be
+      // watching it.
+      _ref.invalidate(appIconPassProvider);
       final pass = _ref.listen(appIconPassProvider.future, (_, _) {});
       try {
         if ((await pass.read()).on) return;
