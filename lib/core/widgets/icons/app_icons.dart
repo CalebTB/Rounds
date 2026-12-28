@@ -219,6 +219,26 @@ enum AppIcons {
   /// piece 1).
   clear('clear'),
 
+  /// A drop of paint: the group's theme (V2PlusBuy, V2PlusPass; Rounds+
+  /// piece 1).
+  theme('theme'),
+
+  /// A speech bubble with square corners: what Rounds+ does for chats
+  /// (V2PlusBuy, V2PlusPass; Rounds+ piece 1).
+  chatSquare('chat_square'),
+
+  /// A plus in a ring: Room for more (V2PlusBuy, V2PlusPass; Rounds+ piece
+  /// 1).
+  moreRoom('more_room'),
+
+  /// One four-pointed star: app icons and nudge voices (V2PlusBuy,
+  /// V2PlusPass; Rounds+ piece 1).
+  twinkle('twinkle'),
+
+  /// An arrow out of a box: a row that leaves Rounds, as Manage with Apple
+  /// does (V2PlusPass; Rounds+ piece 1).
+  leavesApp('leaves_app'),
+
   /// A star: the photo that is the event's cover, in an open photo's menu
   /// and a past event's (V2PhotoMenuCover, V2EventMenuPast; Photos piece
   /// 2).

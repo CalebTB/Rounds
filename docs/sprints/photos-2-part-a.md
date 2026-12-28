@@ -32,7 +32,7 @@ Every file this part touched is in its row in the plan, but these:
 
 ## Schema changes
 
-One migration, `supabase/migrations/20261227230000_photo_ask.sql`. No new table.
+One migration, `supabase/migrations/20261228011000_photo_ask.sql`. No new table.
 
 - `app_config`: `plus_chat_keep_days` 30, `photos_ask_hour` 10, `photos_ask_min_going` 2, `photos_last_call_days` 3, `photo_ask_min_app_version` 2.0.0.
 - `event_messages`: two new system lines in `data`, `{line: photos_ask, night}` and `{line: photos_last_call, clears_at}`, held to their shape by a check, and at most one of each per event by a unique index. An app that doesn't know them leaves them out.

@@ -6,9 +6,9 @@ The close folds this note and the parts' notes into the piece's own note.
 
 ## What was joined
 
-- The groundwork `photos-2/more` (`ccbf898`), Part A `photos-2/chat-ask` (`3b04654`), Part B `photos-2/collage` (`ba0a6d0`) and Part C `photos-2/cover` (`7b56b166`), with `dev` merged in up to pull request 198 (hidden Rounds+, search and the Rounds+ groundwork).
-- The migrations go in this order: `20261227230000_photo_ask.sql`, `20261228021000_free_event_covers.sql`, `20261228030000_free_covers_out_of_album.sql`. None was changed here.
-- Each part's note is unchanged: `photos-2-part-g.md`, `photos-2-part-a.md`, `photos-2-part-b.md` and `photos-2-part-c.md`.
+- The groundwork `photos-2/more` (`ccbf898`), Part A `photos-2/chat-ask` (`3b04654`), Part B `photos-2/collage` (`ba0a6d0`) and Part C `photos-2/cover` (`7b56b166`), with `dev` merged in up to pull request 197 (hidden Rounds+, search, the Rounds+ groundwork and the nudge voices).
+- The migrations go in this order: `20261228011000_photo_ask.sql`, `20261228021000_free_event_covers.sql`, `20261228030000_free_covers_out_of_album.sql`. Only the first one's name changed here: it was `20261227230000_photo_ask.sql`, and pull request 197's migration is in `dev` with that same timestamp. Pull requests 196 and 199 have the next two, so it comes after them. Nothing inside the file changed, and it has run on no shared database.
+- Each part's note is as the part wrote it, but for that file's name in Part A's: `photos-2-part-g.md`, `photos-2-part-a.md`, `photos-2-part-b.md` and `photos-2-part-c.md`.
 
 Where two of them had changed the same lines, both sides are kept:
 
@@ -22,6 +22,8 @@ Where two of them had changed the same lines, both sides are kept:
 
 `lib/features/photos/event/event_photos_page.dart` merged by itself: B's Collage button, and C's "Cover" mark on a tile. Part B's note says two boards draw a Cover button beside Add. They draw the mark on the tile, not a button, so nothing is missing.
 
+Two files merged with `dev`'s newest work the same way: `docs/names.json` (this piece's functions and the nudge voices') and `docs/spec/v1-feature-spec.md` (the `event_photos` row Caleb said yes to, beside the new `group_nudge_voices` row).
+
 ## What the Join built
 
 - **Board shots and goldens for 39 screens,** light and dark: `test/board_shots/photos_2_ask_shots.dart` (3), `photos_2_collage_shots.dart` (7), `photos_2_cover_shots.dart` (20) and `photos_2_cover_tabs_shots.dart` (9). They are in `docs/built-boards.json` under `photos-2`, not yet shipped.
@@ -29,7 +31,7 @@ Where two of them had changed the same lines, both sides are kept:
 
 Six boards have no shot: V2CoverPhone, V2PhotosPush and V2CollageShare are the phone's own screens, V2CoverFits and V2CollageSizes are sheets of sizes, and V2FreePastCoverLocked isn't built (C1).
 
-Nothing in `lib/` or `supabase/` was changed but to join the parts.
+Nothing in `lib/` or `supabase/` was changed but to join the parts and to rename the one migration.
 
 ## Decided
 
@@ -72,4 +74,14 @@ Left as built, for Caleb to see on the phone:
 - **`openEventPhotos` in `lib/features/events/event_navigation.dart`** says the chat's ask uses it. It doesn't (A10).
 - **The second covers migration's comment** names the first file as it was before it was replaced. A committed migration isn't edited, so it stays.
 - **`/board-shots`** once the piece ships: `shipped` and `canvas` are null for the 39.
+- **Pull request 196 and this one each rewrite the check on `notifications.kind`:** its list has `pass_split`, this one's has `photo_ask`, and Git shows no conflict. The second of the two to merge adds one migration, dated after both, that lists both kinds.
 - **If the themes (pull request 199) are in `dev` by then,** MvpEventMenu's eight theme goldens need the Event cover row too. Whichever of the two merges second makes them again.
+
+## Checks
+
+Dec 28, 2026, with Flutter 3.50.4:
+
+- `python3 scripts/check_all.py`: clean, with 362 built boards and nine tour stops. `flutter analyze`: no issues.
+- `flutter test` on `test/core`, `test/docs`, `test/l10n`, `test/theme` and the features `chat`, `photos`, `home`, `events`, `event`, `event_form` and `search`: 3,865 passed, 6 skipped. This was before `dev`'s pull requests 197 and 198 were merged in.
+- Every board shot, new and old, matches its golden. The 39 new screens were each looked at beside their boards in light, and every changed golden in light.
+- Not run here: the rest of the Flutter suite, the database tests and `send-push`'s. GitHub runs them on the pull request.

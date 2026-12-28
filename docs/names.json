@@ -86,7 +86,8 @@
   "pass_tokens",
   "event_photos",
   "event_photo_trash",
-  "pass_charges"
+  "pass_charges",
+  "group_nudge_voices"
  ],
  "server_functions": [
   "is_group_member",
@@ -358,7 +359,11 @@
   "close_pass_split_ask",
   "allow_place_search",
   "event_chat_keep_days",
-  "post_photo_asks"
+  "post_photo_asks",
+  "set_nudge_voice",
+  "nudge_voice",
+  "nudge_voice_now",
+  "voice_nudge"
  ],
  "notification_kinds": [
   "event_new",
