@@ -15,6 +15,10 @@ import '../../l10n/generated/app_localizations.dart';
 /// The words are the boards' own: the chats came back in Sprint 9, and
 /// what is owed, "stays on the books until it's settled", in Sprint 10.
 ///
+/// [notice] goes between the words and the buttons: Leave and Delete
+/// group's "Apple keeps charging you" (plus-1 Part D). It keeps its own
+/// space to the buttons, so one that shows nothing changes nothing.
+///
 /// Completes with true for [confirmLabel]; false for Cancel or any other
 /// way out of the sheet.
 Future<bool> askFirst(
@@ -22,20 +26,27 @@ Future<bool> askFirst(
   required String title,
   required String message,
   required String confirmLabel,
+  Widget? notice,
 }) async {
   final yes = await showAppSheet<bool>(
     context: context,
     title: title,
-    builder: (_) => _AskBody(message: message, confirmLabel: confirmLabel),
+    builder: (_) =>
+        _AskBody(message: message, confirmLabel: confirmLabel, notice: notice),
   );
   return yes ?? false;
 }
 
 class _AskBody extends StatelessWidget {
-  const _AskBody({required this.message, required this.confirmLabel});
+  const _AskBody({
+    required this.message,
+    required this.confirmLabel,
+    required this.notice,
+  });
 
   final String message;
   final String confirmLabel;
+  final Widget? notice;
 
   @override
   Widget build(BuildContext context) {
@@ -55,18 +66,25 @@ class _AskBody extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.space2,
           children: [
-            AppButton(
-              label: confirmLabel,
-              tone: AppButtonTone.danger,
-              onPressed: () => navigator.pop(true),
-            ),
-            AppButton(
-              label: strings.topBarCancel,
-              size: AppButtonSize.medium,
-              tone: AppButtonTone.ghost,
-              onPressed: () => navigator.pop(false),
+            ?notice,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.space2,
+              children: [
+                AppButton(
+                  label: confirmLabel,
+                  tone: AppButtonTone.danger,
+                  onPressed: () => navigator.pop(true),
+                ),
+                AppButton(
+                  label: strings.topBarCancel,
+                  size: AppButtonSize.medium,
+                  tone: AppButtonTone.ghost,
+                  onPressed: () => navigator.pop(false),
+                ),
+              ],
             ),
           ],
         ),

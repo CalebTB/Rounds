@@ -12998,6 +12998,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the newest messages'**
   String get searchToNewest;
+
+  /// The yellow line in the Leave group, Delete group and Delete account sheets, shown only to the person who pays Apple for the group's pass while it still renews (V2PlusLeave, V2PlusDelete, V2PlusDeleteAccount). plus-1, Part D: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple keeps charging you'**
+  String get plusLeavingTitle;
+
+  /// Under “Apple keeps charging you” when a group you pay for is deleted (V2PlusDelete), and when you leave one whose last payment didn't go through. {appName} is the app config's name. plus-1, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} can’t stop it. Turn off renewal first.'**
+  String plusLeavingDetail(String appName);
+
+  /// Under “Apple keeps charging you” when you leave a group you pay for (V2PlusLeave). {appName} is the app config's name; {date} is the end of what is paid for, such as Jan 9, with its year when that is a year away. plus-1, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} can’t stop it. Turn off renewal first. {groupName} keeps Rounds+ until {date}.'**
+  String plusLeavingDetailKeeps(String appName, String groupName, String date);
+
+  /// Under “Apple keeps charging you” when you delete your account (V2PlusDeleteAccount): You pay for The Usuals and 2 more. {groupName} is the group you have paid for longest, {more} how many others you pay for, {appName} the app config's name. plus-1, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{more, plural, =0{You pay for {groupName}.} other{You pay for {groupName} and {more} more.}} {appName} can’t stop it, so turn off renewal first.'**
+  String plusLeavingAccountDetail(int more, String groupName, String appName);
+
+  /// The button on the “Apple keeps charging you” line: opens Apple's own page for your subscriptions, where renewal is turned off. iPhone only. plus-1, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Apple'**
+  String get plusLeavingOpen;
 }
 
 class _AppLocalizationsDelegate
