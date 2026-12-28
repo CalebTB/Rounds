@@ -14539,5 +14539,122 @@
   "eventCoverTitle": "Event cover",
   "@eventCoverTitle": {
     "description": "The row on the new and edit event screens and in the host's menu that sets an event's cover, and the title of picking one (V2CreateCover, V2EventMenuUpcoming, V2CoverPick). Photos piece 2, Part C: its words go under this one, all starting eventCover."
+  },
+  "photosAskTitleDay": "Got photos from yesterday?",
+  "@photosAskTitleDay": {
+    "description": "The same card for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A."
+  },
+  "photosAskBody": "They go on the event, not in the chat, and they stay after the chat clears.",
+  "@photosAskBody": {
+    "description": "Under Got photos from last night? (V2ChatPhotoAsk). Photos piece 2, Part A."
+  },
+  "photosAskCountTitle": "Photos from last night",
+  "@photosAskCountTitle": {
+    "description": "The card once the event has photos (V2ChatPhotoCount), over how many from whom. Photos piece 2, Part A."
+  },
+  "photosAskCountTitleDay": "Photos from yesterday",
+  "@photosAskCountTitleDay": {
+    "description": "The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A."
+  },
+  "photosAskSeeAll": "See all",
+  "@photosAskSeeAll": {
+    "description": "The card's button that opens the event's photos (V2ChatPhotoCount, V2ChatClearsSoon). Photos piece 2, Part A."
+  },
+  "photosAskClearsTitle": "This chat clears on {day}",
+  "@photosAskClearsTitle": {
+    "description": "The card the event's chat posts three days before its last (V2ChatClearsSoon: This chat clears on Nov 16). day is the last day it can be read, on this phone's calendar. Photos piece 2, Part A.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Nov 16"
+      }
+    }
+  },
+  "photosAskClearsStay": "{count, plural, =1{Your 1 photo stays on the event.} other{Your {count} photos stay on the event.}}",
+  "@photosAskClearsStay": {
+    "description": "Under This chat clears on Nov 16 once Rounds+ has ended, when no more can be added. count is everyone's photos on the event. No board draws it. Photos piece 2, Part A.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photosAskClearsStayAdd": "{count, plural, =1{Your 1 photo stays} other{Your {count} photos stay}} on the event. Still have some on your phone? Add them now.",
+  "@photosAskClearsStayAdd": {
+    "description": "Under This chat clears on Nov 16 (V2ChatClearsSoon). count is everyone's photos on the event. Photos piece 2, Part A.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "24"
+      }
+    }
+  },
+  "photosAskClearsAdd": "Still have photos on your phone? Add them to the event now, and they stay.",
+  "@photosAskClearsAdd": {
+    "description": "Under This chat clears on Nov 16 when the event has no photos yet. No board draws it. Photos piece 2, Part A."
+  },
+  "photosAskCardLine": "{app} asked for photos",
+  "@photosAskCardLine": {
+    "description": "The event page's Chat card: the last line when the last message is the card asking for photos. app is the app's name. Photos piece 2, Part A.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "photosAskCardLineClears": "This chat clears soon",
+  "@photosAskCardLineClears": {
+    "description": "The event page's Chat card: the last line when the last message is This chat clears on Nov 16. Photos piece 2, Part A."
+  },
+  "inboxPhotoAsk": "Got photos from {title} last night? Add them for everyone.",
+  "@inboxPhotoAsk": {
+    "description": "Notifications: the event's chat asked for photos the morning after (photo_ask), with the event's title. Tapping it opens the chat. No board draws it. Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "inboxPhotoAskDay": "Got photos from {title} yesterday? Add them for everyone.",
+  "@inboxPhotoAskDay": {
+    "description": "The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lake day"
+      }
+    }
+  },
+  "pushPhotoAskTitle": "{title}",
+  "@pushPhotoAskTitle": {
+    "description": "Push, the morning after an event in a group with Rounds+: the title is the event's (V2PhotosPush: Bonfire night). Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Bonfire night"
+      }
+    }
+  },
+  "pushPhotoAskBody": "Got photos from last night? Add them for everyone.",
+  "@pushPhotoAskBody": {
+    "description": "Push: the event's chat asks for photos (V2PhotosPush). Tapping it opens the chat. Photos piece 2, Part A."
+  },
+  "pushPhotoAskDayTitle": "{title}",
+  "@pushPhotoAskDayTitle": {
+    "description": "The same for an event that started before 5 PM, or had no time: the event's title. Photos piece 2, Part A.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lake day"
+      }
+    }
+  },
+  "pushPhotoAskDayBody": "Got photos from yesterday? Add them for everyone.",
+  "@pushPhotoAskDayBody": {
+    "description": "The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A."
   }
 }

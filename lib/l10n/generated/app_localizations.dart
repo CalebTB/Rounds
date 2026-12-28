@@ -13016,6 +13016,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Event cover'**
   String get eventCoverTitle;
+
+  /// The same card for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from yesterday?'**
+  String get photosAskTitleDay;
+
+  /// Under Got photos from last night? (V2ChatPhotoAsk). Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'They go on the event, not in the chat, and they stay after the chat clears.'**
+  String get photosAskBody;
+
+  /// The card once the event has photos (V2ChatPhotoCount), over how many from whom. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos from last night'**
+  String get photosAskCountTitle;
+
+  /// The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos from yesterday'**
+  String get photosAskCountTitleDay;
+
+  /// The card's button that opens the event's photos (V2ChatPhotoCount, V2ChatClearsSoon). Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get photosAskSeeAll;
+
+  /// The card the event's chat posts three days before its last (V2ChatClearsSoon: This chat clears on Nov 16). day is the last day it can be read, on this phone's calendar. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat clears on {day}'**
+  String photosAskClearsTitle(DateTime day);
+
+  /// Under This chat clears on Nov 16 once Rounds+ has ended, when no more can be added. count is everyone's photos on the event. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your 1 photo stays on the event.} other{Your {count} photos stay on the event.}}'**
+  String photosAskClearsStay(int count);
+
+  /// Under This chat clears on Nov 16 (V2ChatClearsSoon). count is everyone's photos on the event. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your 1 photo stays} other{Your {count} photos stay}} on the event. Still have some on your phone? Add them now.'**
+  String photosAskClearsStayAdd(int count);
+
+  /// Under This chat clears on Nov 16 when the event has no photos yet. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Still have photos on your phone? Add them to the event now, and they stay.'**
+  String get photosAskClearsAdd;
+
+  /// The event page's Chat card: the last line when the last message is the card asking for photos. app is the app's name. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} asked for photos'**
+  String photosAskCardLine(String app);
+
+  /// The event page's Chat card: the last line when the last message is This chat clears on Nov 16. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat clears soon'**
+  String get photosAskCardLineClears;
+
+  /// Notifications: the event's chat asked for photos the morning after (photo_ask), with the event's title. Tapping it opens the chat. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from {title} last night? Add them for everyone.'**
+  String inboxPhotoAsk(String title);
+
+  /// The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from {title} yesterday? Add them for everyone.'**
+  String inboxPhotoAskDay(String title);
+
+  /// Push, the morning after an event in a group with Rounds+: the title is the event's (V2PhotosPush: Bonfire night). Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPhotoAskTitle(String title);
+
+  /// Push: the event's chat asks for photos (V2PhotosPush). Tapping it opens the chat. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from last night? Add them for everyone.'**
+  String get pushPhotoAskBody;
+
+  /// The same for an event that started before 5 PM, or had no time: the event's title. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPhotoAskDayTitle(String title);
+
+  /// The same for an event that started before 5 PM, or had no time. No board draws it. Photos piece 2, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Got photos from yesterday? Add them for everyone.'**
+  String get pushPhotoAskDayBody;
 }
 
 class _AppLocalizationsDelegate

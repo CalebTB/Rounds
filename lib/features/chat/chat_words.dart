@@ -30,10 +30,15 @@ extension ChatWords on AppLocalizations {
   /// the whole days until the last day it can still be read, so on that
   /// day it reads "Chat clears today" (MvpChatAfter: "Chat clears in 5
   /// days").
+  ///
+  /// It counts down in `sunny` from the first day, or in a chat a group's
+  /// Rounds+ keeps a month, once [warnDays] days are left (V2ChatPhotoAsk,
+  /// V2ChatClearsSoon).
   ChatNotice chatNotice({
     required DateTime? endsAt,
     required DateTime now,
     required int keepDays,
+    int? warnDays,
     required PhoneTimeZone zone,
   }) {
     final ends = endsAt;
@@ -46,6 +51,9 @@ extension ChatWords on AppLocalizations {
       now: now,
       zone: zone,
     );
-    return (words: chatClearsIn(left), countingDown: true);
+    return (
+      words: chatClearsIn(left),
+      countingDown: warnDays == null || left <= warnDays,
+    );
   }
 }

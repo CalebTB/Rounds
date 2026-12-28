@@ -6,7 +6,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
-import 'package:rounds/core/config/chat_limits.dart';
+import 'package:rounds/core/config/group_limits.dart';
 import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/event/event_chat_card.dart';
@@ -14,6 +14,7 @@ import 'package:rounds/features/event/past_event_page.dart';
 import 'package:rounds/features/events/event_start.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/fake_group_limits_repository.dart';
 import 'event_test_kit.dart';
 
 /// A past event at noon on [day] in Central, Alex signed in. Noon keeps
@@ -101,9 +102,44 @@ void main() {
     );
   });
 
-  testWidgets('the days kept come from app_config', (tester) async {
+  testWidgets('with Rounds+ the chat is there for a month, then the note '
+      'says 30 days (photos-2)', (tester) async {
+    // Oct 29 and 30 days is Nov 28, today: its last day.
+    final (world, id) = pastAt(const CalendarDay(2026, 10, 29));
+    world.groupLimits.byGroup[world.groupId] = fakePlusGroupLimits;
+    await world.pump(tester);
+    await openEvent(tester, id);
+    expect(onEvent(find.byType(EventChatCard)), findsOneWidget);
+    expect(onEvent(find.textContaining('was cleared')), findsNothing);
+  });
+
+  testWidgets('with Rounds+, once the month is over the note says 30 days', (
+    tester,
+  ) async {
+    final (world, id) = pastAt(const CalendarDay(2026, 10, 28));
+    world.groupLimits.byGroup[world.groupId] = fakePlusGroupLimits;
+    await world.pump(tester);
+    await openEvent(tester, id);
+    expect(
+      onEvent(
+        find.text(strings.pastEventChatCleared(DateTime.utc(2026, 11, 27), 30)),
+      ),
+      findsOneWidget,
+    );
+    expect(onEvent(find.byType(EventChatCard)), findsNothing);
+  });
+
+  testWidgets('the days kept come from the server', (tester) async {
     final (world, id) = pastAt(const CalendarDay(2026, 11, 25));
-    world.limits.chat = const ChatLimits(messageMaxLength: 1000, keepDays: 2);
+    world.groupLimits.byGroup[world.groupId] = const GroupLimits(
+      hasPlus: false,
+      anyEmoji: false,
+      wishLinksMaxCount: 10,
+      pollChoicesMaxCount: 6,
+      pollMaxDays: 5,
+      crewChat: CrewChatKeep(keepDays: 365),
+      eventChat: EventChatKeep(keepDays: 2),
+    );
     await world.pump(tester);
     await openEvent(tester, id);
 
@@ -121,6 +157,7 @@ void main() {
   ) async {
     final (world, id) = pastAt(const CalendarDay(2026, 11, 25));
     world.limits.error = Exception('offline');
+    world.groupLimits.error = Exception('offline');
     await world.pump(tester);
     await openEvent(tester, id);
 

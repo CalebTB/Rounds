@@ -50,7 +50,7 @@ Deno.test("every other kind takes none", () => {
     "event_changed", "event_cancelled", "santa_nudge", "santa_drawn", "reminder", "poll_new", "poll_nudge",
     "poll_picked", "birthday", "chat_message", "expense_new", "balance_paid", "balance_nudge", "slot_removed",
     "guest_answered", "chat_reaction", "chat_mention", "birthday_heads_up", "birthday_last_call", "birthday_card",
-    "birthday_today", "something_new",
+    "birthday_today", "photo_ask", "something_new",
   ]) {
     assertEquals(buttonsOf(push(kind, { asks: ["answer"] }), NONE, ZONE), null, kind);
   }

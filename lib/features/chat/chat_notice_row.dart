@@ -8,7 +8,9 @@ import 'chat_words.dart';
 /// The notice under the top bar (MvpChat): "Chat clears 7 days after the
 /// event" with the clock, a `caption` pill on `fill` in `text-muted`;
 /// counting down once the event is over, on `sunny-tint` in `sunny-ink`
-/// (MvpChatAfter). While the chat is muted, the "Muted" pill with the
+/// (MvpChatAfter), or in a chat kept a month for its last three days
+/// (V2ChatClearsSoon), the colour fading over in `duration-fast` (Motion
+/// 57). While the chat is muted, the "Muted" pill with the
 /// bell-off sits beside it (MvpChatMuted). Centred, `space-2` apart,
 /// `space-1` above and `space-2` below; at large text the pills go one
 /// under the other and their words wrap.
@@ -67,6 +69,7 @@ class ChatNoticeRow extends StatelessWidget {
   }
 }
 
+/// A pill, its colours fading over when they change.
 class _Pill extends StatelessWidget {
   const _Pill({
     required this.icon,
@@ -81,7 +84,20 @@ class _Pill extends StatelessWidget {
   final Color ink;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
+  Widget build(BuildContext context) => _faded(
+    ground,
+    (ground) => _faded(ink, (ink) => _pill(ground: ground, ink: ink)),
+  );
+
+  static Widget _faded(Color color, Widget Function(Color color) build) =>
+      KeptTween<Color?>(
+        tween: ColorTween(end: color),
+        duration: AppDurations.durationFast,
+        curve: AppEasing.easeSettle,
+        builder: (context, shown, _) => build(shown ?? color),
+      );
+
+  Widget _pill({required Color ground, required Color ink}) => DecoratedBox(
     decoration: BoxDecoration(
       color: ground,
       borderRadius: BorderRadius.circular(AppRadii.radiusPill),

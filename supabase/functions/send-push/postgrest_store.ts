@@ -9,7 +9,7 @@
 import { type Headcount, PUSH_BUTTONS_MIN_VERSION_KEY } from "./buttons.ts";
 import type { Answer, CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
-import { BIRTHDAY_PLAN_MIN_VERSION_KEY, CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
+import { BIRTHDAY_PLAN_MIN_VERSION_KEY, CREW_PUSHES_MIN_VERSION_KEY, PHOTO_ASK_MIN_VERSION_KEY } from "./versions.ts";
 
 export class PostgrestStore implements PushStore {
   private readonly rest: string;
@@ -114,6 +114,10 @@ export class PostgrestStore implements PushStore {
 
   birthdayPlanMinVersion(): Promise<string | null> {
     return this.configVersion(BIRTHDAY_PLAN_MIN_VERSION_KEY);
+  }
+
+  photoAskMinVersion(): Promise<string | null> {
+    return this.configVersion(PHOTO_ASK_MIN_VERSION_KEY);
   }
 
   pushButtonsMinVersion(): Promise<string | null> {

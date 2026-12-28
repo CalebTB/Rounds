@@ -37,6 +37,9 @@ import 'inbox_item.dart';
 /// (`birthday_heads_up`) and the last call (`birthday_last_call`) are left
 /// out without the plan, and the day's (`birthday_today`) without its
 /// group. The card's (`birthday_card`) never reaches the bell.
+///
+/// An ask for photos (`photo_ask`, photos-2) has nobody behind it: `night`
+/// says whether its event started in the evening.
 abstract final class InboxRowReader {
   /// The columns it reads, with the name of the row's group (Sprint 16).
   static const columns =
@@ -140,6 +143,7 @@ abstract final class InboxRowReader {
           ? InboxNudge.fromData(data['asks'], data['automatic'])
           : null,
       planId: kind.isBirthdayPlan ? _text(data['plan_id']) : null,
+      night: kind == PushKind.photoAsk && data['night'] == true,
       groupId: row['group_id'] as String?,
       groupName: switch (row['groups']) {
         {'name': final Object? name} => _text(name),

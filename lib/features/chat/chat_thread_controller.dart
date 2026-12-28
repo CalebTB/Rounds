@@ -22,6 +22,7 @@ import 'chat_reaction_edits.dart';
 import 'chat_repository.dart';
 import 'chat_thread.dart';
 import 'chat_thread_copy.dart';
+import 'event_chat_days.dart';
 
 /// Where one chat's load stands: what it shows, whether its first load
 /// runs, and whether that failed with nothing to show (`LoadView`).
@@ -786,8 +787,18 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   }
 
   DateTime? _eventClearsAt(String eventId) {
-    final ends = ref.read(eventDetailProvider(eventId)).value?.event.endsAt;
-    final keepDays = ref.read(chatLimitsProvider).value?.keepDays;
+    final event = ref.read(eventDetailProvider(eventId)).value?.event;
+    final ends = event?.endsAt;
+    // Its own days (photos-2), or the fewest any chat has while they aren't
+    // read: a copy may go early, never stay after the chat has cleared.
+    final keepDays =
+        ref
+            .read(
+              eventChatDaysNowProvider((groupId: event?.groupId, endsAt: ends)),
+            )
+            .value
+            ?.keepDays ??
+        ref.read(chatLimitsProvider).value?.keepDays;
     if (ends == null || keepDays == null) return null;
     return ChatClearing.momentOf(endsAt: ends, keepDays: keepDays);
   }
