@@ -1,3 +1,4 @@
+import 'chat_failure.dart';
 import 'chat_message.dart';
 import 'chat_summary.dart';
 
@@ -39,6 +40,22 @@ abstract interface class ChatRepository {
     int limit = chatPageSize,
   });
 
+  /// The oldest [limit] messages of the room's chat the caller can see
+  /// that were sent at or after [from] (by sentAt, then id), oldest first:
+  /// [from] itself comes first while it is still there. Fewer than [limit]
+  /// means there are no newer. Each carries its reactions, as [messages]'
+  /// do.
+  ///
+  /// How a chat opened on an old message reads on towards the newest
+  /// (search-1 Part C), where [messages] reads back from them.
+  ///
+  /// Throws a `ChatFailure`: offline, notMember or refused.
+  Future<List<ChatMessage>> messagesFrom(
+    ChatRoom room,
+    ChatMessage from, {
+    int limit = chatPageSize,
+  });
+
   /// The one message [messageId], as the caller may see it, without its
   /// reactions; null when there is none they can see: deleted, or from
   /// someone they blocked. A reply's quote reads its original this way
@@ -76,11 +93,14 @@ abstract interface class ChatRepository {
   });
 
   /// Gives [reaction] to the message as the caller, in place of the one
-  /// they gave before, if any.
+  /// they gave before, if any: one of the six, or, where the chat's group
+  /// has Rounds+, any one emoji, sent as the keyboard gave it (limits-1).
   ///
   /// Throws a `ChatFailure`: offline, notFound (gone already, or the
-  /// caller can't see it), cancelled, or refused (a grey line, or too
-  /// many at once).
+  /// caller can't see it), cancelled, or refused (a grey line, too many at
+  /// once, or a text that isn't one emoji). An emoji where the chat's
+  /// group has no Rounds+, as when it ended a moment ago, throws
+  /// [ChatPlusOnly].
   Future<void> react(ChatRoom room, String messageId, ChatReaction reaction);
 
   /// Takes the caller's reaction to the message back; nothing happens
@@ -147,4 +167,15 @@ abstract interface class ChatRepository {
   /// It never fails; while it can't join it is quiet, and [changes] says
   /// when it joins again, so the newest page is read again.
   Stream<ChatReactionChange> reactionChanges(ChatRoom room);
+}
+
+/// An emoji reaction the server refused because the chat's group has no
+/// Rounds+ (RD105, limits-1): most often it ended while the hold menu was
+/// open. The phone reads the group's limits again and says nothing: a
+/// group is never told what it doesn't have.
+class ChatPlusOnly extends ChatFailure {
+  const ChatPlusOnly() : super(ChatFailureKind.refused);
+
+  @override
+  String toString() => 'ChatPlusOnly()';
 }

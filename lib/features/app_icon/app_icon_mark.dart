@@ -10,14 +10,10 @@ enum AppIconMarkKind {
 
   /// One that can be picked: an empty ring.
   off,
-
-  /// One that needs Rounds+: a padlock.
-  locked,
 }
 
 /// The mark at the end of a picker row, in an `icon-md` box
-/// (V2AppIconPick, V2AppIconLocked), and Motion 63's one move: the new
-/// check pops in from `AppIconAmounts.popFrom` on `easePop` in
+/// (V2AppIconPick), and Motion 63's one move: the new check pops in from `AppIconAmounts.popFrom` on `easePop` in
 /// `durationFast` while it fades in, and the old one fades to its ring in
 /// `durationFast`. Nothing else on the screen moves.
 ///
@@ -62,18 +58,6 @@ class _AppIconMarkState extends State<AppIconMark>
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    if (widget.kind == AppIconMarkKind.locked) {
-      return SizedBox.fromSize(
-        size: const Size.square(AppSizes.iconMd),
-        child: Center(
-          child: AppIcon(
-            AppIcons.lock,
-            size: AppIconAmounts.lockIcon,
-            color: c.textSubtle,
-          ),
-        ),
-      );
-    }
     final still = ReduceMotion.isOn(context);
     final ring = DecoratedBox(
       decoration: BoxDecoration(

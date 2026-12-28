@@ -65,6 +65,21 @@ typedef ChatSender = ({String name, AvatarColor color});
 /// new" pill above the message box (V2ChatNewBelow), which glides down to
 /// them and clears once the newest is in view. After a jump the pill reads
 /// "Back to newest" ([jump]).
+///
+/// Limits piece 1: [top] sits above the oldest row, as the line where a
+/// lapsed group's locked messages start does (V2CrewChatLocked), and with
+/// [olderFadeIn] an older page fades in as it comes, as the messages a
+/// renewal unlocks do (Motion 75 · Longer polls, older messages). The
+/// line that warns before they are deleted is a row like any grey line.
+///
+/// Search piece 1: a chat a search result opened opens on that message
+/// ([openOn]) and not on the newest: the anchor sits under it, so it is at
+/// the bottom of the view from the first frame, with the newer rows under
+/// the fold. While the rows are a stretch of the past ([past]) the page
+/// after the last row is asked for as the reader nears it ([onNearNewest])
+/// and comes in under the anchor, as the older page does above, and
+/// nothing counts as new. The round arrow takes the chat to its newest
+/// ([onToNewest], V2SearchFoundCrew).
 class ChatThreadView extends StatefulWidget {
   const ChatThreadView({
     super.key,
@@ -82,6 +97,12 @@ class ChatThreadView extends StatefulWidget {
     required this.jump,
     this.onReply,
     required this.onJump,
+    this.top,
+    this.olderFadeIn = false,
+    this.openOn,
+    this.past = false,
+    this.onNearNewest,
+    this.onToNewest,
   });
 
   final List<ChatRow> rows;
@@ -121,6 +142,28 @@ class ChatThreadView extends StatefulWidget {
   /// Takes the thread to a quote's original, by its id.
   final ValueChanged<String> onJump;
 
+  /// Above the oldest row, in the thread's margins, or null for nothing.
+  final Widget? top;
+
+  /// Whether the rows of an older page fade in over `durationFast` as
+  /// they come in above, rather than simply being there.
+  final bool olderFadeIn;
+
+  /// The message the thread opens on, by its id, in place of the newest:
+  /// the one a search result opened it for. Null opens on the newest.
+  final String? openOn;
+
+  /// Whether the rows are a stretch of the past, with newer messages not
+  /// among them.
+  final bool past;
+
+  /// In the past, the reader is about a screen from the last row: read
+  /// the page after it. False when the read failed, as [onNearOldest].
+  final Future<bool> Function()? onNearNewest;
+
+  /// Takes the chat to its newest messages, from the round arrow.
+  final VoidCallback? onToNewest;
+
   @override
   State<ChatThreadView> createState() => _ChatThreadViewState();
 }
@@ -147,13 +190,23 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   /// Whether a card the reader made can land: once its form is away.
   final _landing = CardLandingClear();
 
-  /// Whether an older page failed to read during this scroll.
+  /// Whether an older page failed to read during this scroll, and a
+  /// newer one.
   bool _olderHeld = false;
+  bool _newerHeld = false;
+
+  /// The rows of an older page still to fade in ([ChatThreadView
+  /// .olderFadeIn]): each leaves as it is first built.
+  final _fadesIn = <String>{};
+
+  /// On [ChatThreadView.top], the far end of the list above the anchor.
+  static const _topKey = ValueKey<Type>(ChatThreadView);
 
   @override
   void initState() {
     super.initState();
     _seen.addAll([for (final row in widget.rows) row.key]);
+    _openOn();
     widget.scroll.addListener(_scrolled);
     widget.jump.addListener(_jumped);
   }
@@ -174,6 +227,28 @@ class _ChatThreadViewState extends State<ChatThreadView> {
     widget.jump.removeListener(_jumped);
     super.dispose();
   }
+
+  /// Opened on a message, the rows after it start under the anchor, as
+  /// the ones that come while the reader is further up do: that message
+  /// is the last row above it, at the bottom of the view.
+  void _openOn() {
+    final id = widget.openOn;
+    if (id == null) return;
+    final rows = widget.rows;
+    final on = rows.indexWhere((row) => _messageOf(row)?.id == id);
+    if (on < 0) return;
+    _below.addAll([for (var i = on + 1; i < rows.length; i++) rows[i].key]);
+  }
+
+  /// The sent message [row] shows, if it shows one.
+  static ChatMessage? _messageOf(ChatRow row) => switch (row) {
+    ChatTextRow(:final message) => message,
+    ChatCardRow(:final message) ||
+    ChatLineRow(:final message) ||
+    ChatMadeRow(:final message) ||
+    ChatUnknownRow(:final message) => message,
+    ChatDayRow() || ChatNewRow() => null,
+  };
 
   /// A jump started or ended: the thread reaches further, or the pill
   /// changes.
@@ -211,6 +286,12 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   @override
   void didUpdateWidget(ChatThreadView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // Read on to the newest: the reader may be there already.
+    if (oldWidget.past && !widget.past) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _scrolled();
+      });
+    }
     final rows = widget.rows;
     // Rows above the first message already seen are an older page, shown
     // as they are; a day or the New line doesn't count as seen, since it
@@ -229,11 +310,19 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       if (_seen.contains(key)) continue;
       if (i < firstSeen) {
         _seen.add(key);
+        if (widget.olderFadeIn) _fadesIn.add(key);
       } else {
         fresh.add(key);
       }
     }
     if (fresh.isEmpty) return;
+    // In the past what comes under the last row is the page after it,
+    // not news: it is simply there, under the anchor, and nothing moves.
+    if (widget.past || oldWidget.past) {
+      _seen.addAll(fresh);
+      _below.addAll(fresh);
+      return;
+    }
     final atNewest = widget.scroll.atNewest;
     // Resting at the newest, the two lists become one again. The rows that
     // change lists are built anew, and show as they are: none rises twice.
@@ -259,6 +348,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   Widget build(BuildContext context) {
     final rows = widget.rows;
     if (rows.isEmpty) return widget.empty;
+    final top = widget.top;
     var split = rows.length;
     while (split > 0 && _below.contains(rows[split - 1].key)) {
       split--;
@@ -275,17 +365,18 @@ class _ChatThreadViewState extends State<ChatThreadView> {
     int? indexOf(Key key) => key is ValueKey<String> ? at[key.value] : null;
     final thread = NotificationListener<ScrollNotification>(
       onNotification: (note) {
-        // A new scroll may try a failed older page again.
+        // A new scroll may try a failed page again.
         if (note is ScrollStartNotification && note.depth == 0) {
           _olderHeld = false;
+          _newerHeld = false;
         }
         if (note is ScrollUpdateNotification) {
-          _nearOldest(note.metrics, note.depth);
+          _nearEnds(note.metrics, note.depth);
         }
         return false;
       },
       child: NotificationListener<ScrollMetricsNotification>(
-        onNotification: (note) => _nearOldest(note.metrics, note.depth),
+        onNotification: (note) => _nearEnds(note.metrics, note.depth),
         child: CustomScrollView(
           controller: widget.scroll,
           reverse: true,
@@ -326,9 +417,12 @@ class _ChatThreadViewState extends State<ChatThreadView> {
                 holds: holds,
                 list: SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (context, i) => _item(context, split - 1 - i),
-                    childCount: split,
+                    (context, i) => i == split
+                        ? ContentMargins(key: _topKey, child: top!)
+                        : _item(context, split - 1 - i),
+                    childCount: split + (top == null ? 0 : 1),
                     findChildIndexCallback: (key) {
+                      if (key == _topKey) return top == null ? null : split;
                       final index = indexOf(key);
                       return index == null || index >= split
                           ? null
@@ -344,6 +438,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
     );
     final unseen = rows.where((row) => _unseen.contains(row.key)).length;
     final words = AppLocalizations.of(context);
+    final toNewest = widget.jump.awayOnFound ? widget.onToNewest : null;
     return Stack(
       children: [
         Positioned.fill(child: thread),
@@ -353,7 +448,9 @@ class _ChatThreadViewState extends State<ChatThreadView> {
           bottom: AppSpacing.space4,
           child: Center(
             child: ChatNewBelowPill(
-              label: unseen > 0
+              label: toNewest != null
+                  ? null
+                  : unseen > 0
                   ? words.chatNewBelow(unseen)
                   : widget.jump.backTo != null
                   ? words.chatBackToNewest
@@ -362,8 +459,39 @@ class _ChatThreadViewState extends State<ChatThreadView> {
             ),
           ),
         ),
+        // In a chat a search result opened, the round arrow does the
+        // pills' job until the reader is back at the newest.
+        PositionedDirectional(
+          start: 0,
+          end: 0,
+          bottom: AppSpacing.space4,
+          child: Center(
+            child: ChatToNewestButton(
+              shown: toNewest != null,
+              onTap: toNewest ?? _toNewest,
+            ),
+          ),
+        ),
       ],
     );
+  }
+
+  /// Both ends: the oldest row, and in the past the last one.
+  bool _nearEnds(ScrollMetrics metrics, int depth) {
+    _nearOldest(metrics, depth);
+    final onNearNewest = widget.onNearNewest;
+    if (depth == 0 &&
+        widget.past &&
+        onNearNewest != null &&
+        !_newerHeld &&
+        metrics.extentBefore < metrics.viewportDimension) {
+      unawaited(
+        onNearNewest().then((read) {
+          if (!read) _newerHeld = true;
+        }),
+      );
+    }
+    return false;
   }
 
   /// Asks for the older page when the reader is within a screen of the
@@ -403,7 +531,11 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       risesAfter: card == null ? Duration.zero : AppDurations.durationFast,
       startsWhen: (card?.own ?? false) ? _landing : null,
       onArrived: () => _arrived.remove(row.key),
-      child: ContentMargins(child: _folds(row, _spaced(context, index))),
+      child: _FadesInOnce(
+        id: row.key,
+        waiting: _fadesIn,
+        child: ContentMargins(child: _folds(row, _spaced(context, index))),
+      ),
     );
   }
 
@@ -443,6 +575,20 @@ class _ChatThreadViewState extends State<ChatThreadView> {
         message: ChatMessage(line: ChatLineBirthdayToday(:final personName)),
       ) =>
         BirthdayTodayMark(name: personName),
+      // Before a lapsed group's older messages go (limits-1): the grey
+      // line, in from the sides as the board draws it.
+      ChatLineRow(message: ChatMessage(line: final ChatLineClearing line)) =>
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space6),
+          child: ChatLineMark(
+            words: words.chatLineText(
+              line,
+              widget.zone,
+              viewerId: widget.viewerId,
+              twentyFourHour: twentyFourHour,
+            ),
+          ),
+        ),
       ChatLineRow(:final message) => ChatLineMark(
         words: words.chatLineText(
           message.line!,
@@ -542,4 +688,55 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       onJump: widget.onJump,
     );
   }
+}
+
+/// A row that fades in over `durationFast` the first time it is built, if
+/// its [id] is among [waiting], which it then leaves: a row of an older
+/// page that came in where the reader is looking (Motion 75: "older
+/// messages fade in above"). Any other row is simply there, and so is
+/// this one when it is built again.
+class _FadesInOnce extends StatefulWidget {
+  const _FadesInOnce({
+    required this.id,
+    required this.waiting,
+    required this.child,
+  });
+
+  final String id;
+  final Set<String> waiting;
+  final Widget child;
+
+  @override
+  State<_FadesInOnce> createState() => _FadesInOnceState();
+}
+
+class _FadesInOnceState extends State<_FadesInOnce>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _run;
+  CurvedAnimation? _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.waiting.remove(widget.id)) return;
+    final run = _run = AnimationController(
+      vsync: this,
+      animationBehavior: ReduceMotion.behavior,
+      duration: AppDurations.durationFast,
+    )..forward();
+    _fade = CurvedAnimation(parent: run, curve: AppEasing.easeSettle);
+  }
+
+  @override
+  void dispose() {
+    _fade?.dispose();
+    _run?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _fade ?? kAlwaysCompleteAnimation,
+    child: widget.child,
+  );
 }

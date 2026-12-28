@@ -5644,24 +5644,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String appIconLockedLabel(String name) {
-    return '$name, part of Rounds+';
-  }
-
-  @override
   String appIconFoot(String group) {
     return 'All but Standard come with Rounds+ in $group. If it ends, your icon goes back to Standard.';
   }
-
-  @override
-  String get appIconPlusChip => 'Rounds+';
-
-  @override
-  String get appIconLockedBody =>
-      'With Rounds+, everyone in the group can pick their own icon.';
-
-  @override
-  String get appIconSeePlus => 'See Rounds+';
 
   @override
   String get appIconFailed => 'Couldn’t change your icon.';
@@ -9012,35 +8997,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your connection and try again. Nothing has been lost.';
 
   @override
-  String get photosLockedSeePlus => 'See Rounds+';
-
-  @override
-  String get photosLockedChip => 'Rounds+';
-
-  @override
-  String get photosLockedExamples => 'Example photos';
-
-  @override
-  String get photosLockedTitle => 'Keep this night’s photos';
-
-  @override
-  String photosLockedBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all $count of you.',
-      two:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.',
-      one:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
-      zero:
-          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String photosLockedEndedOn(String date) {
     return 'Rounds+ ended on $date';
   }
@@ -9052,7 +9008,232 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosLockedEndedKept => 'You can still see and save every photo.';
 
   @override
-  String get photosLockedRenew => 'Renew';
+  String get chatReactMoreLabel => 'React with another emoji';
+
+  @override
+  String get chatEmojiPickLabel => 'Pick an emoji';
+
+  @override
+  String get chatEmojiLetterHint =>
+      'That’s a letter. Tap ☺ on your keyboard for emoji.';
+
+  @override
+  String pushChatReactionEmojiTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionEmojiBody(String name, String emoji, String message) {
+    return '$name reacted $emoji: $message';
+  }
+
+  @override
+  String limitsPollMoreChoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more choices',
+      one: 'and 1 more choice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get limitsShowFewer => 'Show fewer';
+
+  @override
+  String limitsWishShowAll(int count) {
+    return 'Show all $count links';
+  }
+
+  @override
+  String get limitsChatKept => 'Messages are kept';
+
+  @override
+  String get limitsChatKeptEmpty =>
+      'Everyone in the group can read this chat. Messages are kept.';
+
+  @override
+  String limitsChatLocked(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Older messages are locked until Rounds+ is renewed. They’re deleted on $dayString.';
+  }
+
+  @override
+  String limitsChatClearing(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Without Rounds+, messages over a year old are deleted on $dayString.';
+  }
+
+  @override
+  String get searchGlass => 'Search';
+
+  @override
+  String get searchBack => 'Search';
+
+  @override
+  String searchFieldHint(String group) {
+    return 'Search $group';
+  }
+
+  @override
+  String get searchCancel => 'Cancel';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchKindEvents => 'Events';
+
+  @override
+  String get searchKindMessages => 'Messages';
+
+  @override
+  String get searchKindPlaces => 'Places';
+
+  @override
+  String get searchIntroEvents => 'By name or place, past ones too';
+
+  @override
+  String get searchIntroMessages => 'In the crew chat and event chats';
+
+  @override
+  String get searchIntroPlaces => 'Anywhere the group has been';
+
+  @override
+  String searchShowAll(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String get searchShowFewer => 'Show fewer';
+
+  @override
+  String searchNewestOnly(int count) {
+    return 'Showing the newest $count. Add another word to find older ones.';
+  }
+
+  @override
+  String searchNothingTitle(String query) {
+    return 'Nothing for “$query”';
+  }
+
+  @override
+  String get searchNothingBody =>
+      'Try fewer letters or another word. Messages that have cleared can’t be found.';
+
+  @override
+  String get searchOfflineTitle => 'Search needs a connection';
+
+  @override
+  String get searchOfflineBody =>
+      'Your words stay here. It searches when you’re back.';
+
+  @override
+  String get searchFailedTitle => 'That search didn’t load';
+
+  @override
+  String get searchFailedBody => 'Your words are still here.';
+
+  @override
+  String get searchFailedRetry => 'Try again';
+
+  @override
+  String searchEventDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchEventDayOfYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get searchMessageYou => 'You';
+
+  @override
+  String get searchMessageSomeone => 'Someone';
+
+  @override
+  String get searchMessageCrewChat => 'Crew chat';
+
+  @override
+  String searchMessageWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchMessageDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchMessageDayOfYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String searchMessageSpoken(
+    String name,
+    String when,
+    String words,
+    String where,
+  ) {
+    return '$name, $when. $words $where';
+  }
+
+  @override
+  String searchPlaceEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchPlaceDirections => 'Directions';
+
+  @override
+  String get searchPlaceLatest => 'Latest here';
+
+  @override
+  String searchPlaceMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more events here',
+      one: '1 more event here',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchMessageGone => 'That message isn’t there anymore';
+
+  @override
+  String get searchToNewest => 'Go to the newest messages';
 
   @override
   String get photosAskTitle => 'Got photos from last night?';

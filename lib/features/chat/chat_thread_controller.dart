@@ -11,10 +11,12 @@ import '../../core/connectivity/connectivity_providers.dart';
 import '../chat_cards/chat_cards_providers.dart';
 import '../chat_cards/chat_room_cards.dart';
 import '../events/events_providers.dart';
+import 'chat_any_emoji.dart';
 import 'chat_clearing.dart';
 import 'chat_message.dart';
 import 'chat_outbox_controller.dart';
 import 'chat_pages.dart';
+import 'chat_past.dart';
 import 'chat_providers.dart';
 import 'chat_reaction_edits.dart';
 import 'chat_repository.dart';
@@ -29,11 +31,17 @@ class ChatThreadState {
     this.thread,
     this.working = false,
     this.failed = false,
+    this.past = false,
   });
 
   final ChatThread? thread;
   final bool working;
   final bool failed;
+
+  /// Whether [thread] is a stretch of the past, opened on an old message
+  /// (search-1 Part C): there are newer messages it doesn't hold, and
+  /// its last one is not the chat's newest.
+  final bool past;
 }
 
 /// Whether the signed-in person can react now: only online (chat piece 1:
@@ -84,6 +92,14 @@ final chatThreadProvider = NotifierProvider.autoDispose
 /// again: the signed-in person's own at once as they pick it ([react],
 /// [takeBack]), put back if the server doesn't take it, and a friend's as
 /// it is heard ([heardReaction]).
+///
+/// Opened on an old message, as a search result opens one (search-1 Part
+/// C, [showAround]), it shows the stretch of the past around it instead,
+/// and reads on in both directions from there ([loadOlder], [loadNewer]).
+/// Until it gets to the newest messages, by reading on or by
+/// [showNewest], it is not the chat as it stands: nothing is marked read,
+/// no copy is kept, and what is heard live or lands from the outbox is
+/// left for then.
 class ChatThreadController extends Notifier<ChatThreadState> {
   ChatThreadController(this.room);
 
@@ -97,6 +113,33 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// a read of them runs.
   bool _hasOlder = false;
   bool _loadingOlder = false;
+
+  /// The message the thread is open around while it shows a stretch of
+  /// the past ([showAround]); null at the newest. And, in the past, whether
+  /// a read of the messages after the last showing runs.
+  String? _aroundId;
+  bool _loadingNewer = false;
+
+  /// What showed at the newest when a thread already open went into the
+  /// past, as when its crew chat's own search found the message: it shows
+  /// again as it was once the past is left.
+  ({ChatThread thread, bool hasOlder})? _newestKept;
+
+  /// Whether the thread was made to open on an old message, with no other
+  /// screen showing it at the newest.
+  bool _madeForPast = false;
+
+  /// Whether something was heard live, or landed from the outbox, while
+  /// the thread showed the past: the newest messages are read again once
+  /// it is left.
+  bool _missed = false;
+
+  /// Whether what shows came from the server, so a read of the newest
+  /// page is laid over it; false for the phone's copy, which the first
+  /// read replaces whole.
+  bool _shownIsRead = false;
+
+  bool get _past => _aroundId != null;
 
   /// The one opening mark, started by the first read: when the chat was
   /// read before this visit, and whether that is known. Every read until
@@ -141,7 +184,9 @@ class ChatThreadController extends Notifier<ChatThreadState> {
         ).then((_) => container.invalidate(chatSummaryProvider(room))),
       );
     });
-    unawaited(_show());
+    // Made to open on an old message, it waits for [showAround].
+    _madeForPast = ref.read(chatPastAsksProvider).has(room);
+    if (!_madeForPast) unawaited(_show());
     return const ChatThreadState(working: true);
   }
 
@@ -156,16 +201,266 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   }
 
   /// Reads the chat again, keeping what shows; when that fails, what
-  /// shows stays.
-  Future<void> refresh() => _show();
+  /// shows stays. In the past it reads that stretch again.
+  Future<void> refresh() => _past ? _readPastAgain() : _show();
+
+  /// Opens the thread on the message [messageId]. One the open chat
+  /// already shows is only looked for, in case it has gone, and the thread
+  /// stays as it is; one the thread is open around already is there.
+  /// Otherwise it reads up to [chatAroundEach] messages either side of it
+  /// and shows them, whatever showed before. When the newest messages are
+  /// among them the chat is simply open, further up, and is read from then
+  /// on as any chat is; when not, it shows that stretch of the past
+  /// ([ChatThreadState.past]).
+  ///
+  /// Nothing changes when the message is [ChatFound.gone] or the read
+  /// [ChatFound.failed]: what showed still shows, and a thread made for
+  /// this has read nothing.
+  Future<ChatFound> showAround(String messageId) async {
+    if (_aroundId == messageId && state.thread != null) return ChatFound.shown;
+    final repository = ref.read(chatRepositoryProvider);
+    final atNewest = _past ? null : state.thread;
+    final hadOlder = _hasOlder;
+    final ({List<ChatMessage> messages, bool hasOlder, bool hasNewer})? past;
+    final Set<String> reported;
+    final bool muted;
+    try {
+      final found = await repository.message(room, messageId);
+      if (!ref.mounted) return ChatFound.failed;
+      if (found == null || found.room != room) return ChatFound.gone;
+      if (_opened && _shows(messageId)) return ChatFound.shown;
+      (past, reported, muted) = await (
+        ChatPastReader(repository, room).around(found),
+        repository.reportedMessageIds(),
+        state.thread == null
+            ? repository.summary(room).then((summary) => summary.muted)
+            : Future.value(state.thread!.muted),
+      ).wait;
+    } on ChatFailure {
+      return ChatFound.failed;
+    } on ParallelWaitError<Object?, Object?> {
+      return ChatFound.failed;
+    }
+    if (!ref.mounted) return ChatFound.failed;
+    // Deleted between the two reads.
+    if (past == null) return ChatFound.gone;
+    final messages = past.messages;
+    await _cards.readWith(messages);
+    if (!ref.mounted) return ChatFound.failed;
+    // Any read of the newest page under way has lost its place.
+    _reads++;
+    _hasOlder = past.hasOlder;
+    _shownIsRead = true;
+    final thread = ChatThread(
+      messages: messages,
+      reported: reported,
+      muted: state.thread?.muted ?? muted,
+      firstUnreadId: _firstUnreadId,
+    );
+    if (!past.hasNewer) {
+      // The newest messages are among them.
+      _leavePast();
+      state = ChatThreadState(thread: thread);
+      unawaited(_show());
+      return ChatFound.shown;
+    }
+    if (atNewest != null && _opened) {
+      _newestKept = (thread: atNewest, hasOlder: hadOlder);
+    }
+    _aroundId = messageId;
+    state = ChatThreadState(thread: thread, past: true);
+    return ChatFound.shown;
+  }
+
+  bool _shows(String messageId) =>
+      state.thread?.messages.any((message) => message.id == messageId) ?? false;
+
+  /// In the past, reads the messages after the last one showing and puts
+  /// them under it; one read at a time. When there are no more, the
+  /// thread has got to the newest and is the chat as it stands again:
+  /// read from then on as any chat is, and marked read. False when the
+  /// read failed, as for [loadOlder]; true otherwise, as at the newest,
+  /// where there is nothing to read.
+  Future<bool> loadNewer() async {
+    final newest = state.thread?.messages.lastOrNull;
+    if (!_past || _loadingNewer || newest == null) return true;
+    _loadingNewer = true;
+    try {
+      final newer = await ChatPastReader(
+        ref.read(chatRepositoryProvider),
+        room,
+      ).pageAfter(newest);
+      if (!ref.mounted) return true;
+      await _cards.readWith(newer.messages);
+      final thread = state.thread;
+      if (!ref.mounted ||
+          !_past ||
+          thread?.messages.lastOrNull?.id != newest.id) {
+        return true;
+      }
+      state = _showing(
+        thread!.copyWith(
+          messages: appendNewerPage(thread.messages, newer.messages),
+        ),
+      );
+      if (!newer.hasNewer) _joinNewest();
+      return true;
+    } on ChatFailure {
+      return false;
+    } finally {
+      _loadingNewer = false;
+    }
+  }
+
+  /// Leaves the past for the newest messages, as the round arrow does
+  /// (V2SearchFoundCrew): what showed at the newest before shows again, or
+  /// the newest page is read, and the chat is marked read as it is when
+  /// it opens. When that read fails the phone's copy shows, as for a chat
+  /// opened offline; false with none, and the past still shows. True at
+  /// the newest already.
+  Future<bool> showNewest() async {
+    if (!_past) return true;
+    if (_showKeptNewest()) return true;
+    final ChatThread? thread;
+    try {
+      thread = await _read(startOver: true);
+    } on ChatFailure {
+      return _showCopyOfNewest();
+    } on ParallelWaitError<Object?, Object?> {
+      return _showCopyOfNewest();
+    }
+    if (!ref.mounted) return false;
+    if (thread == null) return !_past;
+    final missed = _missed;
+    _leavePast();
+    state = ChatThreadState(thread: thread);
+    unawaited(missed ? _show() : _keepCopy(thread));
+    return true;
+  }
+
+  /// Leaves the past for the phone's copy of the newest messages, if it
+  /// has one, until they can be read.
+  Future<bool> _showCopyOfNewest() async {
+    if (!ref.mounted) return false;
+    final copy = await _copy();
+    if (!ref.mounted || copy == null) return false;
+    if (!_past) return true;
+    await _cards.readWith(copy.thread.messages);
+    if (!ref.mounted) return false;
+    if (!_past) return true;
+    _leavePast();
+    _shownIsRead = false;
+    _hasOlder = false;
+    state = ChatThreadState(thread: copy.thread);
+    return true;
+  }
+
+  /// The screen that opened the past has closed. A thread another screen
+  /// still shows, the crew chat its search was opened from, goes back to
+  /// what it showed at the newest; one nobody else shows goes with its
+  /// screen, having marked nothing read.
+  void leavePast() {
+    if (!ref.mounted || !_past || _showKeptNewest() || _madeForPast) return;
+    // The other screen was still waiting for its first page.
+    _leavePast();
+    _shownIsRead = false;
+    state = const ChatThreadState(working: true);
+    unawaited(_show());
+  }
+
+  /// Shows again what showed at the newest before the past ([_newestKept]),
+  /// and reads it again quietly. False with nothing kept.
+  bool _showKeptNewest() {
+    final kept = _newestKept;
+    final shown = state.thread;
+    if (kept == null || shown == null) return false;
+    _leavePast();
+    _hasOlder = kept.hasOlder;
+    state = ChatThreadState(
+      thread: kept.thread.copyWith(
+        reported: shown.reported,
+        muted: shown.muted,
+      ),
+    );
+    unawaited(_show());
+    return true;
+  }
+
+  void _leavePast() {
+    _aroundId = null;
+    _newestKept = null;
+    _missed = false;
+  }
+
+  /// The past has been read on to the newest messages: from here it is
+  /// the chat as it stands. The newest page is read over it, which marks
+  /// the chat read.
+  void _joinNewest() {
+    final thread = state.thread;
+    _leavePast();
+    if (thread != null) state = ChatThreadState(thread: thread);
+    unawaited(_show());
+  }
+
+  /// Reads the stretch of the past showing again, from its first message
+  /// on, and the reports: after a Delete or a Report in it. Best effort:
+  /// when it fails, or the stretch has changed meanwhile, what shows
+  /// stays.
+  Future<void> _readPastAgain() async {
+    final shown = state.thread?.messages;
+    final first = shown?.firstOrNull;
+    if (shown == null || first == null) return;
+    final repository = ref.read(chatRepositoryProvider);
+    final ({List<ChatMessage> messages, bool hasNewer}) stretch;
+    final Set<String> reported;
+    try {
+      (stretch, reported) = await (
+        ChatPastReader(repository, room).stretch(first, shown.last),
+        repository.reportedMessageIds(),
+      ).wait;
+      if (ref.mounted) await _cards.readWith(stretch.messages);
+    } on ChatFailure {
+      return;
+    } on ParallelWaitError<Object?, Object?> {
+      return;
+    }
+    final thread = state.thread;
+    if (!ref.mounted || !_past || thread == null) return;
+    // Read on meanwhile, either way: only the reports are taken.
+    if (thread.messages.firstOrNull?.id != first.id ||
+        thread.messages.lastOrNull?.id != shown.last.id) {
+      state = _showing(thread.copyWith(reported: reported));
+      return;
+    }
+    final viewerId = ref.read(currentPersonProvider)?.id;
+    final messages = viewerId == null || _pending.isEmpty
+        ? stretch.messages
+        : withPendingReactions(
+            stretch.messages,
+            personId: viewerId,
+            pending: _pending,
+          );
+    state = _showing(thread.copyWith(messages: messages, reported: reported));
+    if (!stretch.hasNewer) _joinNewest();
+  }
+
+  /// [thread] showing, in the past or at the newest as the thread is.
+  ChatThreadState _showing(ChatThread thread) =>
+      ChatThreadState(thread: thread, past: _past);
 
   /// Reads the page before the oldest message showing, when there may be
   /// one, and puts it in front; one read at a time. False when the read
   /// failed: what shows stays, and the thread tries again on the reader's
-  /// next scroll. True otherwise, as when there was nothing to read.
+  /// next scroll. False too while the phone's copy of a chat longer than a
+  /// page shows: there may be older ones it doesn't hold. True otherwise,
+  /// as when there was nothing to read.
   Future<bool> loadOlder() async {
-    final oldest = state.thread?.messages.firstOrNull;
-    if (!_opened || !_hasOlder || _loadingOlder || oldest == null) return true;
+    final shown = state.thread?.messages;
+    if (!_shownIsRead && (shown?.length ?? 0) >= chatPageSize) return false;
+    final oldest = shown?.firstOrNull;
+    if (!(_opened || _past) || !_hasOlder || _loadingOlder || oldest == null) {
+      return true;
+    }
     _loadingOlder = true;
     try {
       final older = await ref
@@ -179,10 +474,8 @@ class ChatThreadController extends Notifier<ChatThreadState> {
         return true;
       }
       if (older.length < chatPageSize) _hasOlder = false;
-      state = ChatThreadState(
-        thread: thread!.copyWith(
-          messages: prependOlderPage(older, thread.messages),
-        ),
+      state = _showing(
+        thread!.copyWith(messages: prependOlderPage(older, thread.messages)),
       );
       return true;
     } on ChatFailure {
@@ -193,8 +486,13 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   }
 
   /// A change heard live: reads again, and marks the chat read, since the
-  /// person is looking at it.
+  /// person is looking at it. In the past they aren't: it waits until the
+  /// newest messages are read.
   Future<void> heard() async {
+    if (_past) {
+      _missed = true;
+      return;
+    }
     await refresh();
     if (!ref.mounted || !_opened) return;
     await _markRead(ref.read(chatRepositoryProvider));
@@ -206,21 +504,21 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   Future<bool> setMuted(bool muted) async {
     final before = state.thread;
     if (before == null) return false;
-    state = ChatThreadState(thread: before.copyWith(muted: muted));
+    state = _showing(before.copyWith(muted: muted));
     try {
       final saved = await ref
           .read(chatRepositoryProvider)
           .setMuted(room, muted: muted);
       final now = state.thread;
       if (ref.mounted && now != null) {
-        state = ChatThreadState(thread: now.copyWith(muted: saved));
+        state = _showing(now.copyWith(muted: saved));
         ref.invalidate(chatSummaryProvider(room));
       }
       return true;
     } on ChatFailure {
       final now = state.thread;
       if (ref.mounted && now != null) {
-        state = ChatThreadState(thread: now.copyWith(muted: before.muted));
+        state = _showing(now.copyWith(muted: before.muted));
       }
       return false;
     }
@@ -231,6 +529,10 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// once. False when it didn't go: offline ([chatCanReactProvider]),
   /// nothing to react to, or the server didn't take it, and then the
   /// message is back as it was, for the screen's toast.
+  ///
+  /// An emoji the server refuses because the group's Rounds+ has ended
+  /// (`ChatPlusOnly`) also puts the message back, but is true: there is
+  /// nothing to say or try again.
   Future<bool> react(String messageId, ChatReaction reaction) {
     final mine = _mineOn(messageId);
     return _setMine(messageId, mine == reaction ? null : reaction);
@@ -298,11 +600,15 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       }
       if (_reactCalls[messageId] == call) _settle(messageId);
       return true;
-    } on ChatFailure {
-      if (_reactCalls[messageId] != call || !ref.mounted) return false;
+    } on ChatFailure catch (failure) {
+      // An emoji where the group's Rounds+ has ended: the limits are read
+      // again, so the seventh spot goes, and nothing is said (limits-1).
+      final plusOnly = failure is ChatPlusOnly;
+      if (plusOnly && ref.mounted) unawaited(readChatLimitsAgain(ref, room));
+      if (_reactCalls[messageId] != call || !ref.mounted) return plusOnly;
       _settle(messageId);
       _applyMine(messageId, viewerId, before);
-      return false;
+      return plusOnly;
     }
   }
 
@@ -329,7 +635,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// list never jumping.
   void _setMessages(ChatThread thread, List<ChatMessage> messages) {
     if (identical(messages, thread.messages)) return;
-    state = ChatThreadState(thread: thread.copyWith(messages: messages));
+    state = _showing(thread.copyWith(messages: messages));
   }
 
   /// Reads the chat and shows it, keeping a copy on the phone; when that
@@ -343,7 +649,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     } on ParallelWaitError<Object?, Object?> {
       return _couldNotRead();
     }
-    if (thread == null || !ref.mounted) return;
+    if (thread == null || !ref.mounted || _past) return;
     state = ChatThreadState(thread: thread);
     unawaited(_keepCopy(thread));
   }
@@ -351,7 +657,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// A read failed: what shows stays. With nothing showing yet, the copy
   /// on the phone shows, or, with none, the failure.
   Future<void> _couldNotRead() async {
-    if (!ref.mounted) return;
+    if (!ref.mounted || _past) return;
     if (state.thread == null) {
       final copy = await _copy();
       if (!ref.mounted) return;
@@ -382,10 +688,11 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
   /// Keeps [thread] on the phone, in place of the copy before, best
   /// effort: when the phone can't write it, the chat still works online.
-  /// A crew chat's locked messages are left out ([_unlocked]).
+  /// A crew chat's locked messages are left out ([_unlocked]). A stretch of
+  /// the past is never kept: the copy is of the newest messages.
   Future<void> _keepCopy(ChatThread thread) async {
     final personId = ref.read(currentPersonProvider)?.id;
-    if (personId == null) return;
+    if (personId == null || _past) return;
     final copies = ref.read(chatThreadCopiesProvider);
     final kept = _unlocked(thread);
     try {
@@ -412,6 +719,12 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
     ref.listen(groupLimitsProvider(groupId), (before, now) {
       if (now.value?.crewChat != before?.value?.crewChat) keepAgain();
+      // Rounds+ is back and nothing is locked now: there may be messages
+      // before the oldest showing again (limits-1 Part C, Builds 7).
+      final wasLocked = before?.value?.crewChat.lockedBefore != null;
+      if (wasLocked && now.value?.crewChat.lockedBefore == null) {
+        _hasOlder = true;
+      }
     });
     ref.listen(crewChatKeepDaysProvider, (before, now) {
       if (now.value != before?.value) keepAgain();
@@ -484,6 +797,11 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   void _landed(ChatMessage message) {
     final thread = state.thread;
     if (message.room != room || thread == null || !ref.mounted) return;
+    // In the past it lands where it isn't looking: at the newest.
+    if (_past) {
+      _missed = true;
+      return;
+    }
     if (!thread.messages.any((shown) => shown.id == message.id)) {
       final messages = [...thread.messages, message]..sort(compareChatOrder);
       state = ChatThreadState(thread: thread.copyWith(messages: messages));
@@ -493,8 +811,9 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
   /// The chat as the server has it now, its newest page over the older
   /// pages showing, or null when a later read has started since, whose
-  /// answer wins.
-  Future<ChatThread?> _read() async {
+  /// answer wins. With [startOver] the newest page shows alone, whatever
+  /// shows now, as when the past is left for it ([showNewest]).
+  Future<ChatThread?> _read({bool startOver = false}) async {
     final read = ++_reads;
     final repository = ref.read(chatRepositoryProvider);
     // Until the first read lands; read before the state is set, in build.
@@ -512,7 +831,9 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     if (read != _reads || !ref.mounted) return null;
     // Before the first read lands, what shows is the phone's copy, if
     // anything: the server's page replaces it whole.
-    final shown = _opened ? state.thread?.messages : null;
+    final shown = (_opened || _shownIsRead) && !startOver
+        ? state.thread?.messages
+        : null;
     final merged = mergeNewestPage(
       shown ?? const [],
       page,
@@ -542,6 +863,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
           : null;
       ref.invalidate(chatSummaryProvider(room));
     }
+    _shownIsRead = true;
     return ChatThread(
       messages: messages,
       reported: reported,

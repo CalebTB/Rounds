@@ -94,6 +94,19 @@ void main() {
         ),
       );
 
+  /// The ground each button's circle is painted on.
+  List<Color?> circlesOf(WidgetTester tester) => tester
+      .widgetList<DecoratedBox>(
+        find.descendant(
+          of: find.byType(AppIconButton),
+          matching: find.byType(DecoratedBox),
+        ),
+      )
+      .map((box) => box.decoration as BoxDecoration)
+      .where((decoration) => decoration.shape == BoxShape.circle)
+      .map((decoration) => decoration.color)
+      .toList();
+
   testWidgets('on a sheet it is surface with the 2px fill edge, and its '
       'buttons are fill', (tester) async {
     await pumpComponent(tester, const _Held(max: 4));
@@ -104,7 +117,7 @@ void main() {
     expect(edge.width, Hairlines.ring);
     expect(box.borderRadius, BorderRadius.circular(AppRadii.radiusMd));
     expect(buttonsOf(tester), hasLength(2));
-    expect(buttonsOf(tester).every((button) => !button.raised), isTrue);
+    expect(circlesOf(tester), [colors.fill, colors.fill]);
   });
 
   testWidgets('on a page it keeps the hairline outline edge, as the event '
@@ -126,7 +139,7 @@ void main() {
     final edge = (box.border! as Border).top;
     expect(edge.color, colors.outline);
     expect(edge.width, const BorderSide().width);
-    expect(buttonsOf(tester).every((button) => !button.raised), isTrue);
+    expect(circlesOf(tester), [colors.fill, colors.fill]);
   });
 
   testWidgets('with no top, plus always can', (tester) async {

@@ -102,6 +102,16 @@ Deno.test("a reaction says who reacted how to your message, and a mention who me
   const haha = row("chat_reaction", { actor_name: "Priya", reaction: "haha", message: "Pie?" });
   assertEquals(wordsFor(haha, EASTERN), { title: "Holiday party", body: "Priya laughed at: Pie?" });
   assertEquals(wordsFor(row("chat_reaction", { actor_name: "Priya", reaction: "heart", message: "Pie?" }), EASTERN), null);
+  // limits-1: any emoji, from a group with Rounds+, is in the words itself.
+  const pie = row("chat_reaction", { actor_name: "Sam", reaction: "🥧", message: "I’ll bring the pie." });
+  assertEquals(wordsFor(pie, EASTERN), { title: "Holiday party", body: "Sam reacted 🥧: I’ll bring the pie." });
+  for (const one of ["❤️", "❤", "👍🏽", "👨‍👩‍👧‍👦", "🇺🇸", "1️⃣", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"]) {
+    const given = row("chat_reaction", { actor_name: "Sam", reaction: one, message: "Pie?" });
+    assertEquals(wordsFor(given, EASTERN), { title: "Holiday party", body: `Sam reacted ${one}: Pie?` });
+  }
+  for (const other of ["a", "ok 👍", "", 7, null, "👍".repeat(30)]) {
+    assertEquals(wordsFor(row("chat_reaction", { actor_name: "Sam", reaction: other, message: "Pie?" }), EASTERN), null);
+  }
   const mention = row("chat_mention", { actor_name: "Priya", message: "Jordan, plates?" });
   assertEquals(wordsFor(mention, EASTERN), { title: "Holiday party", body: "Priya mentioned you: Jordan, plates?" });
   assertEquals(wordsFor(row("chat_mention", { actor_name: "Priya" }), EASTERN), null);
@@ -240,6 +250,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushCrewMessage", "pushCrewHeadcount", "pushChatPoll",
     "pushBirthdayHeadsUp", "pushBirthdayLastCall", "pushBirthdayCard", "pushBirthdayCardUpdate",
     "pushBirthdayToday", "pushBirthdayTodayCard", "pushBirthdayTodayCardOne",
+    "pushChatReactionEmoji",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

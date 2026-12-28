@@ -9055,16 +9055,6 @@
       }
     }
   },
-  "appIconLockedLabel": "{name}, part of Rounds+",
-  "@appIconLockedLabel": {
-    "description": "What a screen reader hears for an icon behind the padlock, in the app icon picker of a person without Rounds+ (V2AppIconLocked). {name} is the icon's name. plus-2 Part B.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Coral"
-      }
-    }
-  },
   "appIconFoot": "All but Standard come with Rounds+ in {group}. If it ends, your icon goes back to Standard.",
   "@appIconFoot": {
     "description": "Under the list in the app icon picker, for a person in a group with Rounds+ (V2AppIconPick). {group} is that group's name. plus-2 Part B.",
@@ -9074,18 +9064,6 @@
         "example": "The Usuals"
       }
     }
-  },
-  "appIconPlusChip": "Rounds+",
-  "@appIconPlusChip": {
-    "description": "The chip beside a padlock on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
-  },
-  "appIconLockedBody": "With Rounds+, everyone in the group can pick their own icon.",
-  "@appIconLockedBody": {
-    "description": "On the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
-  },
-  "appIconSeePlus": "See Rounds+",
-  "@appIconSeePlus": {
-    "description": "The button on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B."
   },
   "appIconFailed": "Couldn’t change your icon.",
   "@appIconFailed": {
@@ -14205,32 +14183,6 @@
   "@photosAlbumLoadFailedMessage": {
     "description": "The album when its first load failed: the line under the heading, as V2PhotosError words it."
   },
-  "photosLockedSeePlus": "See Rounds+",
-  "@photosLockedSeePlus": {
-    "description": "The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked."
-  },
-  "photosLockedChip": "Rounds+",
-  "@photosLockedChip": {
-    "description": "The chip at the top of a free group's Photos page, beside a padlock: what opens photos (V2PhotosLocked). Photos piece 1, Part E."
-  },
-  "photosLockedExamples": "Example photos",
-  "@photosLockedExamples": {
-    "description": "What a screen reader hears for the three sample pictures under the padlock on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E."
-  },
-  "photosLockedTitle": "Keep this night’s photos",
-  "@photosLockedTitle": {
-    "description": "The heading on a free group's Photos page, on a past event (V2PhotosLocked). Photos piece 1, Part E."
-  },
-  "photosLockedBody": "{count, plural, =0{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =1{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =2{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.} other{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all {count} of you.}}",
-  "@photosLockedBody": {
-    "description": "Under the heading on a free group's Photos page (V2PhotosLocked). {count} is how many people are in the group; 0 while it isn't known, which leaves the last sentence out, as a group of one does. Photos piece 1, Part E.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "8"
-      }
-    }
-  },
   "photosLockedEndedOn": "Rounds+ ended on {date}",
   "@photosLockedEndedOn": {
     "description": "The line over a group's photos once its Rounds+ has ended, on an event's Photos page and in the album (V2PhotosLapsed, V2AlbumLapsed). {date} is the day it ended, such as Mar 3. Photos piece 1, Part E.",
@@ -14249,9 +14201,332 @@
   "@photosLockedEndedKept": {
     "description": "Under “Rounds+ ended on Mar 3”: what still works (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
   },
-  "photosLockedRenew": "Renew",
-  "@photosLockedRenew": {
-    "description": "The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E."
+  "chatReactMoreLabel": "React with another emoji",
+  "@chatReactMoreLabel": {
+    "description": "Chat: what a screen reader hears for the seventh spot at the end of the hold menu's reaction row, a face with a plus, which opens the phone's emoji keyboard or picker (V2ReactMore). Only shown where the chat's group has Rounds+; nothing is said without it. limits-1, Part B."
+  },
+  "chatEmojiPickLabel": "Pick an emoji",
+  "@chatEmojiPickLabel": {
+    "description": "Chat: what a screen reader hears for the seventh spot while the phone's emoji keyboard or picker is open from it, a ring with a caret waiting for an emoji (V2EmojiPick, V2EmojiPickDroid). limits-1, Part B."
+  },
+  "chatEmojiLetterHint": "That’s a letter. Tap ☺ on your keyboard for emoji.",
+  "@chatEmojiLetterHint": {
+    "description": "Chat: the line under the held message after a letter was typed where an emoji was wanted, when the keyboard was switched to letters. Nothing is sent (V2EmojiLetters; limits-1, Decided 10). limits-1, Part B."
+  },
+  "pushChatReactionEmojiTitle": "{title}",
+  "@pushChatReactionEmojiTitle": {
+    "description": "Push, an emoji reaction to your message in a chat (chat_reaction, reaction an emoji, from a group with Rounds+): the push's title, the event's title, or the group's name for a crew chat. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionEmojiBody": "{name} reacted {emoji}: {message}",
+  "@pushChatReactionEmojiBody": {
+    "description": "Push, an emoji reaction to your message: the reactor's first name, the emoji itself, and the start of your message, cut to 200 characters with an ellipsis (limits-1, Decided 19). No board draws it. Tapping it opens the chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "emoji": {
+        "type": "String",
+        "example": "🥧"
+      },
+      "message": {
+        "type": "String",
+        "example": "I’ll bring the pie."
+      }
+    }
+  },
+  "limitsPollMoreChoices": "{count, plural, =1{and 1 more choice} other{and {count} more choices}}",
+  "@limitsPollMoreChoices": {
+    "description": "Under the first six choices of a longer poll in a chat: opens the rest in place (V2PollCardTwelve). {count} is how many more there are. Limits piece 1, Part C: its words go under this one, all starting limits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "limitsShowFewer": "Show fewer",
+  "@limitsShowFewer": {
+    "description": "Under a longer poll's choices once the rest are open, and under your wishlist once all its links show: folds them away again (V2PollCardTwelveOpen, V2WishManyOpen). limits-1 Part C."
+  },
+  "limitsWishShowAll": "Show all {count} links",
+  "@limitsWishShowAll": {
+    "description": "Under the first ten links of your own wishlist when it holds more: opens the rest in place (V2WishMany, V2WishLapsed). {count} is every link on the list, always more than ten. limits-1 Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "22"
+      }
+    }
+  },
+  "limitsChatKept": "Messages are kept",
+  "@limitsChatKept": {
+    "description": "The small line at the top of the crew chat of a group whose messages are kept, beside a tick (V2CrewChatKept). Other groups read crewChatNotice. limits-1 Part C."
+  },
+  "limitsChatKeptEmpty": "Everyone in the group can read this chat. Messages are kept.",
+  "@limitsChatKeptEmpty": {
+    "description": "The empty crew chat of a group whose messages are kept: the line under the title (V2CrewChatKeptEmpty). Other groups read crewChatEmptyMessage. limits-1 Part C."
+  },
+  "limitsChatLocked": "Older messages are locked until Rounds+ is renewed. They’re deleted on {day}.",
+  "@limitsChatLocked": {
+    "description": "The grey line in the crew chat of a group whose Rounds+ has ended, where its locked messages start; tapping it opens Rounds+ (V2CrewChatLocked). {day} is the day they are deleted, on this phone's calendar. Only such a group sees it. limits-1 Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Thu, Jan 14"
+      }
+    }
+  },
+  "limitsChatClearing": "Without Rounds+, messages over a year old are deleted on {day}.",
+  "@limitsChatClearing": {
+    "description": "The grey line the crew chat of a group whose Rounds+ has ended gets 14 days before its older messages are deleted (V2CrewChatClearing). {day} is that day, on this phone's calendar. Only such a group gets it, and it stays after a renewal. limits-1 Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Thu, Jan 14"
+      }
+    }
+  },
+  "searchGlass": "Search",
+  "@searchGlass": {
+    "description": "The magnifying glass on the Events tab, for a screen reader (V2SearchFromEvents). Only a group with Rounds+ has it. Search piece 1, Part B: its words go under this one, all starting search."
+  },
+  "searchBack": "Search",
+  "@searchBack": {
+    "description": "The back label of a page opened from a search result (V2SearchFoundEvent)."
+  },
+  "searchFieldHint": "Search {group}",
+  "@searchFieldHint": {
+    "description": "Search: the field's words before anything is typed, with the group's name (V2SearchEmpty: Search The Usuals).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "searchCancel": "Cancel",
+  "@searchCancel": {
+    "description": "Search: closes search, beside the field (V2SearchEmpty)."
+  },
+  "searchClear": "Clear",
+  "@searchClear": {
+    "description": "Search: the round x in the field, for a screen reader. Empties the field (V2SearchTyping)."
+  },
+  "searchKindEvents": "Events",
+  "@searchKindEvents": {
+    "description": "Search: the events row before typing, and the heading over the events found (V2SearchEmpty, V2SearchResults)."
+  },
+  "searchKindMessages": "Messages",
+  "@searchKindMessages": {
+    "description": "Search: the messages row before typing, and the heading over the messages found (V2SearchEmpty, V2SearchResults)."
+  },
+  "searchKindPlaces": "Places",
+  "@searchKindPlaces": {
+    "description": "Search: the places row before typing, and the heading over the places found (V2SearchEmpty, V2SearchResults)."
+  },
+  "searchIntroEvents": "By name or place, past ones too",
+  "@searchIntroEvents": {
+    "description": "Search, before typing: what it finds among events (V2SearchEmpty)."
+  },
+  "searchIntroMessages": "In the crew chat and event chats",
+  "@searchIntroMessages": {
+    "description": "Search, before typing: where it finds messages (V2SearchEmpty)."
+  },
+  "searchIntroPlaces": "Anywhere the group has been",
+  "@searchIntroPlaces": {
+    "description": "Search, before typing: what it finds among places (V2SearchEmpty)."
+  },
+  "searchShowAll": "Show all {count}",
+  "@searchShowAll": {
+    "description": "Search: beside a heading with more than three found, shows them all (V2SearchResults: Show all 5).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "searchShowFewer": "Show fewer",
+  "@searchShowFewer": {
+    "description": "Search: beside the heading while all of one kind show, goes back to three of each (V2SearchAll)."
+  },
+  "searchNewestOnly": "Showing the newest {count}. Add another word to find older ones.",
+  "@searchNewestOnly": {
+    "description": "Search: under all of one kind when there are more than it shows (V2SearchMore).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "searchNothingTitle": "Nothing for “{query}”",
+  "@searchNothingTitle": {
+    "description": "Search: nothing found, with what was typed (V2SearchNothing).",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "lkae"
+      }
+    }
+  },
+  "searchNothingBody": "Try fewer letters or another word. Messages that have cleared can’t be found.",
+  "@searchNothingBody": {
+    "description": "Search: under the nothing found title (V2SearchNothing)."
+  },
+  "searchOfflineTitle": "Search needs a connection",
+  "@searchOfflineTitle": {
+    "description": "Search with no connection (V2SearchOffline)."
+  },
+  "searchOfflineBody": "Your words stay here. It searches when you’re back.",
+  "@searchOfflineBody": {
+    "description": "Search with no connection: under the title (V2SearchOffline)."
+  },
+  "searchFailedTitle": "That search didn’t load",
+  "@searchFailedTitle": {
+    "description": "Search: the search failed (V2SearchFailed)."
+  },
+  "searchFailedBody": "Your words are still here.",
+  "@searchFailedBody": {
+    "description": "Search: under the failed title (V2SearchFailed)."
+  },
+  "searchFailedRetry": "Try again",
+  "@searchFailedRetry": {
+    "description": "Search: searches again after a failure (V2SearchFailed)."
+  },
+  "searchEventDay": "{day}",
+  "@searchEventDay": {
+    "description": "Search: an event's day on this phone's calendar, in its row (V2SearchResults: Fri, Jan 1), in the phone's region's order.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Fri, Jan 1"
+      }
+    }
+  },
+  "searchEventDayOfYear": "{day}",
+  "@searchEventDayOfYear": {
+    "description": "Search: the same for an event in an earlier year, with its year, so it can't be taken for this year's.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMEd",
+        "example": "Sat, Jul 18, 2025"
+      }
+    }
+  },
+  "searchMessageYou": "You",
+  "@searchMessageYou": {
+    "description": "Search: the name on a message the person wrote themselves (V2SearchResults)."
+  },
+  "searchMessageSomeone": "Someone",
+  "@searchMessageSomeone": {
+    "description": "Search: the name on a message whose writer has left the group."
+  },
+  "searchMessageCrewChat": "Crew chat",
+  "@searchMessageCrewChat": {
+    "description": "Search: under a message found in the crew chat, where it was written (V2SearchResults). A message in an event's chat shows the event's name there."
+  },
+  "searchMessageWeekday": "{day}",
+  "@searchMessageWeekday": {
+    "description": "Search: when a message of the last week was written (V2SearchResults: Tuesday).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Tuesday"
+      }
+    }
+  },
+  "searchMessageDay": "{day}",
+  "@searchMessageDay": {
+    "description": "Search: when an older message of this year was written (V2SearchResults: Jul 19).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Jul 19"
+      }
+    }
+  },
+  "searchMessageDayOfYear": "{day}",
+  "@searchMessageDayOfYear": {
+    "description": "Search: when a message of an earlier year was written, with its year.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd",
+        "example": "Jul 19, 2025"
+      }
+    }
+  },
+  "searchMessageSpoken": "{name}, {when}. {words} {where}",
+  "@searchMessageSpoken": {
+    "description": "Search: a found message, for a screen reader: who wrote it, when, what it says and where.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Riley"
+      },
+      "when": {
+        "type": "String",
+        "example": "Tuesday"
+      },
+      "words": {
+        "type": "String",
+        "example": "Lake day before it gets cold?"
+      },
+      "where": {
+        "type": "String",
+        "example": "Crew chat"
+      }
+    }
+  },
+  "searchPlaceEvents": "{count, plural, =1{1 event} other{{count} events}}",
+  "@searchPlaceEvents": {
+    "description": "Search: how many events were at a place, at the end of its row (V2SearchResults: 2 events).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "searchPlaceDirections": "Directions",
+  "@searchPlaceDirections": {
+    "description": "Search, a place's sheet: opens the phone's maps app with directions to it (V2SearchPlace)."
+  },
+  "searchPlaceLatest": "Latest here",
+  "@searchPlaceLatest": {
+    "description": "Search, a place's sheet: the heading over the latest event there (V2SearchPlace)."
+  },
+  "searchPlaceMore": "{count, plural, =1{1 more event here} other{{count} more events here}}",
+  "@searchPlaceMore": {
+    "description": "Search, a place's sheet: how many other events were there, at the end of the latest one's line (V2SearchPlace: 1 more event here).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "searchMessageGone": "That message isn’t there anymore",
+  "@searchMessageGone": {
+    "description": "Search: the toast over the results when a found message was tapped and has been deleted, cleared or blocked since (V2SearchGone). The results stay as they are. Search piece 1, Part C: its words go under this one."
+  },
+  "searchToNewest": "Go to the newest messages",
+  "@searchToNewest": {
+    "description": "Chat: what a screen reader hears for the round arrow over the message box of a chat a search result opened on an old message (V2SearchFoundCrew, Motion 77). Tapping it takes the chat to its newest messages. Search piece 1, Part C."
   },
   "photosAskTitle": "Got photos from last night?",
   "@photosAskTitle": {

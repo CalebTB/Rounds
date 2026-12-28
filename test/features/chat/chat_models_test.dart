@@ -108,6 +108,51 @@ void main() {
     });
   });
 
+  group('the line 14 days before a lapsed group\'s old messages go '
+      '(limits-1)', () {
+    final warning = line({
+      'line': 'chat_clearing',
+      'clears_at': '2027-01-14T09:00:00+00:00',
+    });
+
+    test('reads the moment they go, and words it with this phone\'s day', () {
+      expect(warning.isSystem, isTrue);
+      expect(
+        warning.line,
+        ChatLineClearing(clearsAt: DateTime.utc(2027, 1, 14, 9)),
+      );
+      // 3 AM on the 14th in Central.
+      expect(
+        said(warning),
+        'Without Rounds+, messages over a year old are deleted on Thu, '
+        'Jan 14.',
+      );
+      // An hour to midnight on the 13th in Central.
+      expect(
+        said(
+          line({
+            'line': 'chat_clearing',
+            'clears_at': '2027-01-14T05:00:00+00:00',
+          }),
+        ),
+        'Without Rounds+, messages over a year old are deleted on Wed, '
+        'Jan 13.',
+      );
+    });
+
+    test('goes into the phone\'s copy and reads back the same', () {
+      final kept = warning.line!.toData();
+      expect(kept['line'], 'chat_clearing');
+      expect(ChatLine.fromData(Map<String, dynamic>.of(kept)), warning.line);
+    });
+
+    test('one with no moment, or one that can\'t be read, reads as no '
+        'line', () {
+      expect(line({'line': 'chat_clearing'}).line, isNull);
+      expect(line({'line': 'chat_clearing', 'clears_at': 'soon'}).line, isNull);
+    });
+  });
+
   test('the Chat card reads its one row, and an empty chat reads none', () {
     final summary = ChatSummary.fromRow({
       'last_message_id': 'm9',

@@ -7960,35 +7960,11 @@ abstract class AppLocalizations {
   /// **'{name}, on now'**
   String appIconOnNow(String name);
 
-  /// What a screen reader hears for an icon behind the padlock, in the app icon picker of a person without Rounds+ (V2AppIconLocked). {name} is the icon's name. plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, part of Rounds+'**
-  String appIconLockedLabel(String name);
-
   /// Under the list in the app icon picker, for a person in a group with Rounds+ (V2AppIconPick). {group} is that group's name. plus-2 Part B.
   ///
   /// In en, this message translates to:
   /// **'All but Standard come with Rounds+ in {group}. If it ends, your icon goes back to Standard.'**
   String appIconFoot(String group);
-
-  /// The chip beside a padlock on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'Rounds+'**
-  String get appIconPlusChip;
-
-  /// On the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'With Rounds+, everyone in the group can pick their own icon.'**
-  String get appIconLockedBody;
-
-  /// The button on the card under the app icon picker's list, for a person without Rounds+ (V2AppIconLocked). plus-2 Part B.
-  ///
-  /// In en, this message translates to:
-  /// **'See Rounds+'**
-  String get appIconSeePlus;
 
   /// The toast when the phone refuses to change the app icon, beside Retry (Motion 63, build notes). plus-2 Part B.
   ///
@@ -12712,36 +12688,6 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again. Nothing has been lost.'**
   String get photosAlbumLoadFailedMessage;
 
-  /// The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'See Rounds+'**
-  String get photosLockedSeePlus;
-
-  /// The chip at the top of a free group's Photos page, beside a padlock: what opens photos (V2PhotosLocked). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Rounds+'**
-  String get photosLockedChip;
-
-  /// What a screen reader hears for the three sample pictures under the padlock on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Example photos'**
-  String get photosLockedExamples;
-
-  /// The heading on a free group's Photos page, on a past event (V2PhotosLocked). Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep this night’s photos'**
-  String get photosLockedTitle;
-
-  /// Under the heading on a free group's Photos page (V2PhotosLocked). {count} is how many people are in the group; 0 while it isn't known, which leaves the last sentence out, as a group of one does. Photos piece 1, Part E.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =1{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.} =2{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.} other{With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all {count} of you.}}'**
-  String photosLockedBody(int count);
-
   /// The line over a group's photos once its Rounds+ has ended, on an event's Photos page and in the album (V2PhotosLapsed, V2AlbumLapsed). {date} is the day it ended, such as Mar 3. Photos piece 1, Part E.
   ///
   /// In en, this message translates to:
@@ -12760,11 +12706,298 @@ abstract class AppLocalizations {
   /// **'You can still see and save every photo.'**
   String get photosLockedEndedKept;
 
-  /// The button on the line over a group's photos once its Rounds+ has ended (V2PhotosLapsed, V2AlbumLapsed). Photos piece 1, Part E.
+  /// Chat: what a screen reader hears for the seventh spot at the end of the hold menu's reaction row, a face with a plus, which opens the phone's emoji keyboard or picker (V2ReactMore). Only shown where the chat's group has Rounds+; nothing is said without it. limits-1, Part B.
   ///
   /// In en, this message translates to:
-  /// **'Renew'**
-  String get photosLockedRenew;
+  /// **'React with another emoji'**
+  String get chatReactMoreLabel;
+
+  /// Chat: what a screen reader hears for the seventh spot while the phone's emoji keyboard or picker is open from it, a ring with a caret waiting for an emoji (V2EmojiPick, V2EmojiPickDroid). limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an emoji'**
+  String get chatEmojiPickLabel;
+
+  /// Chat: the line under the held message after a letter was typed where an emoji was wanted, when the keyboard was switched to letters. Nothing is sent (V2EmojiLetters; limits-1, Decided 10). limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s a letter. Tap ☺ on your keyboard for emoji.'**
+  String get chatEmojiLetterHint;
+
+  /// Push, an emoji reaction to your message in a chat (chat_reaction, reaction an emoji, from a group with Rounds+): the push's title, the event's title, or the group's name for a crew chat. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionEmojiTitle(String title);
+
+  /// Push, an emoji reaction to your message: the reactor's first name, the emoji itself, and the start of your message, cut to 200 characters with an ellipsis (limits-1, Decided 19). No board draws it. Tapping it opens the chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. limits-1, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reacted {emoji}: {message}'**
+  String pushChatReactionEmojiBody(String name, String emoji, String message);
+
+  /// Under the first six choices of a longer poll in a chat: opens the rest in place (V2PollCardTwelve). {count} is how many more there are. Limits piece 1, Part C: its words go under this one, all starting limits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more choice} other{and {count} more choices}}'**
+  String limitsPollMoreChoices(int count);
+
+  /// Under a longer poll's choices once the rest are open, and under your wishlist once all its links show: folds them away again (V2PollCardTwelveOpen, V2WishManyOpen). limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get limitsShowFewer;
+
+  /// Under the first ten links of your own wishlist when it holds more: opens the rest in place (V2WishMany, V2WishLapsed). {count} is every link on the list, always more than ten. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count} links'**
+  String limitsWishShowAll(int count);
+
+  /// The small line at the top of the crew chat of a group whose messages are kept, beside a tick (V2CrewChatKept). Other groups read crewChatNotice. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are kept'**
+  String get limitsChatKept;
+
+  /// The empty crew chat of a group whose messages are kept: the line under the title (V2CrewChatKeptEmpty). Other groups read crewChatEmptyMessage. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group can read this chat. Messages are kept.'**
+  String get limitsChatKeptEmpty;
+
+  /// The grey line in the crew chat of a group whose Rounds+ has ended, where its locked messages start; tapping it opens Rounds+ (V2CrewChatLocked). {day} is the day they are deleted, on this phone's calendar. Only such a group sees it. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Older messages are locked until Rounds+ is renewed. They’re deleted on {day}.'**
+  String limitsChatLocked(DateTime day);
+
+  /// The grey line the crew chat of a group whose Rounds+ has ended gets 14 days before its older messages are deleted (V2CrewChatClearing). {day} is that day, on this phone's calendar. Only such a group gets it, and it stays after a renewal. limits-1 Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Without Rounds+, messages over a year old are deleted on {day}.'**
+  String limitsChatClearing(DateTime day);
+
+  /// The magnifying glass on the Events tab, for a screen reader (V2SearchFromEvents). Only a group with Rounds+ has it. Search piece 1, Part B: its words go under this one, all starting search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchGlass;
+
+  /// The back label of a page opened from a search result (V2SearchFoundEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchBack;
+
+  /// Search: the field's words before anything is typed, with the group's name (V2SearchEmpty: Search The Usuals).
+  ///
+  /// In en, this message translates to:
+  /// **'Search {group}'**
+  String searchFieldHint(String group);
+
+  /// Search: closes search, beside the field (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get searchCancel;
+
+  /// Search: the round x in the field, for a screen reader. Empties the field (V2SearchTyping).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
+
+  /// Search: the events row before typing, and the heading over the events found (V2SearchEmpty, V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get searchKindEvents;
+
+  /// Search: the messages row before typing, and the heading over the messages found (V2SearchEmpty, V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get searchKindMessages;
+
+  /// Search: the places row before typing, and the heading over the places found (V2SearchEmpty, V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get searchKindPlaces;
+
+  /// Search, before typing: what it finds among events (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'By name or place, past ones too'**
+  String get searchIntroEvents;
+
+  /// Search, before typing: where it finds messages (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'In the crew chat and event chats'**
+  String get searchIntroMessages;
+
+  /// Search, before typing: what it finds among places (V2SearchEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Anywhere the group has been'**
+  String get searchIntroPlaces;
+
+  /// Search: beside a heading with more than three found, shows them all (V2SearchResults: Show all 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String searchShowAll(int count);
+
+  /// Search: beside the heading while all of one kind show, goes back to three of each (V2SearchAll).
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get searchShowFewer;
+
+  /// Search: under all of one kind when there are more than it shows (V2SearchMore).
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {count}. Add another word to find older ones.'**
+  String searchNewestOnly(int count);
+
+  /// Search: nothing found, with what was typed (V2SearchNothing).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for “{query}”'**
+  String searchNothingTitle(String query);
+
+  /// Search: under the nothing found title (V2SearchNothing).
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer letters or another word. Messages that have cleared can’t be found.'**
+  String get searchNothingBody;
+
+  /// Search with no connection (V2SearchOffline).
+  ///
+  /// In en, this message translates to:
+  /// **'Search needs a connection'**
+  String get searchOfflineTitle;
+
+  /// Search with no connection: under the title (V2SearchOffline).
+  ///
+  /// In en, this message translates to:
+  /// **'Your words stay here. It searches when you’re back.'**
+  String get searchOfflineBody;
+
+  /// Search: the search failed (V2SearchFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'That search didn’t load'**
+  String get searchFailedTitle;
+
+  /// Search: under the failed title (V2SearchFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'Your words are still here.'**
+  String get searchFailedBody;
+
+  /// Search: searches again after a failure (V2SearchFailed).
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get searchFailedRetry;
+
+  /// Search: an event's day on this phone's calendar, in its row (V2SearchResults: Fri, Jan 1), in the phone's region's order.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchEventDay(DateTime day);
+
+  /// Search: the same for an event in an earlier year, with its year, so it can't be taken for this year's.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchEventDayOfYear(DateTime day);
+
+  /// Search: the name on a message the person wrote themselves (V2SearchResults).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get searchMessageYou;
+
+  /// Search: the name on a message whose writer has left the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get searchMessageSomeone;
+
+  /// Search: under a message found in the crew chat, where it was written (V2SearchResults). A message in an event's chat shows the event's name there.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get searchMessageCrewChat;
+
+  /// Search: when a message of the last week was written (V2SearchResults: Tuesday).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchMessageWeekday(DateTime day);
+
+  /// Search: when an older message of this year was written (V2SearchResults: Jul 19).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchMessageDay(DateTime day);
+
+  /// Search: when a message of an earlier year was written, with its year.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String searchMessageDayOfYear(DateTime day);
+
+  /// Search: a found message, for a screen reader: who wrote it, when, what it says and where.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {when}. {words} {where}'**
+  String searchMessageSpoken(
+    String name,
+    String when,
+    String words,
+    String where,
+  );
+
+  /// Search: how many events were at a place, at the end of its row (V2SearchResults: 2 events).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event} other{{count} events}}'**
+  String searchPlaceEvents(int count);
+
+  /// Search, a place's sheet: opens the phone's maps app with directions to it (V2SearchPlace).
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get searchPlaceDirections;
+
+  /// Search, a place's sheet: the heading over the latest event there (V2SearchPlace).
+  ///
+  /// In en, this message translates to:
+  /// **'Latest here'**
+  String get searchPlaceLatest;
+
+  /// Search, a place's sheet: how many other events were there, at the end of the latest one's line (V2SearchPlace: 1 more event here).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more event here} other{{count} more events here}}'**
+  String searchPlaceMore(int count);
+
+  /// Search: the toast over the results when a found message was tapped and has been deleted, cleared or blocked since (V2SearchGone). The results stay as they are. Search piece 1, Part C: its words go under this one.
+  ///
+  /// In en, this message translates to:
+  /// **'That message isn’t there anymore'**
+  String get searchMessageGone;
+
+  /// Chat: what a screen reader hears for the round arrow over the message box of a chat a search result opened on an old message (V2SearchFoundCrew, Motion 77). Tapping it takes the chat to its newest messages. Search piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the newest messages'**
+  String get searchToNewest;
 
   /// The card the event's chat posts the morning after an event, asking for photos (V2ChatPhotoAsk). Photos piece 2, Part A: its words go under this one, all starting photosAsk.
   ///

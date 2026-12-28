@@ -55,11 +55,27 @@ extension AnswersWords on AppLocalizations {
     AnswersTable table,
     PhoneTimeZone zone, {
     required bool twentyFourHour,
+  }) => switch (pollAnswersTimeAlone(
+    table,
+    zone,
+    twentyFourHour: twentyFourHour,
+  )) {
+    null => null,
+    final time => pollAnswersAllAt(time),
+  };
+
+  /// "7 PM": that time alone, for where the names have little room
+  /// (V2DaysTenGridLarge), or null for a poll with no time.
+  String? pollAnswersTimeAlone(
+    AnswersTable table,
+    PhoneTimeZone zone, {
+    required bool twentyFourHour,
   }) {
     if (table.days.isEmpty) return null;
     return switch (table.days.first.start) {
-      StartsAt(:final moment) => pollAnswersAllAt(
-        eventClockTime(zone.wallClock(moment), twentyFourHour: twentyFourHour),
+      StartsAt(:final moment) => eventClockTime(
+        zone.wallClock(moment),
+        twentyFourHour: twentyFourHour,
       ),
       StartsOn() => null,
     };

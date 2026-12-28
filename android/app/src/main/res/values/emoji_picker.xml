@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The theme Google's emoji picker is made in (EmojiPicker.kt, limits-1).
+         The picker is made light or dark from the colour the app sends,
+         whatever the phone's own setting. -->
+    <style name="EmojiPicker" parent="Theme.AppCompat.DayNight" />
+</resources>

@@ -188,11 +188,22 @@ void main() {
       );
     });
 
-    testWidgets('stays once Rounds+ has ended', (tester) async {
+    testWidgets('stays once Rounds+ has ended, while there are photos', (
+      tester,
+    ) async {
       final album = AlbumWorld(album: boardAlbum, pass: lapsed);
       await album.pump(tester);
       await openManage(tester);
       expect(_open(tester, onManage(find.byType(AlbumManageRow))), isTrue);
+    });
+
+    testWidgets('goes once Rounds+ has ended with nothing in the album', (
+      tester,
+    ) async {
+      final album = AlbumWorld(pass: lapsed);
+      await album.pump(tester);
+      await openManage(tester);
+      expect(_open(tester, onManage(find.byType(AlbumManageRow))), isFalse);
     });
 
     testWidgets('a group that never had Rounds+ has no row, and Mute this '

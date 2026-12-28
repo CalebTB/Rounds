@@ -27,6 +27,9 @@ import UIKit
         result(nil)
       }
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "EmojiKeyboard") {
+      EmojiKeyboard.shared.start(messenger: registrar.messenger())
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppIconSwitch") {
       let channel = FlutterMethodChannel(
         name: "rounds/app_icon",

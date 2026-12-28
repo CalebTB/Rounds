@@ -14,7 +14,8 @@ import 'supabase_chat_changes.dart';
 /// and the server functions `send_message`, `delete_message`,
 /// `report_message`, `set_chat_muted`, `mark_chat_read` and `chat_summary`
 /// (Sprint 9's migration), and `react_to_message` and `take_back_reaction`
-/// (chat piece 1's).
+/// (chat piece 1's). A reaction is one of the six names or one emoji
+/// (limits-1).
 ///
 /// A group's crew chat ([GroupChatRoom], Chat piece 2): `group_messages`
 /// and `group_message_reactions`, read the same way, and
@@ -38,6 +39,9 @@ class SupabaseChatRepository implements ChatRepository {
   final SupabaseChatChanges _changes;
 
   static const _reports = 'reports';
+
+  /// The server's code for an emoji in a chat whose group has no Rounds+.
+  static const _plusOnly = 'RD105';
 
   /// Newest first from the chat's `(room, created_at)` index, cut at
   /// [before] by its moment and then its id, so messages sharing a moment
@@ -63,9 +67,31 @@ class SupabaseChatRepository implements ChatRepository {
     ]);
   });
 
+  /// Oldest first from the same index, from [from] on: its moment and a
+  /// later id, or a later moment.
+  @override
+  Future<List<ChatMessage>> messagesFrom(
+    ChatRoom room,
+    ChatMessage from, {
+    int limit = chatPageSize,
+  }) => _call(() async {
+    final names = _ChatNames.of(room);
+    final rows = await _client
+        .from(names.messages)
+        .select(names.messageColumns)
+        .eq(names.roomColumn, _idOf(room))
+        .or(fromOn(from))
+        .order('created_at', ascending: true)
+        .order('id', ascending: true)
+        .limit(limit);
+    return _withReactions(names, [
+      for (final row in rows) ChatMessage.fromRow(row),
+    ]);
+  });
+
   /// [page] with each message's reactions, read in one request for the
   /// whole page, oldest first; none is read for an empty page. A reaction
-  /// this build doesn't know is left out.
+  /// that is neither one of the six nor one emoji is left out.
   Future<List<ChatMessage>> _withReactions(
     _ChatNames names,
     List<ChatMessage> page,
@@ -114,6 +140,15 @@ class SupabaseChatRepository implements ChatRepository {
     return 'created_at.lt."$at",and(created_at.eq."$at",id.lt."$id")';
   }
 
+  /// The PostgREST filter for [message] and the messages sent after it: a
+  /// later moment, or the same moment and its id or a greater one.
+  @visibleForTesting
+  static String fromOn(ChatMessage message) {
+    final at = message.sentAt.toUtc().toIso8601String();
+    final id = message.id;
+    return 'created_at.gt."$at",and(created_at.eq."$at",id.gte."$id")';
+  }
+
   @override
   Future<Set<String>> reportedMessageIds() => _call(() async {
     // The access rules show a person only their own reports.
@@ -147,14 +182,22 @@ class SupabaseChatRepository implements ChatRepository {
     return ChatMessage.fromRow(row);
   });
 
+  /// The emoji itself is the reaction's name (limits-1). The server takes
+  /// one only where the chat's group has Rounds+, and says RD105
+  /// otherwise: [ChatPlusOnly].
   @override
   Future<void> react(ChatRoom room, String messageId, ChatReaction reaction) =>
-      _call(
-        () => _client.rpc<dynamic>(
-          _ChatNames.of(room).react,
-          params: {'message_id': messageId, 'reaction': reaction.wireName},
-        ),
-      );
+      _call(() async {
+        try {
+          await _client.rpc<dynamic>(
+            _ChatNames.of(room).react,
+            params: {'message_id': messageId, 'reaction': reaction.wireName},
+          );
+        } on PostgrestException catch (error) {
+          if (error.code == _plusOnly) throw const ChatPlusOnly();
+          rethrow;
+        }
+      });
 
   @override
   Future<void> takeBack(ChatRoom room, String messageId) => _call(
@@ -247,6 +290,9 @@ class SupabaseChatRepository implements ChatRepository {
   static Future<T> _call<T>(Future<T> Function() request) async {
     try {
       return await request();
+    } on ChatFailure {
+      // Already told apart, as [react] does an emoji without Rounds+.
+      rethrow;
     } on PostgrestException catch (error) {
       throw ChatFailure(chatFailureKindForCode(error.code));
     } on FormatException {

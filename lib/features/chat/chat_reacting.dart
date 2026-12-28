@@ -41,6 +41,16 @@ class ChatReacting {
     return _set(context, message.id, mine == reaction ? null : reaction);
   }
 
+  /// Gives [message] an emoji picked from the keyboard behind the seventh
+  /// spot (limits-1): yours becomes it, whatever yours was. [context] is
+  /// null when the row that asked left the thread while the emoji flew:
+  /// the emoji is still given, and only a failure's toast is lost.
+  Future<void> give(
+    BuildContext? context,
+    ChatMessage message,
+    EmojiReaction emoji,
+  ) => _set(context, message.id, emoji);
+
   /// A double tap: Like, unless [viewerId] already gave it Like, which
   /// stays (Motion 39, "Double tap is always thumbs up").
   Future<void> like(
@@ -59,7 +69,7 @@ class ChatReacting {
   /// Makes yours on the message [reaction], or none; Retry on its toast
   /// asks the same again.
   Future<void> _set(
-    BuildContext context,
+    BuildContext? context,
     String messageId,
     ChatReaction? reaction,
   ) async {
@@ -68,7 +78,7 @@ class ChatReacting {
     final went = reaction == null
         ? await _thread.takeBack(messageId)
         : await _thread.react(messageId, reaction);
-    if (went || !context.mounted || !_can) return;
+    if (went || context == null || !context.mounted || !_can) return;
     ToastHost.maybeOf(context)?.show(
       AppToastMessage.problem(
         AppLocalizations.of(context).chatReactFailed,

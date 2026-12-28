@@ -15,8 +15,10 @@ import 'answers_words.dart';
 /// it the grid (`AnswersGrid`). The words sit `space-1` in from the
 /// screen's margins, as the board draws them.
 ///
-/// The grid never scrolls sideways; the page scrolls down when the people
-/// outgrow the screen, at the larger text sizes or in a big group.
+/// The grid scrolls sideways only for a poll with more days than fit
+/// across, a Rounds+ group's (V2DaysTenGrid): its days slide and its names
+/// stay put. The page scrolls down when the people outgrow the screen, at
+/// the larger text sizes or in a big group.
 class AnswersPage extends StatelessWidget {
   const AnswersPage({
     super.key,
@@ -73,6 +75,11 @@ class AnswersPage extends StatelessWidget {
               AnswersGrid(
                 table: table,
                 timeLine: strings.pollAnswersTimeLine(
+                  table,
+                  zone,
+                  twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+                ),
+                timeAlone: strings.pollAnswersTimeAlone(
                   table,
                   zone,
                   twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),

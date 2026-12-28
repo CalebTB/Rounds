@@ -49,6 +49,12 @@ final fiveDays = [
   december(13),
 ];
 
+/// V2DaysTenGrid's ten (limits-1): Dec 4, 5, 6, 11, 12, 13, 18, 19, 20
+/// and 27.
+final tenDays = [
+  for (final day in [4, 5, 6, 11, 12, 13, 18, 19, 20, 27]) december(day),
+];
+
 /// The seven test people in "The Usuals", Sam its owner, [me] signed in,
 /// the clock at noon on [thursday] in Central.
 class AnswersWorld {
@@ -91,6 +97,22 @@ class AnswersWorld {
     timeZone: 'America/Chicago',
     dayZone: central,
   );
+
+  /// Game night on [tenDays] as V2DaysTenGrid draws it: Sam's poll, six
+  /// of seven answered, Alex not yet, and its totals 4, 5, 3, 3, 4, 2, 1,
+  /// 3, 2 and 0, Saturday, Dec 5 ahead.
+  String tenDayGameNight() {
+    const t = true;
+    const f = false;
+    final id = gameNight(days: tenDays);
+    votes(id, sam, [t, t, t, f, f, f, f, f, f, f]);
+    votes(id, jordan, [t, t, f, t, t, t, f, t, f, f]);
+    votes(id, riley, [f, t, t, f, t, f, t, f, t, f]);
+    votes(id, casey, [t, t, f, t, t, f, f, t, f, f]);
+    votes(id, morgan, [t, f, t, f, f, t, f, f, t, f]);
+    votes(id, taylor, [f, t, f, t, t, f, f, t, f, f]);
+    return id;
+  }
 
   /// [person]'s votes on [eventId]'s days, in order: true Can, false
   /// Can't, null left unanswered.

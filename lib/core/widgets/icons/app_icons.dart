@@ -192,13 +192,32 @@ enum AppIcons {
   /// piece 1).
   photoSave('photo_save'),
 
-  /// A padlock: what Rounds+ opens, on a free group's Photos page
-  /// (V2PhotosLocked; Photos piece 1).
+  /// A padlock. Nothing draws it since hidden-1: what a group without
+  /// Rounds+ can't use isn't shown (Caleb, Dec 27, 2026).
   lock('lock'),
 
   /// Four panes: Collage on an event's photos (V2CollageStart; Photos
   /// piece 2).
   collage('collage'),
+
+  /// The magnifying glass: the Events tab's search button and the search
+  /// field (V2SearchFromEvents, V2SearchEmpty; Search piece 1).
+  search('search'),
+
+  /// The glass at the lighter stroke V2SearchNothing draws in its circle.
+  searchLight('search_light'),
+
+  /// A speech bubble with square corners: Messages on search before
+  /// typing (V2SearchEmpty; Search piece 1).
+  searchMessages('search_messages'),
+
+  /// A map pin: Places on search, and a found place's row (V2SearchEmpty,
+  /// V2SearchResults; Search piece 1).
+  searchPlace('search_place'),
+
+  /// The heavy x in the search field's round Clear (V2SearchTyping; Search
+  /// piece 1).
+  clear('clear'),
 
   /// A star: the photo that is the event's cover, in an open photo's menu
   /// and a past event's (V2PhotoMenuCover, V2EventMenuPast; Photos piece

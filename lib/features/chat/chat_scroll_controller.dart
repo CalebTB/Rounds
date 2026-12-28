@@ -13,7 +13,22 @@ import '../../core/widgets/widgets.dart';
 /// it, so neither moves what shows. While the newest is in view, the view
 /// stays on it as the newest end moves ("keep the scroll at the bottom
 /// only if it was already there").
+///
+/// A thread opened on an old message (search-1 Part C) doesn't open on
+/// the newest ([opensOnNewest]): it opens with the anchor at the bottom of
+/// the view, which the thread puts under that message. And while it shows
+/// a stretch of the past its last row is not the newest ([holdsNewest]):
+/// the view never follows that end as more is read under it, and never
+/// counts as being at the newest.
 class ChatScrollController extends ScrollController {
+  ChatScrollController({this.opensOnNewest = true});
+
+  /// Whether the thread opens on its newest row.
+  final bool opensOnNewest;
+
+  /// Whether the thread's last row is the chat's newest message.
+  bool holdsNewest = true;
+
   bool _heading = false;
 
   /// Whether the newest message is in view, or the thread is on its way
@@ -23,9 +38,10 @@ class ChatScrollController extends ScrollController {
   /// Whether the newest message is in view and the thread isn't moving
   /// there, or nothing shows yet.
   bool get restsAtNewest =>
-      !hasClients ||
-      (!_heading &&
-          position.pixels <= position.minScrollExtent + AppSpacing.space1);
+      holdsNewest &&
+      (!hasClients ||
+          (!_heading &&
+              position.pixels <= position.minScrollExtent + AppSpacing.space1));
 
   /// Back to the newest message, as when you send one: in `durationBase`
   /// on Settle, or at once with Reduce Motion on. A row that comes in under
@@ -67,6 +83,8 @@ class ChatScrollController extends ScrollController {
     physics: physics,
     context: context,
     oldPosition: oldPosition,
+    opensOnNewest: opensOnNewest,
+    holdsNewest: () => holdsNewest,
   );
 }
 
@@ -76,16 +94,23 @@ class _ChatScrollPosition extends ScrollPositionWithSingleContext {
     required super.physics,
     required super.context,
     super.oldPosition,
+    required this.opensOnNewest,
+    required this.holdsNewest,
   });
+
+  final bool opensOnNewest;
+  final bool Function() holdsNewest;
 
   @override
   bool applyContentDimensions(double minScrollExtent, double maxScrollExtent) {
     // The first layout, or the newest end moved while it was in view.
     final follow =
         hasPixels &&
-        (!hasContentDimensions ||
-            (minScrollExtent != this.minScrollExtent &&
-                pixels <= this.minScrollExtent + AppSpacing.space1));
+        holdsNewest() &&
+        (hasContentDimensions
+            ? minScrollExtent != this.minScrollExtent &&
+                  pixels <= this.minScrollExtent + AppSpacing.space1
+            : opensOnNewest);
     final moved = follow && pixels != minScrollExtent;
     if (moved) correctPixels(minScrollExtent);
     final settled = super.applyContentDimensions(
