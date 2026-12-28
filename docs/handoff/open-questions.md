@@ -2,6 +2,13 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Rounds+ piece 2 (each is in `docs/sprints/plus-2.md` and its part notes):
+
+- **The defaults B3 to B5, B8 to B10, B12, B13, A1-1 to A1-7, A2-1 to A2-8 and the close's Z1 to Z5** wait on Caleb. The ones a person sees: a pick that fails has Retry on its toast, where the board shows words only (B3, A2-1); the icon goes back only once the server says Rounds+ ended, never because the phone is offline (B5); the voice stays when the group changes owner (A1-4); the voice page closes by itself when Rounds+ ends or the group has a new owner (A2-2); if the voice can't be read the row shows without a name (A2-4); a nudge about money owed has no event name in the bell (A2-5). Keep them?
+- **A pick refused because Rounds+ just ended or the group has a new owner** says "Couldn’t change the voice. Try again." with Retry, which can't work (the close's review). Say nothing, since the page closes by itself, or write a plain line?
+- **Retry on a refused icon still works after Rounds+ has ended,** so the icon goes on until Rounds is next opened, when it is Standard again (the close's review). Leave it?
+- **An iPhone older than iOS 26** was never tried with the icons, and nobody has said they have one. Try one before 2.0 ships, or leave it?
+
 From Search piece 1 (each is in `docs/sprints/search-1.md` and its part notes):
 
 - **Staging setup before the phone steps** (`docs/sprints/search-1-phone-steps.md`, "Before you start"): the test switch on, and one line of SQL that adds 2,900 old crew messages, since staging holds only a few. It sends nobody a notification, and a line at the end takes them away.
