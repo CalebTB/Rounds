@@ -29,6 +29,11 @@ enum ChatMessageKind {
   /// `data.line` `poll`, read as this kind.
   poll('poll'),
 
+  /// A card Rounds posts about an event's photos (photos-2):
+  /// [ChatPhotoCard]. The server writes it as a grey line, `system` with
+  /// `data.line` `photos_ask` or `photos_last_call`, read as this kind.
+  photos('photos'),
+
   /// A kind this build doesn't know: the thread reads "Update Rounds to
   /// see this" in its place, never failing the whole chat.
   unknown('unknown');
@@ -122,8 +127,9 @@ class ChatMessage {
   /// (`ChatRepository.messages`), and changed in place as heard live.
   final ChatReactions reactions;
 
-  /// For a card ([ChatMessageKind.headcount], [ChatMessageKind.event] or
-  /// [ChatMessageKind.poll]), what it holds; null for any other kind.
+  /// For a card ([ChatMessageKind.headcount], [ChatMessageKind.event],
+  /// [ChatMessageKind.poll] or [ChatMessageKind.photos]), what it holds;
+  /// null for any other kind.
   final ChatCard? card;
 
   /// Whether it is a grey system line rather than a person's message.
@@ -172,6 +178,8 @@ class ChatMessage {
     final pollLine = _isPollLine(row['kind'], data);
     final read = pollLine
         ? ChatMessageKind.poll
+        : _isPhotoLine(row['kind'], data)
+        ? ChatMessageKind.photos
         : ChatMessageKind.fromWire(row['kind']);
     final card = ChatCard.fromData(read.wireName, data);
     // A card whose ids can't be read is shown as a kind this build can't.
@@ -201,7 +209,8 @@ class ChatMessage {
   static bool _isCard(ChatMessageKind kind) =>
       kind == ChatMessageKind.headcount ||
       kind == ChatMessageKind.event ||
-      kind == ChatMessageKind.poll;
+      kind == ChatMessageKind.poll ||
+      kind == ChatMessageKind.photos;
 
   /// Whether a row is an event chat's poll line (`system`, `data`
   /// `{line: 'poll', poll_id, actor_id}`, Part A), read as a poll card. A
@@ -212,6 +221,14 @@ class ChatMessage {
       data is Map<String, dynamic> &&
       data['line'] == 'poll' &&
       _id(data['poll_id']) != null;
+
+  /// Whether a row is one of the lines Rounds posts about an event's
+  /// photos (photos-2), read as a card. One whose parts can't be read stays
+  /// a grey line this build can't read, which the thread leaves out.
+  static bool _isPhotoLine(Object? kind, Object? data) =>
+      kind == ChatMessageKind.system.wireName &&
+      data is Map<String, dynamic> &&
+      ChatPhotoCard.fromLine(data) != null;
 
   /// The message as the row [ChatMessage.fromRow] reads, for the copy
   /// kept on the phone (`ChatThreadCopy`), with its reactions. A system

@@ -1,8 +1,11 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../cover/cover_mark.dart';
+import '../cover/event_covers.dart';
 import '../data/photo_upload.dart';
 import '../shared/event_photo_tile.dart';
 import '../shared/photo_tile.dart';
@@ -26,13 +29,14 @@ import 'photo_ring.dart';
 /// One that failed keeps its place under a round `danger` button
 /// (V2PhotosFailed): a tap tries it again, or takes it away when it can
 /// never go.
-class EventPhotoEntryTile extends StatefulWidget {
+class EventPhotoEntryTile extends ConsumerStatefulWidget {
   const EventPhotoEntryTile({
     super.key,
     required this.entry,
     required this.online,
     required this.label,
     required this.onFailedTap,
+    this.marksCover = false,
   });
 
   final EventPhotoEntry entry;
@@ -46,11 +50,15 @@ class EventPhotoEntryTile extends StatefulWidget {
   /// A tap on a failed photo, given its upload's key.
   final ValueChanged<String> onFailedTap;
 
+  /// Whether the event's cover says so on its tile (`CoverMark`).
+  final bool marksCover;
+
   @override
-  State<EventPhotoEntryTile> createState() => _EventPhotoEntryTileState();
+  ConsumerState<EventPhotoEntryTile> createState() =>
+      _EventPhotoEntryTileState();
 }
 
-class _EventPhotoEntryTileState extends State<EventPhotoEntryTile>
+class _EventPhotoEntryTileState extends ConsumerState<EventPhotoEntryTile>
     with SingleTickerProviderStateMixin {
   /// The dimming over a photo on its way: all there until it is up.
   late final AnimationController _veil = AnimationController(
@@ -82,16 +90,30 @@ class _EventPhotoEntryTileState extends State<EventPhotoEntryTile>
   Widget build(BuildContext context) {
     final entry = widget.entry;
     final photo = entry.photo;
+    final strings = AppLocalizations.of(context);
+    final cover = photo != null && widget.marksCover
+        ? CoverMark(photo: photo)
+        : null;
+    final isCover =
+        cover != null &&
+        ref.watch(
+          eventCoverProvider(
+            photo!.eventId,
+          ).select((cover) => cover.photoId == photo.id),
+        );
+    final label = isCover
+        ? '${widget.label}. ${strings.eventCoverIs}'
+        : widget.label;
     if (!entry.fromThisPhone && photo != null) {
       return EventPhotoTile(
         photo: photo,
         radius: 0,
-        semanticLabel: widget.label,
+        semanticLabel: label,
         onTap: (tile) => openPhoto(tile, photo),
+        over: cover,
       );
     }
     final c = context.colors;
-    final strings = AppLocalizations.of(context);
     final upload = entry.upload;
     final preview = entry.preview;
     final failed = upload?.step == PhotoUploadStep.failed;
@@ -143,7 +165,7 @@ class _EventPhotoEntryTileState extends State<EventPhotoEntryTile>
       return EventPhotoTile(
         photo: photo,
         radius: 0,
-        semanticLabel: widget.label,
+        semanticLabel: label,
         onTap: (tile) => openPhoto(tile, photo),
         over: Stack(
           fit: StackFit.expand,
@@ -157,6 +179,7 @@ class _EventPhotoEntryTileState extends State<EventPhotoEntryTile>
                 // The photo itself shows under it.
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
+            ?cover,
             veil,
           ],
         ),

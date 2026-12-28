@@ -2608,6 +2608,276 @@
    "dark": "design/screens/dark/DarkV2AlbumLapsed.dc.html"
   },
   {
+   "title": "Photos · Home, covers on what’s next",
+   "file": "design/screens/light/V2HomeUpNextCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2HomeUpNextCover.dc.html"
+  },
+  {
+   "title": "Photos · Home, while an event is on",
+   "file": "design/screens/light/V2HomeOnNow.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2HomeOnNow.dc.html"
+  },
+  {
+   "title": "Photos · Home, no cover on what’s next",
+   "file": "design/screens/light/V2HomeCoverMixed.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2HomeCoverMixed.dc.html"
+  },
+  {
+   "title": "Photos · Events, covers on some rows",
+   "file": "design/screens/light/V2EventsCovers.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventsCovers.dc.html"
+  },
+  {
+   "title": "Photos · Upcoming event with a cover",
+   "file": "design/screens/light/V2EventCoverUpcoming.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCoverUpcoming.dc.html"
+  },
+  {
+   "title": "Photos · Its Photos page, before the event",
+   "file": "design/screens/light/V2EventCoverUpcomingPhotos.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCoverUpcomingPhotos.dc.html"
+  },
+  {
+   "title": "Photos · While it’s on, with a cover",
+   "file": "design/screens/light/V2EventCoverToday.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCoverToday.dc.html"
+  },
+  {
+   "title": "Photos · While it’s on, its Photos page",
+   "file": "design/screens/light/V2EventCoverTodayPhotos.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCoverTodayPhotos.dc.html"
+  },
+  {
+   "title": "Photos · Scrolled, the cover folds away",
+   "file": "design/screens/light/V2EventCoverScrolled.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCoverScrolled.dc.html"
+  },
+  {
+   "title": "Photos · New event, Event cover is a row",
+   "file": "design/screens/light/V2CreateCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CreateCover.dc.html"
+  },
+  {
+   "title": "Photos · The phone’s own picker, one photo",
+   "file": "design/screens/light/V2CoverPhone.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverPhone.dc.html"
+  },
+  {
+   "title": "Photos · Any photo fills the space by itself",
+   "file": "design/screens/light/V2CoverFits.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverFits.dc.html"
+  },
+  {
+   "title": "Photos · New event, with a cover",
+   "file": "design/screens/light/V2CreateCovered.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CreateCovered.dc.html"
+  },
+  {
+   "title": "Photos · Sent, the cover is still uploading",
+   "file": "design/screens/light/V2CoverUploading.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverUploading.dc.html"
+  },
+  {
+   "title": "Photos · The cover didn’t upload",
+   "file": "design/screens/light/V2CoverFailed.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverFailed.dc.html"
+  },
+  {
+   "title": "Photos · The host’s menu, Event cover is new",
+   "file": "design/screens/light/V2EventMenuUpcoming.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventMenuUpcoming.dc.html"
+  },
+  {
+   "title": "Photos · Edit event, change its cover",
+   "file": "design/screens/light/V2EditCovered.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EditCovered.dc.html"
+  },
+  {
+   "title": "Photos · Event cover, once it has one",
+   "file": "design/screens/light/V2CoverChange.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverChange.dc.html"
+  },
+  {
+   "title": "Photos · Use a photo already on the event",
+   "file": "design/screens/light/V2CoverFromEvent.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverFromEvent.dc.html"
+  },
+  {
+   "title": "Photos · After the cover is removed",
+   "file": "design/screens/light/V2CoverRemoved.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverRemoved.dc.html"
+  },
+  {
+   "title": "Photos · Free group, an event with a cover",
+   "file": "design/screens/light/V2FreeEventCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2FreeEventCover.dc.html"
+  },
+  {
+   "title": "Photos · Free group, change or remove it",
+   "file": "design/screens/light/V2FreeCoverChange.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2FreeCoverChange.dc.html"
+  },
+  {
+   "title": "Photos · Free group, after the event",
+   "file": "design/screens/light/V2FreePastCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2FreePastCover.dc.html"
+  },
+  {
+   "title": "Photos · Free group, its Photos page",
+   "file": "design/screens/light/V2FreePastCoverLocked.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2FreePastCoverLocked.dc.html"
+  },
+  {
+   "title": "Photos · The ask, as a notification",
+   "file": "design/screens/light/V2PhotosPush.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2PhotosPush.dc.html"
+  },
+  {
+   "title": "Photos · The ask, the morning after",
+   "file": "design/screens/light/V2ChatPhotoAsk.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2ChatPhotoAsk.dc.html"
+  },
+  {
+   "title": "Photos · The ask once photos are in",
+   "file": "design/screens/light/V2ChatPhotoCount.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2ChatPhotoCount.dc.html"
+  },
+  {
+   "title": "Photos · Three days before the chat clears",
+   "file": "design/screens/light/V2ChatClearsSoon.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2ChatClearsSoon.dc.html"
+  },
+  {
+   "title": "Photos · Make a collage from the photos",
+   "file": "design/screens/light/V2CollageStart.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollageStart.dc.html"
+  },
+  {
+   "title": "Photos · Pick up to six",
+   "file": "design/screens/light/V2CollagePick.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollagePick.dc.html"
+  },
+  {
+   "title": "Photos · Six picked, the rest wait",
+   "file": "design/screens/light/V2CollagePickFull.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollagePickFull.dc.html"
+  },
+  {
+   "title": "Photos · Collage, grid",
+   "file": "design/screens/light/V2CollageGrid.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollageGrid.dc.html"
+  },
+  {
+   "title": "Photos · Collage, big one",
+   "file": "design/screens/light/V2CollageBig.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollageBig.dc.html"
+  },
+  {
+   "title": "Photos · Collage, prints",
+   "file": "design/screens/light/V2CollagePrints.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollagePrints.dc.html"
+  },
+  {
+   "title": "Photos · Collage of six",
+   "file": "design/screens/light/V2CollageSix.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollageSix.dc.html"
+  },
+  {
+   "title": "Photos · Sharing a collage, the phone’s own sheet",
+   "file": "design/screens/light/V2CollageShare.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollageShare.dc.html"
+  },
+  {
+   "title": "Photos · Each layout with one to six photos",
+   "file": "design/screens/light/V2CollageSizes.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CollageSizes.dc.html"
+  },
+  {
+   "title": "Photos · Past event menu, for the host",
+   "file": "design/screens/light/V2EventMenuPast.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventMenuPast.dc.html"
+  },
+  {
+   "title": "Photos · Pick the event’s cover",
+   "file": "design/screens/light/V2CoverPick.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2CoverPick.dc.html"
+  },
+  {
+   "title": "Photos · Make a photo the cover",
+   "file": "design/screens/light/V2PhotoMenuCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2PhotoMenuCover.dc.html"
+  },
+  {
+   "title": "Photos · Photo menu, on the cover photo",
+   "file": "design/screens/light/V2PhotoMenuCovered.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2PhotoMenuCovered.dc.html"
+  },
+  {
+   "title": "Photos · Past event with a cover, Details",
+   "file": "design/screens/light/V2EventCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCover.dc.html"
+  },
+  {
+   "title": "Photos · Past event with a cover, Photos",
+   "file": "design/screens/light/V2EventCoverPhotos.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventCoverPhotos.dc.html"
+  },
+  {
+   "title": "Photos · Past events with covers",
+   "file": "design/screens/light/V2EventsPastCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2EventsPastCover.dc.html"
+  },
+  {
+   "title": "Photos · Home, the week after an event",
+   "file": "design/screens/light/V2HomeCover.dc.html",
+   "piece": "photos-2",
+   "dark": "design/screens/dark/DarkV2HomeCover.dc.html"
+  },
+  {
    "title": "Group settings, Theme is a new row",
    "file": "design/screens/light/V2ThemeSettings.dc.html",
    "piece": "themes-1",
@@ -3124,6 +3394,33 @@
    "note": "Approved Dec 25. From the Crew tab’s card into the album, through its years and into an event’s photos. A picture fades in over its tile as it loads."
   },
   {
+   "number": 57,
+   "title": "The ask in the chat",
+   "file": "design/motion/MotionPhotoAsk.dc.html",
+   "pieces": [
+    "photos-2"
+   ],
+   "note": "Approved Dec 25. The ask settles into the event’s chat as every card does (Motion 51) and is one card, updated in place: the question becomes a count, a row of photos opens in it and each photo pops into its spot. The clock chip turns yellow before the chat clears. Reduce Motion: the card and photos crossfade in."
+  },
+  {
+   "number": 58,
+   "title": "Making a collage",
+   "file": "design/motion/MotionCollage.dc.html",
+   "pieces": [
+    "photos-2"
+   ],
+   "note": "Approved Dec 25. A number pops on a picked photo, the picked photos move into the collage in the order they were picked, and a new layout moves every photo; prints tilt as they land. The name, date and mark never move or change size. Reduce Motion: layouts crossfade."
+  },
+  {
+   "number": 59,
+   "title": "A photo becomes the cover",
+   "file": "design/motion/MotionCover.dc.html",
+   "pieces": [
+    "photos-2"
+   ],
+   "note": "Approved Dec 25. From an open photo’s menu the photo moves to the top of its event, and a past event with a cover opens from its row and shrinks back into it, Home’s Last weekend card too. Picking another cover crossfades the picture in place. Reduce Motion: the photo crossfades between places."
+  },
+  {
    "number": 60,
    "title": "Swipe between Details and Photos",
    "file": "design/motion/MotionEventPages.dc.html",
@@ -3131,6 +3428,24 @@
     "photos-1"
    ],
    "note": "Approved Dec 25. An event’s two pages, Details and Photos, side by side under one switch: a swipe or a tap moves between them (Caleb, Dec 25)."
+  },
+  {
+   "number": 61,
+   "title": "An event with a cover opens",
+   "file": "design/motion/MotionCoverOpens.dc.html",
+   "pieces": [
+    "photos-2"
+   ],
+   "note": "Approved Dec 25. Motion 14 with a picture: the card grows into the page and its picture grows to the top, the words fade and never grow; Back returns all of it, from where the picture is if the page was scrolled. Scrolled, the picture goes with the page and the small name fades in. Events with no cover open as they do today. Reduce Motion: a crossfade, nothing grows."
+  },
+  {
+   "number": 62,
+   "title": "Choosing a cover",
+   "file": "design/motion/MotionCoverPick.dc.html",
+   "pieces": [
+    "photos-2"
+   ],
+   "note": "Approved Dec 25. The phone’s own picker comes and goes, the picture pops into the Event cover row, the row’s words make room and Add becomes Change. Nothing to position: the picture fills each space from its middle (Caleb, Dec 25). Sent with a cover, the event opens with it on top and a small ring until it is uploaded. Reduce Motion: the picture fades in, nothing pops."
   },
   {
    "number": 63,
@@ -3289,6 +3604,7 @@
   "limits-1": "Limits piece 1: Rounds+ opens the limits",
   "search-1": "Search piece 1: search",
   "photos-1": "Photos piece 1: event photos and the album",
+  "photos-2": "Photos piece 2: more from the photos",
   "themes-1": "Themes piece 1: Ocean, Forest, Sunset, Mono"
  }
 }

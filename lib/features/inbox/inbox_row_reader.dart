@@ -1,6 +1,7 @@
 import '../../core/clock/calendar_day.dart';
 import '../../core/pushes/push_kind.dart';
 import '../events/event_start.dart';
+import '../nudge_voice/voiced_nudge.dart';
 import 'inbox_item.dart';
 
 /// Reads one `notifications` row, as PostgREST returns it, into an
@@ -27,6 +28,11 @@ import 'inbox_item.dart';
 /// Each row names its group (Sprint 16): `group_id`, and the group's name
 /// through the embedded `groups(name)`.
 ///
+/// A nudge written while its group had a voice (plus-2) holds it as
+/// `voice`, and is read with what its push's sentence names
+/// (`VoicedNudge`). With none, or one this build doesn't know, it is a
+/// Standard nudge.
+///
 /// A crew chat's row (`crew_message`, Chat piece 2) is a chat row about
 /// its group, with no event: `actor_name`, `sender_ids` and, should the
 /// embedded name be missing, `group_name`. One with no `group_id` is left
@@ -37,6 +43,9 @@ import 'inbox_item.dart';
 /// (`birthday_heads_up`) and the last call (`birthday_last_call`) are left
 /// out without the plan, and the day's (`birthday_today`) without its
 /// group. The card's (`birthday_card`) never reaches the bell.
+///
+/// An ask for photos (`photo_ask`, photos-2) has nobody behind it: `night`
+/// says whether its event started in the evening.
 abstract final class InboxRowReader {
   /// The columns it reads, with the name of the row's group (Sprint 16).
   static const columns =
@@ -139,7 +148,9 @@ abstract final class InboxRowReader {
       nudge: kind == PushKind.eventNudge
           ? InboxNudge.fromData(data['asks'], data['automatic'])
           : null,
+      voiced: VoicedNudge.fromData(kind, data),
       planId: kind.isBirthdayPlan ? _text(data['plan_id']) : null,
+      night: kind == PushKind.photoAsk && data['night'] == true,
       groupId: row['group_id'] as String?,
       groupName: switch (row['groups']) {
         {'name': final Object? name} => _text(name),

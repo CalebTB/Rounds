@@ -71,38 +71,57 @@ void main() {
     jpeg: Uint8List.fromList([0xff, 0xd8, 0xff, 0x00, 0x80]),
   );
 
-  test('start, finish and remove call their server functions', () async {
-    await store.start(
-      eventId: _event,
-      photoId: _photo,
-      width: 2048,
-      height: 1536,
-    );
-    await store.finish(_photo);
-    await store.remove(_photo);
-    expect(
-      [
-        for (final one in server.seen)
-          {one.path: jsonDecode(utf8.decode(one.body))},
-      ],
-      [
-        {
-          '/rest/v1/rpc/start_event_photo': {
-            'event_id': _event,
-            'photo_id': _photo,
-            'width': 2048,
-            'height': 1536,
+  test(
+    'start, finish, remove and the cover call their server functions',
+    () async {
+      await store.start(
+        eventId: _event,
+        photoId: _photo,
+        width: 2048,
+        height: 1536,
+        forCover: true,
+      );
+      await store.finish(_photo);
+      await store.remove(_photo);
+      await store.setCover(eventId: _event, photoId: _photo);
+      await store.setCover(eventId: _event, photoId: null);
+      expect(
+        [
+          for (final one in server.seen)
+            {one.path: jsonDecode(utf8.decode(one.body))},
+        ],
+        [
+          {
+            '/rest/v1/rpc/start_event_photo': {
+              'event_id': _event,
+              'photo_id': _photo,
+              'width': 2048,
+              'height': 1536,
+              'for_cover': true,
+            },
           },
-        },
-        {
-          '/rest/v1/rpc/finish_event_photo': {'photo_id': _photo},
-        },
-        {
-          '/rest/v1/rpc/remove_event_photo': {'photo_id': _photo},
-        },
-      ],
-    );
-  });
+          {
+            '/rest/v1/rpc/finish_event_photo': {'photo_id': _photo},
+          },
+          {
+            '/rest/v1/rpc/remove_event_photo': {'photo_id': _photo},
+          },
+          {
+            '/rest/v1/rpc/set_event_cover': {
+              'event_id': _event,
+              'photo_id': _photo,
+            },
+          },
+          {
+            '/rest/v1/rpc/set_event_cover': {
+              'event_id': _event,
+              'photo_id': null,
+            },
+          },
+        ],
+      );
+    },
+  );
 
   test('an upload is a new file under the server\'s name for it, as JPEG, '
       'byte for byte', () async {
@@ -165,6 +184,7 @@ void main() {
       ('RD001', EventPhotoFailureKind.notFound),
       ('RD007', EventPhotoFailureKind.notFound),
       ('RD015', EventPhotoFailureKind.cancelled),
+      ('RD056', EventPhotoFailureKind.notYours),
       ('RD047', EventPhotoFailureKind.tooMany),
       ('RD100', EventPhotoFailureKind.needsPlus),
       ('RD101', EventPhotoFailureKind.full),

@@ -67,3 +67,10 @@ Deno.test("an older phone gets the card as itself with the update words, and no 
   const tokens = phonesFor(push("birthday_card", null), ALL, "1.7.0").map((d) => d.token);
   assertEquals(tokens, ["1.10.0"]);
 });
+
+Deno.test("an ask for photos needs a newer app, and an older phone gets nothing for it (photos-2)", () => {
+  const ask = push("photo_ask", "e1", { night: true });
+  assertEquals(needsNewApp(ask), true);
+  assertEquals(phonesFor(ask, ALL, "1.6.0").map((d) => d.token), ["1.6.0", "1.10.0"]);
+  assertEquals(legacyKind(ask), null);
+});

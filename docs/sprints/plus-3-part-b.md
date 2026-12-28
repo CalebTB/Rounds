@@ -57,7 +57,6 @@ None in `docs/names.json`.
 ## Known bugs and rough edges
 
 - Until M is merged, the row on the pass page opens a cost Money can't draw yet. The row isn't on a page before `plus-1`'s Join.
-- **Don't split a Rounds+ cost on staging until PR 203 (Photos 2) is merged.** Its first migration would stop on the split's notification.
 - Amounts show with a dollar sign whatever the store's currency is, as Money does.
 
 ## Done-when checks
@@ -70,7 +69,7 @@ None in `docs/names.json`.
 
 ## Phone steps
 
-On a build with the local stack, not staging until PR 203 is merged.
+On a build with the local stack or staging. PR 203, which a split on staging would have blocked, was merged on Dec 28, 2026.
 
 1. Turn on the switch: `update app_config set value = 'true' where key = 'plus_test_switch'`. Then, signed in as Sam, turn The Usuals' test pass on twice: `select public.set_test_plus('<group id>', 'active')`. The second is the renewal.
 2. Open Home as Sam. A card reads "Rounds+ · renewed today" and "Split it again?".

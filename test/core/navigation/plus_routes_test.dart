@@ -13,13 +13,19 @@ import 'package:rounds/features/plus/pass_page/pass_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
+import '../../support/fake_group_limits_repository.dart';
 
 /// The harness' one group, The Usuals.
 const _usuals = 'group-1';
 
 void main() {
   Future<GoRouter> open(WidgetTester tester) async {
-    await pumpApp(tester, auth: FakeAuth.signedInAs(testPeople.first));
+    await pumpApp(
+      tester,
+      auth: FakeAuth.signedInAs(testPeople.first),
+      // Nudge voice is only there while the group has Rounds+.
+      groupLimits: FakeGroupLimitsRepository(limits: fakePlusGroupLimits),
+    );
     return GoRouter.of(tester.element(find.byType(AppTabBar)));
   }
 

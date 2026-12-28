@@ -237,7 +237,12 @@ enum AppIcons {
 
   /// An arrow out of a box: a row that leaves Rounds, as Manage with Apple
   /// does (V2PlusPass; Rounds+ piece 1).
-  leavesApp('leaves_app');
+  leavesApp('leaves_app'),
+
+  /// A star: the photo that is the event's cover, in an open photo's menu
+  /// and a past event's (V2PhotoMenuCover, V2EventMenuPast; Photos piece
+  /// 2).
+  star('star');
 
   const AppIcons(this._file, {this.hasGround = false});
 

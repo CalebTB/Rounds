@@ -6,14 +6,19 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 /// What the open photo's menu was confirmed for.
-enum PhotoMenuChoice { remove, report }
+enum PhotoMenuChoice { makeCover, stopCover, remove, report }
 
 /// The open photo's menu (V2PhotoMenuOwn, V2PhotoMenu, V2PhotoMenuOther):
 /// [title] says whose photo it is over [when], then Report photo, when
 /// [canReport], over Remove photo, when [canRemove], in `danger` and
 /// last.
 ///
-/// A choice turns the same sheet into its question (Motion 55, "The menu
+/// For the event's host ([canSetCover], photos-2) Make it the event cover
+/// comes first (V2PhotoMenuCover), or Stop using as cover on the one that
+/// [isCover] (V2PhotoMenuCovered), which says so in place of [when], and
+/// that removing it takes the cover too. Either is done on the tap.
+///
+/// Report and Remove ask first: the choice turns the same sheet into its question (Motion 55, "The menu
 /// becomes the question", a fade in `durationFast`): "Remove this photo?"
 /// (V2PhotoRemove) or "Report this photo?" with [reportMessage]
 /// (V2PhotoReport), each with its confirm button over a ghost Cancel.
@@ -26,6 +31,8 @@ Future<PhotoMenuChoice?> showPhotoMenu(
   required bool canRemove,
   required bool canReport,
   required String reportMessage,
+  bool canSetCover = false,
+  bool isCover = false,
 }) {
   final strings = AppLocalizations.of(context);
   final navigator = Navigator.of(context, rootNavigator: true);
@@ -34,13 +41,15 @@ Future<PhotoMenuChoice?> showPhotoMenu(
     _PhotoMenuRoute(
       asked: asked,
       menuTitle: title,
-      when: when,
+      when: isCover ? strings.eventCoverIs : when,
       strings: strings,
       builder: (_) => _PhotoMenuBody(
         asked: asked,
         canRemove: canRemove,
         canReport: canReport,
         reportMessage: reportMessage,
+        canSetCover: canSetCover,
+        isCover: isCover,
       ),
       reduceMotion: ReduceMotion.isOn(context),
       scrim: context.colors.scrim,
@@ -74,7 +83,7 @@ class _PhotoMenuRoute extends AppSheetRoute<PhotoMenuChoice> {
 
   @override
   String get title => switch (asked.value) {
-    null => menuTitle,
+    null || PhotoMenuChoice.makeCover || PhotoMenuChoice.stopCover => menuTitle,
     PhotoMenuChoice.remove => strings.photoOpenRemoveTitle,
     PhotoMenuChoice.report => strings.photoOpenReportTitle,
   };
@@ -95,12 +104,16 @@ class _PhotoMenuBody extends StatelessWidget {
     required this.canRemove,
     required this.canReport,
     required this.reportMessage,
+    required this.canSetCover,
+    required this.isCover,
   });
 
   final ValueNotifier<PhotoMenuChoice?> asked;
   final bool canRemove;
   final bool canReport;
   final String reportMessage;
+  final bool canSetCover;
+  final bool isCover;
 
   @override
   Widget build(BuildContext context) {
@@ -122,9 +135,23 @@ class _PhotoMenuBody extends StatelessWidget {
             children: [...previous, ?current],
           ),
           child: switch (choice) {
-            null => AppSheetActions(
+            null ||
+            PhotoMenuChoice.makeCover ||
+            PhotoMenuChoice.stopCover => AppSheetActions(
               key: const ValueKey<PhotoMenuChoice?>(null),
               actions: [
+                if (canSetCover)
+                  AppSheetAction(
+                    label: isCover
+                        ? strings.eventCoverStop
+                        : strings.eventCoverMake,
+                    icon: AppIcons.star,
+                    onTap: () => Navigator.of(context).pop(
+                      isCover
+                          ? PhotoMenuChoice.stopCover
+                          : PhotoMenuChoice.makeCover,
+                    ),
+                  ),
                 if (canReport)
                   AppSheetAction(
                     label: strings.photoOpenReport,
@@ -134,6 +161,7 @@ class _PhotoMenuBody extends StatelessWidget {
                 if (canRemove)
                   AppSheetAction(
                     label: strings.photoOpenRemove,
+                    detail: isCover ? strings.eventCoverGoesToo : null,
                     icon: AppIcons.trash,
                     destructive: true,
                     onTap: () => asked.value = PhotoMenuChoice.remove,

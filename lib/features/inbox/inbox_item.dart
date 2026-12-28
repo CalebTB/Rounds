@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/pushes/push_kind.dart';
 import '../../core/pushes/push_target.dart';
 import '../events/event_start.dart';
+import '../nudge_voice/voiced_nudge.dart';
 
 /// What an event-changed row says moved: its time, its place, or both.
 enum InboxChange { time, place }
@@ -95,7 +96,9 @@ class InboxItem {
     this.groupId,
     this.groupName,
     this.nudge,
+    this.voiced,
     this.planId,
+    this.night = false,
   });
 
   final String id;
@@ -161,10 +164,19 @@ class InboxItem {
   /// by itself. Null for every other kind.
   final InboxNudge? nudge;
 
+  /// For a nudge sent in the Playful or Dry voice (plus-2): the sentence
+  /// its push had, which its row says again. Null for a Standard nudge,
+  /// which reads as it always did, and for every other kind.
+  final VoicedNudge? voiced;
+
   /// For a friend's birthday plan's rows (`PushKind.isBirthdayPlan`,
   /// bday-1): the plan, which the heads-up's and the last call's rows
   /// open (`data.plan_id`). Null for every other kind.
   final String? planId;
+
+  /// For [PushKind.photoAsk] (photos-2): whether the event started in the
+  /// evening, so its photos are "from last night" (`data.night`).
+  final bool night;
 
   /// The group the row is about (Sprint 16): tapping a row about another
   /// group switches to it first. Null on a row from before it was set.
@@ -208,7 +220,8 @@ class InboxItem {
   /// before its pick, a birthday, which is today, a chat row, whose event
   /// may be a poll with no day yet and which says none, and the money
   /// rows, which say amounts instead, a thing taken off the bring list,
-  /// which says the thing, and a birthday plan's rows (bday-1).
+  /// which says the thing, a birthday plan's rows (bday-1), and an ask for
+  /// photos, which says when the event was in its own words (photos-2).
   static bool hasDay(PushKind kind) => switch (kind) {
     PushKind.pollNew ||
     PushKind.pollNudge ||
@@ -222,7 +235,8 @@ class InboxItem {
     PushKind.birthdayHeadsUp ||
     PushKind.birthdayLastCall ||
     PushKind.birthdayCard ||
-    PushKind.birthdayToday => false,
+    PushKind.birthdayToday ||
+    PushKind.photoAsk => false,
     _ => true,
   };
 
@@ -254,7 +268,9 @@ class InboxItem {
       other.groupId == groupId &&
       other.groupName == groupName &&
       other.nudge == nudge &&
+      other.voiced == voiced &&
       other.planId == planId &&
+      other.night == night &&
       other.createdAt == createdAt;
 
   @override
@@ -279,7 +295,9 @@ class InboxItem {
     groupId,
     groupName,
     nudge,
+    voiced,
     planId,
+    night,
     createdAt,
   ]);
 

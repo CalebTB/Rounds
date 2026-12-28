@@ -6,6 +6,7 @@ import 'package:rounds/core/config/group_limits.dart';
 Map<String, dynamic> answer({
   bool hasPlus = false,
   Map<String, dynamic>? crewChat,
+  Map<String, dynamic>? month,
 }) => {
   'has_plus': hasPlus,
   'any_emoji': hasPlus,
@@ -24,6 +25,7 @@ Map<String, dynamic> answer({
         'locked_before': null,
         'clears_at': null,
       },
+  'event_chat': {'keep_days': 7, 'month': month},
 };
 
 void main() {
@@ -40,6 +42,7 @@ void main() {
         pollChoicesMaxCount: 6,
         pollMaxDays: 5,
         crewChat: CrewChatKeep(keepDays: 365),
+        eventChat: EventChatKeep(keepDays: 7),
       ),
     );
     expect(limits.crewChat.isKept, isFalse);
@@ -96,6 +99,43 @@ void main() {
     expect(const CrewChatKeep().locks(lock), isFalse);
   });
 
+  test('an event\'s chat is kept a week in a free group, and a month with '
+      'Rounds+, saying when it starts to say so', () {
+    expect(
+      GroupLimits.fromJson(answer()).eventChat,
+      const EventChatKeep(keepDays: 7),
+    );
+    final keep = GroupLimits.fromJson(
+      answer(
+        hasPlus: true,
+        month: {'keep_days': 30, 'warn_days': 3, 'ended_by': null},
+      ),
+    ).eventChat;
+    const month = EventChatMonth(keepDays: 30, warnDays: 3);
+    expect(keep, const EventChatKeep(keepDays: 7, month: month));
+    expect(keep.monthFor(DateTime.utc(2026, 11, 28)), month);
+    // A date poll with no day yet will have it too.
+    expect(keep.monthFor(null), month);
+  });
+
+  test('once Rounds+ has ended, only events over by then keep the month', () {
+    final keep = GroupLimits.fromJson(
+      answer(
+        month: {
+          'keep_days': 30,
+          'warn_days': 3,
+          'ended_by': '2026-12-01T12:00:00-06:00',
+        },
+      ),
+    ).eventChat;
+    final ended = DateTime.utc(2026, 12, 1, 18);
+    expect(keep.month!.endedBy, ended);
+    expect(keep.monthFor(ended), isNotNull);
+    expect(keep.monthFor(ended.toLocal()), isNotNull);
+    expect(keep.monthFor(ended.add(const Duration(seconds: 1))), isNull);
+    expect(keep.monthFor(null), isNull);
+  });
+
   test('an answer missing a limit is an error, never a number made up '
       'here', () {
     expect(
@@ -104,6 +144,10 @@ void main() {
     );
     expect(
       () => GroupLimits.fromJson(answer()..remove('crew_chat')),
+      throwsA(isA<TypeError>()),
+    );
+    expect(
+      () => GroupLimits.fromJson(answer()..remove('event_chat')),
       throwsA(isA<TypeError>()),
     );
   });

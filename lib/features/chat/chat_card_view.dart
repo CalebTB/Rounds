@@ -17,6 +17,7 @@ import '../headcount/headcount_event_card.dart';
 import '../headcount/headcount_failure.dart';
 import '../headcount/headcount_providers.dart';
 import '../headcount/make_headcount_event.dart';
+import '../photos/ask/event_photo_ask_card.dart';
 import 'chat_held_message.dart';
 import 'chat_message.dart';
 import 'chat_rows.dart';
@@ -25,7 +26,9 @@ import 'chat_thread_view.dart' show ChatSender;
 /// A card in a chat's thread (Chat piece 2): a crew chat's headcount
 /// (`HeadcountCard`), held as any message is, or the event a headcount
 /// became (`HeadcountEventCard`), which opens its event; or a poll in
-/// either chat (`ChatPollView`), held as a headcount is.
+/// either chat (`ChatPollView`), held as a headcount is; or, in an
+/// event's, a card Rounds posts about its photos (`EventPhotoAskCard`,
+/// photos-2), which is nobody's and so can't be held.
 ///
 /// Holding a headcount or a poll opens the hold menu with the card lifted (Builds
 /// 19): the reactions and Reply, Close for whoever asked while it is open,
@@ -80,8 +83,26 @@ class ChatCardView extends ConsumerWidget {
         today: today,
       ),
       ChatPollCard(:final pollId) => _poll(context, ref, message, pollId),
+      final ChatPhotoCard card => _photos(context, message, card),
     };
   }
+
+  /// Only an event's chat has one (`post_photo_asks`).
+  Widget _photos(
+    BuildContext context,
+    ChatMessage message,
+    ChatPhotoCard card,
+  ) => switch (message.room) {
+    EventChatRoom(:final eventId) => EventPhotoAskCard(
+      eventId: eventId,
+      card: card,
+      crew: crew,
+      viewerId: viewerId,
+      time: _time(context, message),
+      zone: zone,
+    ),
+    GroupChatRoom() => const SizedBox.shrink(),
+  };
 
   Widget _poll(
     BuildContext context,

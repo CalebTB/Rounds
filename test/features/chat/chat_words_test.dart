@@ -6,6 +6,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
+import 'package:rounds/features/chat/chat_clearing.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_outbox.dart';
 import 'package:rounds/features/chat/chat_rows.dart';
@@ -83,6 +84,47 @@ void main() {
             .countingDown,
         isTrue,
       );
+    });
+
+    test('the last day it can be read is the day before a clear at the '
+        'start of a day, and the same day as any other', () {
+      CalendarDay last(DateTime clears) =>
+          ChatClearing.lastDayOf(clears.toUtc(), zone: zone);
+      expect(last(central(12, 6, 0)), const CalendarDay(2026, 12, 5));
+      expect(last(central(12, 1, 0)), const CalendarDay(2026, 11, 30));
+      expect(last(central(12, 6, 0, 1)), const CalendarDay(2026, 12, 6));
+      expect(last(central(12, 6, 18)), const CalendarDay(2026, 12, 6));
+    });
+
+    test('kept a month, it counts the same days but turns to the '
+        'countdown\'s color only for the last three (photos-2)', () {
+      ChatNotice month(DateTime now) => strings.chatNotice(
+        endsAt: ends,
+        now: now,
+        keepDays: 30,
+        warnDays: 3,
+        zone: zone,
+      );
+      expect(month(central(11, 28, 12)), (
+        words: 'Chat clears 30 days after the event',
+        countingDown: false,
+      ));
+      expect(month(central(11, 29, 10)), (
+        words: 'Chat clears in 29 days',
+        countingDown: false,
+      ));
+      expect(month(central(12, 24, 23)), (
+        words: 'Chat clears in 4 days',
+        countingDown: false,
+      ));
+      expect(month(central(12, 25, 10)), (
+        words: 'Chat clears in 3 days',
+        countingDown: true,
+      ));
+      expect(month(central(12, 28, 10)), (
+        words: 'Chat clears today',
+        countingDown: true,
+      ));
     });
 
     test('a clear at a time other than midnight counts that day', () {

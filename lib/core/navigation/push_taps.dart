@@ -16,7 +16,7 @@ import 'route_gate.dart';
 /// in-app banner (Motion 9).
 ///
 /// It opens the event page, or the Secret Santa, inside the Home tab, a
-/// chat message's chat over it, or for a friend's birthday the Crew tab;
+/// chat message's chat over it, as an ask for photos does (photos-2), or for a friend's birthday the Crew tab;
 /// a new cost's Expense screen and a balance nudge's Settle up inside the
 /// Home tab, and for a balance marked paid the Money tab
 /// (`PushTarget.location`), once the tabs are open to the person

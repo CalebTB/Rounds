@@ -124,6 +124,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     reach,
     crewMin,
     birthdayMin,
+    photoAskMin,
     passSplitMin,
     answers,
     buttonsMin,
@@ -139,6 +140,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       store.guestReach(events),
       rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
       rows.some((row) => isBirthdayPlanKind(row.kind)) ? store.birthdayPlanMinVersion() : Promise.resolve(null),
+      rows.some((row) => row.kind === "photo_ask") ? store.photoAskMinVersion() : Promise.resolve(null),
       rows.some((row) => row.kind === "pass_split") ? store.passSplitMinVersion() : Promise.resolve(null),
       answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
       rows.some(mayHaveButtons) ? store.pushButtonsMinVersion() : Promise.resolve(null),
@@ -173,10 +175,12 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     }
     for (const push of pushes) {
       const mine = phones.get(row.user_id) ?? [];
-      const minVersion = isBirthdayPlanKind(push.kind)
-        ? birthdayMin
+      const minVersion = push.kind === "photo_ask"
+        ? photoAskMin
         : push.kind === "pass_split"
         ? passSplitMin
+        : isBirthdayPlanKind(push.kind)
+        ? birthdayMin
         : crewMin;
       await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary, withButtons);
       const asKind = legacyKind(push);

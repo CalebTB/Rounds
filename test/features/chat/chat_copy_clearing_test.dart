@@ -9,6 +9,7 @@ import 'package:rounds/features/chat/chat_thread_copy.dart';
 import 'package:rounds/features/chat/shared_preferences_chat_thread_copies.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../support/fake_group_limits_repository.dart';
 import '../../support/fake_limits_repository.dart';
 import 'chat_test_kit.dart';
 
@@ -116,6 +117,23 @@ void main() {
     expect(
       copy.clearsAt,
       ends.toUtc().add(Duration(days: fakeChatLimits.keepDays)),
+    );
+  });
+
+  testWidgets('with Rounds+ the copy goes a month after the event '
+      '(photos-2)', (tester) async {
+    final world = ChatWorld(sam);
+    world.groupLimits.byGroup[world.groupId] = fakePlusGroupLimits;
+    final id = world.friendsgiving();
+    world.say(id, jordan, 'Door’s open.', central(11, 28, 11));
+    await world.open(tester, id);
+    world.chat.announce(id);
+    await tester.pumpAndSettle();
+
+    final ends = (await world.events.event(id)).event.endsAt!;
+    expect(
+      world.copies.of(sam.id, id)!.clearsAt,
+      ends.toUtc().add(Duration(days: fakeEventChatMonth.keepDays)),
     );
   });
 }
