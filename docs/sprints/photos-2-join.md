@@ -6,7 +6,7 @@ The close folds this note and the parts' notes into the piece's own note.
 
 ## What was joined
 
-- The groundwork `photos-2/more` (`ccbf898`), Part A `photos-2/chat-ask` (`3b04654`), Part B `photos-2/collage` (`ba0a6d0`) and Part C `photos-2/cover` (`7b56b166`), with `dev` merged in up to pull request 200 (hidden Rounds+, search and its close, the Rounds+ groundwork, the nudge voices, the split's notice and the group themes).
+- The groundwork `photos-2/more` (`ccbf898`), Part A `photos-2/chat-ask` (`3b04654`), Part B `photos-2/collage` (`ba0a6d0`) and Part C `photos-2/cover` (`7b56b166`), with `dev` merged in up to pull request 204 (hidden Rounds+, search and its close, the Rounds+ groundwork, Apple's store and its lines on leaving, the nudge voices, the split's notice and the group themes).
 - The migrations go in this order: `20261228011000_photo_ask.sql`, `20261228021000_free_event_covers.sql`, `20261228030000_free_covers_out_of_album.sql`, and the Join's own `20261228040000_photo_ask_and_pass_split_kinds.sql`. Only the first one's name changed here: it was `20261227230000_photo_ask.sql`, and pull request 197's migration is in `dev` with that same timestamp. Pull requests 196 and 199 have the next two, so it comes after them. Nothing inside the file changed, and it has run on no shared database.
 - Each part's note is as the part wrote it, but for that file's name in Part A's: `photos-2-part-g.md`, `photos-2-part-a.md`, `photos-2-part-b.md` and `photos-2-part-c.md`.
 
@@ -85,7 +85,7 @@ Left as built, for Caleb to see on the phone:
 
 Dec 28, 2026, with Flutter 3.50.4:
 
-- `python3 scripts/check_all.py`: clean, with 371 built boards and nine tour stops. `flutter analyze`: no issues.
+- `python3 scripts/check_all.py`: clean, with 374 built boards and nine tour stops. `flutter analyze`: no issues.
 - `flutter test` on `test/core`, `test/docs`, `test/l10n`, `test/theme` and the features `chat`, `photos`, `home`, `events`, `event`, `event_form` and `search`: 3,865 passed, 6 skipped, before pull requests 196 to 200 were merged in. After each merge, the tests for what it touched passed.
 - Every board shot, new and old, matches its golden (777), with `dev` in up to pull request 200. The 39 new screens were each looked at beside their boards in light, and every changed golden in light.
 - With pull request 200 in: 2,788 app tests (`test/core`, `test/theme`, `test/docs`, `test/l10n` and the features `group_theme`, `event` and `events`), and all 119 database test files on a scratch Postgres. `send-push`'s 223 tests passed with 196 in; nothing there has changed since.
