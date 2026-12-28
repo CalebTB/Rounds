@@ -24,7 +24,10 @@
 --
 -- Made again: start_event_photo (a fifth argument, for_cover, false when
 -- left out), finish_event_photo, set_event_cover and
--- event_photo_may_upload. The storage insert policy is renamed. No new
+-- event_photo_may_upload. The storage insert policy calls that last one,
+-- so it lets a cover's files in too; it keeps its name, "Members of a
+-- Rounds+ group add an event photo's files", because Supabase lets a
+-- migration change a policy on storage.objects but not rename it. No new
 -- function, table or error code. RD056 not_host is what start_event_photo
 -- answers when someone else adds a cover.
 
@@ -399,7 +402,3 @@ $$;
 
 comment on function public.event_photo_may_upload(text) is
   'For the storage insert policy: whether the caller may upload this file to event-photos. True only for the two files of a photo they started and haven''t finished, on an event whose photos they see, in a group that has Rounds+ or for a cover started without it.';
-
-alter policy "Members of a Rounds+ group add an event photo's files"
-  on storage.objects
-  rename to "Whoever kept a place for an event photo adds its files";

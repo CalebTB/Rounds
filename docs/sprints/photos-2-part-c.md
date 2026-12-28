@@ -26,7 +26,7 @@ One picture the host picks as the face of an event, free for every group. The bo
 
 ## Schema changes
 
-`20261228020000_free_event_covers.sql`:
+`20261228021000_free_event_covers.sql`:
 
 - `event_photos` gains two columns, `free` and `for_cover`.
 - `start_event_photo` gains `for_cover` (false when left out), which a group without Rounds+ may use for one picture.
@@ -34,6 +34,8 @@ One picture the host picks as the face of an event, free for every group. The bo
 - `set_event_cover` deletes a free picture when it stops being the cover.
 
 `20261228030000_free_covers_out_of_album.sql` makes `photo_album` again: a cover added without Rounds+ is left out while the group doesn't have it. Without that, a free group's first cover would have given it the album's card on Crew and its row in Group settings, "1 photo". The app reads an event's photos by the same rule.
+
+The first file took the place of `20261228020000_free_event_covers.sql`, on Caleb's yes on a card on Dec 28, 2026. That one was committed on this branch and never pushed, or run on staging or live. Its last line renamed a policy on `storage.objects`, which Supabase refuses, and no later file could have repaired it. The policy keeps its old name. The second file's opening comment still names the old file.
 
 `docs/spec/v1-feature-spec.md`'s `event_photos` row has the two columns, on Caleb's yes on a card on Dec 27, 2026. The edit was made by a script, because a hook blocks edits under `docs/spec/`.
 
@@ -75,7 +77,7 @@ Files touched outside this part's list, all for the Join to look at:
 | `docs/spec/v1-feature-spec.md` | The `event_photos` row, on Caleb's yes |
 | `lib/l10n/generated/` | Committed so the branch builds. The Join makes it again |
 
-- **The Join, conflicts to expect:** `event_photos_page.dart` with Part B; `lib/l10n/app_en.arb` (each part's block, keep all three) and its generated files; `events_screen.dart`, one line, with `search-1/screen`.
+- **The Join, conflicts to expect:** `event_photos_page.dart` with Part B; `lib/l10n/app_en.arb` (each part's block, keep all three) and its generated files; and with `dev` since pull request 195, `events_screen.dart` and `app_icons.dart`, keeping both sides.
 - **The Join, look changes to shipped screens:** see "Checks".
 - **Make a collage** calls `context.push(AppRoutes.collage(eventId))`.
 - **Fakes:** `FakeEventPhotoStore` now changes what `FakeEventPhotos` holds, as the server does: a removed photo goes, and a cover set or taken off shows. `FakeEventPhotos.cover` and `drop` do the same as another phone.
@@ -106,11 +108,11 @@ Files touched outside this part's list, all for the Join to look at:
 
 ## Checks
 
-Run Dec 27 and 28, 2026, with `dev` merged in up to pull request 194.
+Run Dec 27 and 28, 2026, with `dev` merged in up to pull request 194. Search 1 (pull request 195) has merged since and isn't in.
 
 - **The app's tests:** all 7,663 pass, 10 are skipped. The board shots are apart, below.
 - **`flutter analyze`:** no issues. **`python3 scripts/check_all.py`:** clean.
-- **The database tests:** 115 of 115 files, on a stand-in Postgres.
+- **The database tests:** all 6,007 in 115 files pass on a real local Supabase, with every migration applied from the start. `supabase db lint` warns of nothing in this part's functions.
 - **Review and access audit** (`/design-check`, `/rls-audit`): nobody reads or changes another person's photos or covers. The review's three must-fixes are fixed: the album (C17), the star beside Event cover in a past event's menu, and this note.
 
 **Look changes to shipped screens.** 24 of the 602 board shots differ from their goldens, all from the two things the boards add. The goldens aren't remade here: the Join does that.

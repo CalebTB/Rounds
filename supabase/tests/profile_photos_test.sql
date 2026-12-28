@@ -68,7 +68,8 @@ select results_eq(
             roles::text collate "default" from pg_policies
       where schemaname = 'storage' and tablename = 'objects'
       order by policyname $$,
-  $$ values ('Members read their group''s photos', 'SELECT', '{authenticated}'),
+  $$ values ('Members of a Rounds+ group add an event photo''s files', 'INSERT', '{authenticated}'),
+            ('Members read their group''s photos', 'SELECT', '{authenticated}'),
             ('Owners add their group''s photo', 'INSERT', '{authenticated}'),
             ('Owners delete their group''s photo', 'DELETE', '{authenticated}'),
             ('Owners replace their group''s photo', 'UPDATE', '{authenticated}'),
@@ -76,7 +77,6 @@ select results_eq(
             ('People delete their own photo', 'DELETE', '{authenticated}'),
             ('People read their own and their crewmates'' photos', 'SELECT', '{authenticated}'),
             ('People replace their own photo', 'UPDATE', '{authenticated}'),
-            ('Whoever kept a place for an event photo adds its files', 'INSERT', '{authenticated}'),
             ('Whoever sees an event photo opens its files', 'SELECT', '{authenticated}') $$,
   'storage.objects has exactly the four group-photo, four profile-photo and two event-photo policies, for signed-in callers only');
 select is(

@@ -198,7 +198,7 @@ select results_eq(
       where schemaname = 'storage' and tablename = 'objects'
         and coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''event-photos''::text'
       order by policyname $$,
-  $$ values ('Whoever kept a place for an event photo adds its files', 'INSERT', '{authenticated}'),
+  $$ values ('Members of a Rounds+ group add an event photo''s files', 'INSERT', '{authenticated}'),
             ('Whoever sees an event photo opens its files', 'SELECT', '{authenticated}') $$,
   'its files are opened and added, never changed or deleted, from the phone');
 
