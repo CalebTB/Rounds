@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/theme_generator.dart';
 
 void main() {
-  final tokensJson = File('design/tokens.json').readAsStringSync();
+  final tokensJson = File(tokensPath).readAsStringSync();
+  final themesJson = File(themesPath).readAsStringSync();
 
-  test('the committed theme files match design/tokens.json', () {
-    final files = generateThemeFiles(tokensJson);
+  test('the committed theme files match design/tokens.json and the themes '
+      'in design/system/themes/themes.json', () {
+    final files = generateThemeFiles(tokensJson, themesJson);
     for (final entry in files.entries) {
       expect(
         File(entry.key).readAsStringSync(),
@@ -32,6 +34,7 @@ void main() {
 
       final out = generateThemeFiles(
         jsonEncode(tokens),
+        themesJson,
       )['lib/core/theme/generated/app_colors.dart']!;
 
       expect(out, contains('plum: Color(0xFF123456)'));
@@ -51,6 +54,7 @@ void main() {
   test('angles come out in radians, written as their degrees', () {
     final out = generateThemeFiles(
       tokensJson,
+      themesJson,
     )['lib/core/theme/generated/app_angles.dart']!;
     expect(out, contains('static const double tiltSm = 1 * math.pi / 180;'));
     expect(out, contains('static const double tiltMd = 1.5 * math.pi / 180;'));

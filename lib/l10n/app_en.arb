@@ -14851,5 +14851,81 @@
   "searchToNewest": "Go to the newest messages",
   "@searchToNewest": {
     "description": "Chat: what a screen reader hears for the round arrow over the message box of a chat a search result opened on an old message (V2SearchFoundCrew, Motion 77). Tapping it takes the chat to its newest messages. Search piece 1, Part C."
+  },
+  "groupThemeTitle": "Theme",
+  "@groupThemeTitle": {
+    "description": "Group settings' Theme row, and the title of the picker it opens (V2ThemeSettings, V2ThemePick). Only a group with Rounds+ has either."
+  },
+  "groupThemeOriginal": "Original",
+  "@groupThemeOriginal": {
+    "description": "The app's own look, as Group settings and the theme picker name it (V2ThemePick)."
+  },
+  "groupThemeOcean": "Ocean",
+  "@groupThemeOcean": {
+    "description": "A theme a group can wear (themes-1): deep blue on a sky blue page."
+  },
+  "groupThemeForest": "Forest",
+  "@groupThemeForest": {
+    "description": "A theme a group can wear (themes-1): dark green on a sage page."
+  },
+  "groupThemeSunset": "Sunset",
+  "@groupThemeSunset": {
+    "description": "A theme a group can wear (themes-1): burnt orange on a peach page."
+  },
+  "groupThemeMono": "Mono",
+  "@groupThemeMono": {
+    "description": "A theme a group can wear (themes-1): black, white and gray."
+  },
+  "groupThemeIntro": "How Rounds looks for everyone in {group}.",
+  "@groupThemeIntro": {
+    "description": "Theme picker: the line under the title (V2ThemePick).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "groupThemeOriginalDetail": "The look everyone has",
+  "@groupThemeOriginalDetail": {
+    "description": "Theme picker: the line under Original (V2ThemePick)."
+  },
+  "groupThemeOceanDetail": "Deep blue with a sandy accent",
+  "@groupThemeOceanDetail": {
+    "description": "Theme picker: the line under Ocean (V2ThemePick)."
+  },
+  "groupThemeForestDetail": "Dark green with a clay accent",
+  "@groupThemeForestDetail": {
+    "description": "Theme picker: the line under Forest (V2ThemePick)."
+  },
+  "groupThemeSunsetDetail": "Burnt orange with soft pink",
+  "@groupThemeSunsetDetail": {
+    "description": "Theme picker: the line under Sunset (V2ThemePick)."
+  },
+  "groupThemeMonoDetail": "Black, white and gray",
+  "@groupThemeMonoDetail": {
+    "description": "Theme picker: the line under Mono (V2ThemePick)."
+  },
+  "groupThemeOnNow": "{theme}, on now",
+  "@groupThemeOnNow": {
+    "description": "Theme picker, screen readers: the row of the theme the group wears now.",
+    "placeholders": {
+      "theme": {
+        "type": "String",
+        "example": "Ocean"
+      }
+    }
+  },
+  "groupThemeFoot": "Themes come with Rounds+. If it ends, the group goes back to Original.",
+  "@groupThemeFoot": {
+    "description": "Theme picker: the note under the themes (V2ThemePick). Only a group with Rounds+ reads it."
+  },
+  "groupThemeFailed": "Couldn’t change the theme. Try again.",
+  "@groupThemeFailed": {
+    "description": "Theme picker: the toast when a pick couldn't be saved and the look has gone back (V2ThemeFailed)."
+  },
+  "groupThemeOnlyOwner": "Only the owner can rename the group, change its photo or theme, or remove members.",
+  "@groupThemeOnlyOwner": {
+    "description": "Group settings, member, in a group with Rounds+: the note under the group's rows (V2ThemeMember). Without Rounds+ it is manageOnlyOwner."
   }
 }

@@ -147,6 +147,7 @@ void main() {
       await go(tester, AppRoutes.crewManage);
       _expectNothing(tester, ManageScreen);
       expect(find.text(strings.photosAlbumTitle), findsNothing);
+      expect(find.text(strings.groupThemeTitle), findsNothing);
 
       await go(tester, AppRoutes.settingsOn(AppRoutes.home));
       _expectNothing(tester, SettingsScreen);

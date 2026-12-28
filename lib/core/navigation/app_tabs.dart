@@ -17,6 +17,7 @@ import '../../features/event/over_crew_chat.dart';
 import '../../features/event/over_event_chat.dart';
 import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
+import '../../features/group_theme/group_theme_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inbox/inbox_screen.dart';
 import '../../features/manage/manage_screen.dart';
@@ -329,8 +330,18 @@ GoRoute _groupSettingsPage({
 );
 
 /// What Rounds+ opens over a Group settings page, whichever way in, for the
-/// same group: its pass (plus-1) and its nudge voice (plus-2).
+/// same group: its theme (themes-1), its pass (plus-1) and its nudge voice
+/// (plus-2).
 List<RouteBase> _overGroupSettings() => [
+  GoRoute(
+    path: AppRoutes.groupThemeSegment,
+    pageBuilder: (context, state) => pushPage(
+      state,
+      GroupThemeScreen(
+        groupId: state.pathParameters[AppRoutes.groupIdParameter],
+      ),
+    ),
+  ),
   GoRoute(
     path: AppRoutes.passSegment,
     pageBuilder: (context, state) => pushPage(
