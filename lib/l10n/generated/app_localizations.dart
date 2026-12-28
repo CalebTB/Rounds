@@ -13298,6 +13298,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the owner can rename the group, change its photo or theme, or remove members.'**
   String get groupThemeOnlyOwner;
+
+  /// The offer to split what Rounds+ cost: its title, on the thank-you (V2PlusThanksSplit) and on Home for a renewal whose last charge wasn't split. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost?'**
+  String get passSplitOfferTitle;
+
+  /// The offer on the thank-you: under its title. count is everyone in the group, the buyer included (V2PlusThanksSplit: $24.99 among 7 is $3.57 each.). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} among {count} is {each} each.'**
+  String passSplitOfferLine(String amount, int count, String each);
+
+  /// The offer on the thank-you and on Home: the main button, which opens the split screen (V2PlusThanksSplit, V2PlusRenewAsk). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get passSplitIt;
+
+  /// The offer on the thank-you and on Home: the second button, which takes it away (V2PlusThanksSplit, V2PlusRenewAsk). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get passSplitNotThisTime;
+
+  /// After a split: the title where the offer was (V2PlusThanksDone) and on the pass page's row (V2PlusPassShares). count is everyone in it, the buyer included. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split among {count}'**
+  String passSplitAmong(int count);
+
+  /// After an even split, under Split among 7 on the thank-you (V2PlusThanksDone). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{each} each. It’s in everyone’s Money tab.'**
+  String passSplitDoneEach(String each);
+
+  /// After a split whose shares differ, under Split among 7 on the thank-you. No board draws it. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s in everyone’s Money tab.'**
+  String get passSplitDone;
+
+  /// Home, a renewal's card: its title, when the last charge was split (V2PlusRenewAsk). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it again?'**
+  String get passSplitAgainTitle;
+
+  /// Home, a renewal's card: its eyebrow, shown in capitals, on the day Apple charged (V2PlusRenewAsk). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ · renewed today'**
+  String get passSplitRenewedToday;
+
+  /// Home, a renewal's card: its eyebrow, shown in capitals, the day after Apple charged. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ · renewed yesterday'**
+  String get passSplitRenewedYesterday;
+
+  /// Home, a renewal's card: its eyebrow, shown in capitals, from two days after Apple charged. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ · renewed {day}'**
+  String passSplitRenewedOn(DateTime day);
+
+  /// Home, a renewal's card: under the title, when the last charge wasn't split. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple charged you {amount}.'**
+  String passSplitCharged(String amount);
+
+  /// Home, a renewal's card: under the title, when the last charge was split. count is everyone who shared it, the buyer included, so 2 or more (V2PlusRenewAsk). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple charged you {amount}. Last time, {count} of you shared it.'**
+  String passSplitChargedAgain(String amount, int count);
+
+  /// Home: the problem toast, with Retry, when Not this time on a renewal's card didn't reach the server; the card comes back. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close it.'**
+  String get passSplitCloseFailed;
+
+  /// The split screen: the top bar's title (V2PlusSplit). Also the pass page's row that opens it (V2PlusPassSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost'**
+  String get passSplitTitle;
+
+  /// The split screen: what is being split, on the card at the top (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds+ for {group}'**
+  String passSplitFor(String group);
+
+  /// The split screen: under what is being split, which plan it is and whose amount (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan, select, yearly{Yearly} other{Monthly}} · what Apple charged'**
+  String passSplitPlan(String plan);
+
+  /// The split screen: the heading over the people, shown in capitals. count is everyone in, the buyer included (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in · {count}'**
+  String passSplitWhosIn(int count);
+
+  /// The split screen: what a screen reader calls the tiles of people. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in'**
+  String get passSplitPeopleLabel;
+
+  /// The split screen: the small button beside the heading, which shows everyone's amount to type (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the shares'**
+  String get passSplitChangeShares;
+
+  /// The split screen: the small button beside the heading while amounts are typed, which goes back to even shares (V2PlusSplitUneven). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it even'**
+  String get passSplitMakeEven;
+
+  /// The split screen: the buyer's own tile and row (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get passSplitYou;
+
+  /// The split screen: under You, the buyer's share, paid already (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {amount}'**
+  String passSplitPaid(String amount);
+
+  /// The split screen: under someone left out (V2PlusSplitLeftOut). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in'**
+  String get passSplitNotIn;
+
+  /// The split screen: the line under the tiles (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap someone to leave them out. Everyone keeps Rounds+ either way, and {appName} never moves the money.'**
+  String passSplitNote(String appName);
+
+  /// The split screen: the line under the amounts (V2PlusSplitUneven). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change one and the rest even out.'**
+  String get passSplitSharesNote;
+
+  /// The split screen: what a screen reader calls someone's amount, which can be typed. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s share'**
+  String passSplitShareOf(String name);
+
+  /// The split screen: what a screen reader calls the buyer's own amount, which can be typed. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share'**
+  String get passSplitYourShare;
+
+  /// The split screen: the main button. count is everyone in, the buyer included (V2PlusSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split {amount} among {count}'**
+  String passSplitButton(String amount, int count);
+
+  /// The split screen: the main button, off, with nobody but the buyer in (V2PlusSplitOne). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a friend to split with'**
+  String get passSplitPickFriend;
+
+  /// The split screen: the main button while the split is being sent. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting'**
+  String get passSplitWorking;
+
+  /// The split screen: the problem toast, with Retry, when the split didn't get through. Everything stays (V2PlusSplitFailed). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t split it. Try again.'**
+  String get passSplitFailed;
+
+  /// The split screen: the problem toast when the charge was refunded or its period is over. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be split anymore.'**
+  String get passSplitClosed;
+
+  /// The split screen: the problem toast when someone in the split left the group meanwhile. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone left the group. Check who’s in.'**
+  String get passSplitMemberGone;
+
+  /// The split screen: the title when who is in the group couldn't be read. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your group'**
+  String get passSplitLoadFailedTitle;
+
+  /// The split screen: under the title when who is in the group couldn't be read. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get passSplitLoadFailedMessage;
+
+  /// The pass page: under Split the cost, on the row that opens the split screen (V2PlusPassSplit). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Share {amount} with {group}.'**
+  String passSplitRowOffer(String amount, String group);
+
+  /// The pass page: under Split among 7. count is everyone in it but the buyer (V2PlusPassShares). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {count} paid you back.'**
+  String passSplitRowPaid(int paid, int count);
+
+  /// The pass page: at the end of the split's row, what is still owed (V2PlusPassShares). Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String passSplitRowLeft(String amount);
+
+  /// The opened cost of a pass: the button at the top, for the buyer while nobody else has paid, and the title of the sheet it opens. No board draws it. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or undo the split'**
+  String get passSplitMenu;
+
+  /// The opened cost of a pass, its sheet: opens the split screen on the shares as they are. No board draws it. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the split'**
+  String get passSplitChange;
+
+  /// The opened cost of a pass, its sheet: takes the cost out of everyone's Money. No board draws it. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the split'**
+  String get passSplitUndo;
+
+  /// The opened cost of a pass: the problem toast, with Retry, when Undo the split didn't get through. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t undo the split.'**
+  String get passSplitUndoFailed;
+
+  /// The problem toast when the split can't be changed or undone because a share was paid meanwhile. Rounds+ piece 3, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone paid already, so the split stays.'**
+  String get passSplitUndoPaid;
 }
 
 class _AppLocalizationsDelegate

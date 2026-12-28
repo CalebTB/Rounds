@@ -9448,4 +9448,176 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get groupThemeOnlyOwner =>
       'Only the owner can rename the group, change its photo or theme, or remove members.';
+
+  @override
+  String get passSplitOfferTitle => 'Split the cost?';
+
+  @override
+  String passSplitOfferLine(String amount, int count, String each) {
+    return '$amount among $count is $each each.';
+  }
+
+  @override
+  String get passSplitIt => 'Split it';
+
+  @override
+  String get passSplitNotThisTime => 'Not this time';
+
+  @override
+  String passSplitAmong(int count) {
+    return 'Split among $count';
+  }
+
+  @override
+  String passSplitDoneEach(String each) {
+    return '$each each. It’s in everyone’s Money tab.';
+  }
+
+  @override
+  String get passSplitDone => 'It’s in everyone’s Money tab.';
+
+  @override
+  String get passSplitAgainTitle => 'Split it again?';
+
+  @override
+  String get passSplitRenewedToday => 'Rounds+ · renewed today';
+
+  @override
+  String get passSplitRenewedYesterday => 'Rounds+ · renewed yesterday';
+
+  @override
+  String passSplitRenewedOn(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Rounds+ · renewed $dayString';
+  }
+
+  @override
+  String passSplitCharged(String amount) {
+    return 'Apple charged you $amount.';
+  }
+
+  @override
+  String passSplitChargedAgain(String amount, int count) {
+    return 'Apple charged you $amount. Last time, $count of you shared it.';
+  }
+
+  @override
+  String get passSplitCloseFailed => 'Couldn’t close it.';
+
+  @override
+  String get passSplitTitle => 'Split the cost';
+
+  @override
+  String passSplitFor(String group) {
+    return 'Rounds+ for $group';
+  }
+
+  @override
+  String passSplitPlan(String plan) {
+    String _temp0 = intl.Intl.selectLogic(plan, {
+      'yearly': 'Yearly',
+      'other': 'Monthly',
+    });
+    return '$_temp0 · what Apple charged';
+  }
+
+  @override
+  String passSplitWhosIn(int count) {
+    return 'Who’s in · $count';
+  }
+
+  @override
+  String get passSplitPeopleLabel => 'Who’s in';
+
+  @override
+  String get passSplitChangeShares => 'Change the shares';
+
+  @override
+  String get passSplitMakeEven => 'Make it even';
+
+  @override
+  String get passSplitYou => 'You';
+
+  @override
+  String passSplitPaid(String amount) {
+    return 'Paid · $amount';
+  }
+
+  @override
+  String get passSplitNotIn => 'Not in';
+
+  @override
+  String passSplitNote(String appName) {
+    return 'Tap someone to leave them out. Everyone keeps Rounds+ either way, and $appName never moves the money.';
+  }
+
+  @override
+  String get passSplitSharesNote => 'Change one and the rest even out.';
+
+  @override
+  String passSplitShareOf(String name) {
+    return '$name’s share';
+  }
+
+  @override
+  String get passSplitYourShare => 'Your share';
+
+  @override
+  String passSplitButton(String amount, int count) {
+    return 'Split $amount among $count';
+  }
+
+  @override
+  String get passSplitPickFriend => 'Pick a friend to split with';
+
+  @override
+  String get passSplitWorking => 'Splitting';
+
+  @override
+  String get passSplitFailed => 'Couldn’t split it. Try again.';
+
+  @override
+  String get passSplitClosed => 'This can’t be split anymore.';
+
+  @override
+  String get passSplitMemberGone => 'Someone left the group. Check who’s in.';
+
+  @override
+  String get passSplitLoadFailedTitle => 'Couldn’t load your group';
+
+  @override
+  String get passSplitLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String passSplitRowOffer(String amount, String group) {
+    return 'Share $amount with $group.';
+  }
+
+  @override
+  String passSplitRowPaid(int paid, int count) {
+    return '$paid of $count paid you back.';
+  }
+
+  @override
+  String passSplitRowLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get passSplitMenu => 'Change or undo the split';
+
+  @override
+  String get passSplitChange => 'Change the split';
+
+  @override
+  String get passSplitUndo => 'Undo the split';
+
+  @override
+  String get passSplitUndoFailed => 'Couldn’t undo the split.';
+
+  @override
+  String get passSplitUndoPaid => 'Someone paid already, so the split stays.';
 }

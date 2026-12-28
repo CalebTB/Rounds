@@ -35,6 +35,7 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/photos/data/event_photo_providers.dart';
 import 'package:rounds/features/photos/data/photo_reads.dart';
 import 'package:rounds/features/photos/data/photo_shrinker.dart';
+import 'package:rounds/features/pass_split/pass_split_providers.dart';
 import 'package:rounds/features/plus/pass/pass_providers.dart';
 import 'package:rounds/features/plus/store/plus_store.dart';
 import 'package:rounds/features/plus/store/plus_store_providers.dart';
@@ -108,6 +109,7 @@ import 'fake_member_actions.dart';
 import 'fake_event_photo_store.dart';
 import 'fake_event_photos.dart';
 import 'fake_pass_repository.dart';
+import 'fake_pass_split_repository.dart';
 import 'fake_photos.dart';
 import 'fake_plus_store.dart';
 import 'fake_nudge_repository.dart';
@@ -195,7 +197,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
 /// costs by default, for whoever [auth] signs in; Sprint 10), and the
 /// host's split offers are [splits] (`FakeSplitRepository`, none by
-/// default; money-1), events' photos are [eventPhotos] (`FakeEventPhotos`,
+/// default; money-1), what a group's Rounds+ cost and its split is
+/// [passSplits] (`FakePassSplitRepository`, nobody having paid by default;
+/// plus-3), events' photos are [eventPhotos] (`FakeEventPhotos`,
 /// none by default; photos-1), Who hasn't is [waiting] (`FakeWaitingRepository`,
 /// nobody waiting by default; nudges-1), and an event's automatic nudges
 /// are [autoNudges] (`FakeAutoNudgesRepository`, off by default;
@@ -304,6 +308,7 @@ Future<void> pumpApp(
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
+  FakePassSplitRepository? passSplits,
   FakeEventPhotos? eventPhotos,
   ImageProvider Function(Uri link)? photoImages,
   PhotoShrinker? photoShrinker,
@@ -388,6 +393,7 @@ Future<void> pumpApp(
       online: online,
       money: money,
       splits: splits,
+      passSplits: passSplits,
       eventPhotos: eventPhotos,
       photoImages: photoImages,
       photoShrinker: photoShrinker,
@@ -490,6 +496,7 @@ Widget appOnFakes({
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
+  FakePassSplitRepository? passSplits,
   FakeEventPhotos? eventPhotos,
   ImageProvider Function(Uri link)? photoImages,
   PhotoShrinker? photoShrinker,
@@ -692,6 +699,9 @@ Widget appOnFakes({
       ),
       splitRepositoryProvider.overrideWithValue(
         splits ?? FakeSplitRepository(),
+      ),
+      passSplitRepositoryProvider.overrideWithValue(
+        passSplits ?? FakePassSplitRepository(),
       ),
       eventPhotosRepositoryProvider.overrideWithValue(
         eventPhotos ?? FakeEventPhotos(),

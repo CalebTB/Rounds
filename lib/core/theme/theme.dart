@@ -27,6 +27,7 @@ export 'menu_amounts.dart';
 export 'motion_amounts.dart';
 export 'nudge_amounts.dart';
 export 'one_off_amounts.dart';
+export 'pass_split_amounts.dart';
 export 'photo_amounts.dart';
 export 'search_amounts.dart';
 export 'selector_amounts.dart';

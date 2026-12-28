@@ -36,6 +36,7 @@ import '../support/fake_groups_repository.dart';
 import '../support/fake_online_status.dart';
 import '../support/fake_saved_groups_store.dart';
 import '../support/fake_saved_plans_store.dart';
+import '../support/fake_pass_split_repository.dart';
 import '../support/fake_split_repository.dart';
 import '../support/fake_time_zone.dart';
 import '../support/fake_wishlist_repository.dart';
@@ -160,6 +161,12 @@ class BoardWorld {
 
   /// Sam's split offers: none unless a shot puts one in (money-1).
   final splits = FakeSplitRepository();
+
+  /// What Sam paid for The Usuals' Rounds+, and its split: nothing unless a
+  /// shot puts it in (plus-3).
+  late final passSplits = FakePassSplitRepository(
+    caller: () => auth.current?.id,
+  );
   String? climbers;
   final savedGroups = FakeSavedGroupsStore();
   final savedPlans = FakeSavedPlansStore();
@@ -397,6 +404,7 @@ class BoardWorld {
     links: links,
     inbox: inbox,
     splits: splits,
+    passSplits: passSplits,
     eventPhotos: photos,
     birthdays: birthdays,
     wishlists: wishlists,
