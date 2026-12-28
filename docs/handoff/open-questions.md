@@ -2,6 +2,15 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Search piece 1 (each is in `docs/sprints/search-1.md` and its part notes):
+
+- **Staging setup before the phone steps** (`docs/sprints/search-1-phone-steps.md`, "Before you start"): the test switch on, and one line of SQL that adds 2,900 old crew messages, since staging holds only a few. It sends nobody a notification, and a line at the end takes them away.
+- **The defaults A1 to A14, A2-1 to A2-5, B1 to B19, C1 to C16 and the close's Z1 to Z8** wait on Caleb. The ones a person sees: "cafe" doesn't find "café", and a typo finds nothing (A2); an event's notes and a poll's question aren't searched (A3); a cancelled event is found (A5); 20 of each at most, with no next page (A8); the search goes 300 ms after the last letter (B1); a year shows only for an earlier year (B3); someone who left reads "Someone" (B5); a place with no address has no Directions (B7); at large text Cancel sits over the field and the Cancelled chip under the words (B10); search closes by itself when Rounds+ ends (B15); an old stretch marks nothing read until you are back at the newest (C4); sending from one goes to today (C5); day lines in the chat read "Jul 19" (C10). Keep them?
+- **The "isn't there anymore" toast** carries the app's check, where the board draws a speech bubble (C7; the close's review). A check beside bad news reads a little odd. Give the shared toast a choice of picture, or redraw the board?
+- **While an old stretch of a chat is open, nothing says a new message came:** no banner, since that chat is on screen, and no mark on the arrow. Put a dot or a count on the arrow? It needs a board.
+- **A message sent from an old stretch with no connection,** in a chat this phone has never opened at its newest, isn't shown until the chat can be read. It is kept and goes out by itself. Show it at once, or leave it?
+- **Anyone signed in can ask whether a group has Rounds+** if they know its id (`group_has_plus`, from `plus-1` A, on purpose; every access audit since has named it). It gives a yes or no and nothing else. Leave it, or answer only the group's members, in a later migration?
+
 From Hidden piece 1 (each is in `docs/sprints/hidden-1.md`):
 
 - **The defaults H1 to H4** wait on Caleb. The ones a person sees: the icon picker leaves by itself only once the server says Rounds+ ended (H1), and taking away the last photo in a group whose Rounds+ ended takes the event's Photos page with it (H3). Keep them?
@@ -16,8 +25,6 @@ From Raised limits piece 1 (each is in `docs/sprints/limits-1.md` and its part n
 - **A wishlist link you just added can be folded away:** adding the eleventh folds the list to nine links and Add, and a link added while it is folded only moves the count (C4; the close's review). Open the list when a link is added, or keep it?
 - **Seven spots on the narrowest phone** (320 points wide): the row scales down so each is about 39 points across, under the 44 the app keeps for a tap. Let the row wrap or scroll there, or leave it?
 - **What counts as one emoji** (the close's access audit): for a Rounds+ group the server also takes several emoji joined by the invisible joiner, an emoji with a skin tone it doesn't take, © and ™, and a pair of letters that is no flag. Tighten the rule in a later migration, on the server and the phone together, or leave it?
-- **Offline, in a group whose Rounds+ ended, the locked line can sit over a part of the chat** (the close's review, by reading): the phone's copy holds only the newest page and takes its first message for the oldest. The fix is in `chat_body.dart` and `chat_thread_controller.dart`, which `search-1` C is changing now. Fix it there, or after it?
-- **The crew chat on the smallest phone at the largest text** overflows by 63 points, as it did before this piece. Fix it with `search-1` C, which has the file, or later?
 - **The spec's `wishlist_items` row** still says up to 10 links (`docs/spec/v1-feature-spec.md`). Change it to "10, or 30 with Rounds+"?
 - **A real Android phone** for Google's emoji picker is still owed before 2.0 ships (Caleb, Dec 27: "An emulator now, a real phone later"): phone step 3.
 

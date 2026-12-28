@@ -19,8 +19,18 @@ One picture can't do both jobs. SF may only be used on Apple machines, so CI can
 - `test/board_shots/board_shots_test.dart`: the golden test. It renders each shot as iPhone, light and dark, at 390x844, and compares it with `test/goldens/`. It runs on Linux only, since a Mac draws a few pixels differently. It compares pixel for pixel, so even a one-letter change fails it. A new Flutter that redraws an edge fails it too: make the goldens again in that pull request and say so under "Look changes".
 - `test/board_shots/board_shots_display_font_test.dart`: the same for the few shots marked `displayFont` (the birthday greeting, `bday-1`), made with the app's display font loaded. Loaded in the main test it would also draw the wordmark on every other shot, whose goldens draw it as squares, so those shots are checked apart.
 - `integration_test/board_shots_test.dart` and `test_driver/board_shots.dart`: the same shot list in the iPhone simulator. `scripts/board_shots.sh` runs it on a Mac and saves the pictures to `build/board_shots/light/` and `build/board_shots/dark/`.
+- `test/board_shots/theme_shots.dart`: the themes (see "The themes" below).
 - `docs/built-boards.json`: every board with goldens. `shipped` is the first store release with the screen (`v1.5.0`), or null. `canvas` is the feature canvas whose board is now its screenshot, or null.
 - `scripts/check_board_shots.py`, in `check_all.py`: every listed board has its goldens and a shot, every golden and shot is listed, and no board is a screenshot before it shipped.
+
+## The themes
+
+A group can wear Ocean, Forest, Sunset or Mono (`themes-1`). A theme changes colors only, so a screen isn't drawn again for each. Seven screens stand for the rest, the ones Caleb approved the themes on: Home, an event, the crew chat, Money, a menu, the opened birthday card and Settings.
+
+- `test/board_shots/theme_shots.dart` opens each screen's own shot (`V2SelectorHome` for Home) with every group in the theme, light and dark: 56 pictures.
+- Their goldens are in `test/goldens/themes/light/` and `test/goldens/themes/dark/`, checked by the same two tests as the rest. A change to one of the seven screens changes its eight theme goldens too, and "Look changes" lists them in one line.
+- They are named as their boards on the canvas "Rounds Themes", page "Everyday themes": `OceanHome`, `OceanDarkHome`. Those boards are the seven screens' boards in other colors and aren't in `design/`, so `docs/built-boards.json` doesn't list them.
+- `scripts/board_shots.sh` takes their screenshots with the rest. Once themes have shipped, `/board-shots` swaps those boards as it does any other.
 
 ## When a screen is built
 
