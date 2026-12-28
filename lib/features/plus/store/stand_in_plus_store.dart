@@ -24,7 +24,8 @@ class StandInPlusStore implements PlusStore {
   /// so this is how a purchase here knows its group.
   final String? Function() _openGroupId;
 
-  final _events = StreamController<PlusStoreEvent>.broadcast();
+  /// Heard before [buy] is over, as Apple's store is.
+  final _events = StreamController<PlusStoreEvent>.broadcast(sync: true);
 
   @override
   bool get canBuy => true;
