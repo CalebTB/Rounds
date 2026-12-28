@@ -5,6 +5,8 @@ import '../event/event_when_words.dart';
 import '../events/event_start.dart';
 import '../money/money_words.dart';
 import '../money/pass_cost_words.dart';
+import '../nudge_voice/nudge_line.dart';
+import '../nudge_voice/voiced_nudge.dart';
 import 'inbox_item.dart';
 
 /// A row's sentence, around the actor's name, which shows in bold
@@ -33,11 +35,34 @@ extension InboxWords on AppLocalizations {
   /// money rows' amounts
   /// read as the money screens write them (`MoneyWords.amount`): "Jordan
   /// nudged you about $18." (MvpInbox).
+  ///
+  /// A nudge sent in the Playful or Dry voice says the event's name and
+  /// then its push's sentence: "Game night · Sam is saving you a spot. Are
+  /// you in?" (plus-2, Decided 26).
   InboxSentence inboxSentence(
     InboxItem item,
     PhoneTimeZone zone, {
     required bool twentyFourHour,
   }) {
+    final voiced = item.voiced;
+    final marked = voiced != null
+        ? _voiced(item, voiced, zone, twentyFourHour)
+        : _marked(item, zone, twentyFourHour);
+    final at = marked.indexOf(_nameMark);
+    if (at < 0) return (before: marked, name: null, after: '');
+    final name = item.actorName ?? inboxSomeone;
+    return (
+      before: marked.substring(0, at),
+      name: name,
+      // "You owe Sam $12.50. Sam remembers.": named again, not in bold.
+      after: marked
+          .substring(at + _nameMark.length)
+          .replaceAll(_nameMark, name),
+    );
+  }
+
+  /// A row's sentence with [_nameMark] where the actor's name goes.
+  String _marked(InboxItem item, PhoneTimeZone zone, bool twentyFourHour) {
     final title = item.title;
     // A money row is read only with what its sentence says
     // (`InboxRowReader`).
@@ -48,7 +73,7 @@ extension InboxWords on AppLocalizations {
     String day() => _day(start(), zone);
     String dayAndTime() => _dayAndTime(start(), zone, twentyFourHour);
     String about(String Function(String name) words) => words(_nameMark);
-    final String marked = switch (item.kind) {
+    return switch (item.kind) {
       PushKind.eventNew => about((n) => inboxEventNew(n, title, day())),
       PushKind.eventChanged => about(
         (n) => switch ((
@@ -143,13 +168,28 @@ extension InboxWords on AppLocalizations {
       // Never read (`InboxRowReader`): the card's push leaves no row.
       PushKind.birthdayCard => throw StateError(item.kind.serverName),
     };
-    final at = marked.indexOf(_nameMark);
-    if (at < 0) return (before: marked, name: null, after: '');
-    return (
-      before: marked.substring(0, at),
-      name: item.actorName ?? inboxSomeone,
-      after: marked.substring(at + _nameMark.length),
-    );
+  }
+
+  /// A nudge's sentence in the voice it was sent in, after its event's
+  /// name. A balance nudge is about no event, so it is the sentence alone.
+  String _voiced(
+    InboxItem item,
+    VoicedNudge nudge,
+    PhoneTimeZone zone,
+    bool twentyFourHour,
+  ) {
+    final start = item.start;
+    final sentence = nudgeLine(nudge.line, nudge.voice, (
+      name: _nameMark,
+      when: start == null
+          ? ''
+          : eventWhen(start, zone, twentyFourHour: twentyFourHour),
+      amount: item.amountCents == null ? '' : amount(item.amountCents!),
+      note: nudge.note,
+      label: nudge.label,
+      label2: nudge.label2,
+    ));
+    return item.title.isEmpty ? sentence : nudgeVoiceBell(item.title, sentence);
   }
 
   /// A row's sentence as one line of words, for a screen reader.

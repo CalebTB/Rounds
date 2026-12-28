@@ -1,6 +1,7 @@
 import '../../core/clock/calendar_day.dart';
 import '../../core/pushes/push_kind.dart';
 import '../events/event_start.dart';
+import '../nudge_voice/voiced_nudge.dart';
 import 'inbox_item.dart';
 
 /// Reads one `notifications` row, as PostgREST returns it, into an
@@ -28,6 +29,11 @@ import 'inbox_item.dart';
 ///
 /// Each row names its group (Sprint 16): `group_id`, and the group's name
 /// through the embedded `groups(name)`.
+///
+/// A nudge written while its group had a voice (plus-2) holds it as
+/// `voice`, and is read with what its push's sentence names
+/// (`VoicedNudge`). With none, or one this build doesn't know, it is a
+/// Standard nudge.
 ///
 /// A crew chat's row (`crew_message`, Chat piece 2) is a chat row about
 /// its group, with no event: `actor_name`, `sender_ids` and, should the
@@ -149,6 +155,7 @@ abstract final class InboxRowReader {
       nudge: kind == PushKind.eventNudge
           ? InboxNudge.fromData(data['asks'], data['automatic'])
           : null,
+      voiced: VoicedNudge.fromData(kind, data),
       planId: kind.isBirthdayPlan ? _text(data['plan_id']) : null,
       night: kind == PushKind.photoAsk && data['night'] == true,
       groupId: row['group_id'] as String?,

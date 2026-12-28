@@ -75,7 +75,7 @@ All defaults, waiting on Caleb, but M1.
 
 ## Phone steps
 
-Until Part B is in, a split can only be made with a database call. **Not on staging until pull request 203 (Photos 2) has merged:** its first migration would stop on a `pass_split` notification that is already there. A local stack is fine.
+Until Part B is in, a split can only be made with a database call. Staging is fine once this part's migration and Photos 2's have run there; pull request 203 (Photos 2), whose first migration would have stopped on a `pass_split` notification, merged on Dec 28. A local stack is fine too.
 
 As someone in the group, with the group's id and the buyer's, in the SQL editor:
 
@@ -114,7 +114,7 @@ commit;
 
 ## Checks
 
-- Database tests on a scratch Postgres 16 built from every migration: 119 of 119 files pass, `pass_split_charges_test.sql` (17 checks) among them.
+- Database tests on a scratch Postgres 16 built from every migration: 120 of 120 files pass, `pass_split_charges_test.sql` (17 checks) among them.
 - The app's tests for money, Settle up, the bell, pushes, Home, a member's page and the pay sheets pass, and so do all the goldens. The rest are left to CI.
 - `python3 scripts/check_all.py`: clean. `flutter analyze`: no issues.
 - The new function was audited by the `rls-auditor` on a copy of the built database, as the buyer, a member in the split, one left out, one of another group, one who left, one removed, someone in no group and signed out. Nobody reads anything they shouldn't, and nothing needed fixing. It noted that `charged_at` holds the time as well as the day, so a member could read when in the day the buyer paid. The app shows the day alone.
